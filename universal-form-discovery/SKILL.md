@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.3.0-dev (unreleased)  
+**Version:** 4.4.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -161,7 +161,7 @@ Una puntuación alta, una correlación, un patrón numérico o una simulación a
 
 Registra qué cambió respecto al comienzo y cuál es el siguiente paso con mayor valor informativo.
 
-## 5. Motor UFD 4.3: estados, puertas y trazabilidad
+## 5. Motor UFD 4.4: estados, puertas y trazabilidad
 
 UFD funciona como una máquina de estados, no como una lista de prompts. Consulta `references/OPERATING_MODEL.md` para el flujo completo y aplica solo las etapas necesarias.
 
@@ -221,6 +221,28 @@ python <ruta-de-la-skill>/tools/ufd_check.py
 ```
 
 El destino de `init` debe ser una carpeta nueva. `ufd_check.py` comprueba que las rutas internas citadas por `SKILL.md` existan; no verifica el contenido científico de esos recursos. La validación estructural es solo un control de formato, no una revisión por pares ni una prueba de validez empírica.
+
+### 5.5.2 Grafo de afirmaciones y evidencia
+
+Cada investigación debe usar claims.json como grafo versionado ufd.evidence-graph.v1. El esquema de campos está en schemas/evidence-graph.schema.json y la validación ejecutable está en tools/ufd_evidence.py.
+
+- Una afirmación debe ser atómica, acotada y describir su incertidumbre.
+- La evidencia conserva título, localizador, proveedor, fecha de recuperación y, cuando aplique, fecha de publicación/observación y método.
+- Cada relación debe declarar supports, contradicts, qualifies, depends_on o derived_from, acompañada de una razón.
+- evaluated requiere al menos un enlace directo a evidencia. supported y refuted exigen enlaces directos que correspondan. contested exige ambos tipos.
+- No se permite saltar de proposed a supported. Los cambios requieren una transición válida y una justificación escrita.
+- Los ciclos de dependencia/derivación, duplicados y referencias rotas se rechazan. Las escrituras validan el grafo completo y reemplazan el archivo atómicamente. Cada workspace tiene un solo escritor.
+
+Comandos desde la raíz de la skill:
+
+    python tools/ufd_evidence.py add-claim ./research/demo --id C-000001 --statement "The candidate mechanism changes P." --type hypothesis --scope "System S under condition X." --uncertainty "Mechanism and confounders remain uncertain."
+    python tools/ufd_evidence.py import-search ./research/demo ./research/literature.json
+    python tools/ufd_evidence.py link ./research/demo --from C-000001 --to E-000001 --relation supports --note "The reported outcome agrees with prediction P."
+    python tools/ufd_evidence.py set-status ./research/demo --id C-000001 --status evaluated --rationale "The source was inspected against the stated scope."
+    python tools/ufd_evidence.py validate ./research/demo
+    python tools/ufd_evidence.py report ./research/demo
+
+import-search registra metadatos y evita duplicados por proveedor/localizador; no lee texto completo ni evalúa calidad científica. La importación no vincula automáticamente fuentes a afirmaciones ni las marca como respaldo. Un estatus supported solo describe el conjunto de evidencias registradas y el alcance escrito; no significa verdad universal. Consulta references/CLAIM_SCHEMA.md.
 
 ## 6. Sprint UFD de 10–20 ciclos
 

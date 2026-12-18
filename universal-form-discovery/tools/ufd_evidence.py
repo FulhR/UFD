@@ -58,7 +58,9 @@ def load_graph(path: Path) -> dict[str, Any]:
 
 def graph_path(workspace: str | Path) -> Path:
     path = Path(workspace)
-    return path / "claims.json" if path.is_dir() or not path.suffix else path
+    if path.name == "claims.json" or path.suffix.lower() == ".json":
+        return path
+    return path / "claims.json"
 
 
 def save_graph(path: Path, graph: dict[str, Any]) -> None:

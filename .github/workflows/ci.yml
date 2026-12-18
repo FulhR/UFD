@@ -18,6 +18,11 @@ jobs:
         run: python tools/ufd_check.py
       - name: Validate repository example plan
         run: python tools/ufd_engine.py validate templates/research-plan.example.json
+      - name: Validate empty evidence graph in a fresh workspace
+        run: |
+          python tools/ufd_engine.py init templates/research-plan.example.json "$RUNNER_TEMP/ufd-study"
+          python tools/ufd_evidence.py validate "$RUNNER_TEMP/ufd-study"
+          python tools/ufd_engine.py report "$RUNNER_TEMP/ufd-study"
       - name: List repository metadata providers
         run: python tools/ufd_sources.py providers
       - name: Repository search comparison and replay
@@ -33,6 +38,11 @@ jobs:
       - name: Validate skill-bundle example plan
         working-directory: universal-form-discovery
         run: python tools/ufd_engine.py validate templates/research-plan.example.json
+      - name: Validate evidence graph in packaged workspace
+        working-directory: universal-form-discovery
+        run: |
+          python tools/ufd_engine.py init templates/research-plan.example.json "$RUNNER_TEMP/ufd-study-skill"
+          python tools/ufd_evidence.py validate "$RUNNER_TEMP/ufd-study-skill"
       - name: List skill-bundle metadata providers
         working-directory: universal-form-discovery
         run: python tools/ufd_sources.py providers

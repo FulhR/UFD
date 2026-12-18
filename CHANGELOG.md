@@ -1,27 +1,28 @@
 # Changelog — UFD
 
-## 4.3.0-dev — 2026-12-18 (unreleased)
+## 4.4.0-dev — 2026-12-18 (unreleased)
 
-- Added `ufd_search.py`: seeded random search and Differential Evolution for bounded scalar objectives, custom safe JSON expression trees, minimize/maximize modes, equal-budget paired comparisons, evaluation caps, and deterministic artifact replay.
-- Added offline tests for known benchmark optima, exact evaluation budgets, seed reproducibility, bounds, custom expression validation, domain errors, tampered artifacts, and replay.
-- Added `references/COMPUTATIONAL_SEARCH.md` with benchmarking protocol, limitations and next research-engine gates.
-- Reviewed Cursor pstack at pinned commit `6ddd43568b1b1629fa4a51a7e834324e8fae88eb`; adapted benchmarking, verifier-sensitivity, decision-trail, premise-testing and verifiable-unit practices. Documented provenance and excluded Cursor-specific dependencies in `integrations/PSTACK_ADOPTION.md`.
-- Mirrored the search engine, tests, optimization template and documentation into the self-contained Agent Skill package.
-- Expanded CI to run seeded comparisons and replay verification in both root and distributable skill trees.
+- Added the versioned claim/evidence graph ufd.evidence-graph.v1, JSON Schema and executable referential-integrity validator.
+- Added claim/evidence creation, typed relation edges, rationale-required status transitions, dependency-cycle detection, duplicate detection and graph reports.
+- Added idempotent import of scholarly metadata results with provider, locator and retrieval provenance; imports do not auto-link sources to claims or assert source quality.
+- Added streamed SHA-256 calculation for local evidence artifacts and atomic graph writes.
+- Connected research-plan initialization to a valid empty evidence graph; workspace reporting checks the graph.
+- Hardened research-plan validation against malformed IDs and top-level objects.
+- Added dotted workspace path coverage and kept root and packaged implementations synchronized.
+
+## 4.3.0-dev — 2026-12-18
+
+- Added bounded random search and Differential Evolution, custom safe JSON expressions, paired multi-seed comparisons and deterministic artifact replay.
+- Added benchmark protocol and a pinned review of selected Cursor pstack engineering practices.
 
 ## 4.2.0-dev — 2026-12-18
 
-- Converted `universal-form-discovery/` into a self-contained Agent Skill bundle.
-- Added a resource-path checker and fixed the malformed example research-plan JSON.
-- Expanded CI to test both repository and packaged skill copies.
+- Made the Agent Skill package self-contained and repaired the research-plan example/CI validation.
 
 ## 4.1.0 — 2026-12-18
 
-- Added the interdisciplinary domain taxonomy and discipline-specific research guidance.
-- Added research-method, unconventional-search, transport/space-time, orchestration and quality-gate references.
-- Added metadata search adapters for Europe PMC, PubMed/NCBI, OpenAlex, Crossref, arXiv and UniProt.
-- Added the research-plan CLI, local SHA-256 chained workspace ledger, example plan and initial offline tests.
+- Added interdisciplinary research guidance, metadata source adapters, research-plan validation and SHA-256 event ledger.
 
-## Implementation-status note
+## Implementation boundary
 
-UFD's search engine is a bounded deterministic optimizer, not a general scientific simulator or autonomous discovery system. The repository has not yet shipped general constraints, multi-objective optimization, noisy/physical experiment adapters, formal proof of the optimizer, or independent cross-implementation replay.
+A claim graph validates structure and explicit provenance links, not factual truth or scientific quality. Search optimization explores the declared mathematical objective, not the physical world. UFD has not shipped general scientific simulators, arbitrary experimental adapters, formal proof of the search implementation or independent cross-implementation replay.

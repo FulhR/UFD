@@ -1,57 +1,41 @@
 # UFD — Universal Form Discovery
 
-**Development line:** 4.3.0-dev (unreleased)  
-**Purpose:** evidence-first workflow and computational research toolkit for interdisciplinary exploration.
+Development line: 4.4.0-dev (unreleased)
 
-UFD helps users and AI agents formulate testable questions, map disciplines, compare rival hypotheses, search public scholarly metadata, run bounded computational searches, preserve provenance, and calibrate claims to evidence. It is not an autonomous scientist, proof engine, laboratory, or guarantee of discovery.
+UFD is an evidence-first workflow and small computational research toolkit for interdisciplinary exploration. It helps formulate testable questions, compare rival hypotheses, search scholarly metadata, run bounded computational searches, maintain a structured claim/evidence graph, preserve provenance and calibrate conclusions to evidence. It is not an autonomous scientist, proof engine, laboratory or guarantee of discovery.
 
 ## Agent Skill package
 
-`universal-form-discovery/` is the self-contained skill bundle. It includes its own `SKILL.md`, references, integrations, command-line tools, research templates, and offline tests. Copy the entire directory when installing it; do not separate `SKILL.md` from sibling folders.
-
-For Claude Code, copy the folder to `.claude/skills/universal-form-discovery/` (project scope) or `~/.claude/skills/universal-form-discovery/` (user scope). See `universal-form-discovery/README.md` for PowerShell commands and verification.
-
-## Repository layout
-
-- `universal-form-discovery/`: distributable Agent Skill bundle.
-- `references/`: research methods, domain selection, unconventional search, computational search, physics/transport checks and quality gates.
-- `integrations/`: metadata source catalogue, optional external-skill guidance and reviewed pstack practices.
-- `tools/`: Python command-line tools; standard library only.
-- `templates/`: research-plan and optimization examples.
-- `tests/`: offline unit tests.
+universal-form-discovery/ is the self-contained Agent Skill bundle. Copy the entire directory when installing it. See universal-form-discovery/README.md.
 
 ## Quick start (Python 3.10+)
 
-From the repository root:
+    python -m unittest discover -s tests -v
+    python tools/ufd_check.py
+    python tools/ufd_engine.py validate templates/research-plan.example.json
+    python tools/ufd_search.py compare templates/optimization.example.json --out ./research/comparison.json
+    python tools/ufd_search.py verify ./research/comparison.json
+    python tools/ufd_evidence.py validate ./research/demo
+    python tools/ufd_sources.py providers
 
-```bash
-python -m unittest discover -s tests -v
-python tools/ufd_check.py
-python tools/ufd_sources.py providers
-python tools/ufd_engine.py validate templates/research-plan.example.json
-python tools/ufd_search.py compare templates/optimization.example.json --out ./research/comparison.json
-python tools/ufd_search.py verify ./research/comparison.json
-python tools/ufd_engine.py init templates/research-plan.example.json ./research/demo
-python tools/ufd_engine.py report ./research/demo
-python tools/ufd_workspace.py verify ./research/demo
-```
+Initialize an empty research project, then add evidence:
 
-For live low-volume metadata searches:
+    python tools/ufd_engine.py init templates/research-plan.example.json ./research/demo
+    python tools/ufd_evidence.py add-claim ./research/demo --id C-000001 --statement "The candidate mechanism changes P." --type hypothesis --scope "System S under X." --uncertainty "Mechanism uncertain."
+    python tools/ufd_sources.py search "cellular senescence" --providers europepmc pubmed openalex --limit 5 --out ./research/literature.json
+    python tools/ufd_evidence.py import-search ./research/demo ./research/literature.json
+    python tools/ufd_evidence.py report ./research/demo
 
-```bash
-python tools/ufd_sources.py search "cellular senescence" --providers europepmc pubmed openalex --limit 5 --out results.json
-```
-
-Live service calls require network access and may be rate-limited or changed by providers. Metadata search is not full-text review or scientific validation.
+A metadata import records provenance only. It does not review article content or make a claim supported automatically. Claim status changes require explicit evidence links and rationales.
 
 ## Computational search boundary
 
-`ufd_search.py` supports random search and Differential Evolution over benchmark functions or a restricted JSON expression. It is deterministic for fixed inputs, seeds and engine version. It does not execute arbitrary Python, external simulators, physical experiments, noisy objectives, general constraints or multi-objective optimization. Search results are candidates, not scientific discoveries. See `references/COMPUTATIONAL_SEARCH.md`.
+ufd_search.py supports random search and Differential Evolution over benchmark functions or a restricted JSON expression. It does not execute arbitrary Python, external simulators, physical experiments, noisy objectives, general constraints or multi-objective optimization. Search results are candidates, not scientific discoveries.
 
-## Integrity and safety
+## Evidence graph boundary
 
-Distinguish proposed, written, executed, observed and independently verified. Numerical evidence is not proof; an AI response is not an experiment. The workspace SHA-256 chain is tamper-evident, not immutable or digitally signed. The search artifact's replay check is against the same implementation, not an independent proof. Do not store credentials, identifiable health data or confidential datasets in this repository.
+ufd_evidence.py validates versioned claims, evidence records, relationships, status transitions, dependencies and artifact digests. A structurally valid record is not proof that its sources are true or conclusions correct. The graph is single-writer and not a signed or immutable database.
 
 ## Development checks
 
-CI runs unit tests, package-resource checks, plan validation, provider listing, seeded search comparisons and deterministic replay in both the repository and distributable skill package.
+CI tests both the repository and packaged skill, including graph transitions and invalid/tampered records, package paths, research plans, bounded search comparisons and deterministic replay.

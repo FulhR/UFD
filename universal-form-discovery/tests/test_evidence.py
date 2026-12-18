@@ -174,5 +174,10 @@ class EvidenceGraphTests(unittest.TestCase):
         self.assertIn("not whether sources are truthful", report(self.graph))
 
 
+    def test_dotted_workspace_name_is_treated_as_directory(self):
+        from tools.ufd_evidence import graph_path
+        self.assertEqual(graph_path("study.v2"), Path("study.v2") / "claims.json")
+
+
 if __name__ == "__main__":
     unittest.main()
