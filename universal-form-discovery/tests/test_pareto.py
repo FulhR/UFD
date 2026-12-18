@@ -78,6 +78,26 @@ class ParetoSearchTests(unittest.TestCase):
         artifact["result"]["hypervolume_2d"] += 1.0
         self.assertTrue(verify_artifact(artifact))
 
+    def test_comparison_configuration_tampering_is_detected(self):
+        artifact = make_compare_artifact(spec(), [1, 2], ["random", "nsga2"], "random")
+        artifact["benchmark_spec"]["reference_point"] = [99.0, 99.0]
+        errors = verify_artifact(artifact)
+        self.assertTrue(any("complete artifact SHA-256 mismatch" in error for error in errors))
+
+    def test_comparison_summary_tampering_is_detected(self):
+        artifact = make_compare_artifact(spec(), [1, 2], ["random", "nsga2"], "random")
+        artifact["summary"]["by_algorithm"]["nsga2"]["median_hypervolume_2d"] += 100
+        errors = verify_artifact(artifact)
+        self.assertTrue(any("complete artifact SHA-256 mismatch" in error for error in errors))
+
+    def test_unhashable_algorithm_input_is_rejected_cleanly(self):
+        with self.assertRaises(ValueError):
+            make_compare_artifact(spec(), [1, 2], [["nsga2"], "random"], "random")
+
+    def test_non_object_benchmark_spec_is_rejected_cleanly(self):
+        with self.assertRaises(ValueError):
+            make_compare_artifact([], [1, 2], ["random", "nsga2"], "random")
+
     def test_invalid_reference_dimension_rejected(self):
         with self.assertRaises(ValueError):
             normalize_spec(spec(reference_point=[1.0]))

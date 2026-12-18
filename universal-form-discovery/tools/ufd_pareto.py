@@ -363,11 +363,21 @@ def optimize(raw_spec: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def seal_artifact(artifact: dict[str, Any]) -> dict[str, Any]:
+    """Add a digest over the complete artifact except the digest field itself."""
+    sealed = dict(artifact)
+    sealed.pop("artifact_sha256", None)
+    sealed["artifact_sha256"] = sha_text(canonical(sealed))
+    return sealed
+
+
 def make_run_artifact(raw_spec: dict[str, Any]) -> dict[str, Any]:
     spec = normalize_spec(raw_spec)
-    return {"schema_version": SCHEMA_RUN, "engine": "ufd_pareto.py",
-            "engine_sha256": engine_sha256(), "spec_sha256": sha_text(canonical(spec)),
-            "spec": spec, "result": optimize(spec)}
+    return seal_artifact({
+        "schema_version": SCHEMA_RUN, "engine": "ufd_pareto.py",
+        "engine_sha256": engine_sha256(), "spec_sha256": sha_text(canonical(spec)),
+        "spec": spec, "result": optimize(spec)
+    })
 
 
 def compare_summary(records: list[dict[str, Any]], algorithms: list[str], baseline: str) -> dict[str, Any]:
@@ -399,15 +409,19 @@ def compare_summary(records: list[dict[str, Any]], algorithms: list[str], baseli
 
 
 def make_compare_artifact(raw_spec: dict[str, Any], seeds: list[int], algorithms: list[str], baseline: str) -> dict[str, Any]:
+    if not isinstance(raw_spec, dict):
+        raise ValueError("benchmark spec must be an object")
     if not isinstance(seeds, list) or not 1 <= len(seeds) <= 100:
         raise ValueError("seeds must contain 1 to 100 integers")
     if any(isinstance(x, bool) or not isinstance(x, int) or not -(2**63) <= x < 2**63 for x in seeds):
         raise ValueError("seeds must be signed 64-bit integers")
     if len(set(seeds)) != len(seeds):
         raise ValueError("seeds must be unique")
-    if not isinstance(algorithms, list) or len(algorithms) != 2 or len(set(algorithms)) != 2 or any(a not in ALGORITHMS for a in algorithms):
+    if (not isinstance(algorithms, list) or len(algorithms) != 2
+        or any(not isinstance(a, str) or a not in ALGORITHMS for a in algorithms)
+        or len(set(algorithms)) != 2):
         raise ValueError("compare exactly two distinct algorithms: random and nsga2")
-    if baseline not in algorithms:
+    if not isinstance(baseline, str) or baseline not in algorithms:
         raise ValueError("baseline must be one of the compared algorithms")
     base = dict(raw_spec)
     base.pop("algorithm", None)
@@ -421,13 +435,13 @@ def make_compare_artifact(raw_spec: dict[str, Any], seeds: list[int], algorithms
         for algorithm in algorithms:
             spec = normalize_spec(dict(base, algorithm=algorithm, seed=seed))
             records.append({"spec": spec, "result": optimize(spec)})
-    return {
+    return seal_artifact({
         "schema_version": SCHEMA_COMPARE, "engine": "ufd_pareto.py",
         "engine_sha256": engine_sha256(),
         "benchmark_spec": {k: v for k, v in base.items()},
         "seeds": seeds, "algorithms": algorithms, "baseline": baseline,
         "runs": records, "summary": compare_summary(records, algorithms, baseline),
-    }
+    })
 
 
 def verify_artifact(artifact: dict[str, Any]) -> list[str]:
@@ -439,6 +453,10 @@ def verify_artifact(artifact: dict[str, Any]) -> list[str]:
     if artifact.get("engine_sha256") != engine_sha256():
         errors.append("engine SHA-256 differs; replay with the exact engine revision")
     try:
+        body = dict(artifact)
+        claimed_digest = body.pop("artifact_sha256", None)
+        if claimed_digest != sha_text(canonical(body)):
+            errors.append("complete artifact SHA-256 mismatch")
         if artifact.get("schema_version") == SCHEMA_RUN:
             spec = normalize_spec(artifact.get("spec"))
             if artifact.get("spec_sha256") != sha_text(canonical(spec)):
