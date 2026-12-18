@@ -18,11 +18,19 @@ jobs:
         run: python tools/ufd_check.py
       - name: Validate repository example plan
         run: python tools/ufd_engine.py validate templates/research-plan.example.json
-      - name: Validate empty evidence graph in a fresh workspace
+      - name: Validate empty evidence graph
         run: |
           python tools/ufd_engine.py init templates/research-plan.example.json "$RUNNER_TEMP/ufd-study"
           python tools/ufd_evidence.py validate "$RUNNER_TEMP/ufd-study"
           python tools/ufd_engine.py report "$RUNNER_TEMP/ufd-study"
+      - name: Validate and exercise experiment protocol registry
+        run: |
+          python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
+          mkdir -p "$RUNNER_TEMP/ufd-artifacts/results"
+          printf '{"score":0.05}\n' > "$RUNNER_TEMP/ufd-artifacts/results/result.json"
+          python tools/ufd_protocol.py freeze templates/experiment-protocol.example.json --out "$RUNNER_TEMP/protocol.lock.json"
+          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol.lock.json" templates/experiment-run.example.json --artifact-root "$RUNNER_TEMP/ufd-artifacts" --out "$RUNNER_TEMP/run.json"
+          python tools/ufd_protocol.py verify "$RUNNER_TEMP/run.json" --protocol-lock "$RUNNER_TEMP/protocol.lock.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts"
       - name: List repository metadata providers
         run: python tools/ufd_sources.py providers
       - name: Repository search comparison and replay
@@ -38,11 +46,20 @@ jobs:
       - name: Validate skill-bundle example plan
         working-directory: universal-form-discovery
         run: python tools/ufd_engine.py validate templates/research-plan.example.json
-      - name: Validate evidence graph in packaged workspace
+      - name: Validate packaged evidence graph
         working-directory: universal-form-discovery
         run: |
           python tools/ufd_engine.py init templates/research-plan.example.json "$RUNNER_TEMP/ufd-study-skill"
           python tools/ufd_evidence.py validate "$RUNNER_TEMP/ufd-study-skill"
+      - name: Validate and exercise packaged experiment protocol registry
+        working-directory: universal-form-discovery
+        run: |
+          python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
+          mkdir -p "$RUNNER_TEMP/ufd-artifacts-skill/results"
+          printf '{"score":0.05}\n' > "$RUNNER_TEMP/ufd-artifacts-skill/results/result.json"
+          python tools/ufd_protocol.py freeze templates/experiment-protocol.example.json --out "$RUNNER_TEMP/protocol-skill.lock.json"
+          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol-skill.lock.json" templates/experiment-run.example.json --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill" --out "$RUNNER_TEMP/run-skill.json"
+          python tools/ufd_protocol.py verify "$RUNNER_TEMP/run-skill.json" --protocol-lock "$RUNNER_TEMP/protocol-skill.lock.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill"
       - name: List skill-bundle metadata providers
         working-directory: universal-form-discovery
         run: python tools/ufd_sources.py providers

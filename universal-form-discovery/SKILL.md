@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.4.0-dev (unreleased)  
+**Version:** 4.5.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -161,7 +161,7 @@ Una puntuación alta, una correlación, un patrón numérico o una simulación a
 
 Registra qué cambió respecto al comienzo y cuál es el siguiente paso con mayor valor informativo.
 
-## 5. Motor UFD 4.4: estados, puertas y trazabilidad
+## 5. Motor UFD 4.5: estados, puertas y trazabilidad
 
 UFD funciona como una máquina de estados, no como una lista de prompts. Consulta `references/OPERATING_MODEL.md` para el flujo completo y aplica solo las etapas necesarias.
 
@@ -243,6 +243,22 @@ Comandos desde la raíz de la skill:
     python tools/ufd_evidence.py report ./research/demo
 
 import-search registra metadatos y evita duplicados por proveedor/localizador; no lee texto completo ni evalúa calidad científica. La importación no vincula automáticamente fuentes a afirmaciones ni las marca como respaldo. Un estatus supported solo describe el conjunto de evidencias registradas y el alcance escrito; no significa verdad universal. Consulta references/CLAIM_SCHEMA.md.
+
+### 5.5.3 Protocolos pre-registrados y manifiestos de ejecución
+
+Usa tools/ufd_protocol.py cuando una investigación requiera una prueba experimental o computacional reproducible. El protocolo debe registrar antes de ejecutar: objetivo, afirmaciones vinculadas, sistema, unidad de análisis, muestreo/tamaño planeado, variables, comparador, procedimiento, resultado primario, plan de análisis, criterios de éxito/fracaso, riesgos, ética y limitaciones.
+
+Valida y congela el plan antes de observar resultados:
+
+    python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
+    python tools/ufd_protocol.py freeze templates/experiment-protocol.example.json --out research/protocol.lock.json
+
+Después crea un manifiesto de corrida y registra los artefactos con sus hashes:
+
+    python tools/ufd_protocol.py record research/protocol.lock.json templates/experiment-run.example.json --artifact-root ./research --out research/run-0001.json
+    python tools/ufd_protocol.py verify research/run-0001.json --protocol-lock research/protocol.lock.json --artifact-root ./research
+
+La herramienta no ejecuta experimentos, no verifica identidad del operador ni certifica aprobación ética. Su verificación comprueba el vínculo con la versión congelada del protocolo, la integridad de los archivos y la forma de los datos registrados. Una corrida failed o inconclusive también debe conservarse. Para límites y salvaguardas, consulta references/EXPERIMENT_PROTOCOLS.md.
 
 ## 6. Sprint UFD de 10–20 ciclos
 
