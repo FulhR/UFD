@@ -1,0 +1,109 @@
+import tempfile
+import unittest
+from pathlib import Path
+from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load
+
+
+def protocol():
+    return {
+        "schema_version":"ufd.experiment-protocol.v1","protocol_id":"X-000001","title":"Test protocol",
+        "domain":"computational mathematics","design_type":"computational","objective":"Compare candidate optimizer A to baseline B.",
+        "linked_claims":["C-000001"],"system":"A deterministic benchmark objective.",
+        "sampling":{"unit_of_analysis":"seeded run","sampling_method":"predeclared seeds","planned_sample_size":10,
+          "sample_size_rationale":"Ten seeds are a smoke test, not strong inference.","inclusion_criteria":["valid run"],"exclusion_criteria":["none unless predeclared"]},
+        "variables":{"independent":["optimizer"],"dependent":["best score"],"controlled":["objective","budget"],"potential_confounders":["runtime"]},
+        "comparator":"random search with equal evaluation budget","procedure":["freeze objective","run paired seeds","retain outcomes"],
+        "primary_outcome":{"name":"best score","definition":"best score after budget","unit":"objective units","measurement_method":"read result artifact"},
+        "secondary_outcomes":["invalid evaluations"],
+        "analysis_plan":{"primary_analysis":"paired per-seed median","decision_rule":"report only robust changes","missing_data":"retain failures",
+          "exclusions":"only predeclared technical failures","sensitivity_analysis":"repeat with more seeds"},
+        "success_criteria":["all runs have verifiable artifacts"],"failure_criteria":["missing artifacts"],
+        "safety_ethics":{"risk_assessment":"low-risk offline computation","ethics_status":"not_applicable",
+          "applicability_rationale":"No people, animals or sensitive data involved.","mitigation":"Bound compute budget."},
+        "limitations":"This benchmark is not a physical model."
+    }
+
+
+def manifest():
+    return {"run_id":"R-000001","operator":"researcher","started_at":"2026-12-18T10:00:00+00:00",
+      "ended_at":"2026-12-18T10:01:00+00:00","outcome":"completed","environment":{"python":"3.11","platform":"CI runner"},
+      "seed":42,"deviations":[],"metrics":[{"name":"best score","value":0.05,"unit":"objective units","uncertainty":0.01,"sample_size":1}],
+      "artifacts":[{"path":"results/result.json","role":"result artifact"}],"summary":"Test run."}
+
+
+class ProtocolTests(unittest.TestCase):
+    def test_protocol_validates(self):
+        self.assertEqual(validate_protocol(protocol()), [])
+
+    def test_analysis_and_ethics_rationale_are_required(self):
+        p=protocol(); p["analysis_plan"]["decision_rule"]=""; p["safety_ethics"]["applicability_rationale"]=""
+        errors=validate_protocol(p)
+        self.assertTrue(any("decision_rule" in x for x in errors))
+        self.assertTrue(any("applicability_rationale" in x for x in errors))
+
+    def test_approved_ethics_requires_reference(self):
+        p=protocol(); p["safety_ethics"]["ethics_status"]="approved"
+        self.assertTrue(any("approval_reference" in x for x in validate_protocol(p)))
+
+    def test_freeze_sets_registration_and_digest(self):
+        lock=make_lock(protocol())
+        self.assertEqual(validate_lock(lock), [])
+        self.assertEqual(lock["protocol"]["status"], "registered")
+
+    def test_registered_protocol_cannot_be_frozen_again(self):
+        with self.assertRaises(ValueError):
+            make_lock(make_lock(protocol())["protocol"])
+
+    def test_record_verify_and_detect_artifact_tampering(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text('{"score":0.05}',encoding="utf-8")
+            lock=make_lock(protocol()); run=build_run(lock,manifest(),root)
+            self.assertEqual(verify_run(run,lock,root),[])
+            artifact.write_text('{"score":0.06}',encoding="utf-8")
+            self.assertTrue(any("SHA-256 mismatch" in x for x in verify_run(run,lock,root)))
+
+    def test_parent_traversal_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError): resolve_artifact(Path(tmp),"../secret")
+
+    def test_symlink_escape_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as outside:
+            root=Path(tmp); secret=Path(outside)/"secret.txt"; secret.write_text("secret")
+            link=root/"escape"
+            try: link.symlink_to(secret)
+            except (OSError,NotImplementedError): self.skipTest("symlink creation unavailable")
+            with self.assertRaises(ValueError): resolve_artifact(root,"escape")
+
+    def test_missing_artifact_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError): build_run(make_lock(protocol()),manifest(),Path(tmp))
+
+    def test_protocol_revision_mismatch_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol()); run=build_run(lock,manifest(),root)
+            other=make_lock({**protocol(),"protocol_id":"X-000002"})
+            self.assertTrue(any("different protocol revision" in x for x in verify_run(run,other,root)))
+
+    def test_nonfinite_metric_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            bad=manifest(); bad["metrics"][0]["value"]=float("nan")
+            with self.assertRaises(ValueError): build_run(make_lock(protocol()),bad,root)
+
+    def test_lock_tampering_detected(self):
+        lock=make_lock(protocol()); lock["protocol"]["objective"]="changed"
+        self.assertTrue(validate_lock(lock))
+
+    def test_atomic_lock_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"protocol.lock.json"; lock=make_lock(protocol())
+            atomic_write(path,lock)
+            self.assertEqual(validate_lock(load(path)),[])
+
+
+if __name__=="__main__":
+    unittest.main()

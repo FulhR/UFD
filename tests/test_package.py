@@ -11,6 +11,10 @@ class PackageTests(unittest.TestCase):
             ["references/QUALITY_GATE.md", "tools/ufd_engine.py"],
         )
 
+    def test_experiment_schema_resources_are_checked(self):
+        self.assertIn("schemas/experiment-protocol.schema.json",
+                      referenced_paths("Use schemas/experiment-protocol.schema.json."))
+
     def test_schema_resources_are_checked(self):
         self.assertIn("schemas/evidence-graph.schema.json",
                       referenced_paths("Validate using schemas/evidence-graph.schema.json."))

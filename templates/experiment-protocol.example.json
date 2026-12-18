@@ -1,0 +1,77 @@
+{
+  "schema_version": "ufd.experiment-protocol.v1",
+  "protocol_id": "X-000001",
+  "title": "Compare candidate optimizer against baseline",
+  "domain": "computational mathematics",
+  "design_type": "computational",
+  "objective": "Compare optimizer A with baseline B under equal evaluation budgets.",
+  "linked_claims": [
+    "C-000001"
+  ],
+  "system": "A deterministic, versioned benchmark objective.",
+  "sampling": {
+    "unit_of_analysis": "independent seeded optimizer run",
+    "sampling_method": "predeclared integer seeds",
+    "planned_sample_size": 10,
+    "sample_size_rationale": "Ten paired seeds are a smoke-test baseline, not strong inferential evidence.",
+    "inclusion_criteria": [
+      "valid completed run"
+    ],
+    "exclusion_criteria": [
+      "none unless predeclared"
+    ]
+  },
+  "variables": {
+    "independent": [
+      "optimizer"
+    ],
+    "dependent": [
+      "best objective score"
+    ],
+    "controlled": [
+      "objective",
+      "dimension",
+      "bounds",
+      "evaluation budget"
+    ],
+    "potential_confounders": [
+      "runtime implementation details"
+    ]
+  },
+  "comparator": "uniform random search with equal evaluation budget",
+  "procedure": [
+    "freeze objective and baseline",
+    "run paired seeds",
+    "retain every run"
+  ],
+  "primary_outcome": {
+    "name": "best objective score",
+    "definition": "best score after fixed evaluation budget",
+    "unit": "objective units",
+    "measurement_method": "read result artifact"
+  },
+  "secondary_outcomes": [
+    "invalid evaluation count"
+  ],
+  "analysis_plan": {
+    "primary_analysis": "paired per-seed comparison and median",
+    "decision_rule": "report only differences robust to seed variability",
+    "missing_data": "retain failures and explain missing artifacts",
+    "exclusions": "exclude only predeclared technical failures",
+    "sensitivity_analysis": "repeat on more seeds and dimensions"
+  },
+  "success_criteria": [
+    "all completed runs have verifiable result artifacts"
+  ],
+  "failure_criteria": [
+    "protocol mismatch",
+    "missing raw artifacts"
+  ],
+  "safety_ethics": {
+    "risk_assessment": "low-risk offline computation",
+    "ethics_status": "not_applicable",
+    "applicability_rationale": "No people, animals, biological materials or personal data are involved.",
+    "mitigation": "Bound CPU and evaluation budget."
+  },
+  "limitations": "The benchmark objective is not a physical model."
+}
