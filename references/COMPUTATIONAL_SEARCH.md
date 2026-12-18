@@ -2,108 +2,50 @@
 
 ## Purpose and boundary
 
-\`tools/ufd_search.py\` is a reproducible, bounded search instrument for explicit scalar objective functions. It is intended for mathematical optimization, parameter exploration, algorithm comparisons, and small computational experiments where the objective can be written exactly.
+`tools/ufd_search.py` is the bounded scalar-search engine. It supports uniform random search and Differential Evolution (`DE/rand/1/bin`) over Sphere, Rastrigin, Rosenbrock, Ackley or a restricted JSON expression.
 
-It is **not** a general scientific simulator, a theorem prover, a physical-world optimizer, a laboratory interface, or evidence that a proposed mechanism exists. A good score only means that the specified implementation found a candidate with that score under the specified bounds and evaluation budget.
+For two competing objectives, use `tools/ufd_pareto.py`, documented in `references/PARETO_SEARCH.md`. It implements NSGA-II and random search, paired seed comparisons, non-dominated fronts and exact 2D hypervolume relative to a fixed reference point.
 
-The current engine is deliberately narrow:
+Neither engine is a general scientific simulator, physical-world optimizer, laboratory interface, theorem prover, or evidence that a proposed mechanism exists. A high score describes only the specified implementation under the declared objectives, bounds and evaluation budget.
 
-- Algorithms: uniform random search and Differential Evolution (\`DE/rand/1/bin\`).
-- Objectives: Sphere, Rastrigin, Rosenbrock, Ackley, or a bounded JSON expression.
-- Domain: continuous real vectors with one shared finite lower/upper bound.
-- Direction: minimize or maximize one scalar objective.
-- Evaluation: deterministic objective functions only. No stochastic physical experiments, external code callbacks, constraints beyond box bounds, or multi-objective Pareto search yet.
-- Safety: no \`eval\`, \`exec\`, plugin loading, shell commands, arbitrary Python functions, or external API execution.
-
-## Quick start
+## Scalar search
 
 One reproducible Differential Evolution run:
 
-\`\`\`bash
+```bash
 python tools/ufd_search.py run templates/optimization.example.json --out research/run.json
 python tools/ufd_search.py verify research/run.json
-\`\`\`
+```
 
 A paired comparison of random search and Differential Evolution over ten seeds:
 
-\`\`\`bash
-python tools/ufd_search.py compare templates/optimization.example.json \\
-  --seeds 0 1 2 3 4 5 6 7 8 9 \\
-  --algorithms random differential_evolution \\
-  --baseline random --out research/comparison.json
+```bash
+python tools/ufd_search.py compare templates/optimization.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --algorithms random differential_evolution --baseline random --out research/comparison.json
 python tools/ufd_search.py verify research/comparison.json
-\`\`\`
+```
 
-The same command and exact engine revision should reproduce the same artifact. \`verify\` checks the engine digest, replays each run, recalculates the objective at the recorded best vector, and recomputes comparison aggregates. This is a reproducibility check against the same implementation, **not independent validation of the algorithm or the scientific model**.
+Custom scalar objectives use a bounded JSON abstract syntax tree, not source code. The parser constrains operators, arity, variable ranges, finite constants, depth and node count. Arbitrary Python, imports, shell commands and external callbacks are not executed.
 
-## Custom objective expression
+## Pareto search
 
-Set \`objective\` to \`custom\`, provide an explicit \`bounds\`, and provide \`expression\`. The expression is a JSON abstract syntax tree, not source code.
+For two competing scalar objectives, use `tools/ufd_pareto.py`:
 
-Node forms:
+```bash
+python tools/ufd_pareto.py compare templates/pareto-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --algorithms random nsga2 --baseline random --out research/pareto-comparison.json
+python tools/ufd_pareto.py verify research/pareto-comparison.json
+```
 
-\`\`\`json
-{"var": 0}
-{"const": 2.5}
-{"op": "add", "args": [{"var": 0}, {"const": 2.5}]}
-\`\`\`
-
-Available operators: \`add\`, \`sub\`, \`mul\`, \`div\`, \`pow\`, \`neg\`, \`abs\`, \`sin\`, \`cos\`, \`tan\`, \`exp\`, \`log\`, \`sqrt\`, \`sum\`, \`min\`, and \`max\`. Variable indexes are zero-based. The parser enforces known operators, arity, variable ranges, finite constants, maximum depth, and maximum node count. Inputs outside an operator's mathematical domain count as invalid evaluations rather than silently disappearing.
-
-Example objective for minimizing \`(x0 - 1.5)^2 + x1^2\`:
-
-\`\`\`json
-{
-  "objective": "custom",
-  "objective_name": "shifted quadratic",
-  "direction": "minimize",
-  "dimension": 2,
-  "bounds": [-4.0, 4.0],
-  "budget": 500,
-  "algorithm": "differential_evolution",
-  "seed": 17,
-  "population_size": 24,
-  "mutation": 0.8,
-  "crossover_probability": 0.9,
-  "expression": {
-    "op": "add",
-    "args": [
-      {"op": "pow", "args": [{"op": "sub", "args": [{"var": 0}, {"const": 1.5}]}, {"const": 2}]},
-      {"op": "pow", "args": [{"var": 1}, {"const": 2}]}
-    ]
-  }
-}
-\`\`\`
-
-For \`direction: "maximize"\`, the reported \`best_value\` remains the original objective value; \`best_score\` is negated internally so comparisons consistently treat lower scores as better. In paired comparisons, a negative candidate-minus-baseline delta favors the candidate algorithm.
+The reference point for hypervolume must be defined in minimization-oriented objective space before the comparison and remain fixed. A Pareto front represents trade-offs; it does not decide which trade-off is desirable.
 
 ## Benchmark discipline
 
-Before a result is used to claim that one search method is better:
+1. Define objective(s), directions, units, domain, dimensionality, budget and invalid-evaluation behavior before running.
+2. Use equal objective-evaluation budgets and declare a baseline before comparing.
+3. Pair methods by seed; preserve every run, failed run and Pareto front.
+4. Report distributions and invalid evaluations. Ten seeds are a smoke-test baseline, not strong inferential evidence for consequential decisions.
+5. Freeze the evaluator and configuration before comparing variants. A change after observing results requires a new revision and rerunning all candidates.
+6. Do not infer meaningful superiority when differences fall within run-to-run variability.
+7. Validate candidate solutions against a more trusted model, independent implementation, dataset or experiment when the conclusion matters.
+8. A high score cannot compensate for an invalid objective or simulator.
 
-1. State the objective, direction, domain, dimensionality, budget, and what counts as a valid evaluation.
-2. Use the same objective, domain, and number of objective calls for all methods being compared. Differential Evolution's initial population is included in its budget.
-3. Declare the baseline before running. Random search is a simple baseline, not a universal best baseline.
-4. Pair the methods by seed and use multiple seeds. Ten is the default comparison set; increase it when variability is high or decisions are consequential.
-5. Report medians, means, ranges, standard deviations, invalid-evaluation counts, paired wins/ties/losses, and the exact configuration. A few seeds are a smoke test, not a strong statistical claim.
-6. Do not call a difference meaningful when it is small relative to run-to-run variation. Add more seeds or report inconclusive.
-7. Freeze the objective and harness before comparing variants. Changing the evaluator after seeing results invalidates the comparison unless the change is versioned and all candidates are rerun.
-8. Retain failed runs and do not select only the best seed. Explain limits, including local minima, scaling, bound effects, representation bias, and the possibility that the objective itself is wrong.
-
-For iterative improvement, change one substantive factor at a time, measure against the frozen baseline, and keep a change only when it clears the predeclared criterion. Revert changes that fail. When several approaches fail the same gate, test their shared premise rather than stacking another patch on top.
-
-## Evidence and reproducibility fields
-
-Each run records:
-
-- normalized specification and its SHA-256 digest;
-- engine SHA-256 digest;
-- algorithm, seed, objective, dimension, box bounds, and budget;
-- exact evaluation count and invalid-evaluation count;
-- best vector, raw objective value, and direction-normalized score.
-
-A comparison records every per-seed run and summary statistics. The artifact is deterministic for the same engine, normalized specification, and seed list. The current artifact format does not prove source authenticity, code review, independent implementation correctness, statistical significance, physical validity, or scientific novelty.
-
-## Next engineering gates
-
-Do not broaden the algorithm list before adding tests and fair equal-budget comparisons. Priorities are: property-based and mutation testing of the evaluator; convergence/regression benchmark suites with known optima; confidence intervals and robust paired statistics; constrained and multi-objective search; noisy-objective protocols; versioned external evaluator adapters with explicit sandboxing; and independent cross-implementation replay.
+Scalar search is limited to one deterministic bounded objective. Pareto search is limited to two deterministic bounded objectives and box constraints. Neither engine currently supports noisy objectives, general constraints, mixed discrete variables, external simulators or physical experiments. Deterministic replay is against the same implementation, not an independent proof.

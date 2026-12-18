@@ -1,22 +1,24 @@
 # Changelog — UFD
 
-## 4.5.0-dev — 2026-12-18 (unreleased)
+## 4.6.0-dev — 2026-12-18 (unreleased)
 
-- Added experiment protocol validation and preregistration freeze with a canonical SHA-256 digest.
-- Added run-manifest capture for operator, environment, outcome, deviations, metrics and artifacts.
-- Added artifact-root containment checks, symlink escape rejection, artifact size/hash verification, protocol revision matching and run-manifest integrity hashing.
-- Added an offline protocol test suite and example schemas/templates.
-- Integrated protocol freeze/record/verify into the skill and repository/package CI.
+- Added two-objective NSGA-II Pareto search with non-dominated sorting, crowding distance, simulated binary crossover and polynomial mutation.
+- Added a random-search baseline, paired seed comparisons, equal evaluation budgets, a predeclared 2D hypervolume reference point, complete front retention and deterministic artifact replay.
+- Added bounded safe-expression specifications, Pareto schema/template, offline tests and comparison documentation.
+- Integrated Pareto search into the research skill, installer guide and root/package CI.
+
+## 4.5.0-dev — 2026-12-18
+
+- Added preregistered protocol freezing, run manifests, artifact hashes and revision-aware verification.
+- Added artifact-root containment and symlink-escape protection.
 
 ## 4.4.0-dev — 2026-12-18
 
-- Added the versioned claim/evidence graph, JSON Schema, provenance import, status transitions, relation validation and reports.
-- Connected research-plan initialization to a valid evidence graph and hardened malformed-plan handling.
+- Added the versioned claim/evidence graph, JSON Schema, provenance import and rationale-required status transitions.
 
 ## 4.3.0-dev — 2026-12-18
 
-- Added bounded random search and Differential Evolution, safe custom expressions, paired multi-seed comparisons and deterministic replay.
-- Added benchmark protocol and a pinned review of selected Cursor pstack practices.
+- Added bounded scalar search and a pinned review of selected Cursor pstack practices.
 
 ## 4.2.0-dev — 2026-12-18
 
@@ -24,4 +26,4 @@
 
 ## Implementation boundary
 
-Protocol manifests record what an operator says happened and verify hashes of referenced files; they do not prove that an experiment happened or was conducted correctly. The graph validates structure, not truth. Search optimization explores the declared mathematical objective, not the physical world. UFD has not shipped general scientific simulators, arbitrary experimental adapters, formal proof of the search implementation or independent cross-implementation replay.
+The multiobjective engine supports exactly two bounded scalar objectives and box constraints. Neither search engine proves global optimality or validates an objective against physical reality. Protocol and evidence ledgers verify structure and provenance, not scientific truth.

@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.5.0-dev (unreleased)  
+**Version:** 4.6.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -161,7 +161,7 @@ Una puntuación alta, una correlación, un patrón numérico o una simulación a
 
 Registra qué cambió respecto al comienzo y cuál es el siguiente paso con mayor valor informativo.
 
-## 5. Motor UFD 4.5: estados, puertas y trazabilidad
+## 5. Motor UFD 4.6: estados, puertas y trazabilidad
 
 UFD funciona como una máquina de estados, no como una lista de prompts. Consulta `references/OPERATING_MODEL.md` para el flujo completo y aplica solo las etapas necesarias.
 
@@ -328,6 +328,21 @@ python <ruta-de-la-skill>/tools/ufd_search.py verify ./research/search.json
 El artefacto registra especificación normalizada, hashes del plan y motor, semillas, presupuestos, evaluaciones válidas/inválidas, mejores candidatos y agregados. `verify` reproduce contra la misma versión exacta del motor; no equivale a implementación independiente, prueba formal ni validación física. Consulta `references/COMPUTATIONAL_SEARCH.md` para los límites y el protocolo de benchmark. El motor actual no ejecuta código arbitrario, simuladores externos, experimentos físicos, objetivos ruidosos, restricciones generales ni optimización multiobjetivo. No afirmes que una puntuación de benchmark demuestra una hipótesis científica.
 
 Para cambiar el buscador, primero fija la línea base y el predicado de aceptación; modifica una hipótesis por unidad, verifica el artefacto real y conserva o revierte antes de avanzar. Si varias rutas fallan el mismo gate, formula y prueba la premisa común en vez de apilar parches. Revisa `integrations/PSTACK_ADOPTION.md` para la procedencia de prácticas de ingeniería adaptadas.
+
+### 9.2 Búsqueda multiobjetivo y frontera de Pareto
+
+Cuando el problema tenga dos objetivos en conflicto, usa `tools/ufd_pareto.py` en lugar de inventar una suma ponderada que oculte las preferencias. El motor actual admite exactamente dos objetivos escalares definidos mediante expresiones JSON seguras, direcciones `minimize/maximize`, límites de caja, NSGA-II y búsqueda aleatoria como baseline.
+
+Ejemplo de comparación con el mismo presupuesto y semillas emparejadas:
+
+```bash
+python tools/ufd_pareto.py compare templates/pareto-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --algorithms random nsga2 --baseline random --out research/pareto-comparison.json
+python tools/ufd_pareto.py verify research/pareto-comparison.json
+```
+
+Cada corrida preserva su frontera no dominada, vectores, valores originales, puntuaciones orientadas a minimización, evaluaciones válidas/inválidas e hipervolumen 2D. El punto de referencia del hipervolumen debe definirse antes de comparar y permanecer fijo; un hipervolumen mayor no significa una solución universalmente mejor, sino mayor área dominada dentro de ese marco.
+
+La implementación no soporta aún más de dos objetivos, restricciones generales, objetivos ruidosos, simuladores externos ni experimentos físicos. No uses NSGA-II como prueba de optimalidad. Consulta `references/PARETO_SEARCH.md` para los criterios de comparación y limitaciones.
 
 ## 10. Módulos por disciplina
 
