@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.1.0  
+**Version:** 4.2.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -56,7 +56,7 @@ UFD mantiene un catálogo versionado en `integrations/SOURCE_CATALOG.json`. Dist
 Para ejecutar una búsqueda bibliográfica básica:
 
 ```bash
-python universal-form-discovery/tools/ufd_sources.py search \
+python <ruta-de-la-skill>/tools/ufd_sources.py search \
   "cellular senescence stress response" \
   --providers europepmc pubmed openalex arxiv --limit 5 \
   --out research/source-results.json
@@ -161,7 +161,7 @@ Una puntuación alta, una correlación, un patrón numérico o una simulación a
 
 Registra qué cambió respecto al comienzo y cuál es el siguiente paso con mayor valor informativo.
 
-## 5. Motor UFD 4.1: estados, puertas y trazabilidad
+## 5. Motor UFD 4.2: estados, puertas y trazabilidad
 
 UFD funciona como una máquina de estados, no como una lista de prompts. Consulta `references/OPERATING_MODEL.md` para el flujo completo y aplica solo las etapas necesarias.
 
@@ -203,9 +203,24 @@ python <ruta-de-la-skill>/tools/ufd_workspace.py report ./research/my-project
 
 El historial puede detectar alteraciones posteriores de eventos, pero no es inmutable ni una firma digital: quien pueda reescribir todo el archivo puede recalcular la cadena. Usa un solo escritor por workspace y no guardes contraseñas, tokens, secretos comerciales ni datos personales sensibles. Las rutas de artefactos deben apuntar a archivos protegidos por separado.
 
-`<ruta-de-la-skill>/tools/evaluate_acceptance.py` evalúa una ejecución manual de las pruebas adversariales. Comprueba cobertura, formato, puntuación y fallos críticos; no juzga automáticamente si una respuesta es científicamente verdadera. Debe puntuarlo una persona cualificada o un evaluador independiente, no el mismo modelo como único juez.
+`references/QUALITY_GATE.md` es una guía de revisión, no un evaluador automático. Esta versión no incluye `evaluate_acceptance.py`, un benchmark científico universal ni una puntuación capaz de decidir la verdad. No declares una investigación aprobada por una nota generada por el mismo modelo.
 
 Para los contratos de tareas, roles Explorer/Formalizer/Designer/Red Team/Verifier/Integrator y separación de contexto, consulta `references/AGENT_ORCHESTRATION.md`.
+
+### 5.5.1 Validador e inicializador de planes
+
+`tools/ufd_engine.py` valida la estructura de un plan, exige al menos dos hipótesis rivales (incluida una explicación nula o baseline) y permite inicializar un workspace. No ejecuta experimentos, no comprueba que las hipótesis sean verdaderas y no certifica la calidad científica del plan.
+
+Desde la raíz de la skill:
+
+```bash
+python <ruta-de-la-skill>/tools/ufd_engine.py validate <ruta-de-la-skill>/templates/research-plan.example.json
+python <ruta-de-la-skill>/tools/ufd_engine.py init <ruta-de-la-skill>/templates/research-plan.example.json ./research/my-project
+python <ruta-de-la-skill>/tools/ufd_engine.py report ./research/my-project
+python <ruta-de-la-skill>/tools/ufd_check.py
+```
+
+El destino de `init` debe ser una carpeta nueva. `ufd_check.py` comprueba que las rutas internas citadas por `SKILL.md` existan; no verifica el contenido científico de esos recursos. La validación estructural es solo un control de formato, no una revisión por pares ni una prueba de validez empírica.
 
 ## 6. Sprint UFD de 10–20 ciclos
 
@@ -272,7 +287,7 @@ Consulta únicamente las guías pertinentes:
 - `integrations/SOURCE_CATALOG.json` y `integrations/GOOGLE_SCIENCE_SKILLS.md`: conectores, modelos, fuentes, licencias y guía de integración.
 - `references/RESEARCH_METHODS.md`: fuentes, inferencia, estadística, experimentos, computación, validación y reproducibilidad.
 - `references/QUALITY_GATE.md`: rúbrica de calidad y pruebas adversariales de aceptación.
-- `references/templates/`: plantillas para brief, hipótesis, pruebas y resultados.
+- `templates/research-plan.example.json`: plantilla de plan compatible con el validador. No se incluyen todavía plantillas independientes para todos los tipos de artefacto.
 
 ### Salvaguardas de biología y medicina
 

@@ -12,6 +12,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m unittest discover -s tests -v
-      - run: python tools/ufd_engine.py validate templates/research-plan.example.json
-      - run: python tools/ufd_sources.py providers
+      - name: Repository unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Repository package-path check
+        run: python tools/ufd_check.py
+      - name: Validate repository example plan
+        run: python tools/ufd_engine.py validate templates/research-plan.example.json
+      - name: List repository metadata providers
+        run: python tools/ufd_sources.py providers
+      - name: Skill-bundle unit tests
+        working-directory: universal-form-discovery
+        run: python -m unittest discover -s tests -v
+      - name: Skill-bundle path check
+        working-directory: universal-form-discovery
+        run: python tools/ufd_check.py
+      - name: Validate skill-bundle example plan
+        working-directory: universal-form-discovery
+        run: python tools/ufd_engine.py validate templates/research-plan.example.json
+      - name: List skill-bundle metadata providers
+        working-directory: universal-form-discovery
+        run: python tools/ufd_sources.py providers
