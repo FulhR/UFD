@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.2.0-dev (unreleased)  
+**Version:** 4.3.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -161,7 +161,7 @@ Una puntuación alta, una correlación, un patrón numérico o una simulación a
 
 Registra qué cambió respecto al comienzo y cuál es el siguiente paso con mayor valor informativo.
 
-## 5. Motor UFD 4.2: estados, puertas y trazabilidad
+## 5. Motor UFD 4.3: estados, puertas y trazabilidad
 
 UFD funciona como una máquina de estados, no como una lista de prompts. Consulta `references/OPERATING_MODEL.md` para el flujo completo y aplica solo las etapas necesarias.
 
@@ -276,6 +276,21 @@ Para cada búsqueda define representación, operadores, restricciones, función(
 
 Registra versión de código, dependencias, datos y hash si está disponible, hardware relevante, semilla, configuración, comando, número de evaluaciones, fallos y métricas. Los modelos sustitutos requieren validación periódica contra el modelo de referencia. La optimización jamás corrige por sí sola un modelo físico o estadístico defectuoso.
 
+### 9.1 Motor de búsqueda computacional reproducible
+
+Cuando la pregunta pueda expresarse como una función objetivo escalar continua y acotada, usa `tools/ufd_search.py` como instrumento inicial de generación de candidatos. Incluye búsqueda aleatoria y Differential Evolution (`DE/rand/1/bin)), cuatro funciones de benchmark conocidas y objetivos personalizados definidos mediante un AST JSON limitado. Acepta minimizar o maximizar.
+
+Ejemplo de comparación emparejada con diez semillas y el mismo presupuesto de evaluaciones:
+
+```bash
+python <ruta-de-la-skill>/tools/ufd_search.py compare <ruta-de-la-skill>/templates/optimization.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --algorithms random differential_evolution --baseline random --out ./research/search.json
+python <ruta-de-la-skill>/tools/ufd_search.py verify ./research/search.json
+```
+
+El artefacto registra especificación normalizada, hashes del plan y motor, semillas, presupuestos, evaluaciones válidas/inválidas, mejores candidatos y agregados. `verify` reproduce contra la misma versión exacta del motor; no equivale a implementación independiente, prueba formal ni validación física. Consulta `references/COMPUTATIONAL_SEARCH.md` para los límites y el protocolo de benchmark. El motor actual no ejecuta código arbitrario, simuladores externos, experimentos físicos, objetivos ruidosos, restricciones generales ni optimización multiobjetivo. No afirmes que una puntuación de benchmark demuestra una hipótesis científica.
+
+Para cambiar el buscador, primero fija la línea base y el predicado de aceptación; modifica una hipótesis por unidad, verifica el artefacto real y conserva o revierte antes de avanzar. Si varias rutas fallan el mismo gate, formula y prueba la premisa común en vez de apilar parches. Revisa `integrations/PSTACK_ADOPTION.md` para la procedencia de prácticas de ingeniería adaptadas.
+
 ## 10. Módulos por disciplina
 
 Consulta únicamente las guías pertinentes:
@@ -287,6 +302,8 @@ Consulta únicamente las guías pertinentes:
 - `integrations/SOURCE_CATALOG.json` y `integrations/GOOGLE_SCIENCE_SKILLS.md`: conectores, modelos, fuentes, licencias y guía de integración.
 - `references/RESEARCH_METHODS.md`: fuentes, inferencia, estadística, experimentos, computación, validación y reproducibilidad.
 - `references/QUALITY_GATE.md`: rúbrica de calidad y pruebas adversariales de aceptación.
+- `references/COMPUTATIONAL_SEARCH.md`: motor de búsqueda, protocolo de comparación y límites de reproducibilidad.
+- `integrations/PSTACK_ADOPTION.md`: revisión de prácticas externas adoptadas, su procedencia y límites.
 - `templates/research-plan.example.json`: plantilla de plan compatible con el validador. No se incluyen todavía plantillas independientes para todos los tipos de artefacto.
 
 ### Salvaguardas de biología y medicina

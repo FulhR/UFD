@@ -1,21 +1,27 @@
 # Changelog — UFD
 
-## 4.2.0-dev — 2026-12-18 (unreleased)
+## 4.3.0-dev — 2026-12-18 (unreleased)
 
-- Converted `universal-form-discovery/` into a self-contained Agent Skill bundle: copied the actual references, integrations, Python tools, example plan and unit tests alongside `SKILL.md`.
-- Updated the skill instructions to use paths within the installed skill directory and added commands for validating and initializing research plans.
-- Added `tools/ufd_check.py` to detect missing local resources referenced from `SKILL.md`, with unit tests.
-- Corrected the example research-plan JSON. The previous file contained trailing literal characters; this caused the plan-validation CI step to fail even though the unit tests passed.
-- Expanded CI so it checks both repository-level development files and the independently packaged skill folder.
-- Removed documentation references to an acceptance evaluator, benchmark and template directory that were not present in the repository tree. The quality gate remains a documented review framework, not an automated scientific judge.
+- Added `ufd_search.py`: seeded random search and Differential Evolution for bounded scalar objectives, custom safe JSON expression trees, minimize/maximize modes, equal-budget paired comparisons, evaluation caps, and deterministic artifact replay.
+- Added offline tests for known benchmark optima, exact evaluation budgets, seed reproducibility, bounds, custom expression validation, domain errors, tampered artifacts, and replay.
+- Added `references/COMPUTATIONAL_SEARCH.md` with benchmarking protocol, limitations and next research-engine gates.
+- Reviewed Cursor pstack at pinned commit `6ddd43568b1b1629fa4a51a7e834324e8fae88eb`; adapted benchmarking, verifier-sensitivity, decision-trail, premise-testing and verifiable-unit practices. Documented provenance and excluded Cursor-specific dependencies in `integrations/PSTACK_ADOPTION.md`.
+- Mirrored the search engine, tests, optimization template and documentation into the self-contained Agent Skill package.
+- Expanded CI to run seeded comparisons and replay verification in both root and distributable skill trees.
+
+## 4.2.0-dev — 2026-12-18
+
+- Converted `universal-form-discovery/` into a self-contained Agent Skill bundle.
+- Added a resource-path checker and fixed the malformed example research-plan JSON.
+- Expanded CI to test both repository and packaged skill copies.
 
 ## 4.1.0 — 2026-12-18
 
 - Added the interdisciplinary domain taxonomy and discipline-specific research guidance.
 - Added research-method, unconventional-search, transport/space-time, orchestration and quality-gate references.
-- Added the metadata source catalogue and low-volume search adapters for Europe PMC, PubMed/NCBI, OpenAlex, Crossref, arXiv and UniProt.
+- Added metadata search adapters for Europe PMC, PubMed/NCBI, OpenAlex, Crossref, arXiv and UniProt.
 - Added the research-plan CLI, local SHA-256 chained workspace ledger, example plan and initial offline tests.
 
 ## Implementation-status note
 
-Earlier draft changelog text described a 17-test adversarial benchmark, an automated acceptance evaluator, artifact hashing and additional templates. Those components are not present in the repository at this revision and are therefore not represented as shipped capabilities. They remain future work unless implemented and covered by tests.
+UFD's search engine is a bounded deterministic optimizer, not a general scientific simulator or autonomous discovery system. The repository has not yet shipped general constraints, multi-objective optimization, noisy/physical experiment adapters, formal proof of the optimizer, or independent cross-implementation replay.

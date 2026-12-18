@@ -20,6 +20,10 @@ jobs:
         run: python tools/ufd_engine.py validate templates/research-plan.example.json
       - name: List repository metadata providers
         run: python tools/ufd_sources.py providers
+      - name: Repository search comparison and replay
+        run: |
+          python tools/ufd_search.py compare templates/optimization.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-search.json"
+          python tools/ufd_search.py verify "$RUNNER_TEMP/ufd-search.json"
       - name: Skill-bundle unit tests
         working-directory: universal-form-discovery
         run: python -m unittest discover -s tests -v
@@ -32,3 +36,8 @@ jobs:
       - name: List skill-bundle metadata providers
         working-directory: universal-form-discovery
         run: python tools/ufd_sources.py providers
+      - name: Skill-bundle search comparison and replay
+        working-directory: universal-form-discovery
+        run: |
+          python tools/ufd_search.py compare templates/optimization.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-search-skill.json"
+          python tools/ufd_search.py verify "$RUNNER_TEMP/ufd-search-skill.json"
