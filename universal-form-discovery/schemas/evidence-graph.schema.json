@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UFD Evidence Graph",
+  "description": "Record shape. Referential integrity, cycles and state constraints are enforced by tools/ufd_evidence.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "created_at", "updated_at", "claims", "evidence", "relations"],
+  "properties": {
+    "schema_version": {"const": "ufd.evidence-graph.v1"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "relations": {"type": "array", "items": {"$ref": "#/$defs/relation"}}
+  },
+  "$defs": {
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "statement", "type", "status", "scope", "uncertainty", "reviewer_level", "created_at", "updated_at"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^C-[A-Z0-9][A-Z0-9._-]{0,63}$"},
+        "statement": {"type": "string", "minLength": 1, "maxLength": 8000},
+        "type": {"enum": ["established_fact", "observation", "derivation", "computation", "hypothesis", "speculation"]},
+        "status": {"enum": ["proposed", "evaluated", "supported", "contested", "refuted", "inconclusive", "withdrawn"]},
+        "scope": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "uncertainty": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "reviewer_level": {"enum": ["I0", "I1", "I2", "I3", "I4"]},
+        "status_rationale": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "created_at": {"type": "string", "format": "date-time"},
+        "updated_at": {"type": "string", "format": "date-time"}
+      },
+      "allOf": [{"if": {"properties": {"status": {"not": {"const": "proposed"}}}}, "then": {"required": ["status_rationale"]}}]
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "title", "locator", "provider", "added_at", "retrieved_at"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^E-[A-Z0-9][A-Z0-9._-]{0,63}$"},
+        "kind": {"enum": ["publication", "dataset", "experiment", "computation", "formal_proof", "observation", "webpage", "document", "other"]},
+        "title": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "locator": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "provider": {"type": "string", "minLength": 1, "maxLength": 2000},
+        "method": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "published_on": {"type": "string", "format": "date"},
+        "observed_on": {"type": "string", "format": "date"},
+        "content_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "notes": {"type": "string", "maxLength": 4000},
+        "added_at": {"type": "string", "format": "date-time"},
+        "retrieved_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "relation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "from_id", "to_id", "relation", "note", "created_at"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^R-[0-9]{6}$"},
+        "from_id": {"type": "string", "pattern": "^C-[A-Z0-9][A-Z0-9._-]{0,63}$"},
+        "to_id": {"type": "string", "pattern": "^[CE]-[A-Z0-9][A-Z0-9._-]{0,63}$"},
+        "relation": {"enum": ["supports", "contradicts", "qualifies", "depends_on", "derived_from"]},
+        "note": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "created_at": {"type": "string", "format": "date-time"}
+      }
+    }
+  }
+}

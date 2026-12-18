@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PATH_PATTERN = re.compile(r"(?<![A-Za-z0-9_.-])((?:references|integrations|tools|templates)/[A-Za-z0-9_./-]+)")
+PATH_PATTERN = re.compile(r"(?<![A-Za-z0-9_.-])((?:references|integrations|tools|templates|schemas)/[A-Za-z0-9_./-]+)")
+
 
 def resolve_skill_root(root):
     root = Path(root)
@@ -16,20 +17,20 @@ def resolve_skill_root(root):
         return nested
     return root
 
+
 def referenced_paths(skill_text):
     paths = {match.group(1).rstrip(".,;:") for match in PATH_PATTERN.finditer(skill_text)}
     return sorted(paths)
+
 
 def check(root=ROOT):
     root = resolve_skill_root(root)
     skill = root / "SKILL.md"
     if not skill.is_file():
         return ["missing: SKILL.md"]
-    issues = []
-    for rel in referenced_paths(skill.read_text(encoding="utf-8")):
-        if not (root / rel).exists():
-            issues.append("missing referenced resource: " + rel)
-    return issues
+    return ["missing referenced resource: " + rel for rel in referenced_paths(skill.read_text(encoding="utf-8"))
+            if not (root / rel).exists()]
+
 
 def main():
     issues = check()
@@ -40,6 +41,7 @@ def main():
         return 1
     print("UFD package check: PASS")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())
