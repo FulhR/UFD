@@ -7,12 +7,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PATH_PATTERN = re.compile(r"(?<![A-Za-z0-9_.-])((?:references|integrations|tools|templates)/[A-Za-z0-9_./-]+)")
 
+def resolve_skill_root(root):
+    root = Path(root)
+    if (root / "SKILL.md").is_file():
+        return root
+    nested = root / "universal-form-discovery"
+    if (nested / "SKILL.md").is_file():
+        return nested
+    return root
+
 def referenced_paths(skill_text):
     paths = {match.group(1).rstrip(".,;:") for match in PATH_PATTERN.finditer(skill_text)}
     return sorted(paths)
 
 def check(root=ROOT):
-    root = Path(root)
+    root = resolve_skill_root(root)
     skill = root / "SKILL.md"
     if not skill.is_file():
         return ["missing: SKILL.md"]
