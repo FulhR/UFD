@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UFD Two-Objective Pareto Search Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dimension",
+    "bounds",
+    "budget",
+    "population_size",
+    "seed",
+    "algorithm",
+    "objectives",
+    "reference_point"
+  ],
+  "properties": {
+    "dimension": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "bounds": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "budget": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "population_size": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 500
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "algorithm": {
+      "enum": [
+        "random",
+        "nsga2"
+      ]
+    },
+    "reference_point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "crossover_probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "mutation_probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "eta_c": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "eta_m": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "direction",
+          "expression"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "direction": {
+            "enum": [
+              "minimize",
+              "maximize"
+            ]
+          },
+          "expression": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
