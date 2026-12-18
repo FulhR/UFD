@@ -1,39 +1,37 @@
-# UFD Astra 4.1.0 — Universal Scientific Discovery
+# UFD — Universal Form Discovery
 
-Repositorio privado que contiene la distribución completa de UFD Astra 4.1.0.
+**Development line:** 4.2-dev  
+**Purpose:** evidence-first workflow and small Python toolkit for structured interdisciplinary research.
 
-## Contenido de la versión
+UFD is not an autonomous scientist, proof engine, laboratory, or guarantee of discovery. It helps users and AI agents formulate testable questions, map disciplines, compare rival hypotheses, search public scholarly metadata, preserve provenance, and calibrate claims to evidence.
 
-- Skill principal y reglas de operación para agentes.
-- Taxonomía interdisciplinaria y módulos de dominio.
-- Catálogo de 53 fuentes y servicios.
-- Integraciones bibliográficas (Europe PMC, PubMed, OpenAlex, Crossref, arXiv y UniProt).
-- Guías de integración de Google DeepMind Science Skills.
-- Métodos para investigación matemática, científica, ingeniería y exploración no convencional.
-- Módulo de transporte y espacio-tiempo con separación explícita entre física establecida, extrapolación e hipótesis.
-- Herramientas de workspace reproducible, registro hash-chained y evaluación de benchmarks.
-- 24 casos de aceptación adversarial y 13 pruebas automatizadas.
+## Repository layout
+- `universal-form-discovery/SKILL.md`: main agent skill.
+- `references/`: research methods, domain selection, unconventional search, physics/transport checks and quality gates.
+- `integrations/`: source catalogue and optional external skill integration guidance.
+- `tools/`: Python command-line tools; standard library only.
+- `templates/`: example research plan.
+- `tests/`: offline unit tests.
 
-## Descarga
-
-La distribución íntegra se encuentra en `release/`. Si el archivo ZIP se ha almacenado en partes Base64, ejecuta:
-
-```powershell
-pwsh -File .\release\assemble_package.ps1
+## Quick start (Python 3.10+)
+```bash
+python -m unittest discover -s tests -v
+python tools/ufd_sources.py providers
+python tools/ufd_engine.py validate templates/research-plan.example.json
+python tools/ufd_engine.py init templates/research-plan.example.json ./research/demo
+python tools/ufd_engine.py report ./research/demo
+python tools/ufd_workspace.py verify ./research/demo
 ```
 
-## Validación local
-
-```powershell
-python .\UFD_Astra_4.1\universal-form-discovery\scripts\validate_ufd.py
-python -m unittest discover -s .\UFD_Astra_4.1\tests -v
+For live low-volume metadata searches:
+```bash
+python tools/ufd_sources.py search "cellular senescence" --providers europepmc pubmed openalex --limit 5 --out results.json
 ```
 
-Los tests de empaquetado no demuestran validez científica ni rendimiento de modelos. Las llamadas en vivo a servicios externos requieren conectividad y, en algunos casos, API keys o condiciones de uso específicas.
+Live service calls require network access and may be rate-limited or changed by providers. Metadata search is not full-text review or scientific validation. Verify licenses and current terms.
 
-## Privacidad y datos
+## Integrity and safety
+Distinguish proposed, written, executed, observed and independently verified. Numerical evidence is not proof; an AI response is not an experiment. Do not store credentials, identifiable health data or confidential datasets in this repository.
 
-No incluyas API keys, tokens, datos personales, datos clínicos identificables, conjuntos experimentales privados ni resultados confidenciales en este repositorio. Usa `.env` local y revisa las licencias de cada fuente/modelo antes de su uso.
-
-Version: **4.1.0**  
-Package SHA-256: `1a79eb9a564ccb5e371da1ee51cd26e3f3089e80861e08f0305cfea307330d51`
+## Development checks
+Run `python -m unittest discover -s tests -v`. CI runs the same offline tests on pushes and pull requests.
