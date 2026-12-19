@@ -1,5 +1,11 @@
 # Changelog — UFD
 
+## 4.11.0-dev — 2026-12-19 (unreleased)
+
+- Made protocol-lock and run-record output creation exclusive to prevent overwriting prior records.
+- Hardened run verification for metric units/names, uncertainty/sample size, duplicate paths, artifact roles, SHA-256 format and byte sizes.
+
+
 ## 4.10.0-dev — 2026-12-19 (unreleased)
 
 - Fixed the source catalog's trailing non-JSON characters, and added package CI checks for valid JSON resources and exact mirror parity.

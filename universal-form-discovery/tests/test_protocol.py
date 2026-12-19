@@ -109,6 +109,40 @@ class ProtocolTests(unittest.TestCase):
             run["metrics"][0]["value"]=999
             self.assertTrue(any("run-record SHA-256 mismatch" in x for x in verify_run(run,lock,root)))
 
+
+    def test_atomic_write_refuses_to_replace_registered_protocol_or_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"record.json"
+            original={"schema_version":"test.v1","value":1}
+            atomic_write(path,original)
+            before=path.read_bytes()
+            with self.assertRaises(FileExistsError):
+                atomic_write(path,{"schema_version":"test.v1","value":2})
+            self.assertEqual(path.read_bytes(),before)
+
+    def test_verify_run_checks_metric_fields_and_artifact_metadata_even_if_rehashed(self):
+        import hashlib
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact_path=root/"results"/"result.json"
+            artifact_path.parent.mkdir(); artifact_path.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol()); record=build_run(lock,manifest(),root)
+            record["metrics"][0]["unit"]=""
+            record["artifacts"][0]["role"]=""
+            body=dict(record); body.pop("run_sha256",None)
+            record["run_sha256"]=hashlib.sha256(json.dumps(body,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode("utf-8")).hexdigest()
+            errors=verify_run(record,lock,root)
+            self.assertTrue(any("invalid metric name or unit" in error for error in errors))
+            self.assertTrue(any("invalid artifact role" in error for error in errors))
+
+    def test_verify_run_rejects_duplicate_artifact_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact_path=root/"results"/"result.json"
+            artifact_path.parent.mkdir(); artifact_path.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol()); record=build_run(lock,manifest(),root)
+            record["artifacts"].append(dict(record["artifacts"][0]))
+            self.assertTrue(any("duplicate artifact path" in error for error in verify_run(record,lock,root)))
+
     def test_atomic_lock_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"protocol.lock.json"; lock=make_lock(protocol())

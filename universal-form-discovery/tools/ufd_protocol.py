@@ -204,7 +204,7 @@ def build_run(lock, manifest, root):
         if not text(manifest.get(key), 1000):
             raise ValueError(key + " must be non-empty text")
     env = manifest.get("environment")
-    if not isinstance(env, dict) or not env or any(not isinstance(k,str) or not text(v,1000) for k,v in env.items()):
+    if not isinstance(env, dict) or not env or any(not text(k,200) or not text(v,1000) for k,v in env.items()):
         raise ValueError("environment must be a non-empty object of named string values")
     start, end = manifest.get("started_at"), manifest.get("ended_at")
     if not timestamp(start) or not timestamp(end):
@@ -221,13 +221,17 @@ def build_run(lock, manifest, root):
     if not isinstance(metrics,list):
         raise ValueError("metrics must be an array")
     clean_metrics=[]
+    metric_names=set()
     for i,m in enumerate(metrics):
         if not isinstance(m,dict) or not text(m.get("name")) or not text(m.get("unit"),200):
             raise ValueError("metric "+str(i)+" needs name and unit")
         value=m.get("value")
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):
             raise ValueError("metric "+str(i)+" value must be finite numeric")
-        clean={"name":m["name"],"value":float(value),"unit":m["unit"]}
+        if m["name"].strip() in metric_names:
+            raise ValueError("duplicate metric name: " + m["name"])
+        metric_names.add(m["name"].strip())
+        clean={"name":m["name"].strip(),"value":float(value),"unit":m["unit"].strip()}
         uncertainty=m.get("uncertainty")
         if uncertainty is not None:
             if isinstance(uncertainty,bool) or not isinstance(uncertainty,(int,float)) or not math.isfinite(uncertainty) or uncertainty<0:
@@ -305,19 +309,59 @@ def verify_run(record, lock, root):
     if not isinstance(record.get("metrics"),list) or not isinstance(record.get("artifacts"),list):
         errors.append("metrics and artifacts must be arrays")
         return errors
-    for metric in record["metrics"]:
-        value=metric.get("value") if isinstance(metric,dict) else None
+    metric_names=set()
+    for index,metric in enumerate(record["metrics"]):
+        if not isinstance(metric,dict):
+            errors.append("invalid metric record at index "+str(index))
+            continue
+        name,unit,value=metric.get("name"),metric.get("unit"),metric.get("value")
+        if not text(name,4000) or not text(unit,200):
+            errors.append("invalid metric name or unit at index "+str(index))
+        elif name in metric_names:
+            errors.append("duplicate metric name: "+name)
+        else:
+            metric_names.add(name)
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):
-            errors.append("invalid metric value"); break
-    for artifact in record["artifacts"]:
+            errors.append("invalid metric value at index "+str(index))
+        uncertainty=metric.get("uncertainty")
+        if uncertainty is not None and (isinstance(uncertainty,bool) or not isinstance(uncertainty,(int,float)) or not math.isfinite(uncertainty) or uncertainty<0):
+            errors.append("invalid metric uncertainty at index "+str(index))
+        sample_size=metric.get("sample_size")
+        if sample_size is not None and (isinstance(sample_size,bool) or not isinstance(sample_size,int) or sample_size<1):
+            errors.append("invalid metric sample_size at index "+str(index))
+    summary=record.get("summary","")
+    if summary and not text(summary):
+        errors.append("invalid run summary")
+    if not isinstance(record.get("protocol_id"),str) or not text(record.get("protocol_id"),100):
+        errors.append("invalid protocol_id")
+    artifact_paths=set()
+    for index,artifact in enumerate(record["artifacts"]):
         if not isinstance(artifact,dict):
-            errors.append("invalid artifact record"); break
+            errors.append("invalid artifact record at index "+str(index))
+            continue
+        relative=artifact.get("path")
+        if not isinstance(relative,str) or not relative.strip():
+            errors.append("invalid artifact path at index "+str(index))
+            continue
+        normalized=Path(relative).as_posix()
+        if normalized in artifact_paths:
+            errors.append("duplicate artifact path: "+normalized)
+            continue
+        artifact_paths.add(normalized)
+        if not text(artifact.get("role"),200):
+            errors.append("invalid artifact role: "+normalized)
+        digest=artifact.get("sha256")
+        if not isinstance(digest,str) or not re.fullmatch(r"[0-9a-f]{64}",digest):
+            errors.append("invalid artifact SHA-256 field: "+normalized)
+        size=artifact.get("size_bytes")
+        if isinstance(size,bool) or not isinstance(size,int) or size<0:
+            errors.append("invalid artifact size field: "+normalized)
         try:
-            path=resolve_artifact(root,artifact.get("path"))
-            if artifact.get("sha256")!=sha_file(path):
-                errors.append("artifact SHA-256 mismatch: "+str(artifact.get("path")))
-            if artifact.get("size_bytes")!=path.stat().st_size:
-                errors.append("artifact size mismatch: "+str(artifact.get("path")))
+            path=resolve_artifact(root,relative)
+            if isinstance(digest,str) and digest!=sha_file(path):
+                errors.append("artifact SHA-256 mismatch: "+normalized)
+            if isinstance(size,int) and not isinstance(size,bool) and size!=path.stat().st_size:
+                errors.append("artifact size mismatch: "+normalized)
         except (OSError,ValueError) as exc:
             errors.append("artifact verification failed: "+str(exc))
     return errors
@@ -330,7 +374,10 @@ def atomic_write(path, value):
     try:
         with os.fdopen(fd,"w",encoding="utf-8",newline="\n") as stream:
             stream.write(data); stream.flush(); os.fsync(stream.fileno())
-        os.replace(temp_name,path)
+        # Hard-link publication is atomic and refuses to replace an existing record.
+        # The temporary file is on the same filesystem as the destination.
+        os.link(temp_name,path)
+        os.unlink(temp_name)
     except Exception:
         try: os.unlink(temp_name)
         except OSError: pass

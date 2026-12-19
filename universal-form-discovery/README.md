@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.10.0-dev (unreleased)  
+**Package version:** 4.11.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -50,3 +50,6 @@ Evidence graph v2 requires every source to begin as `recorded`. Run `review-evid
 
 
 Comparison artifacts include paired per-seed differences and a deterministic bootstrap interval for their median. Treat this as a descriptive uncertainty summary, not a significance test. Ten seeds are exploratory.
+
+
+Protocol locks and run records use exclusive output paths; choose a new path for every revision/run. Verification also checks metric and artifact structure, not just the SHA-256.

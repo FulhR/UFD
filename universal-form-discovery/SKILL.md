@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.10.0-dev (unreleased)  
+**Version:** 4.11.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -422,3 +422,8 @@ python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 ```
 
 El comando no sobrescribe un dossier existente. PASS confirma comprobaciones estructurales de los artefactos disponibles; no certifica autenticidad de fuentes, validez científica ni ejecución física. Un ledger alterado hace fallar el dossier.
+
+
+### Protección de registros de protocolo
+
+Los comandos `freeze` y `record` no sobrescriben locks ni manifiestos anteriores: cada revisión/corrida necesita una ruta nueva. El verificador comprueba también estructura de métricas, incertidumbre, roles, hashes, tamaños y rutas duplicadas; un hash recalculado no basta para que un registro malformado pase.
