@@ -44,7 +44,7 @@ jobs:
           manifest["started_at"] = timestamp
           manifest["ended_at"] = timestamp
           target = Path(os.environ["RUNNER_TEMP"]) / "run-manifest.json"
-          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
           PY
           python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol.lock.json" "$RUNNER_TEMP/run-manifest.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts" --out "$RUNNER_TEMP/run.json"
           python tools/ufd_protocol.py verify "$RUNNER_TEMP/run.json" --protocol-lock "$RUNNER_TEMP/protocol.lock.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts"
@@ -103,7 +103,7 @@ jobs:
           manifest["started_at"] = timestamp
           manifest["ended_at"] = timestamp
           target = Path(os.environ["RUNNER_TEMP"]) / "run-manifest-skill.json"
-          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
           PY
           python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol-skill.lock.json" "$RUNNER_TEMP/run-manifest-skill.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill" --out "$RUNNER_TEMP/run-skill.json"
           python tools/ufd_protocol.py verify "$RUNNER_TEMP/run-skill.json" --protocol-lock "$RUNNER_TEMP/protocol-skill.lock.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill"
