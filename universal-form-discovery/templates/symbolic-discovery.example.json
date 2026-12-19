@@ -1,0 +1,188 @@
+{
+  "problem_id": "synthetic-square-law-symbolic-recovery",
+  "dimension": 1,
+  "variable_names": [
+    "x"
+  ],
+  "variable_units": [
+    {
+      "m": 1
+    }
+  ],
+  "target_units": {
+    "m": 2
+  },
+  "rows": [
+    {
+      "x": [
+        -2
+      ],
+      "y": 4
+    },
+    {
+      "x": [
+        -1.8
+      ],
+      "y": 3.24
+    },
+    {
+      "x": [
+        -1.6
+      ],
+      "y": 2.56
+    },
+    {
+      "x": [
+        -1.4
+      ],
+      "y": 1.96
+    },
+    {
+      "x": [
+        -1.2
+      ],
+      "y": 1.44
+    },
+    {
+      "x": [
+        -1
+      ],
+      "y": 1
+    },
+    {
+      "x": [
+        -0.8
+      ],
+      "y": 0.64
+    },
+    {
+      "x": [
+        -0.6
+      ],
+      "y": 0.36
+    },
+    {
+      "x": [
+        -0.4
+      ],
+      "y": 0.16
+    },
+    {
+      "x": [
+        -0.2
+      ],
+      "y": 0.04
+    },
+    {
+      "x": [
+        0
+      ],
+      "y": 0
+    },
+    {
+      "x": [
+        0.2
+      ],
+      "y": 0.04
+    },
+    {
+      "x": [
+        0.4
+      ],
+      "y": 0.16
+    },
+    {
+      "x": [
+        0.6
+      ],
+      "y": 0.36
+    },
+    {
+      "x": [
+        0.8
+      ],
+      "y": 0.64
+    },
+    {
+      "x": [
+        1
+      ],
+      "y": 1
+    },
+    {
+      "x": [
+        1.2
+      ],
+      "y": 1.44
+    },
+    {
+      "x": [
+        1.4
+      ],
+      "y": 1.96
+    },
+    {
+      "x": [
+        1.6
+      ],
+      "y": 2.56
+    },
+    {
+      "x": [
+        1.8
+      ],
+      "y": 3.24
+    },
+    {
+      "x": [
+        2
+      ],
+      "y": 4
+    }
+  ],
+  "constant_library": [
+    {
+      "value": -2,
+      "unit": {}
+    },
+    {
+      "value": -1,
+      "unit": {}
+    },
+    {
+      "value": 0,
+      "unit": {}
+    },
+    {
+      "value": 0.5,
+      "unit": {}
+    },
+    {
+      "value": 1,
+      "unit": {}
+    },
+    {
+      "value": 2,
+      "unit": {}
+    }
+  ],
+  "operators": [
+    "add",
+    "sub",
+    "mul",
+    "div",
+    "pow",
+    "neg",
+    "abs"
+  ],
+  "algorithm": "genetic_programming",
+  "budget": 800,
+  "population_size": 24,
+  "max_depth": 3,
+  "max_nodes": 31,
+  "seed": 20261219,
+  "holdout_fraction": 0.2,
+  "mutation_probability": 0.75,
+  "crossover_probability": 0.35,
+  "constant_mutation_sigma": 0.2
+}
