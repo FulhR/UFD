@@ -23,6 +23,7 @@ jobs:
           python tools/ufd_engine.py init templates/research-plan.example.json "$RUNNER_TEMP/ufd-study"
           python tools/ufd_evidence.py validate "$RUNNER_TEMP/ufd-study"
           python tools/ufd_engine.py report "$RUNNER_TEMP/ufd-study"
+          python tools/ufd_engine.py dossier "$RUNNER_TEMP/ufd-study" --out "$RUNNER_TEMP/ufd-study-dossier.md"
       - name: Validate and exercise experiment protocol registry
         run: |
           python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
@@ -59,6 +60,7 @@ jobs:
         run: |
           python tools/ufd_engine.py init templates/research-plan.example.json "$RUNNER_TEMP/ufd-study-skill"
           python tools/ufd_evidence.py validate "$RUNNER_TEMP/ufd-study-skill"
+          python tools/ufd_engine.py dossier "$RUNNER_TEMP/ufd-study-skill" --out "$RUNNER_TEMP/ufd-study-skill-dossier.md"
       - name: Validate and exercise packaged experiment protocol registry
         working-directory: universal-form-discovery
         run: |

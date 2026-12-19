@@ -3,12 +3,15 @@
 import argparse
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 try:
-    from .ufd_evidence import empty_graph, load_graph, validate_graph
+    from .ufd_evidence import empty_graph, load_graph, validate_graph, report as evidence_report
+    from .ufd_workspace import events as load_events, verify as verify_ledger
 except ImportError:
-    from ufd_evidence import empty_graph, load_graph, validate_graph
+    from ufd_evidence import empty_graph, load_graph, validate_graph, report as evidence_report
+    from ufd_workspace import events as load_events, verify as verify_ledger
 
 STATUSES = {"proposed", "written", "executed", "observed", "verified", "failed"}
 REQUIRED = {
@@ -108,6 +111,122 @@ def report(path):
     return 0 if not plan_errors and not graph_errors else 1
 
 
+
+def build_dossier(path):
+    """Build a Markdown snapshot from the project plan and recorded research artifacts."""
+    root = Path(path)
+    plan_path = root / "plan.json"
+    claims_path = root / "claims.json"
+    if not plan_path.is_file():
+        raise FileNotFoundError("research plan does not exist: " + str(plan_path))
+    if not claims_path.is_file():
+        raise FileNotFoundError("evidence graph does not exist: " + str(claims_path))
+
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    if not isinstance(plan, dict):
+        raise ValueError("research plan root must be a JSON object")
+    plan_errors = validate(plan)
+    graph = load_graph(claims_path)
+    graph_errors = validate_graph(graph)
+
+    ledger_path = root / "events.jsonl"
+    ledger_events = []
+    if ledger_path.is_file():
+        try:
+            ledger_events = load_events(root)
+            ledger_ok, bad_event = verify_ledger(root)
+            ledger_status = "PASS" if ledger_ok else "FAIL at event " + str(bad_event)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            ledger_status = "FAIL to parse ledger: " + str(exc)
+    else:
+        ledger_status = "NOT PRESENT"
+
+    try:
+        graph_report = evidence_report(graph)
+    except (AttributeError, KeyError, TypeError, ValueError) as exc:
+        graph_report = "# Evidence graph report unavailable\n\nReport error: " + str(exc)
+
+    stamp = datetime.now(timezone.utc).isoformat()
+    overall = not plan_errors and not graph_errors and ledger_status in {"PASS", "NOT PRESENT"}
+    lines = [
+        "# Research dossier — " + str(plan.get("title", "Untitled research")),
+        "",
+        "- Generated (UTC): " + stamp,
+        "- Workspace: " + str(root.resolve()),
+        "- Dossier checks: " + ("PASS" if overall else "FAIL"),
+        "",
+        "## Research question",
+        "",
+        str(plan.get("question", "")),
+        "",
+        "## Objective and baseline",
+        "",
+        "**Objective:** " + str(plan.get("objective", "")),
+        "",
+        "**Baseline:** " + str(plan.get("baseline", "")),
+        "",
+        "## Domains",
+        "",
+    ]
+    lines.extend("- " + str(item) for item in plan.get("domains", []) if isinstance(plan.get("domains", []), list))
+    lines.extend(["", "## Constraints", ""])
+    constraints = plan.get("constraints", [])
+    if isinstance(constraints, list):
+        lines.extend("- " + str(item) for item in constraints)
+    lines.extend(["", "## Predeclared success criteria", ""])
+    success = plan.get("success_criteria", [])
+    if isinstance(success, list):
+        lines.extend("- " + str(item) for item in success)
+    lines.extend(["", "## Predeclared failure criteria", ""])
+    failure = plan.get("failure_criteria", [])
+    if isinstance(failure, list):
+        lines.extend("- " + str(item) for item in failure)
+    lines.extend(["", "## Rival hypotheses", ""])
+    hypotheses = plan.get("hypotheses", [])
+    if isinstance(hypotheses, list):
+        for hypothesis in hypotheses:
+            if not isinstance(hypothesis, dict):
+                lines.extend(["### Invalid hypothesis entry", "", str(hypothesis), ""])
+                continue
+            lines.extend([
+                "### " + str(hypothesis.get("id", "?")) + " — " + str(hypothesis.get("status", "unknown")),
+                "",
+                "**Mechanism:** " + str(hypothesis.get("mechanism", "")),
+                "",
+                "**Prediction:** " + str(hypothesis.get("prediction", "")),
+                "",
+                "**Discriminating test:** " + str(hypothesis.get("discriminating_test", "")),
+                "",
+            ])
+    lines.extend(["## Plan validation", "", "Status: " + ("PASS" if not plan_errors else "FAIL")])
+    lines.extend("- " + error for error in plan_errors)
+    lines.extend(["", "## Evidence graph", "", graph_report, ""])
+    lines.extend(["## Decision log", ""])
+    decision_path = root / "decisions.md"
+    if decision_path.is_file():
+        decision_text = decision_path.read_text(encoding="utf-8").strip()
+        lines.append(decision_text if decision_text else "(empty)")
+    else:
+        lines.append("(not present)")
+    lines.extend(["", "## Event ledger", "", "Integrity: " + ledger_status,
+                  "", "Recorded events: " + str(len(ledger_events))])
+    for event in ledger_events:
+        lines.append(
+            "- " + str(event.get("seq", "?")) + " [" + str(event.get("status", "?")) + "] "
+            + str(event.get("kind", "?")) + ": " + str(event.get("summary", ""))
+        )
+    lines.extend([
+        "",
+        "## Interpretation boundary",
+        "",
+        "This dossier consolidates recorded project artifacts. It does not certify source authenticity, "
+        "scientific validity, replication, model correctness or physical execution. PASS means the "
+        "available plan, evidence graph and optional event ledger satisfy their declared structural checks.",
+        "",
+    ])
+    return "\n".join(lines), 0 if overall else 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -118,6 +237,9 @@ def main():
     init_parser.add_argument("workspace")
     report_parser = sub.add_parser("report")
     report_parser.add_argument("workspace")
+    dossier_parser = sub.add_parser("dossier")
+    dossier_parser.add_argument("workspace")
+    dossier_parser.add_argument("--out", help="create a Markdown dossier at a new path; existing files are not overwritten")
     args = parser.parse_args()
     try:
         if args.cmd == "validate":
@@ -130,6 +252,17 @@ def main():
         if args.cmd == "init":
             print(init(args.plan, args.workspace))
             return 0
+        if args.cmd == "dossier":
+            content, status = build_dossier(args.workspace)
+            if args.out:
+                output_path = Path(args.out)
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+                with output_path.open("x", encoding="utf-8", newline="\\n") as stream:
+                    stream.write(content)
+                print(str(output_path))
+            else:
+                print(content)
+            return status
         return report(args.workspace)
     except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
         print("ERROR: " + str(exc), file=sys.stderr)

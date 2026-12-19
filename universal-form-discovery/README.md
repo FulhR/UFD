@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.9.0-dev (unreleased)  
+**Package version:** 4.10.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -28,6 +28,7 @@ python tools/ufd_pareto.py verify ./research/pareto.json
 python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out ./research/zdt1.json
 python tools/ufd_pareto.py verify ./research/zdt1.json
 python tools/ufd_evidence.py validate ./research/demo
+python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 ```
 

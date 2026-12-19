@@ -38,3 +38,14 @@ A critical failed gate cannot be compensated by an average score.
 ## Computational search
 
 Use the scalar or two-objective engine only when the objective is represented by its supported bounded expression model. Compare algorithms with equal evaluation budgets, paired seeds and a predeclared baseline. Preserve all runs. Deterministic replay is not an independent implementation or scientific validation.
+
+
+## Consolidated research dossier
+
+Generate a Markdown snapshot consolidating the plan, rival hypotheses, success/failure criteria, validation state, full claim/evidence graph, decision log and event-ledger integrity:
+
+```bash
+python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
+```
+
+The command refuses to overwrite an existing output path. PASS means the available artifacts pass structural checks; it does not certify source authenticity, scientific validity or physical execution. A tampered event ledger makes the dossier fail.

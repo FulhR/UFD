@@ -1,5 +1,11 @@
 # Changelog — UFD
 
+## 4.10.0-dev — 2026-12-19 (unreleased)
+
+- Added consolidated Markdown research dossiers covering predeclared plans, rival hypotheses, evidence graph/appraisal, decisions and event-ledger integrity.
+- Added strict output-path no-overwrite behavior and regression tests for valid and tampered ledgers.
+
+
 ## 4.9.0-dev — 2026-12-19 (unreleased)
 
 - Added paired bootstrap 95% intervals for median seed differences in scalar and Pareto comparisons.

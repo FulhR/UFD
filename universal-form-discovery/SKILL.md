@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.9.0-dev (unreleased)  
+**Version:** 4.10.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -411,3 +411,14 @@ Para tareas breves, responde directamente y conserva solo los controles necesari
 ## 13. Regla final
 
 **Explora ampliamente. Formaliza con precisión. Prueba con economía. Refuta con intención. Registra lo que ocurrió. Afirma solo lo que la evidencia permite.**
+
+
+### Dossier de investigación
+
+Genera una instantánea Markdown consolidada con el plan, hipótesis rivales, criterios de éxito/fallo, grafo completo de afirmaciones/evidencia, decisiones y estado de integridad del ledger:
+
+```bash
+python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
+```
+
+El comando no sobrescribe un dossier existente. PASS confirma comprobaciones estructurales de los artefactos disponibles; no certifica autenticidad de fuentes, validez científica ni ejecución física. Un ledger alterado hace fallar el dossier.

@@ -3,8 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.ufd_engine import validate, init
-from tools.ufd_evidence import validate_graph, load_graph
+from tools.ufd_engine import validate, init, build_dossier
+from tools.ufd_evidence import validate_graph, load_graph, add_claim, add_evidence, review_evidence, add_relation, save_graph, set_claim_status
+from tools.ufd_workspace import append
 
 
 class EngineTests(unittest.TestCase):
@@ -38,6 +39,53 @@ class EngineTests(unittest.TestCase):
 
     def test_non_object_plan_rejected_without_crash(self):
         self.assertTrue(validate(["not", "a", "plan"]))
+
+
+    def test_dossier_consolidates_plan_evidence_decisions_and_ledger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source=Path(directory)/"plan.json"
+            source.write_text(json.dumps(self.valid_plan()), encoding="utf-8")
+            workspace=Path(directory)/"study"
+            init(source,workspace)
+            (workspace/"decisions.md").write_text("# Decisions\\n\\nRejected the first model due to an unmeasured confounder.\\n",encoding="utf-8")
+            graph=load_graph(workspace/"claims.json")
+            add_claim(graph,claim_id="C-000001",statement="Mechanism A changes P.",claim_type="hypothesis",
+                      scope="System S under X.",uncertainty="Effect size uncertain.")
+            add_evidence(graph,evidence_id="E-000001",kind="publication",title="Primary study",
+                         locator="https://example.org/study",provider="Test source")
+            review_evidence(graph,"E-000001","Inspected methods, sample, comparator, outcomes and limitations.")
+            add_relation(graph,from_id="C-000001",to_id="E-000001",relation="supports",note="Observed result matches prediction.")
+            set_claim_status(graph,"C-000001","evaluated","The result was compared with the predeclared prediction.")
+            set_claim_status(graph,"C-000001","supported","The reviewed source supports the claim within its scope.")
+            save_graph(workspace/"claims.json",graph)
+            append(workspace,{"kind":"analysis","status":"observed","summary":"Recorded a deterministic fixture event.","claims":["C-000001"]})
+            content,status=build_dossier(workspace)
+            self.assertEqual(status,0)
+            for marker in ("Predeclared success criteria","Predeclared failure criteria","Rival hypotheses",
+                           "Primary study","review=reviewed","Inspected methods","Rejected the first model",
+                           "Event ledger","Integrity: PASS","Dossier checks: PASS"):
+                self.assertIn(marker,content)
+
+    def test_dossier_fails_when_event_ledger_is_tampered(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source=Path(directory)/"plan.json"
+            source.write_text(json.dumps(self.valid_plan()),encoding="utf-8")
+            workspace=Path(directory)/"study"
+            init(source,workspace)
+            append(workspace,{"kind":"test","status":"written","summary":"Original."})
+            ledger=workspace/"events.jsonl"
+            raw=json.loads(ledger.read_text(encoding="utf-8"))
+            raw["summary"]="Changed without a new hash."
+            ledger.write_text(json.dumps(raw)+"\\n",encoding="utf-8")
+            content,status=build_dossier(workspace)
+            self.assertEqual(status,1)
+            self.assertIn("Integrity: FAIL at event 1",content)
+            self.assertIn("Dossier checks: FAIL",content)
+
+    def test_dossier_requires_plan_and_claims_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(FileNotFoundError):
+                build_dossier(directory)
 
 
 if __name__=="__main__":
