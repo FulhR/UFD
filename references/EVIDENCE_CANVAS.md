@@ -23,3 +23,15 @@ Record sections retain original fields, including review notes and uncertainty. 
 The static output contains complete records and may include sensitive information; review it before sharing. It does not retrieve sources, infer missing links, assess truth or update itself.
 
 `tests/test_canvas.py` and its package mirror cover escaping, validation, bounds, duplicate keys and refusal to overwrite. Tests do not establish scientific validity.
+
+## Evaluate comprehension
+
+CI tests rendering, not whether an agent understands records better. A prospective comparison should be preregistered with a fixed task set and scoring rules:
+
+Freeze diverse valid graphs and independently checked answer keys tied to node and relation IDs. Include empty cells, multiple links, competing assertions and uncertainty. Keep development and held-out graphs separate.
+
+Compare raw JSON with the canvas on the same facts and questions. Evaluate interactive or DOM and screenshot-only access separately; record model, prompts, viewport, navigation, time and token budgets. Ensure needed fields are accessible in each condition, counterbalance order, and keep keys and held-out graphs out of tuning. Use fresh sessions and counterbalance graphs across conditions; never show both representations of a graph in one session.
+
+Require record-grounded answers with IDs: direction and type of links, scope, uncertainty and provenance. Score exact retrieval and unsupported causal or absence claims separately. Report per-task errors, paired differences with uncertainty intervals, time, total cost and failures.
+
+This measures navigation of recorded assertions, not their truth, general intelligence or a model of the universe. No such comparative evaluation is reported here.
