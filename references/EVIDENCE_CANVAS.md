@@ -10,6 +10,8 @@ From the repository root, use a valid v2 graph JSON and a new output path:
 
 The command validates the graph and rejects duplicate JSON keys, inputs over 5,000,000 bytes, more than 40 claim-plus-evidence nodes, or more than 100 relations. It refuses to overwrite an existing output and does not modify the graph.
 
+For a small worked example, run `python tools/ufd_canvas.py templates/cosmic-history.evidence.example.json --out cosmic-history.canvas.html` from the repository root. It records two claims about a NASA educational page; it is not an independent cosmological analysis or evidence of improved comprehension.
+
 ## Read the matrix
 
 Rows are source claims; columns are claims and evidence. A cell lists relation IDs and types from its row to its column. An empty cell means no link was recorded, not disproof.
