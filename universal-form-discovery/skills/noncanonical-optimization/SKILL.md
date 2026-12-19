@@ -249,3 +249,18 @@ For short tasks, compress this to the one insight and one practical alternative 
 - Optimize the real objective, not a convenient proxy.
 
 **Final rule:** challenge the representation before over-optimizing within it; explore boldly, formalize carefully, simulate honestly, and validate against the world the solution must actually serve.
+
+## 14. Bounded representation tournament
+
+When standard or deep mode warrants a comparison, use this bounded loop. It is a reasoning protocol, not an executed optimizer or a guarantee of acceleration.
+
+**Freeze.** Before comparing results, write the objective, hard invariants, baseline, success threshold, data splits, total budget and stopping rule. Keep development and final evaluation separate; without an independent final test, label the outcome exploratory.
+
+**Diversify.** Generate a feasible conventional comparator and at least one structurally different candidate. For each, record the assumption changed, mapping back to the original problem, predictions, validity limits and cost. A notation change alone is not a distinct solution. Keep idealized candidates as diagnostics, not deployable results.
+
+**Compare.** Reject invalid candidates first. Evaluate the remaining candidates on the same tasks and metrics with comparable total resources, including generation, tuning and evaluation overhead. Record the inputs, versions, seeds, failures and costs. Preserve diverse alternatives, not only the current winner.
+
+**Decide.** Select using development results, then evaluate the selected candidate and baseline on the untouched final test. Report differences, uncertainty and trade-offs, including negative results. If the threshold is not met or evidence is insufficient, retain an unresolved conclusion. Choose the cheapest next test that could distinguish the leading explanations; stop when it cannot change the decision within budget.
+
+**Analytical illustration, not an experiment.** Let x1+x2=10, x1,x2>=0, and L=(x1-d1)^2+(x2-d2)^2. For d=(8,2), allocations (5,5) and (8,2) give losses of 18 and 0. For d=(2,8), their losses are 18 and 72. An adaptive baseline can achieve 0 in both cases if it can observe demand and adapt without cost. Irregularity alone does not establish robustness.
+
