@@ -14,6 +14,9 @@ MAX_RELATIONS = 100
 
 def esc(value):
     return html.escape(str(value), quote=True)
+def node_link(node):
+    ident = esc(node["id"])
+    return '<a href="#node-' + ident + '">' + ident + '</a>'
 
 def render_canvas(graph):
     errors = ufd_evidence.validate_graph(graph)
@@ -31,10 +34,10 @@ def render_canvas(graph):
     out.append('<h1>Evidence canvas</h1><p>Structure is not scientific truth.</p>')
     out.append('<p>Rows are from_id; columns are to_id. Empty means no link recorded, not disproof. See relation records for notes.</p>')
     out.append('<div style="overflow-x:auto"><table><thead><tr><th>from / to</th>')
-    out.extend('<th scope="col">' + esc(n["id"]) + '</th>' for n in nodes)
+    out.extend('<th scope="col">' + node_link(n) + '</th>' for n in nodes)
     out.append('</tr></thead><tbody>')
     for claim in claims:
-        out.append('<tr><th scope="row">' + esc(claim["id"]) + '</th>')
+        out.append('<tr><th scope="row">' + node_link(claim) + '</th>')
         for node in nodes:
             links = [r for r in relations if r["from_id"] == claim["id"] and r["to_id"] == node["id"]]
             labels = [esc(r["id"] + ": " + r["relation"]) for r in links]
@@ -47,7 +50,7 @@ def render_canvas(graph):
         if not records:
             out.append("<p>None recorded.</p>")
         for record in records:
-            out.append("<section><h3>" + esc(record["id"]) + "</h3>")
+            out.append('<section' + (' id="node-' + esc(record["id"]) + '"' if kind != "Relations" else '') + '><h3>' + esc(record["id"]) + '</h3>')
             out.append("<pre>" + esc(json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True)) + "</pre></section>")
     out.append("</html>")
     return "\n".join(out) + "\n"
