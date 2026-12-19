@@ -419,7 +419,10 @@ def generate_bounded_expression(rng: random.Random, spec: dict[str, Any],
     """Generate a valid tree that respects both depth and node-count bounds."""
     for depth in range(spec["max_depth"], -1, -1):
         for _ in range(24):
-            candidate = canonicalize(generate_expression(rng, spec["target_units"], depth, spec, pool))
+            try:
+                candidate = canonicalize(generate_expression(rng, spec["target_units"], depth, spec, pool))
+            except ValueError:
+                break
             nodes, actual_depth = tree_metrics(candidate)
             if nodes <= spec["max_nodes"] and actual_depth <= spec["max_depth"]:
                 return candidate
@@ -462,6 +465,43 @@ def expression_text(node: dict[str, Any], spec: dict[str, Any]) -> str:
     if op in ("min", "max"): return op + "(" + ", ".join(args) + ")"
     return op + "(" + args[0] + ")"
 
+
+
+def structure_skeleton(node: dict[str, Any]) -> dict[str, Any]:
+    """Return the tree/operator pattern without fitted numeric constant values."""
+    if "var" in node:
+        return {"var": node["var"]}
+    if "const" in node:
+        return {"constant": True, "unit": normalize_unit(node["unit"])}
+    args = [structure_skeleton(child) for child in node["args"]]
+    if node["op"] in ("add", "mul", "min", "max"):
+        args.sort(key=canonical)
+    return {"op": node["op"], "args": args}
+
+
+def structure_family_id(node: dict[str, Any]) -> str:
+    return sha_text(canonical(structure_skeleton(node)))
+
+
+def update_family_archive(families: dict[str, dict[str, Any]], candidate: dict[str, Any]) -> None:
+    """Keep the best training fit for each distinct expression-tree family."""
+    family_id = candidate["structure_family_id"]
+    incumbent = families.get(family_id)
+    candidate_key = (candidate["train_rmse"], candidate["complexity_nodes"], candidate["expression_sha256"])
+    if incumbent is None or candidate_key < (
+        incumbent["train_rmse"], incumbent["complexity_nodes"], incumbent["expression_sha256"]
+    ):
+        families[family_id] = candidate
+    if len(families) > MAX_ARCHIVE:
+        worst_id = max(
+            families,
+            key=lambda key: (
+                families[key]["train_rmse"],
+                families[key]["complexity_nodes"],
+                families[key]["expression_sha256"],
+            ),
+        )
+        del families[worst_id]
 
 def tree_metrics(node: dict[str, Any]) -> tuple[int, int]:
     if "var" in node or "const" in node:
@@ -575,6 +615,8 @@ def evaluate_candidate(node: dict[str, Any], spec: dict[str, Any], train_indices
         "expression": node,
         "expression_text": expression_text(node, spec),
         "expression_sha256": digest,
+        "structure_family_id": structure_family_id(node),
+        "structure_skeleton": structure_skeleton(node),
         "complexity_nodes": node_count,
         "depth": depth,
         "train_rmse": train_error,
@@ -688,6 +730,7 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
 
     population: list[dict[str, Any]] = []
     archive: dict[str, dict[str, Any]] = {}
+    family_archive: dict[str, dict[str, Any]] = {}
     seen: set[str] = set()
     invalid = duplicates = 0
     for evaluation_index in range(spec["budget"]):
@@ -717,21 +760,26 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
             invalid += 1
             continue
         update_archive(archive, candidate)
+        update_family_archive(family_archive, candidate)
         if spec["algorithm"] == "genetic_programming":
             population = select_population(population + [candidate], spec["population_size"])
 
     if not archive:
         raise ValueError("no valid symbolic candidates were found; inspect units, grammar and input data")
-    final_archive = []
-    for candidate in archive.values():
+    final_records: dict[str, dict[str, Any]] = {}
+    candidates_for_holdout = list(archive.values()) + list(family_archive.values())
+    for candidate in candidates_for_holdout:
         item = dict(candidate)
         try:
             item["holdout_rmse"] = rmse(item["expression"], spec["rows"], holdout_indices)
         except (ArithmeticError, OverflowError, ValueError):
             item["holdout_rmse"] = None
-        final_archive.append(item)
-    final_archive.sort(key=lambda item: (item["train_normalized_rmse"], item["complexity_nodes"],
-                                         item["expression_sha256"]))
+        final_records[item["expression_sha256"]] = item
+    final_archive = [final_records[key] for key in archive]
+    final_families = [final_records[item["expression_sha256"]] for item in family_archive.values()]
+    sort_key = lambda item: (item["train_normalized_rmse"], item["complexity_nodes"], item["expression_sha256"])
+    final_archive.sort(key=sort_key)
+    final_families.sort(key=sort_key)
     return {
         "algorithm": spec["algorithm"],
         "evaluations": spec["budget"],
@@ -739,6 +787,8 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
         "duplicate_candidates": duplicates,
         "unique_candidates": len(seen),
         "archive_size": len(final_archive),
+        "structural_family_count": len(final_families),
+        "structural_families": final_families,
         "train_row_count": len(train_indices),
         "holdout_row_count": len(holdout_indices),
         "train_indices": train_indices,
