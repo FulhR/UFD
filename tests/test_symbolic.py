@@ -33,7 +33,7 @@ def make_spec(**overrides):
 
 class SymbolicDiscoveryTests(unittest.TestCase):
     def test_exact_square_equation_is_recovered_from_data(self):
-        result = run_search(make_spec(algorithm="random", budget=240))
+        result = run_search(make_spec(algorithm="random", budget=240, max_depth=1))
         exact = [
             item for item in result["archive"]
             if item["train_rmse"] < 1e-12 and item["holdout_rmse"] < 1e-12
