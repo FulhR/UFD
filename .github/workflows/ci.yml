@@ -70,6 +70,16 @@ jobs:
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-comparison.json"
           python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out "$RUNNER_TEMP/ufd-symbolic.json"
           python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic.json"
+          python - "$RUNNER_TEMP/ufd-symbolic.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["result"]
+          assert result["archive_size"] > 0
+          assert result["structural_family_count"] > 0
+          assert len({entry["structure_family_id"] for entry in result["structural_families"]}) == result["structural_family_count"]
+          assert "holdout data is not used for selection" in result["selection_rule"]
+          assert all(entry["complexity_nodes"] <= 31 for entry in result["archive"])
+          PY
           python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 --out "$RUNNER_TEMP/ufd-symbolic-comparison.json"
           python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-comparison.json"
           python - "$RUNNER_TEMP/ufd-symbolic-comparison.json" <<'PY'
@@ -102,6 +112,16 @@ jobs:
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
           python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out "$RUNNER_TEMP/ufd-symbolic-skill.json"
           python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-skill.json"
+          python - "$RUNNER_TEMP/ufd-symbolic-skill.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["result"]
+          assert result["archive_size"] > 0
+          assert result["structural_family_count"] > 0
+          assert len({entry["structure_family_id"] for entry in result["structural_families"]}) == result["structural_family_count"]
+          assert "holdout data is not used for selection" in result["selection_rule"]
+          assert all(entry["complexity_nodes"] <= 31 for entry in result["archive"])
+          PY
           python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 --out "$RUNNER_TEMP/ufd-symbolic-skill-comparison.json"
           python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-skill-comparison.json"
           python - "$RUNNER_TEMP/ufd-symbolic-skill-comparison.json" <<'PY'
