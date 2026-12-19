@@ -25,6 +25,7 @@ SCHEMA_RUN = "ufd.pareto.run.v1"
 SCHEMA_COMPARE = "ufd.pareto.compare.v1"
 ALGORITHMS = ("random", "nsga2")
 MAX_TOTAL_EVALUATIONS = 2_000_000
+MAX_NSGA2_SORT_WORK = 20_000_000
 
 
 def canonical(value: Any) -> str:
@@ -65,6 +66,8 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("population_size must be an integer from 4 to 500")
     if algorithm == "nsga2" and budget < population:
         raise ValueError("budget must be at least population_size for nsga2")
+    if algorithm == "nsga2" and budget * population > MAX_NSGA2_SORT_WORK:
+        raise ValueError("budget × population_size exceeds the NSGA-II non-dominated-sort work cap")
     if isinstance(seed, bool) or not isinstance(seed, int) or not -(2**63) <= seed < 2**63:
         raise ValueError("seed must be a signed 64-bit integer")
     if not isinstance(bounds, list) or len(bounds) != 2 or any(

@@ -1,4 +1,5 @@
 import json
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -122,6 +123,42 @@ class ParetoSearchTests(unittest.TestCase):
                 {"name":"same","direction":"maximize","expression":{"var":0}}
             ]))
 
+
+    def test_nsga2_work_cap_rejects_extreme_sorting_load(self):
+        with self.assertRaises(ValueError):
+            normalize_spec(spec(budget=50_000, population_size=500))
+
+    def test_zdt1_reference_front_and_nsga_convergence(self):
+        dimension = 10
+        tail_sum = {"op": "sum", "args": [{"var": i} for i in range(1, dimension)]}
+        g_expr = {"op": "add", "args": [
+            {"const": 1},
+            {"op": "div", "args": [{"op": "mul", "args": [{"const": 9}, tail_sum]}, {"const": 9}]}
+        ]}
+        zdt1 = {
+            "dimension": dimension, "bounds": [0.0, 1.0], "budget": 3000,
+            "population_size": 64, "seed": 19, "algorithm": "nsga2",
+            "reference_point": [1.1, 1.1],
+            "objectives": [
+                {"name": "f1", "direction": "minimize", "expression": {"var": 0}},
+                {"name": "f2", "direction": "minimize", "expression": {
+                    "op": "mul", "args": [
+                        g_expr,
+                        {"op": "sub", "args": [
+                            {"const": 1},
+                            {"op": "sqrt", "args": [{"op": "div", "args": [{"var": 0}, g_expr]}]}
+                        ]}
+                    ]
+                }}
+            ]
+        }
+        exact_front = [[i / 1000.0, 1.0 - math.sqrt(i / 1000.0)] for i in range(1001)]
+        exact_hv = hypervolume_2d(exact_front, [1.1, 1.1])
+        self.assertAlmostEqual(exact_hv, 0.8766667, delta=0.002)
+        result = optimize(zdt1)
+        self.assertEqual(result["evaluations"], 3000)
+        self.assertGreater(result["front_size"], 20)
+        self.assertGreater(result["hypervolume_2d"], 0.72)
 
 if __name__ == "__main__":
     unittest.main()
