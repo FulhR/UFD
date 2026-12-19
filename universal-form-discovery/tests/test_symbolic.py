@@ -1,3 +1,4 @@
+import math
 import unittest
 
 from tools.ufd_symbolic import (
@@ -48,6 +49,27 @@ class SymbolicDiscoveryTests(unittest.TestCase):
         self.assertIn("(x ** 2)", exact[0]["expression_text"])
         self.assertIn("holdout data is not used for selection", result["selection_rule"])
 
+
+    def test_transcendental_sine_equation_is_recovered_from_data(self):
+        rows = [
+            {"x": [round(-2.0 + index * 0.2, 8)], "y": math.sin(-2.0 + index * 0.2)}
+            for index in range(21)
+        ]
+        result = run_search(make_spec(
+            rows=rows,
+            operators=["sin"],
+            algorithm="random",
+            budget=360,
+            max_depth=1,
+            max_nodes=3,
+        ))
+        exact = [
+            item for item in result["archive"]
+            if item["train_rmse"] < 1e-12 and item["holdout_rmse"] is not None
+            and item["holdout_rmse"] < 1e-12
+        ]
+        self.assertTrue(exact, "the grammar should rediscover y=sin(x) from noiseless dimensionless data")
+        self.assertIn("sin(x)", exact[0]["expression_text"])
 
     def test_archive_respects_maximum_tree_size(self):
         result = run_search(make_spec(budget=60, population_size=8, max_nodes=3, max_depth=5))
