@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +9,29 @@ from tools.ufd_check import check, referenced_paths, mirror_issues
 class PackageTests(unittest.TestCase):
     def test_skill_resources_exist_and_mirrors_match(self):
         self.assertEqual(check(), [])
+
+
+    def test_repository_and_package_versions_match_release_header(self):
+        location = Path(__file__).resolve().parents[1]
+        repository = location if (location / "CHANGELOG.md").is_file() else location.parent
+        package = repository / "universal-form-discovery"
+        pattern = re.compile(r"(?:Development line|Package version):\\s*([0-9]+\\.[0-9]+\\.[0-9]+-dev)")
+        version_sources = [
+            repository / "README.md",
+            package / "README.md",
+            repository / "SKILL.md",
+            package / "SKILL.md",
+        ]
+        versions = []
+        for path in version_sources:
+            text = path.read_text(encoding="utf-8")
+            match = pattern.search(text)
+            self.assertIsNotNone(match, "version metadata missing from " + str(path))
+            versions.append(match.group(1))
+        changelog = (repository / "CHANGELOG.md").read_text(encoding="utf-8")
+        release = re.search(r"^##\\s+([0-9]+\\.[0-9]+\\.[0-9]+-dev)", changelog, re.MULTILINE)
+        self.assertIsNotNone(release, "unreleased version missing from CHANGELOG.md")
+        self.assertEqual(len(set(versions + [release.group(1)])), 1)
 
     def test_path_extractor_finds_nested_resources(self):
         self.assertEqual(
