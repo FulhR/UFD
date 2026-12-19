@@ -40,7 +40,7 @@ def render_canvas(graph):
         out.append('<tr><th scope="row">' + node_link(claim) + '</th>')
         for node in nodes:
             links = [r for r in relations if r["from_id"] == claim["id"] and r["to_id"] == node["id"]]
-            labels = [esc(r["id"] + ": " + r["relation"]) for r in links]
+            labels = ['<a href="#relation-' + esc(r["id"]) + '">' + esc(r["id"] + ": " + r["relation"]) + '</a>' for r in links]
             out.append("<td>" + "<br>".join(labels) + "</td>")
         out.append("</tr>")
     out.append("</tbody></table></div>")
@@ -50,7 +50,7 @@ def render_canvas(graph):
         if not records:
             out.append("<p>None recorded.</p>")
         for record in records:
-            out.append('<section' + (' id="node-' + esc(record["id"]) + '"' if kind != "Relations" else '') + '><h3>' + esc(record["id"]) + '</h3>')
+            out.append('<section id="' + ('relation-' if kind == "Relations" else 'node-') + esc(record["id"]) + '"><h3>' + esc(record["id"]) + '</h3>')
             out.append("<pre>" + esc(json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True)) + "</pre></section>")
     out.append("</html>")
     return "\n".join(out) + "\n"
