@@ -258,6 +258,8 @@ Comandos desde la raíz de la skill:
 
 import-search registra metadatos y evita duplicados por proveedor/localizador; no lee texto completo ni evalúa calidad científica. Cada fuente inicia como recorded; antes de enlazarla como supports, contradicts o qualifies, usa review-evidence y añade una nota de evaluación con lo inspeccionado y sus limitaciones. Esta nota es una declaración del operador, no prueba independiente de calidad o identidad. La importación no vincula automáticamente fuentes a afirmaciones ni las marca como respaldo. Un estatus supported solo describe el conjunto de evidencias registradas y el alcance escrito; no significa verdad universal. Consulta references/CLAIM_SCHEMA.md.
 
+Para explorar visualmente un grafo validado, usa opcionalmente `tools/ufd_canvas.py` y sigue `references/EVIDENCE_CANVAS.md`. El lienzo es una vista derivada y acotada: contrasta IDs, relaciones, alcance e incertidumbre con el JSON y las fuentes. Una celda vacía indica que no hay relación registrada, no que no exista. Si el entorno no admite HTML interactivo, inspecciona el grafo directamente. La estructura por sí sola no prueba verdad científica ni una mejora de comprensión.
+
 ### 5.5.3 Protocolos pre-registrados y manifiestos de ejecución
 
 Usa tools/ufd_protocol.py cuando una investigación requiera una prueba experimental o computacional reproducible. El protocolo debe registrar antes de ejecutar: objetivo, afirmaciones vinculadas, sistema, unidad de análisis, muestreo/tamaño planeado, variables, comparador, procedimiento, resultado primario, plan de análisis, criterios de éxito/fracaso, riesgos, ética y limitaciones.
