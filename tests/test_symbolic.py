@@ -79,6 +79,7 @@ class SymbolicDiscoveryTests(unittest.TestCase):
         ids = [item["structure_family_id"] for item in families]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(result["structural_family_count"], len(families))
+        self.assertGreaterEqual(result["unique_structural_families_seen"], result["structural_family_count"])
 
     def test_genetic_search_injects_and_counts_random_candidates(self):
         spec = make_spec(budget=180, population_size=16, random_injection_probability=1.0)
