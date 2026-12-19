@@ -37,6 +37,16 @@ class CanvasTests(unittest.TestCase):
     self.assertEqual(self.graph, before)
     self.assertIn('<td><a href="#relation-R-000001">R-000001: supports</a><br><a href="#relation-R-000002">R-000002: qualifies</a></td>', page)
     self.assertEqual(page.count('<section id="relation-R-000002">'), 1)
+  def test_claim_relation_direction(self):
+    ufd_evidence.add_claim(self.graph, claim_id="C-000002", statement="Second claim", claim_type="hypothesis", scope="System S", uncertainty="Unknown.")
+    ufd_evidence.add_relation(self.graph, from_id="C-000001", to_id="C-000002", relation="depends_on", note="Dependency.")
+    page = ufd_canvas.render_canvas(self.graph)
+    rows = page.split("<tbody>", 1)[1].split("</tbody>", 1)[0].split("</tr>")
+    self.assertIn('<th scope="row"><a href="#node-C-000001">C-000001</a></th>', rows[0])
+    self.assertEqual([line for line in rows[0].splitlines() if line.startswith("<td>")], ['<td></td>', '<td><a href="#relation-R-000002">R-000002: depends_on</a></td>', '<td><a href="#relation-R-000001">R-000001: supports</a></td>'])
+    self.assertIn('<th scope="row"><a href="#node-C-000002">C-000002</a></th>', rows[1])
+    self.assertEqual([line for line in rows[1].splitlines() if line.startswith("<td>")], ['<td></td>', '<td></td>', '<td></td>'])
+    
   def test_node_key_escapes_labels_and_handles_empty_graph(self):
     self.graph["evidence"][0]["title"] = 'Study <b> & "quote"'
     self.graph["claims"][0]["scope"] = 'Scope <s> & "quote"'
