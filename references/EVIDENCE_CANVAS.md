@@ -14,6 +14,8 @@ The command validates the graph and rejects duplicate JSON keys, inputs over 5,0
 
 Rows are source claims; columns are claims and evidence. A cell lists relation IDs and types from its row to its column. An empty cell means no link was recorded, not disproof.
 
+Open the Node key above the matrix to read claim statements and evidence titles; select an ID to jump to its full record. An empty graph is labeled explicitly.
+
 Select a row or column heading to jump to its claim or evidence record. Select a relation ID and type in a cell to jump to its relation record and notes.
 
 Record sections retain original fields, including review notes and uncertainty. A recorded link is an assertion, not verification; inspect provenance, methods, limitations, scope and competing evidence.
