@@ -202,9 +202,11 @@ class SymbolicDiscoveryTests(unittest.TestCase):
     def test_comparison_reports_undefined_holdout_without_crashing(self):
         records = [
             {"spec": {"seed": 5, "algorithm": "random"},
-             "result": {"archive": [{"train_rmse": 0.2, "holdout_rmse": None}]}},
+             "result": {"archive": [{"train_rmse": 0.2, "holdout_rmse": None}], "unique_candidates": 1,
+             "unique_structural_families_seen": 1, "structural_family_count": 1, "random_injected_candidates": 0}},
             {"spec": {"seed": 5, "algorithm": "genetic_programming"},
-             "result": {"archive": [{"train_rmse": 0.1, "holdout_rmse": 0.12}]}},
+             "result": {"archive": [{"train_rmse": 0.1, "holdout_rmse": 0.12}], "unique_candidates": 1,
+             "unique_structural_families_seen": 1, "structural_family_count": 1, "random_injected_candidates": 0}},
         ]
         summary = compare_summary(records)
         paired = summary["paired_genetic_programming_minus_random"]["holdout_rmse"]
