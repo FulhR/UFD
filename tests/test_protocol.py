@@ -524,7 +524,9 @@ class ProtocolTests(unittest.TestCase):
 
     def test_missing_artifact_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
-            with self.assertRaises(ValueError): build_run(make_lock(protocol()),manifest(),Path(tmp))
+            lock=make_lock(protocol())
+            item=manifest()
+            with self.assertRaises(ValueError): build_run(lock,item,Path(tmp))
 
     def test_protocol_revision_mismatch_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -575,9 +577,10 @@ class ProtocolTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); artifact=root/"results"/"result.json"
             artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol())
             bad=manifest(); bad["operator_name"]="typo field"
             with self.assertRaises(ValueError):
-                build_run(make_lock(protocol()),bad,root)
+                build_run(lock,bad,root)
 
     def test_verify_run_rejects_unknown_fields_even_if_rehashed(self):
         import hashlib
@@ -595,8 +598,9 @@ class ProtocolTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); artifact=root/"results"/"result.json"
             artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol())
             bad=manifest(); bad["metrics"][0]["value"]=float("nan")
-            with self.assertRaises(ValueError): build_run(make_lock(protocol()),bad,root)
+            with self.assertRaises(ValueError): build_run(lock,bad,root)
 
     def test_lock_tampering_detected(self):
         lock=make_lock(protocol()); lock["protocol"]["objective"]="changed"
