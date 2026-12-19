@@ -21,14 +21,23 @@ The quality expression and all descriptor expressions use the restricted JSON AS
 
 For each candidate, MAP-Elites evaluates quality and descriptors. The descriptor tuple selects a cell; the cell retains the best quality seen so far. The algorithm begins with random candidates, then samples archived elites and applies bounded Gaussian mutation, with random injections to preserve global exploration. The random algorithm is available as an archive baseline under the same spec and budget.
 
-## Run and verify
+## Run, compare and verify
+
+Run one seeded search and verify its replay:
 
     python tools/ufd_qd.py run templates/quality-diversity-search.example.json --out research/qd-run.json
     python tools/ufd_qd.py verify research/qd-run.json
 
-The output is created exclusively; it will not overwrite an existing artifact. It binds the normalized specification, search-engine digest, expression-evaluator digest, seed, budget, all elites and archive metrics with SHA-256. Verification checks hashes and deterministically replays the run with the exact engine/evaluator revisions.
+For an actual algorithm comparison, use the same problem, descriptor grid, objective and evaluation budget, with seed labels declared before seeing results:
 
-Compare MAP-Elites with random search using the same problem, descriptor grid, objective, budgets and predeclared seeds. Do not compare coverage between different grid resolutions or descriptor definitions. Do not compare raw objective values across different problems or objective units.
+    python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out research/qd-comparison.json
+    python tools/ufd_qd.py verify research/qd-comparison.json
+
+The comparison runs both random search and MAP-Elites for every supplied seed. It seals the normalized benchmark specification, engine/evaluator digests, run outputs and summary with SHA-256. Verification checks the seal and deterministically replays every run and aggregate. The total comparison budget is capped at one million objective evaluations.
+
+Seed pairing is by predeclared seed label. It is **not** common-random-number coupling: the algorithms consume their random streams differently. The paired bootstrap interval is a descriptive 95% percentile interval for the median per-seed difference, not a significance test or confirmatory evidence. Fewer than ten seed pairs should be treated as exploratory.
+
+The comparison reports coverage and QD-score separately. Coverage is occupied cells divided by total cells. QD-score is the sum of final elite objective values, sign-adjusted so higher is better (objective value for maximize; its negative for minimize). QD-score is scale- and zero-point-dependent: compare it only for the exact same objective definition, units and transformation. Do not compare coverage across different grid resolutions or descriptor definitions, or raw objective values across different problems. MAP-Elites is not guaranteed to beat random search on every metric.
 
 ## Interpretation
 
