@@ -117,8 +117,80 @@
           "sample_size": {
             "type": "integer",
             "minimum": 1
+          },
+          "uncertainty_type": {
+            "enum": [
+              "standard_deviation",
+              "standard_error",
+              "confidence_interval_half_width",
+              "measurement_uncertainty",
+              "other"
+            ]
+          },
+          "confidence_level": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "uncertainty"
+              ]
+            },
+            "then": {
+              "required": [
+                "uncertainty_type"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "uncertainty_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "uncertainty"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "uncertainty_type": {
+                  "const": "confidence_interval_half_width"
+                }
+              },
+              "required": [
+                "uncertainty_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "uncertainty",
+                "confidence_level"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "confidence_level"
+              ]
+            },
+            "then": {
+              "properties": {
+                "uncertainty_type": {
+                  "const": "confidence_interval_half_width"
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "artifacts": {

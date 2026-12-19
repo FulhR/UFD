@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.14.0-dev (unreleased)  
+**Package version:** 4.15.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -65,3 +65,6 @@ Verified run comparison is available through `tools/ufd_protocol.py compare` and
 
 
 Comparisons require matching non-group environment fields; only the declared grouping factor may vary, preventing obvious environment confounding.
+
+
+Metric uncertainty requires an explicit `uncertainty_type`; confidence-interval half-width also requires a confidence level. Comparisons preserve the per-run uncertainty metadata and do not average unlike definitions.

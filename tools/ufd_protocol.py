@@ -14,6 +14,7 @@ RUN_SCHEMA = "ufd.experiment-run.v1"
 DESIGNS = {"computational","simulation","in_vitro","in_vivo","clinical","observational","survey","qualitative","engineering_test","other"}
 ETHICS = {"not_applicable","pending","approved","not_approved","prohibited"}
 OUTCOMES = {"completed","failed","inconclusive"}
+UNCERTAINTY_TYPES = {"standard_deviation","standard_error","confidence_interval_half_width","measurement_uncertainty","other"}
 CLAIM_ID = re.compile(r"^C-[A-Z0-9][A-Z0-9._-]{0,63}$")
 
 
@@ -230,7 +231,7 @@ def build_run(lock, manifest, root):
     for i,m in enumerate(metrics):
         if not isinstance(m,dict) or not text(m.get("name")) or not text(m.get("unit"),200):
             raise ValueError("metric "+str(i)+" needs name and unit")
-        unknown_metric_fields = set(m) - {"name","value","unit","uncertainty","sample_size"}
+        unknown_metric_fields = set(m) - {"name","value","unit","uncertainty","uncertainty_type","confidence_level","sample_size"}
         if unknown_metric_fields:
             raise ValueError("unknown metric fields at index "+str(i)+": "+", ".join(sorted(unknown_metric_fields)))
         value=m.get("value")
@@ -241,10 +242,25 @@ def build_run(lock, manifest, root):
         metric_names.add(m["name"].strip())
         clean={"name":m["name"].strip(),"value":float(value),"unit":m["unit"].strip()}
         uncertainty=m.get("uncertainty")
+        uncertainty_type=m.get("uncertainty_type")
+        confidence_level=m.get("confidence_level")
         if uncertainty is not None:
             if isinstance(uncertainty,bool) or not isinstance(uncertainty,(int,float)) or not math.isfinite(uncertainty) or uncertainty<0:
                 raise ValueError("metric uncertainty must be finite and non-negative")
+            if uncertainty_type not in UNCERTAINTY_TYPES:
+                raise ValueError("metric uncertainty_type is required and must identify the meaning of uncertainty")
+            if uncertainty_type == "confidence_interval_half_width":
+                if (isinstance(confidence_level,bool) or not isinstance(confidence_level,(int,float))
+                    or not math.isfinite(confidence_level) or not 0 < confidence_level < 1):
+                    raise ValueError("confidence_interval_half_width requires confidence_level strictly between 0 and 1")
+            elif confidence_level is not None:
+                raise ValueError("confidence_level is only valid for confidence_interval_half_width")
             clean["uncertainty"]=float(uncertainty)
+            clean["uncertainty_type"]=uncertainty_type
+            if confidence_level is not None:
+                clean["confidence_level"]=float(confidence_level)
+        elif uncertainty_type is not None or confidence_level is not None:
+            raise ValueError("uncertainty_type/confidence_level cannot be supplied without uncertainty")
         n=m.get("sample_size")
         if n is not None:
             if isinstance(n,bool) or not isinstance(n,int) or n<1:
@@ -331,7 +347,7 @@ def verify_run(record, lock, root):
         if not isinstance(metric,dict):
             errors.append("invalid metric record at index "+str(index))
             continue
-        unknown_metric_fields=set(metric)-{"name","value","unit","uncertainty","sample_size"}
+        unknown_metric_fields=set(metric)-{"name","value","unit","uncertainty","uncertainty_type","confidence_level","sample_size"}
         if unknown_metric_fields:
             errors.append("unknown metric fields at index "+str(index))
         name,unit,value=metric.get("name"),metric.get("unit"),metric.get("value")
@@ -344,8 +360,21 @@ def verify_run(record, lock, root):
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):
             errors.append("invalid metric value at index "+str(index))
         uncertainty=metric.get("uncertainty")
-        if uncertainty is not None and (isinstance(uncertainty,bool) or not isinstance(uncertainty,(int,float)) or not math.isfinite(uncertainty) or uncertainty<0):
-            errors.append("invalid metric uncertainty at index "+str(index))
+        uncertainty_type=metric.get("uncertainty_type")
+        confidence_level=metric.get("confidence_level")
+        if uncertainty is not None:
+            if isinstance(uncertainty,bool) or not isinstance(uncertainty,(int,float)) or not math.isfinite(uncertainty) or uncertainty<0:
+                errors.append("invalid metric uncertainty at index "+str(index))
+            if uncertainty_type not in UNCERTAINTY_TYPES:
+                errors.append("missing or invalid uncertainty_type at index "+str(index))
+            if uncertainty_type == "confidence_interval_half_width":
+                if (isinstance(confidence_level,bool) or not isinstance(confidence_level,(int,float))
+                    or not math.isfinite(confidence_level) or not 0 < confidence_level < 1):
+                    errors.append("invalid confidence_level for metric at index "+str(index))
+            elif confidence_level is not None:
+                errors.append("confidence_level is only valid for confidence_interval_half_width at index "+str(index))
+        elif uncertainty_type is not None or confidence_level is not None:
+            errors.append("uncertainty_type/confidence_level without uncertainty at index "+str(index))
         sample_size=metric.get("sample_size")
         if sample_size is not None and (isinstance(sample_size,bool) or not isinstance(sample_size,int) or sample_size<1):
             errors.append("invalid metric sample_size at index "+str(index))
@@ -486,6 +515,8 @@ def compare_runs(records, lock, root, metric_name, group_by,
             group["metric_values"].append({
                 "run_id": run_id, "seed": seed, "value": value,
                 "uncertainty": selected_metric.get("uncertainty"),
+                "uncertainty_type": selected_metric.get("uncertainty_type"),
+                "confidence_level": selected_metric.get("confidence_level"),
                 "sample_size": selected_metric.get("sample_size")
             })
             if seed is not None:
@@ -516,6 +547,11 @@ def compare_runs(records, lock, root, metric_name, group_by,
     group_results = {}
     for group_name, group in sorted(groups.items()):
         values = [entry["value"] for entry in group["metric_values"]]
+        uncertainty_type_counts = {}
+        for entry in group["metric_values"]:
+            kind = entry.get("uncertainty_type")
+            if kind is not None:
+                uncertainty_type_counts[kind] = uncertainty_type_counts.get(kind, 0) + 1
         group_results[group_name] = {
             "runs_total": group["runs_total"],
             "completed": group["completed"],
@@ -529,6 +565,7 @@ def compare_runs(records, lock, root, metric_name, group_by,
             "sample_stdev": float(statistics.stdev(values)) if len(values) > 1 else (0.0 if values else None),
             "minimum": min(values) if values else None,
             "maximum": max(values) if values else None,
+            "uncertainty_type_counts": uncertainty_type_counts,
             "values": group["metric_values"]
         }
 

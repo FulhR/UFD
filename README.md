@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery
 
-**Development line:** 4.14.0-dev (unreleased)
+**Development line:** 4.15.0-dev (unreleased)
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
@@ -60,3 +60,6 @@ Compare recorded experimental runs with `ufd_protocol.py compare`, then re-verif
 
 
 Comparisons require matching non-group environment fields (runtime, platform and other declared controls); only the selected grouping factor may vary.
+
+
+Run metrics now distinguish standard deviation, standard error, confidence-interval half-width, measurement uncertainty and other uncertainty types. A confidence interval half-width requires an explicit confidence level; comparison outputs retain rather than combine unlike uncertainty definitions.

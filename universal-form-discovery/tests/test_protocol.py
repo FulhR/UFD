@@ -28,7 +28,7 @@ def protocol():
 def manifest():
     return {"run_id":"R-000001","operator":"researcher","started_at":"2026-12-18T10:00:00+00:00",
       "ended_at":"2026-12-18T10:01:00+00:00","outcome":"completed","environment":{"python":"3.11","platform":"CI runner"},
-      "seed":42,"deviations":[],"metrics":[{"name":"best score","value":0.05,"unit":"objective units","uncertainty":0.01,"sample_size":1}],
+      "seed":42,"deviations":[],"metrics":[{"name":"best score","value":0.05,"unit":"objective units","uncertainty":0.01,"uncertainty_type":"measurement_uncertainty","sample_size":1}],
       "artifacts":[{"path":"results/result.json","role":"result artifact"}],"summary":"Test run."}
 
 
@@ -62,7 +62,8 @@ class ProtocolTests(unittest.TestCase):
                 item["outcome"]=outcome
                 item["environment"]["optimizer"]=group
                 item["seed"]=index
-                item["metrics"]=[{"name":"best score","value":value,"unit":"objective units","sample_size":1}]
+                item["metrics"]=[{"name":"best score","value":value,"unit":"objective units","uncertainty":0.01,
+                                  "uncertainty_type":"measurement_uncertainty","sample_size":1}]
                 item["artifacts"]=[{"path":relative,"role":"optimizer output"}]
                 record=build_run(lock,item,root)
                 records.append(record)
@@ -83,6 +84,7 @@ class ProtocolTests(unittest.TestCase):
             self.assertEqual(result["groups"]["random"]["failed"],1)
             self.assertEqual(result["groups"]["differential_evolution"]["inconclusive"],1)
             self.assertEqual(result["groups"]["differential_evolution"]["n_metric_values"],2)
+            self.assertEqual(result["groups"]["random"]["uncertainty_type_counts"],{"measurement_uncertainty":2})
             paired=result["paired_comparisons"]["differential_evolution"]
             self.assertEqual(paired["n_paired"],2)
             self.assertEqual(paired["candidate_wins"],2)
@@ -228,6 +230,42 @@ class ProtocolTests(unittest.TestCase):
             lock=make_lock(protocol()); run=build_run(lock,manifest(),root)
             other=make_lock({**protocol(),"protocol_id":"X-000002"})
             self.assertTrue(any("different protocol revision" in x for x in verify_run(run,other,root)))
+
+
+    def test_metric_uncertainty_requires_explicit_type(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            item=manifest()
+            item["metrics"][0].pop("uncertainty_type",None)
+            with self.assertRaisesRegex(ValueError,"uncertainty_type is required"):
+                build_run(make_lock(protocol()),item,root)
+
+    def test_confidence_interval_uncertainty_requires_valid_confidence_level(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol())
+            item=manifest()
+            item["metrics"][0]["uncertainty_type"]="confidence_interval_half_width"
+            item["metrics"][0].pop("confidence_level",None)
+            with self.assertRaisesRegex(ValueError,"confidence_level"):
+                build_run(lock,item,root)
+            item["metrics"][0]["confidence_level"]=0.95
+            record=build_run(lock,item,root)
+            self.assertEqual(record["metrics"][0]["confidence_level"],0.95)
+
+    def test_verify_rejects_unknown_uncertainty_semantics_even_after_rehash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol()); record=build_run(lock,manifest(),root)
+            record["metrics"][0]["uncertainty_type"]="guessed"
+            body=dict(record); body.pop("run_sha256",None)
+            record["run_sha256"]=sha_text(canonical(body))
+            self.assertTrue(any("missing or invalid uncertainty_type" in error for error in verify_run(record,lock,root)))
 
     def test_run_manifest_rejects_unknown_fields(self):
         with tempfile.TemporaryDirectory() as tmp:

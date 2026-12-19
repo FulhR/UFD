@@ -16,7 +16,8 @@
       "value": 0.05,
       "unit": "objective units",
       "uncertainty": 0.01,
-      "sample_size": 1
+      "sample_size": 1,
+      "uncertainty_type": "measurement_uncertainty"
     }
   ],
   "artifacts": [

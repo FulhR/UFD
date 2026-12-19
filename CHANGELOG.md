@@ -1,5 +1,12 @@
 # Changelog — UFD
 
+## 4.15.0-dev — 2026-12-19 (unreleased)
+
+- Required explicit `uncertainty_type` when a metric reports uncertainty.
+- Required a confidence level for confidence-interval half-widths, and rejected mismatched semantics.
+- Preserved uncertainty type/level in comparison outputs without pooling unlike definitions.
+
+
 ## 4.14.0-dev — 2026-12-19 (unreleased)
 
 - Enforced identical non-group environment fields across comparison groups to prevent unreported runtime/platform/hardware confounding.

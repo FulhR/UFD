@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.14.0-dev (unreleased)  
+**Version:** 4.15.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -439,3 +439,6 @@ To compare experimental runs, use `tools/ufd_protocol.py compare` and then `veri
 
 
 Run comparisons also require all non-group environment fields to match exactly; only the declared `group_by` factor may differ. This prevents attributing runtime, platform or hardware differences to the tested method.
+
+
+Cuando registres una métrica con `uncertainty`, añade también `uncertainty_type`: `standard_deviation`, `standard_error`, `confidence_interval_half_width`, `measurement_uncertainty` u `other`. Para un semiancho de intervalo de confianza, añade `confidence_level` como fracción entre 0 y 1 (por ejemplo, 0.95). UFD conserva estos tipos y no los combina en un único número.

@@ -70,3 +70,8 @@ When a baseline and direction are supplied, matched integer seeds receive paired
 ### Controlled environment requirement
 
 The only environment field allowed to vary across comparison groups is the selected `group_by` field (for example, `optimizer`). All other declared environment fields, such as runtime version, operating system or device configuration, must match exactly. A mismatch aborts the comparison rather than silently attributing a hardware/runtime difference to the grouped factor. If a field is genuinely part of the study design, declare it as the grouping factor or design a separate stratified analysis.
+
+
+## Explicit uncertainty semantics
+
+When a metric contains a numeric `uncertainty`, it must also declare `uncertainty_type`: `standard_deviation`, `standard_error`, `confidence_interval_half_width`, `measurement_uncertainty`, or `other`. For a confidence-interval half-width, specify `confidence_level` as a fraction strictly between zero and one, such as 0.95. A confidence level is rejected for other uncertainty types. The record and comparisons preserve the type and level per run; UFD does not combine unlike uncertainty definitions into one aggregate number.
