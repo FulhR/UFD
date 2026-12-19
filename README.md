@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery
 
-**Development line:** 4.21.0-dev (unreleased)
+**Development line:** 4.22.0-dev (unreleased)
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
@@ -81,3 +81,6 @@ Paired comparisons report seed coverage explicitly, including missing seeds, unm
 ## Paired sample-size sensitivity
 
 Paired sample-size sensitivity grids evaluate combinations of predeclared effect and paired-difference SD assumptions. They are scenario comparisons, not probability distributions or statistical confidence bounds, and can be re-verified against the frozen protocol.
+
+
+Sample-size plans compare the attrition-adjusted estimate with the frozen protocol's declared sample-size field and report any shortfall without modifying the registered protocol.

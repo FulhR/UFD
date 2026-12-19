@@ -15,7 +15,10 @@
     "assumptions",
     "planning_status",
     "limitations",
-    "plan_sha256"
+    "plan_sha256",
+    "protocol_declared_sample_size",
+    "protocol_sample_size_assessment",
+    "additional_pairs_to_reach_estimate"
   ],
   "properties": {
     "schema_version": {
@@ -189,6 +192,27 @@
     "plan_sha256": {
       "type": "string",
       "pattern": "^[0-9a-f]{64}$"
+    },
+    "protocol_declared_sample_size": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "protocol_sample_size_assessment": {
+      "enum": [
+        "not_declared_in_protocol",
+        "below_attrition_adjusted_estimate",
+        "meets_or_exceeds_attrition_adjusted_estimate"
+      ]
+    },
+    "additional_pairs_to_reach_estimate": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
     }
   }
 }

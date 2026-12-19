@@ -1,5 +1,12 @@
 # Changelog — UFD
 
+## 4.22.0-dev — 2026-12-19 (unreleased)
+
+- Compared paired sample-size estimates with the frozen protocol's declared sample size.
+- Reported below-target status and additional paired units required, without mutating registered protocols.
+- Added schema coverage and regression tests for declared and undeclared sample-size cases.
+
+
 ## 4.21.0-dev — 2026-12-19 (unreleased)
 
 - Required an explicit `sampling.paired_design: true` declaration before paired sample-size estimation.

@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.21.0-dev (unreleased)  
+**Package version:** 4.22.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -83,3 +83,6 @@ Paired comparisons expose unmatched and missing-seed coverage so users can disti
 
 
 Paired sample-size sensitivity grids evaluate combinations of predeclared effect and paired-difference SD scenarios. They assign no scenario probabilities and do not turn extrema into confidence bounds.
+
+
+The sample-size plan reports whether its attrition-adjusted estimate exceeds the sample size declared in the frozen protocol. It reports a shortfall but never edits that protocol.

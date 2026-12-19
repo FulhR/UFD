@@ -236,6 +236,9 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(plan["primary_outcome"]["name"],"best score")
         self.assertEqual(plan["calculation"]["required_evaluable_pairs"],18)
         self.assertEqual(plan["calculation"]["planned_pairs_with_attrition_allowance"],20)
+        self.assertEqual(plan["protocol_declared_sample_size"],10)
+        self.assertEqual(plan["protocol_sample_size_assessment"],"below_attrition_adjusted_estimate")
+        self.assertEqual(plan["additional_pairs_to_reach_estimate"],10)
         self.assertEqual(plan["planning_status"],"approximation_only_not_a_final_power_analysis")
         self.assertEqual(verify_paired_sample_size_plan(plan,lock),[])
         changed=dict(plan)
@@ -244,6 +247,15 @@ class ProtocolTests(unittest.TestCase):
         body=dict(changed); body.pop("plan_sha256",None)
         changed["plan_sha256"]=sha_text(canonical(body))
         self.assertTrue(verify_paired_sample_size_plan(changed,lock))
+
+
+    def test_paired_sample_size_plan_marks_missing_declared_sample_size(self):
+        p=protocol()
+        p["sampling"]["planned_sample_size"]=None
+        plan=make_paired_sample_size_plan(make_lock(p),-0.1,0.15)
+        self.assertIsNone(plan["protocol_declared_sample_size"])
+        self.assertEqual(plan["protocol_sample_size_assessment"],"not_declared_in_protocol")
+        self.assertIsNone(plan["additional_pairs_to_reach_estimate"])
 
     def test_paired_sample_size_plan_rejects_invalid_assumptions(self):
         lock=make_lock(protocol())

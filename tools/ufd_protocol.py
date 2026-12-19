@@ -922,6 +922,17 @@ def make_paired_sample_size_plan(lock, effect, sd_difference,
 
     alternative = ("mean paired difference is not equal to zero" if tail == "two-sided"
                    else "mean paired difference has the predeclared sign of effect")
+    declared_sample_size = sampling.get("planned_sample_size")
+    if declared_sample_size is None:
+        sample_size_assessment = "not_declared_in_protocol"
+        additional_pairs = None
+    elif declared_sample_size < planned_pairs:
+        sample_size_assessment = "below_attrition_adjusted_estimate"
+        additional_pairs = planned_pairs - declared_sample_size
+    else:
+        sample_size_assessment = "meets_or_exceeds_attrition_adjusted_estimate"
+        additional_pairs = 0
+
     result = {
         "schema_version": PLAN_SCHEMA,
         "protocol_id": lock["protocol_id"],
@@ -948,6 +959,9 @@ def make_paired_sample_size_plan(lock, effect, sd_difference,
             "required_evaluable_pairs": required_pairs,
             "planned_pairs_with_attrition_allowance": planned_pairs
         },
+        "protocol_declared_sample_size": declared_sample_size,
+        "protocol_sample_size_assessment": sample_size_assessment,
+        "additional_pairs_to_reach_estimate": additional_pairs,
         "assumptions": {
             "independent_paired_units": True,
             "approximately_normal_paired_differences": True,

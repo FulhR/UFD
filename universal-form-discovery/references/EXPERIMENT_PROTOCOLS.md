@@ -122,3 +122,6 @@ python tools/ufd_protocol.py verify-sample-size-sensitivity sample-size-sensitiv
 The command evaluates every combination of the supplied effect and paired-difference SD scenarios, using the same normal approximation as `plan-sample-size`. It reports the required evaluable pairs, the attrition-adjusted planned pairs, and a child-plan SHA-256 for each scenario. Each child plan is independently reproducible from the frozen protocol and its listed inputs.
 
 The grid is conditional on the supplied values: it assigns no probabilities to scenarios and does not claim that the minimum/maximum is a statistical confidence bound. It does not remove the approximation's assumptions or limitations. Keep scenarios scientifically justified and predeclare the primary outcome.
+
+
+The plan also compares its estimate with the frozen protocol's declared sample size. It reports whether the declaration is below or meets/exceeds the attrition-adjusted estimate and, when applicable, the additional paired units needed. This is a diagnostic only: it never edits the frozen protocol, retroactively changes a study plan, or validates whether the chosen effect/SD assumptions are scientifically justified. The field is interpreted as a count of paired units because the planner requires `sampling.paired_design: true`.
