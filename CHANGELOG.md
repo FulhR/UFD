@@ -12,6 +12,7 @@
 - Added grammar-guided symbolic equation search with genetic programming, compatible-subtree crossover/mutation, a random-grammar baseline, unit-aware operators and a training-only error/complexity Pareto archive.
 - Added deterministic train/holdout splits, paired algorithm comparisons, SHA-256 data/spec/engine binding, replay verification, schemas, synthetic square-law example and package regression tests.
 - Preserved best representatives of distinct symbolic tree/operator families alongside the error/complexity Pareto archive.
+- Aligned unit-symbol validation with the JSON schema, rejected non-finite RMSE calculations, and documented that raw observations are embedded in reproducible artifacts.
 
 ## 4.22.0-dev — 2026-12-19 (unreleased)
 
