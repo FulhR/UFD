@@ -15,7 +15,7 @@ class PackageTests(unittest.TestCase):
         location = Path(__file__).resolve().parents[1]
         repository = location if (location / "CHANGELOG.md").is_file() else location.parent
         package = repository / "universal-form-discovery"
-        pattern = re.compile(r"(?:Development line|Package version):\\s*([0-9]+\\.[0-9]+\\.[0-9]+-dev)")
+        pattern = re.compile(r"(?:Development line|Package version):\s*([0-9]+\.[0-9]+\.[0-9]+-dev)")
         version_sources = [
             repository / "README.md",
             package / "README.md",
@@ -29,7 +29,7 @@ class PackageTests(unittest.TestCase):
             self.assertIsNotNone(match, "version metadata missing from " + str(path))
             versions.append(match.group(1))
         changelog = (repository / "CHANGELOG.md").read_text(encoding="utf-8")
-        release = re.search(r"^##\\s+([0-9]+\\.[0-9]+\\.[0-9]+-dev)", changelog, re.MULTILINE)
+        release = re.search(r"^##\s+([0-9]+\.[0-9]+\.[0-9]+-dev)", changelog, re.MULTILINE)
         self.assertIsNotNone(release, "unreleased version missing from CHANGELOG.md")
         self.assertEqual(len(set(versions + [release.group(1)])), 1)
 
