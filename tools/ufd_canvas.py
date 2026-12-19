@@ -34,8 +34,8 @@ def render_canvas(graph):
     out.append('<h1>Evidence canvas</h1><p>Structure is not scientific truth.</p>')
     out.append('<p>Rows are from_id; columns are to_id. Empty means no link recorded, not disproof. See relation records for notes.</p>')
     out.append('<details><summary>Node key: claims and evidence</summary><ul>')
-    out.extend('<li>Claim ' + node_link(n) + ': ' + esc(n["statement"]) + '</li>' for n in claims)
-    out.extend('<li>Evidence ' + node_link(n) + ': ' + esc(n["title"]) + '</li>' for n in evidence)
+    out.extend('<li>Claim ' + node_link(n) + ': ' + esc(n["statement"]) + '<br>Type: ' + esc(n["type"]) + '; status: ' + esc(n["status"]) + '; scope: ' + esc(n["scope"]) + '; uncertainty: ' + esc(n["uncertainty"]) + '</li>' for n in claims)
+    out.extend('<li>Evidence ' + node_link(n) + ': ' + esc(n["title"]) + '<br>Kind: ' + esc(n["kind"]) + '; review status: ' + esc(n["review_status"]) + '</li>' for n in evidence)
     if not nodes:
         out.append('<li>No nodes recorded.</li>')
     out.append('</ul></details>')
