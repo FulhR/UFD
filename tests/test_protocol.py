@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load
+from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, verify_comparison, sha_text, canonical
 
 
 def protocol():
@@ -42,6 +42,128 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(record_schema["properties"]["schema_version"]["const"],"ufd.experiment-run.v1")
         self.assertIn("run_sha256",record_schema["required"])
 
+
+    def _build_group_runs(self, root):
+        lock=make_lock(protocol())
+        records=[]
+        run_paths=[]
+        for group,values,outcomes in (
+            ("random",[0.50,0.45,0.55],["completed","completed","failed"]),
+            ("differential_evolution",[0.30,0.35,0.32],["completed","completed","inconclusive"])
+        ):
+            for index,(value,outcome) in enumerate(zip(values,outcomes),1):
+                run_id=group+"-"+str(index)
+                relative="results/"+run_id+".json"
+                artifact=root/relative
+                artifact.parent.mkdir(parents=True,exist_ok=True)
+                artifact.write_text(json.dumps({"run_id":run_id,"score":value}),encoding="utf-8")
+                item=manifest()
+                item["run_id"]=run_id
+                item["outcome"]=outcome
+                item["environment"]["optimizer"]=group
+                item["seed"]=index
+                item["metrics"]=[{"name":"best score","value":value,"unit":"objective units","sample_size":1}]
+                item["artifacts"]=[{"path":relative,"role":"optimizer output"}]
+                record=build_run(lock,item,root)
+                records.append(record)
+                run_record_path="run-records/"+run_id+".json"
+                run_file=root/run_record_path
+                run_file.parent.mkdir(parents=True,exist_ok=True)
+                run_file.write_text(json.dumps(record,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
+                run_paths.append(run_record_path)
+        return lock,records,run_paths
+
+    def test_compare_runs_verifies_and_summarizes_completed_groups(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            result=compare_runs(records,lock,root,"best score","optimizer","random","minimize",source_files=paths)
+            self.assertEqual(result["schema_version"],"ufd.experiment-comparison.v1")
+            self.assertEqual(result["groups"]["random"]["completed"],2)
+            self.assertEqual(result["groups"]["random"]["failed"],1)
+            self.assertEqual(result["groups"]["differential_evolution"]["inconclusive"],1)
+            self.assertEqual(result["groups"]["differential_evolution"]["n_metric_values"],2)
+            paired=result["paired_comparisons"]["differential_evolution"]
+            self.assertEqual(paired["n_paired"],2)
+            self.assertEqual(paired["candidate_wins"],2)
+            self.assertLess(paired["median_delta_candidate_minus_baseline"],0.0)
+            self.assertEqual(paired["bootstrap_resamples"],2000)
+            self.assertEqual(verify_comparison(result,lock,root),[])
+
+    def test_compare_runs_requires_two_groups(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            with self.assertRaises(ValueError):
+                compare_runs(records[:3],lock,root,"best score","optimizer")
+
+    def test_compare_runs_rejects_different_protocol_revisions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            different=make_lock({**protocol(),"protocol_id":"X-000002"})
+            with self.assertRaises(ValueError):
+                compare_runs(records,different,root,"best score","optimizer")
+
+    def test_compare_runs_rejects_missing_metric_from_completed_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            records[0]["metrics"]=[]
+            body=dict(records[0]); body.pop("run_sha256",None)
+            records[0]["run_sha256"]=sha_text(canonical(body))
+            with self.assertRaises(ValueError):
+                compare_runs(records,lock,root,"best score","optimizer")
+
+    def test_compare_runs_requires_common_units(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            records[3]["metrics"][0]["unit"]="seconds"
+            body=dict(records[3]); body.pop("run_sha256",None)
+            records[3]["run_sha256"]=sha_text(canonical(body))
+            with self.assertRaises(ValueError):
+                compare_runs(records,lock,root,"best score","optimizer")
+
+    def test_compare_runs_rejects_duplicate_completed_seeds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            records[1]["seed"]=records[0]["seed"]
+            body=dict(records[1]); body.pop("run_sha256",None)
+            records[1]["run_sha256"]=sha_text(canonical(body))
+            with self.assertRaises(ValueError):
+                compare_runs(records,lock,root,"best score","optimizer","random","minimize")
+
+    def test_verify_comparison_detects_modified_run_input_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            result=compare_runs(records,lock,root,"best score","optimizer","random","minimize",source_files=paths)
+            modified=root/paths[0]
+            altered=json.loads(modified.read_text(encoding="utf-8"))
+            altered["summary"]="tampered"
+            modified.write_text(json.dumps(altered),encoding="utf-8")
+            self.assertTrue(any("input run file SHA-256 mismatch" in error for error in verify_comparison(result,lock,root)))
+
+    def test_cli_compare_and_verify_comparison(self):
+        import subprocess, sys
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            lock_path=root/"protocol.lock.json"
+            lock_path.write_text(json.dumps(lock),encoding="utf-8")
+            out=root/"comparison.json"
+            script=Path(__file__).resolve().parents[1]/"tools"/"ufd_protocol.py"
+            command=[sys.executable,str(script),"compare",*paths,"--protocol-lock",str(lock_path),
+                     "--artifact-root",str(root),"--metric","best score","--group-by","optimizer",
+                     "--baseline","random","--direction","minimize","--out",str(out)]
+            result=subprocess.run(command,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            verify_command=[sys.executable,str(script),"verify-comparison",str(out),"--protocol-lock",str(lock_path),
+                            "--artifact-root",str(root)]
+            verified=subprocess.run(verify_command,capture_output=True,text=True)
+            self.assertEqual(verified.returncode,0,verified.stdout+verified.stderr)
     def test_protocol_validates(self):
         self.assertEqual(validate_protocol(protocol()), [])
 

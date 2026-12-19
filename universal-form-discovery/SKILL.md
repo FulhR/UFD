@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.13.0-dev (unreleased)  
+**Version:** 4.14.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -433,3 +433,6 @@ El dossier no muestra rutas absolutas del equipo local. Incluye hashes SHA-256 y
 
 
 The protocol runner exposes separate JSON schemas for operator input and generated output: `schemas/experiment-run-manifest.schema.json` and `schemas/experiment-run-record.schema.json`. The first describes declarations; the second describes UFD's normalized, hash-bound record.
+
+
+To compare experimental runs, use `tools/ufd_protocol.py compare` and then `verify-comparison`. Each run record is bound by relative path and SHA-256; verification reloads the originals and rebuilds the comparison. Failed/inconclusive outcomes are counted but not mixed with completed metric values. Paired seed deltas and bootstrap intervals are descriptive, not significance tests.

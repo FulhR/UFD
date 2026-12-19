@@ -4,7 +4,7 @@
 This records/checks manifests. It never runs laboratory procedures and cannot prove
 that an operator, instrument, approval, or reported observation is authentic.
 """
-import argparse, hashlib, json, math, os, re, sys, tempfile
+import argparse, hashlib, json, math, os, random, re, statistics, sys, tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -390,6 +390,253 @@ def verify_run(record, lock, root):
     return errors
 
 
+
+COMPARISON_SCHEMA = "ufd.experiment-comparison.v1"
+
+
+def _bootstrap_median_interval(values, resamples=2000):
+    if len(values) < 2:
+        return None
+    rng = random.Random(0xA11CE)
+    samples = sorted(
+        float(statistics.median(rng.choices(values, k=len(values))))
+        for _ in range(resamples)
+    )
+    return [
+        samples[int(0.025 * (resamples - 1))],
+        samples[int(0.975 * (resamples - 1))]
+    ]
+
+
+def compare_runs(records, lock, root, metric_name, group_by,
+                 baseline=None, direction=None, source_files=None):
+    """Verify and summarize records from one frozen protocol; keep failures visible."""
+    if not isinstance(records, list) or not 1 <= len(records) <= 10000:
+        raise ValueError("comparison needs 1 to 10,000 run records")
+    if not text(metric_name, 4000):
+        raise ValueError("metric name must be non-empty text")
+    if not text(group_by, 200):
+        raise ValueError("group_by must be a non-empty environment field name")
+    if baseline is not None and not text(baseline, 1000):
+        raise ValueError("baseline group must be non-empty text")
+    if direction is not None and direction not in {"minimize", "maximize"}:
+        raise ValueError("direction must be minimize or maximize")
+    if direction is not None and baseline is None:
+        raise ValueError("direction requires a declared baseline group")
+    if source_files is not None and (
+        not isinstance(source_files, list) or len(source_files) != len(records)
+    ):
+        raise ValueError("source_files must contain one path per run record")
+
+    lock_errors = validate_lock(lock)
+    if lock_errors:
+        raise ValueError("invalid protocol lock: " + "; ".join(lock_errors))
+
+    groups = {}
+    seen_run_ids = set()
+    seen_runs = []
+    metric_unit = None
+
+    for index, record in enumerate(records):
+        errors = verify_run(record, lock, root)
+        if errors:
+            run_label = record.get("run_id", str(index)) if isinstance(record, dict) else str(index)
+            raise ValueError("run " + str(run_label) + " failed verification: " + "; ".join(errors))
+        run_id = record["run_id"]
+        if run_id in seen_run_ids:
+            raise ValueError("duplicate run_id in comparison: " + run_id)
+        seen_run_ids.add(run_id)
+
+        environment = record["environment"]
+        group_name = environment.get(group_by)
+        if not text(group_name, 1000):
+            raise ValueError("run " + run_id + " lacks a non-empty environment field: " + group_by)
+
+        group = groups.setdefault(group_name, {
+            "runs_total": 0, "completed": 0, "failed": 0, "inconclusive": 0,
+            "metric_values": [], "seed_map": {}
+        })
+        group["runs_total"] += 1
+        outcome = record["outcome"]
+        group[outcome] += 1
+
+        if outcome == "completed":
+            matching = [item for item in record["metrics"] if item.get("name") == metric_name]
+            if len(matching) != 1:
+                raise ValueError("completed run " + run_id + " must contain exactly one metric named " + metric_name)
+            selected_metric = matching[0]
+            unit = selected_metric["unit"]
+            if metric_unit is None:
+                metric_unit = unit
+            elif unit != metric_unit:
+                raise ValueError("metric unit mismatch: expected " + metric_unit + ", got " + unit + " in " + run_id)
+            value = float(selected_metric["value"])
+            seed = record.get("seed")
+            if seed is not None and seed in group["seed_map"]:
+                raise ValueError("duplicate completed seed " + str(seed) + " in group " + group_name)
+            group["metric_values"].append({
+                "run_id": run_id, "seed": seed, "value": value,
+                "uncertainty": selected_metric.get("uncertainty"),
+                "sample_size": selected_metric.get("sample_size")
+            })
+            if seed is not None:
+                group["seed_map"][seed] = value
+
+        source_metadata = {}
+        if source_files is not None:
+            relative = Path(source_files[index]).as_posix()
+            source_path = resolve_artifact(root, relative)
+            source_metadata = {
+                "source_path": relative,
+                "source_file_sha256": sha_file(source_path)
+            }
+        seen_runs.append({
+            "run_id": run_id,
+            "run_sha256": record["run_sha256"],
+            "outcome": outcome,
+            "group": group_name,
+            "seed": record.get("seed"),
+            **source_metadata
+        })
+
+    if len(groups) < 2:
+        raise ValueError("comparison requires at least two distinct groups")
+    if baseline is not None and baseline not in groups:
+        raise ValueError("baseline group not present: " + baseline)
+
+    group_results = {}
+    for group_name, group in sorted(groups.items()):
+        values = [entry["value"] for entry in group["metric_values"]]
+        group_results[group_name] = {
+            "runs_total": group["runs_total"],
+            "completed": group["completed"],
+            "failed": group["failed"],
+            "inconclusive": group["inconclusive"],
+            "metric": metric_name,
+            "unit": metric_unit,
+            "n_metric_values": len(values),
+            "mean": float(statistics.fmean(values)) if values else None,
+            "median": float(statistics.median(values)) if values else None,
+            "sample_stdev": float(statistics.stdev(values)) if len(values) > 1 else (0.0 if values else None),
+            "minimum": min(values) if values else None,
+            "maximum": max(values) if values else None,
+            "values": group["metric_values"]
+        }
+
+    paired_results = {}
+    if baseline is not None:
+        baseline_map = groups[baseline]["seed_map"]
+        for group_name, group in sorted(groups.items()):
+            if group_name == baseline:
+                continue
+            candidate_map = group["seed_map"]
+            common_seeds = sorted(set(baseline_map) & set(candidate_map))
+            deltas = [candidate_map[seed] - baseline_map[seed] for seed in common_seeds]
+            wins = ties = losses = None
+            interpretation = "candidate minus baseline; sign is descriptive only"
+            if direction == "minimize":
+                wins = sum(delta < 0 for delta in deltas)
+                ties = sum(delta == 0 for delta in deltas)
+                losses = sum(delta > 0 for delta in deltas)
+                interpretation = "negative favors candidate for minimization"
+            elif direction == "maximize":
+                wins = sum(delta > 0 for delta in deltas)
+                ties = sum(delta == 0 for delta in deltas)
+                losses = sum(delta < 0 for delta in deltas)
+                interpretation = "positive favors candidate for maximization"
+            paired_results[group_name] = {
+                "baseline": baseline,
+                "paired_seeds": common_seeds,
+                "n_paired": len(deltas),
+                "median_delta_candidate_minus_baseline": float(statistics.median(deltas)) if deltas else None,
+                "mean_delta_candidate_minus_baseline": float(statistics.fmean(deltas)) if deltas else None,
+                "minimum_delta": min(deltas) if deltas else None,
+                "maximum_delta": max(deltas) if deltas else None,
+                "bootstrap_95_ci_median_delta": _bootstrap_median_interval(deltas),
+                "bootstrap_resamples": 2000 if len(deltas) > 1 else 0,
+                "candidate_wins": wins,
+                "ties": ties,
+                "candidate_losses": losses,
+                "delta_interpretation": interpretation
+            }
+
+    result = {
+        "schema_version": COMPARISON_SCHEMA,
+        "protocol_id": lock["protocol_id"],
+        "protocol_sha256": lock["protocol_sha256"],
+        "metric": metric_name,
+        "unit": metric_unit,
+        "group_by": group_by,
+        "baseline_group": baseline,
+        "direction": direction,
+        "groups": group_results,
+        "paired_comparisons": paired_results,
+        "input_runs": seen_runs,
+        "comparison_limits": {
+            "failed_and_inconclusive_runs_are_counted_but_excluded_from_metric_summaries": True,
+            "bootstrap_interval_is_descriptive_not_a_significance_test": True,
+            "only_runs_verified_against_the_same_protocol_lock_are_included": True
+        }
+    }
+    result["comparison_sha256"] = sha_text(canonical(result))
+    return result
+
+
+def verify_comparison(comparison, lock, root):
+    errors = []
+    if not isinstance(comparison, dict) or comparison.get("schema_version") != COMPARISON_SCHEMA:
+        return ["invalid experiment-comparison schema"]
+    body = dict(comparison)
+    claimed = body.pop("comparison_sha256", None)
+    try:
+        if claimed != sha_text(canonical(body)):
+            errors.append("comparison SHA-256 mismatch")
+    except (TypeError, ValueError):
+        errors.append("comparison cannot be canonically encoded")
+    if errors:
+        return errors
+    source_runs = comparison.get("input_runs")
+    if not isinstance(source_runs, list) or not source_runs:
+        return ["comparison input_runs must be a non-empty array"]
+
+    records = []
+    paths = []
+    for index, item in enumerate(source_runs):
+        if not isinstance(item, dict):
+            errors.append("comparison input run entry is invalid at index " + str(index))
+            continue
+        relative = item.get("source_path")
+        if not isinstance(relative, str) or not relative:
+            errors.append("comparison lacks a verifiable source_path at index " + str(index))
+            continue
+        try:
+            source_path = resolve_artifact(root, relative)
+            if item.get("source_file_sha256") != sha_file(source_path):
+                errors.append("input run file SHA-256 mismatch: " + relative)
+                continue
+            record = load(source_path)
+            if not isinstance(record, dict) or record.get("run_sha256") != item.get("run_sha256"):
+                errors.append("input run record hash mismatch: " + relative)
+                continue
+            records.append(record)
+            paths.append(relative)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            errors.append("input run verification failed: " + relative + ": " + str(exc))
+    if errors:
+        return errors
+    try:
+        rebuilt = compare_runs(
+            records, lock, root, comparison["metric"], comparison["group_by"],
+            comparison.get("baseline_group"), comparison.get("direction"), source_files=paths
+        )
+    except (KeyError, TypeError, ValueError) as exc:
+        return ["cannot rebuild comparison: " + str(exc)]
+    if canonical(rebuilt) != canonical(comparison):
+        errors.append("comparison contents do not match the verified source run records")
+    return errors
+
+
+
 def atomic_write(path, value):
     path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
     data=json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+"\n"
@@ -414,6 +661,9 @@ def main():
     p=sub.add_parser("freeze"); p.add_argument("protocol"); p.add_argument("--out",required=True)
     p=sub.add_parser("record"); p.add_argument("protocol_lock"); p.add_argument("manifest"); p.add_argument("--artifact-root",default="."); p.add_argument("--out",required=True)
     p=sub.add_parser("verify"); p.add_argument("run_record"); p.add_argument("--protocol-lock",required=True); p.add_argument("--artifact-root",default=".")
+    p=sub.add_parser("compare"); p.add_argument("run_records",nargs="+"); p.add_argument("--protocol-lock",required=True); p.add_argument("--artifact-root",default=".")
+    p.add_argument("--metric",required=True); p.add_argument("--group-by",required=True); p.add_argument("--baseline"); p.add_argument("--direction",choices=("minimize","maximize")); p.add_argument("--out",required=True)
+    p=sub.add_parser("verify-comparison"); p.add_argument("comparison"); p.add_argument("--protocol-lock",required=True); p.add_argument("--artifact-root",default=".")
     args=parser.parse_args()
     try:
         if args.cmd=="validate":
@@ -426,6 +676,22 @@ def main():
         if args.cmd=="record":
             run=build_run(load(args.protocol_lock),load(args.manifest),Path(args.artifact_root))
             atomic_write(args.out,run); print("RECORDED "+run["run_id"]); return 0
+        if args.cmd=="compare":
+            root=Path(args.artifact_root)
+            lock=load(args.protocol_lock)
+            relative_paths=[Path(item).as_posix() for item in args.run_records]
+            resolved_paths=[resolve_artifact(root,item) for item in relative_paths]
+            records=[load(item) for item in resolved_paths]
+            comparison=compare_runs(records,lock,root,args.metric,args.group_by,args.baseline,args.direction,source_files=relative_paths)
+            atomic_write(args.out,comparison)
+            print("COMPARED "+str(len(comparison["input_runs"]))+" runs across "+str(len(comparison["groups"]))+" groups")
+            return 0
+        if args.cmd=="verify-comparison":
+            comparison=load(args.comparison)
+            errors=verify_comparison(comparison,load(args.protocol_lock),Path(args.artifact_root))
+            print("VERIFIED" if not errors else "NOT VERIFIED")
+            for item in errors: print("- "+item)
+            return 0 if not errors else 1
         errors=verify_run(load(args.run_record),load(args.protocol_lock),Path(args.artifact_root))
         print("VERIFIED" if not errors else "NOT VERIFIED")
         for item in errors: print("- "+item)

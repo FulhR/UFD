@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UFD Experiment Comparison",
+  "description": "A reproducible summary of individual run records verified against one frozen protocol revision and the referenced run-record files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "protocol_sha256",
+    "metric",
+    "unit",
+    "group_by",
+    "baseline_group",
+    "direction",
+    "groups",
+    "paired_comparisons",
+    "input_runs",
+    "comparison_limits",
+    "comparison_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ufd.experiment-comparison.v1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "group_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline_group": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "direction": {
+      "enum": [
+        "minimize",
+        "maximize",
+        null
+      ]
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "paired_comparisons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "input_runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_id",
+          "run_sha256",
+          "outcome",
+          "group",
+          "seed",
+          "source_path",
+          "source_file_sha256"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "run_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "outcome": {
+            "enum": [
+              "completed",
+              "failed",
+              "inconclusive"
+            ]
+          },
+          "group": {
+            "type": "string"
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "source_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_file_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "comparison_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "failed_and_inconclusive_runs_are_counted_but_excluded_from_metric_summaries",
+        "bootstrap_interval_is_descriptive_not_a_significance_test",
+        "only_runs_verified_against_the_same_protocol_lock_are_included"
+      ],
+      "properties": {
+        "failed_and_inconclusive_runs_are_counted_but_excluded_from_metric_summaries": {
+          "const": true
+        },
+        "bootstrap_interval_is_descriptive_not_a_significance_test": {
+          "const": true
+        },
+        "only_runs_verified_against_the_same_protocol_lock_are_included": {
+          "const": true
+        }
+      }
+    },
+    "comparison_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

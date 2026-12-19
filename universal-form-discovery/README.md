@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.13.0-dev (unreleased)  
+**Package version:** 4.14.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -59,3 +59,6 @@ Dossiers omit local absolute paths and include core-file SHA-256/size metadata. 
 
 
 Protocol JSON contracts: `schemas/experiment-run-manifest.schema.json` documents operator input; `schemas/experiment-run-record.schema.json` documents the generated, protocol-bound output record.
+
+
+Verified run comparison is available through `tools/ufd_protocol.py compare` and `verify-comparison`. Each report binds its source run files and hashes and can be rebuilt during verification. Failed/inconclusive outcomes are counted separately.
