@@ -200,6 +200,11 @@ def build_run(lock, manifest, root):
         raise ValueError("invalid protocol lock:\n" + "\n".join(lock_errors))
     if not isinstance(manifest, dict):
         raise ValueError("run manifest must be an object")
+    allowed_manifest_fields = {"run_id","operator","started_at","ended_at","outcome","environment",
+                               "seed","deviations","metrics","artifacts","summary"}
+    unknown_manifest_fields = set(manifest) - allowed_manifest_fields
+    if unknown_manifest_fields:
+        raise ValueError("unknown run manifest fields: " + ", ".join(sorted(unknown_manifest_fields)))
     for key in ("run_id","operator"):
         if not text(manifest.get(key), 1000):
             raise ValueError(key + " must be non-empty text")
@@ -225,6 +230,9 @@ def build_run(lock, manifest, root):
     for i,m in enumerate(metrics):
         if not isinstance(m,dict) or not text(m.get("name")) or not text(m.get("unit"),200):
             raise ValueError("metric "+str(i)+" needs name and unit")
+        unknown_metric_fields = set(m) - {"name","value","unit","uncertainty","sample_size"}
+        if unknown_metric_fields:
+            raise ValueError("unknown metric fields at index "+str(i)+": "+", ".join(sorted(unknown_metric_fields)))
         value=m.get("value")
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value):
             raise ValueError("metric "+str(i)+" value must be finite numeric")
@@ -250,6 +258,9 @@ def build_run(lock, manifest, root):
     for i,item in enumerate(artifacts):
         if not isinstance(item,dict):
             raise ValueError("artifact "+str(i)+" must be an object")
+        unknown_artifact_fields = set(item) - {"path","role"}
+        if unknown_artifact_fields:
+            raise ValueError("unknown artifact fields at index "+str(i)+": "+", ".join(sorted(unknown_artifact_fields)))
         rel=item.get("path"); resolved=resolve_artifact(root,rel); rel=Path(rel).as_posix()
         if rel in seen:
             raise ValueError("duplicate artifact path: "+rel)
@@ -261,8 +272,8 @@ def build_run(lock, manifest, root):
     if seed is not None and (isinstance(seed,bool) or not isinstance(seed,int)):
         raise ValueError("seed must be an integer when supplied")
     summary=manifest.get("summary","")
-    if summary and not text(summary):
-        raise ValueError("summary must be non-empty text when supplied")
+    if not isinstance(summary,str) or (summary and not text(summary)):
+        raise ValueError("summary must be text and non-empty when supplied")
     record = {"schema_version":RUN_SCHEMA,"protocol_id":lock["protocol_id"],"protocol_sha256":lock["protocol_sha256"],
               "run_id":manifest["run_id"],"operator":manifest["operator"],"started_at":start,"ended_at":end,
               "recorded_at":now(),"outcome":outcome,"environment":env,"seed":seed,"deviations":deviations,
@@ -275,6 +286,12 @@ def verify_run(record, lock, root):
     errors=[]
     if not isinstance(record,dict) or record.get("schema_version")!=RUN_SCHEMA:
         return ["invalid run-record schema"]
+    allowed_record_fields = {"schema_version","protocol_id","protocol_sha256","run_id","operator","started_at",
+                             "ended_at","recorded_at","outcome","environment","seed","deviations","metrics",
+                             "artifacts","summary","run_sha256"}
+    unknown_record_fields = set(record) - allowed_record_fields
+    errors = (["unknown run-record fields: " + ", ".join(sorted(unknown_record_fields))]
+              if unknown_record_fields else [])
     lock_errors=validate_lock(lock)
     if lock_errors:
         return ["invalid protocol lock: "+"; ".join(lock_errors)]
@@ -314,6 +331,9 @@ def verify_run(record, lock, root):
         if not isinstance(metric,dict):
             errors.append("invalid metric record at index "+str(index))
             continue
+        unknown_metric_fields=set(metric)-{"name","value","unit","uncertainty","sample_size"}
+        if unknown_metric_fields:
+            errors.append("unknown metric fields at index "+str(index))
         name,unit,value=metric.get("name"),metric.get("unit"),metric.get("value")
         if not text(name,4000) or not text(unit,200):
             errors.append("invalid metric name or unit at index "+str(index))
@@ -339,6 +359,9 @@ def verify_run(record, lock, root):
         if not isinstance(artifact,dict):
             errors.append("invalid artifact record at index "+str(index))
             continue
+        unknown_artifact_fields=set(artifact)-{"path","role","sha256","size_bytes"}
+        if unknown_artifact_fields:
+            errors.append("unknown artifact fields at index "+str(index))
         relative=artifact.get("path")
         if not isinstance(relative,str) or not relative.strip():
             errors.append("invalid artifact path at index "+str(index))

@@ -1,5 +1,11 @@
 # Changelog — UFD
 
+## 4.13.0-dev — 2026-12-19 (unreleased)
+
+- Added separate JSON schemas for experiment run-manifest input and normalized run-record output.
+- Rejected unknown run-manifest, metric, artifact and run-record fields to prevent silently ignored typos.
+
+
 ## 4.12.0-dev — 2026-12-19 (unreleased)
 
 - Removed absolute local workspace paths from exported dossiers.

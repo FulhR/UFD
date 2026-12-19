@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.11.0-dev (unreleased)  
+**Version:** 4.13.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -430,3 +430,6 @@ Los comandos `freeze` y `record` no sobrescriben locks ni manifiestos anteriores
 
 
 El dossier no muestra rutas absolutas del equipo local. Incluye hashes SHA-256 y tamaños de `plan.json`, `claims.json`, `decisions.md` y `events.jsonl`; rechaza los archivos clave que sean enlaces simbólicos fuera del workspace. El inventario identifica esos archivos centrales, no todos los archivos recursivos del proyecto.
+
+
+The protocol runner exposes separate JSON schemas for operator input and generated output: `schemas/experiment-run-manifest.schema.json` and `schemas/experiment-run-record.schema.json`. The first describes declarations; the second describes UFD's normalized, hash-bound record.

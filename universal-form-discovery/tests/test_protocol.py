@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -32,6 +33,15 @@ def manifest():
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_run_schemas_document_input_and_output_contracts(self):
+        root=Path(__file__).resolve().parents[1]
+        manifest_schema=json.loads((root/"schemas"/"experiment-run-manifest.schema.json").read_text(encoding="utf-8"))
+        record_schema=json.loads((root/"schemas"/"experiment-run-record.schema.json").read_text(encoding="utf-8"))
+        sample=manifest()
+        self.assertTrue(set(sample).issubset(set(manifest_schema["properties"])))
+        self.assertEqual(record_schema["properties"]["schema_version"]["const"],"ufd.experiment-run.v1")
+        self.assertIn("run_sha256",record_schema["required"])
+
     def test_protocol_validates(self):
         self.assertEqual(validate_protocol(protocol()), [])
 
@@ -86,6 +96,26 @@ class ProtocolTests(unittest.TestCase):
             lock=make_lock(protocol()); run=build_run(lock,manifest(),root)
             other=make_lock({**protocol(),"protocol_id":"X-000002"})
             self.assertTrue(any("different protocol revision" in x for x in verify_run(run,other,root)))
+
+    def test_run_manifest_rejects_unknown_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            bad=manifest(); bad["operator_name"]="typo field"
+            with self.assertRaises(ValueError):
+                build_run(make_lock(protocol()),bad,root)
+
+    def test_verify_run_rejects_unknown_fields_even_if_rehashed(self):
+        import hashlib
+        record={"schema_version":"ufd.experiment-run.v1","unknown":"ignored?"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol()); record=build_run(lock,manifest(),root)
+            record["unknown"]="hidden extra"
+            body=dict(record); body.pop("run_sha256",None)
+            record["run_sha256"]=hashlib.sha256(json.dumps(body,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode("utf-8")).hexdigest()
+            self.assertTrue(any("unknown run-record fields" in error for error in verify_run(record,lock,root)))
 
     def test_nonfinite_metric_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

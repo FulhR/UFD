@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery
 
-**Development line:** 4.11.0-dev (unreleased)
+**Development line:** 4.13.0-dev (unreleased)
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
@@ -51,3 +51,6 @@ Protocol locks and run records are created exclusively; existing output files ar
 
 
 Dossiers omit local absolute paths and include a SHA-256/size inventory of core project files. The check rejects core workspace symlinks that resolve outside the project root.
+
+
+Protocol JSON contracts are documented separately for run-manifest input and generated run-record output in `schemas/experiment-run-manifest.schema.json` and `schemas/experiment-run-record.schema.json`.
