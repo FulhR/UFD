@@ -414,6 +414,21 @@ def generate_expression(rng: random.Random, unit: dict[str, int], depth: int,
     return {"op": op, "args": children}
 
 
+def generate_bounded_expression(rng: random.Random, spec: dict[str, Any],
+                                pool: list[dict[str, int]]) -> dict[str, Any]:
+    """Generate a valid tree that respects both depth and node-count bounds."""
+    for depth in range(spec["max_depth"], -1, -1):
+        for _ in range(24):
+            candidate = canonicalize(generate_expression(rng, spec["target_units"], depth, spec, pool))
+            nodes, actual_depth = tree_metrics(candidate)
+            if nodes <= spec["max_nodes"] and actual_depth <= spec["max_depth"]:
+                return candidate
+    terminals = terminal_options(spec["target_units"], spec)
+    if terminals:
+        return canonicalize(rng.choice(terminals))
+    raise ValueError("the grammar cannot produce a target-typed expression within max_depth and max_nodes")
+
+
 def canonicalize(node: dict[str, Any]) -> dict[str, Any]:
     if "var" in node:
         return {"var": node["var"]}
@@ -423,6 +438,29 @@ def canonicalize(node: dict[str, Any]) -> dict[str, Any]:
     if node["op"] in ("add", "mul", "min", "max"):
         args.sort(key=canonical)
     return {"op": node["op"], "args": args}
+
+
+def format_unit(unit: dict[str, int]) -> str:
+    if not unit:
+        return ""
+    return "[" + " ".join(symbol + (("^" + str(power)) if power != 1 else "") for symbol, power in sorted(unit.items())) + "]"
+
+
+def expression_text(node: dict[str, Any], spec: dict[str, Any]) -> str:
+    if "var" in node:
+        return spec["variable_names"][node["var"]]
+    if "const" in node:
+        value = format(float(node["const"]), ".8g")
+        return value + format_unit(node["unit"])
+    args = [expression_text(child, spec) for child in node["args"]]
+    op = node["op"]
+    if op == "add": return "(" + args[0] + " + " + args[1] + ")"
+    if op == "sub": return "(" + args[0] + " - " + args[1] + ")"
+    if op == "mul": return "(" + args[0] + " * " + args[1] + ")"
+    if op == "div": return "(" + args[0] + " / " + args[1] + ")"
+    if op == "pow": return "(" + args[0] + " ** " + args[1] + ")"
+    if op in ("min", "max"): return op + "(" + ", ".join(args) + ")"
+    return op + "(" + args[0] + ")"
 
 
 def tree_metrics(node: dict[str, Any]) -> tuple[int, int]:
@@ -527,12 +565,15 @@ def evaluate_candidate(node: dict[str, Any], spec: dict[str, Any], train_indices
     plain = plain_expression(node)
     validate_expression(plain, spec["dimension"])
     node_count, depth = tree_metrics(node)
+    if node_count > spec["max_nodes"] or depth > spec["max_depth"]:
+        raise ValueError("candidate exceeds the configured expression size limits")
     train_error = rmse(node, spec["rows"], train_indices)
     if not math.isfinite(train_error):
         raise ValueError("candidate training error is not finite")
     digest = sha_text(canonical(node))
     return {
         "expression": node,
+        "expression_text": expression_text(node, spec),
         "expression_sha256": digest,
         "complexity_nodes": node_count,
         "depth": depth,
@@ -651,7 +692,7 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
     invalid = duplicates = 0
     for evaluation_index in range(spec["budget"]):
         if spec["algorithm"] == "random" or len(population) < spec["population_size"]:
-            expression = generate_expression(rng, spec["target_units"], spec["max_depth"], spec, pool)
+            expression = generate_bounded_expression(rng, spec, pool)
         else:
             first = tournament(rng, population)
             second = tournament(rng, population)
@@ -665,7 +706,7 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
 
         nodes, depth = tree_metrics(expression)
         if nodes > spec["max_nodes"] or depth > spec["max_depth"]:
-            expression = generate_expression(rng, spec["target_units"], spec["max_depth"], spec, pool)
+            expression = generate_bounded_expression(rng, spec, pool)
         digest = sha_text(canonical(expression))
         if digest in seen:
             duplicates += 1
