@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.22.0-dev (unreleased)  
+**Package version:** 4.23.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -27,6 +27,8 @@ python tools/ufd_pareto.py compare templates/pareto-search.example.json --out ./
 python tools/ufd_pareto.py verify ./research/pareto.json
 python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out ./research/zdt1.json
 python tools/ufd_pareto.py verify ./research/zdt1.json
+python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/qd-comparison.json
+python tools/ufd_qd.py verify ./research/qd-comparison.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
@@ -37,7 +39,7 @@ python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 - `SKILL.md`: research protocol.
 - `references/`: domain methods, scientific quality gates, scalar and Pareto search, claim/evidence and experiment protocols.
 - `schemas/`: machine-readable claim/evidence, experiment protocol and Pareto search schemas.
-- `tools/`: plan, metadata search, evidence graph, protocol manifest, scalar search and NSGA-II Pareto search.
+- `tools/`: plan, metadata search, evidence graph, protocol manifest, scalar search, NSGA-II Pareto search and MAP-Elites quality-diversity search.
 - `templates/`: research plans, scalar optimization, Pareto search and experiment manifests.
 - `tests/`: offline tests for packaged tools.
 
