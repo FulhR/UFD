@@ -437,6 +437,9 @@ def node_paths(node: dict[str, Any], variable_units: list[dict[str, int]],
     result = [(path, infer_unit(node, variable_units))]
     if "op" in node:
         for index, child in enumerate(node["args"]):
+            # A pow exponent is an operator parameter, not a freely swappable subtree.
+            if node["op"] == "pow" and index == 1:
+                continue
             result.extend(node_paths(child, variable_units, path + (index,)))
     return result
 
@@ -743,31 +746,47 @@ def compare_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
     by_seed: dict[tuple[int, str], dict[str, Any]] = {}
     grouped: dict[str, list[float]] = {algorithm: [] for algorithm in ALGORITHMS}
     grouped_holdout: dict[str, list[float]] = {algorithm: [] for algorithm in ALGORITHMS}
+    holdout_unavailable: dict[str, int] = {algorithm: 0 for algorithm in ALGORITHMS}
     for record in records:
         algorithm = record["spec"]["algorithm"]
         selected = selected_candidate(record["result"])
         grouped[algorithm].append(selected["train_rmse"])
-        grouped_holdout[algorithm].append(selected["holdout_rmse"])
+        if selected["holdout_rmse"] is None:
+            holdout_unavailable[algorithm] += 1
+        else:
+            grouped_holdout[algorithm].append(selected["holdout_rmse"])
         by_seed[(record["spec"]["seed"], algorithm)] = selected
     summary = {}
     for algorithm in ALGORITHMS:
+        values = grouped_holdout[algorithm]
         summary[algorithm] = {
             "runs": len(grouped[algorithm]),
             "median_selected_train_rmse": float(statistics.median(grouped[algorithm])),
-            "median_selected_holdout_rmse": float(statistics.median(grouped_holdout[algorithm])),
+            "holdout_evaluable_runs": len(values),
+            "holdout_undefined_runs": holdout_unavailable[algorithm],
+            "median_selected_holdout_rmse": float(statistics.median(values)) if values else None,
         }
     paired = {}
     seeds = sorted({seed for seed, _ in by_seed})
     for metric, key in (("train_rmse", "train_rmse"), ("holdout_rmse", "holdout_rmse")):
-        deltas = [by_seed[(seed, "genetic_programming")][key] - by_seed[(seed, "random")][key] for seed in seeds]
+        deltas = []
+        missing_seeds = []
+        for seed in seeds:
+            gp_value = by_seed[(seed, "genetic_programming")][key]
+            random_value = by_seed[(seed, "random")][key]
+            if gp_value is None or random_value is None:
+                missing_seeds.append(seed)
+            else:
+                deltas.append(gp_value - random_value)
         paired[metric] = {
             "paired_runs": len(deltas),
+            "missing_or_undefined_seeds": missing_seeds,
             "wins": sum(delta < 0 for delta in deltas),
             "ties": sum(delta == 0 for delta in deltas),
             "losses": sum(delta > 0 for delta in deltas),
             "delta_definition": "genetic_programming minus random; negative favors genetic programming",
-            "median_delta": float(statistics.median(deltas)),
-            "mean_delta": float(statistics.fmean(deltas)),
+            "median_delta": float(statistics.median(deltas)) if deltas else None,
+            "mean_delta": float(statistics.fmean(deltas)) if deltas else None,
             "stdev_delta": float(statistics.stdev(deltas)) if len(deltas) > 1 else 0.0,
             "bootstrap_95_ci_median_delta": bootstrap_median_ci(deltas),
             "bootstrap_resamples": 2000,
