@@ -8,7 +8,9 @@
 - Added explicit Explore/Validate separation; descriptor diversity is not proof of scientific novelty or physical validity.
 - Added paired MAP-Elites versus random comparisons across predeclared seed labels, descriptive bootstrap intervals and an oriented QD-score.
 - Fixed the packaged Skill's preregistration example, aligned package/repository version metadata, and added regression coverage for version drift.
-- Extended the Python 3.10–3.13 CI matrix to execute and replay the QD comparison in both repository and distributable package.\n- Added grammar-guided symbolic equation search with genetic programming, compatible-subtree crossover/mutation, a random-grammar baseline, unit-aware operators and a training-only error/complexity Pareto archive.\n- Added deterministic train/holdout splits, paired algorithm comparisons, SHA-256 data/spec/engine binding, replay verification, schemas, synthetic square-law example and package regression tests.
+- Extended the Python 3.10–3.13 CI matrix to execute and replay the QD comparison in both repository and distributable package.
+- Added grammar-guided symbolic equation search with genetic programming, compatible-subtree crossover/mutation, a random-grammar baseline, unit-aware operators and a training-only error/complexity Pareto archive.
+- Added deterministic train/holdout splits, paired algorithm comparisons, SHA-256 data/spec/engine binding, replay verification, schemas, synthetic square-law example and package regression tests.
 
 ## 4.22.0-dev — 2026-12-19 (unreleased)
 
