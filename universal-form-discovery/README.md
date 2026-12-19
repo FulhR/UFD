@@ -42,6 +42,8 @@ python tools/ufd_qd.py compare templates/quality-diversity-search.example.json -
 python tools/ufd_qd.py verify ./research/qd-comparison.json
 python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/symbolic-comparison.json
 python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
+python tools/ufd_representations.py run templates/representation-tournament.example.json --out ./research/representations.json
+python tools/ufd_representations.py verify ./research/representations.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
@@ -54,10 +56,15 @@ python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 - references/: domain methods, scientific quality gates, scalar, Pareto, quality-diversity and symbolic search, claim/evidence and experiment protocols.
 - schemas/: machine-readable claim/evidence, experiment protocol, Pareto search and symbolic-discovery schemas.
 - tools/: plan, metadata search, evidence graph, protocol manifest, scalar search, NSGA-II Pareto search, MAP-Elites quality-diversity search and grammar-guided symbolic discovery.
+- tools/ufd_representations.py: deterministic tournament of bounded, bijective coordinate reparameterizations using common samples and equal budgets.
 - templates/: research plans, scalar optimization, Pareto search, symbolic discovery and experiment manifests.
 - tests/: offline tests for packaged tools.
 
 Symbolic discovery evolves expression trees from numerical observations using a finite grammar, unit checks, a training-only error/complexity Pareto archive, representatives of distinct structural families and configurable random injection to reduce premature convergence. Comparisons report predictive performance and formula/family diversity separately. Its holdout results are diagnostics, not proof of generalization. Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives and includes a ZDT1 analytic reference benchmark. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
+
+## Representation tournament
+
+The representation tournament compares several bounded coordinate maps without changing the objective or feasible box. It is a finite random-sampling experiment with common random numbers, not an adaptive universal representation learner or proof of algorithmic superiority. See references/REPRESENTATION_TOURNAMENT.md.
 
 ## Evidence appraisal
 
