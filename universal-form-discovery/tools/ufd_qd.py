@@ -5,7 +5,7 @@ This is a candidate generator and archive, not a scientific simulator, theorem
 prover, or proof of scientific novelty.
 """
 from __future__ import annotations
-import argparse, hashlib, json, math, random, sys
+import argparse, hashlib, json, math, random, statistics, sys
 from pathlib import Path
 from typing import Any
 
@@ -15,10 +15,12 @@ except ImportError:
     from ufd_search import canonical_json, evaluate_expression, engine_sha256 as evaluator_sha256, sha256_text, validate_expression
 
 SCHEMA_RUN = "ufd.qd.run.v1"
+SCHEMA_COMPARE = "ufd.qd.compare.v1"
 ALGORITHMS = ("random", "map_elites")
 MAX_BUDGET = 500_000
 MAX_GRID_CELLS = 100_000
 MAX_DESCRIPTOR_DIMENSIONS = 3
+MAX_COMPARISON_EVALUATIONS = 1_000_000
 
 
 def finite_number(value: Any) -> bool:
@@ -201,13 +203,120 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
         best_value, best_vector, best_cell = best["objective_value"], best["vector"], best["cell"]
     else:
         best_value, best_vector, best_cell = None, None, None
+    qd_score = sum(
+        item["objective_value"] if spec["objective_direction"] == "maximize" else -item["objective_value"]
+        for item in elites
+    )
     return {
         "algorithm": spec["algorithm"], "evaluations": evaluations,
         "invalid_evaluations": invalid_evaluations, "out_of_map_domain": out_of_map_domain,
         "valid_in_domain_evaluations": evaluations - invalid_evaluations - out_of_map_domain,
         "archive_size": len(elites), "grid_cells": grid_cells, "coverage": len(elites) / grid_cells,
-        "best_value": best_value, "best_vector": best_vector, "best_cell": best_cell, "elites": elites,
+        "best_value": best_value, "best_vector": best_vector, "best_cell": best_cell, "qd_score": qd_score, "elites": elites,
     }
+
+
+
+def bootstrap_median_ci(values: list[float], resamples: int = 2000) -> list[float] | None:
+    """Deterministic percentile-bootstrap interval for paired median deltas.
+
+    This is descriptive, especially with fewer than ten seed pairs.
+    """
+    if not values:
+        return None
+    if isinstance(resamples, bool) or not isinstance(resamples, int) or resamples < 100:
+        raise ValueError("resamples must be an integer of at least 100")
+    if len(values) == 1:
+        return [float(values[0]), float(values[0])]
+    rng = random.Random(0x5EED)
+    sampled = sorted(
+        float(statistics.median(rng.choices(values, k=len(values))))
+        for _ in range(resamples)
+    )
+    lower = sampled[int(0.025 * (resamples - 1))]
+    upper = sampled[int(0.975 * (resamples - 1))]
+    return [lower, upper]
+
+
+def compare_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    algorithms = ["random", "map_elites"]
+    metrics = ("coverage", "qd_score")
+    by_algorithm: dict[str, Any] = {}
+    for algorithm in algorithms:
+        values = [record["result"] for record in records if record["spec"]["algorithm"] == algorithm]
+        by_algorithm[algorithm] = {
+            "runs": len(values),
+            "coverage_mean": float(statistics.fmean(item["coverage"] for item in values)),
+            "coverage_median": float(statistics.median(item["coverage"] for item in values)),
+            "qd_score_mean": float(statistics.fmean(item["qd_score"] for item in values)),
+            "qd_score_median": float(statistics.median(item["qd_score"] for item in values)),
+        }
+
+    by_seed = {
+        (record["spec"]["seed"], record["spec"]["algorithm"]): record["result"]
+        for record in records
+    }
+    seeds = sorted({record["spec"]["seed"] for record in records})
+    paired: dict[str, Any] = {}
+    for metric in metrics:
+        deltas = [by_seed[(seed, "map_elites")][metric] - by_seed[(seed, "random")][metric] for seed in seeds]
+        paired[metric] = {
+            "paired_runs": len(deltas),
+            "wins": sum(delta > 0 for delta in deltas),
+            "ties": sum(delta == 0 for delta in deltas),
+            "losses": sum(delta < 0 for delta in deltas),
+            "delta_definition": "MAP-Elites minus random; positive favors MAP-Elites",
+            "median_delta": float(statistics.median(deltas)),
+            "mean_delta": float(statistics.fmean(deltas)),
+            "stdev_delta": float(statistics.stdev(deltas)) if len(deltas) > 1 else 0.0,
+            "min_delta": min(deltas),
+            "max_delta": max(deltas),
+            "bootstrap_95_ci_median_delta": bootstrap_median_ci(deltas),
+            "bootstrap_resamples": 2000,
+        }
+    return {"by_algorithm": by_algorithm, "paired_map_elites_minus_random": paired}
+
+
+def make_compare_artifact(raw_spec: dict[str, Any], seeds: list[int]) -> dict[str, Any]:
+    """Compare MAP-Elites with random search using identical budgets and paired seed labels."""
+    if not isinstance(raw_spec, dict):
+        raise ValueError("comparison spec must be a JSON object")
+    if not isinstance(seeds, list) or not 2 <= len(seeds) <= 100:
+        raise ValueError("seeds must contain 2 to 100 unique integers")
+    if any(isinstance(seed, bool) or not isinstance(seed, int) or not -(2**63) <= seed < 2**63 for seed in seeds):
+        raise ValueError("each seed must be a signed 64-bit integer")
+    if len(set(seeds)) != len(seeds):
+        raise ValueError("seeds must be unique")
+
+    raw_base = dict(raw_spec)
+    raw_base.pop("algorithm", None)
+    raw_base.pop("seed", None)
+    probe = normalize_spec(dict(raw_base, algorithm="map_elites", seed=seeds[0]))
+    total_evaluations = probe["budget"] * len(seeds) * len(ALGORITHMS)
+    if total_evaluations > MAX_COMPARISON_EVALUATIONS:
+        raise ValueError("comparison exceeds the total evaluation cap of " + str(MAX_COMPARISON_EVALUATIONS))
+    benchmark_spec = {key: value for key, value in probe.items() if key not in ("algorithm", "seed")}
+
+    records = []
+    for seed in seeds:
+        for algorithm in ("random", "map_elites"):
+            normalized = normalize_spec(dict(benchmark_spec, algorithm=algorithm, seed=seed))
+            records.append({"spec": normalized, "result": run_search(normalized)})
+
+    return seal_artifact({
+        "schema_version": SCHEMA_COMPARE,
+        "engine": "ufd_qd.py",
+        "engine_sha256": engine_sha256(),
+        "evaluator_sha256": evaluator_sha256(),
+        "benchmark_spec": benchmark_spec,
+        "benchmark_spec_sha256": sha256_text(canonical_json(benchmark_spec)),
+        "seeds": seeds,
+        "algorithms": ["random", "map_elites"],
+        "baseline": "random",
+        "pairing_note": "Runs share predeclared seed labels; they do not use common random numbers because algorithms consume random streams differently.",
+        "runs": records,
+        "summary": compare_summary(records),
+    })
 
 
 def seal_artifact(body: dict[str, Any]) -> dict[str, Any]:
@@ -229,8 +338,6 @@ def verify_artifact(artifact: dict[str, Any]) -> list[str]:
     errors = []
     if not isinstance(artifact, dict):
         return ["artifact must be a JSON object"]
-    if artifact.get("schema_version") != SCHEMA_RUN:
-        errors.append("unsupported artifact schema")
     if artifact.get("engine") != "ufd_qd.py":
         errors.append("unexpected engine identifier")
     if artifact.get("engine_sha256") != engine_sha256():
@@ -242,15 +349,33 @@ def verify_artifact(artifact: dict[str, Any]) -> list[str]:
         claimed_digest = body.pop("artifact_sha256", None)
         if claimed_digest != sha256_text(canonical_json(body)):
             errors.append("complete artifact SHA-256 mismatch")
-        spec = normalize_spec(artifact.get("spec"))
-        if artifact.get("spec_sha256") != sha256_text(canonical_json(spec)):
-            errors.append("spec SHA-256 mismatch")
-        if run_search(spec) != artifact.get("result"):
-            errors.append("result differs on deterministic replay")
-    except (ArithmeticError, TypeError, ValueError, KeyError) as exc:
+
+        schema = artifact.get("schema_version")
+        if schema == SCHEMA_RUN:
+            spec = normalize_spec(artifact.get("spec"))
+            if artifact.get("spec_sha256") != sha256_text(canonical_json(spec)):
+                errors.append("spec SHA-256 mismatch")
+            if run_search(spec) != artifact.get("result"):
+                errors.append("result differs on deterministic replay")
+        elif schema == SCHEMA_COMPARE:
+            benchmark_spec = artifact.get("benchmark_spec")
+            if not isinstance(benchmark_spec, dict):
+                raise ValueError("benchmark_spec must be an object")
+            probe = normalize_spec(dict(benchmark_spec, algorithm="map_elites", seed=artifact["seeds"][0]))
+            normalized_base = {key: value for key, value in probe.items() if key not in ("algorithm", "seed")}
+            if normalized_base != benchmark_spec:
+                errors.append("benchmark specification is not normalized")
+            if artifact.get("benchmark_spec_sha256") != sha256_text(canonical_json(benchmark_spec)):
+                errors.append("benchmark specification SHA-256 mismatch")
+            expected = make_compare_artifact(benchmark_spec, artifact["seeds"])
+            for field in ("algorithms", "baseline", "runs", "summary", "pairing_note"):
+                if expected.get(field) != artifact.get(field):
+                    errors.append("comparison " + field + " differs on deterministic replay")
+        else:
+            errors.append("unsupported artifact schema")
+    except (ArithmeticError, TypeError, ValueError, KeyError, IndexError) as exc:
         errors.append("invalid artifact: " + str(exc))
     return errors
-
 
 def load_json(path: str) -> dict[str, Any]:
     value = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -270,12 +395,25 @@ def main() -> int:
     run = sub.add_parser("run", help="run MAP-Elites or a random archive baseline")
     run.add_argument("spec")
     run.add_argument("--out")
-    verify = sub.add_parser("verify", help="verify and deterministically replay an archive artifact")
+    compare = sub.add_parser("compare", help="paired MAP-Elites versus random comparison across seeds")
+    compare.add_argument("spec")
+    compare.add_argument("--seeds", nargs="+", type=int, default=list(range(10)))
+    compare.add_argument("--out")
+    verify = sub.add_parser("verify", help="verify and deterministically replay an archive or comparison artifact")
     verify.add_argument("artifact")
     args = parser.parse_args()
     try:
         if args.cmd == "run":
             result = make_run_artifact(load_json(args.spec))
+            payload = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+            if args.out:
+                write_exclusive(args.out, payload)
+                print(args.out)
+            else:
+                print(payload, end="")
+            return 0
+        if args.cmd == "compare":
+            result = make_compare_artifact(load_json(args.spec), args.seeds)
             payload = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
             if args.out:
                 write_exclusive(args.out, payload)
