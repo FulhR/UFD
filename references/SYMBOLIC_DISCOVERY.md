@@ -52,6 +52,8 @@ A specification contains finite numeric observations `(x, y)`. The split is dete
 
 This reduces direct selection on the holdout metric, but does not guarantee generalization. A single holdout split can be noisy, small datasets can be unrepresentative, and repeatedly trying many seeds/specifications while inspecting holdout outcomes can still create researcher degrees of freedom. Use a predeclared external test set or nested cross-validation for consequential comparisons.
 
+Input observations are embedded in the normalized specification and replay artifact. Do not include credentials, personal identifiers, confidential measurements or restricted datasets in these JSON files unless the repository and artifact storage are authorized for that data. A SHA-256 digest provides integrity checking, not confidentiality or access control.
+
 ## Artifact integrity and limits
 
 Artifacts bind the normalized specification, input data, symbolic engine and expression evaluator with SHA-256. Verification reruns the exact deterministic search and reconstructs the artifact. A hash proves byte-level consistency with the supplied inputs; it does not authenticate data provenance, instrument identity, operator identity, trusted time, or scientific truth.
