@@ -15,7 +15,7 @@ class PackageTests(unittest.TestCase):
         location = Path(__file__).resolve().parents[1]
         repository = location if (location / "CHANGELOG.md").is_file() else location.parent
         package = repository / "universal-form-discovery"
-        pattern = re.compile(r"(?:Development line|Package version|Version):\s*\`?([0-9]+\.[0-9]+\.[0-9]+-dev)\`?")
+        pattern = re.compile(r"(?:Development line|Package version|Version):\\*\\*\\s*`?([0-9]+\\.[0-9]+\\.[0-9]+-dev)`?")
         version_sources = [
             repository / "README.md",
             package / "README.md",
