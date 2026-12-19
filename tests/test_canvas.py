@@ -43,8 +43,8 @@ class CanvasTests(unittest.TestCase):
     self.graph["claims"][0]["uncertainty"] = 'Unknown <u> & "quote"'
     page = ufd_canvas.render_canvas(self.graph)
     key = page.split('<details><summary>Node key: claims and evidence</summary><ul>', 1)[1].split('</ul></details>', 1)[0]
-    self.assertIn('<li>Claim <a href="#node-C-000001">C-000001</a>: &lt;script&gt;alert(1)&lt;/script&gt;<br>type: hypothesis; status: ' + self.graph["claims"][0]["status"], key)
-    self.assertIn('<li>Evidence <a href="#node-E-000001">E-000001</a>: Study &lt;b&gt; &amp; &quot;quote&quot;<br>kind: publication; review status: ' + self.graph["evidence"][0]["review_status"], key)
+    self.assertIn('<li>Claim <a href="#node-C-000001">C-000001</a>: &lt;script&gt;alert(1)&lt;/script&gt;<br>Type: hypothesis; status: ' + self.graph["claims"][0]["status"], key)
+    self.assertIn('<li>Evidence <a href="#node-E-000001">E-000001</a>: Study &lt;b&gt; &amp; &quot;quote&quot;<br>Kind: publication; review status: ' + self.graph["evidence"][0]["review_status"], key)
     self.assertIn('scope: Scope &lt;s&gt; &amp; &quot;quote&quot;', key)
     self.assertIn('uncertainty: Unknown &lt;u&gt; &amp; &quot;quote&quot;', key)
     self.assertNotIn('<script>', key)
