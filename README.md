@@ -21,12 +21,16 @@ python tools/ufd_pareto.py compare templates/pareto-search.example.json --out ./
 python tools/ufd_pareto.py verify ./research/pareto-comparison.json
 python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out ./research/zdt1.json
 python tools/ufd_pareto.py verify ./research/zdt1.json
+python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/qd-comparison.json
+python tools/ufd_qd.py verify ./research/qd-comparison.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 python tools/ufd_sources.py providers
 ```
 
 ## Capability boundaries
+
+Quality-diversity search reports archive coverage and an oriented QD-score (the sum of elite objective values, sign-adjusted so higher is better). Its comparison command evaluates MAP-Elites and random search under the same specification, budget and predeclared seed labels, then reports paired descriptive differences and a bootstrap interval for the median difference. The QD-score depends on the objective's scale and zero point; compare it only for the same objective definition. Paired seed labels do not imply common-random-number coupling, and the interval is not confirmatory evidence.
 
 Scalar search supports random search and Differential Evolution. Pareto search supports NSGA-II and random baseline for exactly two objectives. Both optimize declared bounded mathematical expressions; neither runs physical models or experiments. Pareto hypervolume depends on a reference point selected before comparisons.
 
