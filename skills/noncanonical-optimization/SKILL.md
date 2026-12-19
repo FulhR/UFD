@@ -181,6 +181,24 @@ Do not award points just for unusualness. Preserve a diverse candidate archive w
 
 A claimed improvement should exceed relevant measurement noise and model uncertainty, or be explicitly described as unresolved. Include added complexity and operational costs in the comparison.
 
+### Imperfect optimality: when less perfect performs better
+
+Do not optimize for abstract perfection when the task rewards total system performance. A mathematically exact, maximally accurate, perfectly symmetric, fully generalized, or globally optimized component can be inferior when its extra precision, compute, latency, fragility, energy use, cost, or implementation burden reduces the value of the whole system.
+
+Explicitly test controlled imperfection when appropriate:
+
+- Approximation with a declared error tolerance.
+- Sparse or compressed representations instead of exhaustive ones.
+- Uneven resource allocation instead of uniform allocation.
+- Early stopping or adaptive precision instead of maximum effort everywhere.
+- Redundancy or graceful degradation instead of a single theoretically perfect path.
+- Local optima that are robust and deployable instead of fragile optima that collapse under small perturbations.
+- Hybrid solutions that combine exact methods in critical regions with cheaper heuristics elsewhere.
+
+Compare total utility, not local elegance. Include quality, error, reliability, latency, energy, complexity, maintainability, and cost as separate metrics when they matter. An approximation is acceptable only when its error is within a predeclared tolerance and no hard requirement is violated. Do not approximate a proof obligation, safety limit, security invariant, or legally required guarantee.
+
+Prefer a robust, explainable, reproducible near-optimum when its practical value exceeds that of a brittle theoretical optimum. But measure the trade-off; do not use “good enough” as an excuse for untested quality loss.
+
 ## 10. Red-team the best candidate
 
 Try to make the leading candidate fail. Ask:
