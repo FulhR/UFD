@@ -6,6 +6,9 @@
 - Added strict specifications, safe-expression reuse, SHA-256 artifact sealing/replay, CLI, Rastrigin example and mirrored package tests.
 - Enforced that declared run start times cannot precede the frozen protocol registration time, both when recording and when verifying a rehashed record.
 - Added explicit Explore/Validate separation; descriptor diversity is not proof of scientific novelty or physical validity.
+- Added paired MAP-Elites versus random comparisons across predeclared seed labels, descriptive bootstrap intervals and an oriented QD-score.
+- Fixed the packaged Skill's preregistration example, aligned package/repository version metadata, and added regression coverage for version drift.
+- Extended the Python 3.10–3.13 CI matrix to execute and replay the QD comparison in both repository and distributable package.
 
 ## 4.22.0-dev — 2026-12-19 (unreleased)
 
