@@ -6,6 +6,8 @@ from tools.ufd_symbolic import (
     make_run_artifact,
     compare_summary,
     node_paths,
+    structure_family_id,
+    update_family_archive,
     normalize_spec,
     run_search,
     verify_artifact,
@@ -50,6 +52,31 @@ class SymbolicDiscoveryTests(unittest.TestCase):
         for item in result["archive"]:
             self.assertLessEqual(item["complexity_nodes"], 3)
             self.assertLessEqual(item["depth"], 5)
+
+
+    def test_structural_family_archive_preserves_different_tree_forms(self):
+        power = {"op": "pow", "args": [{"var": 0}, {"const": 2.0, "unit": {}}]}
+        product = {"op": "mul", "args": [{"var": 0}, {"var": 0}]}
+        power_family = structure_family_id(power)
+        product_family = structure_family_id(product)
+        self.assertNotEqual(power_family, product_family)
+        family_archive = {}
+        update_family_archive(family_archive, {
+            "structure_family_id": power_family, "train_rmse": 0.1,
+            "complexity_nodes": 3, "expression_sha256": "power"
+        })
+        update_family_archive(family_archive, {
+            "structure_family_id": product_family, "train_rmse": 0.5,
+            "complexity_nodes": 3, "expression_sha256": "product"
+        })
+        self.assertEqual(len(family_archive), 2)
+
+    def test_run_exposes_family_representatives(self):
+        result = run_search(make_spec(budget=80, population_size=8))
+        families = result["structural_families"]
+        ids = [item["structure_family_id"] for item in families]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(result["structural_family_count"], len(families))
 
     def test_replay_is_deterministic_and_sealed(self):
         artifact = make_run_artifact(make_spec())
