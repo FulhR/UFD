@@ -80,6 +80,20 @@ class SymbolicDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(result["structural_family_count"], len(families))
 
+    def test_genetic_search_injects_and_counts_random_candidates(self):
+        spec = make_spec(budget=180, population_size=16, random_injection_probability=1.0)
+        first = run_search(spec)
+        second = run_search(spec)
+        self.assertGreater(first["random_injected_candidates"], 0)
+        self.assertEqual(first["random_injected_candidates"], second["random_injected_candidates"])
+        self.assertEqual(first, second)
+
+    def test_random_injection_probability_is_bounded(self):
+        with self.assertRaisesRegex(ValueError, "random_injection_probability"):
+            normalize_spec(make_spec(random_injection_probability=1.01))
+        with self.assertRaisesRegex(ValueError, "random_injection_probability"):
+            normalize_spec(make_spec(random_injection_probability=-0.01))
+
     def test_replay_is_deterministic_and_sealed(self):
         artifact = make_run_artifact(make_spec())
         self.assertEqual(verify_artifact(artifact), [])
