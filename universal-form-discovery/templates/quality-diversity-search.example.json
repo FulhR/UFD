@@ -1,0 +1,129 @@
+{
+  "problem_id": "rastrigin-2d-qd-demo",
+  "dimension": 2,
+  "bounds": [
+    -5.12,
+    5.12
+  ],
+  "budget": 4000,
+  "seed": 20261219,
+  "algorithm": "map_elites",
+  "objective_name": "Rastrigin quality (minimize)",
+  "objective_direction": "minimize",
+  "objective_expression": {
+    "op": "add",
+    "args": [
+      {
+        "const": 20
+      },
+      {
+        "op": "sum",
+        "args": [
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "pow",
+                "args": [
+                  {
+                    "var": 0
+                  },
+                  {
+                    "const": 2
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "const": 10
+                  },
+                  {
+                    "op": "cos",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "const": 6.283185307179586
+                          },
+                          {
+                            "var": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "sub",
+            "args": [
+              {
+                "op": "pow",
+                "args": [
+                  {
+                    "var": 1
+                  },
+                  {
+                    "const": 2
+                  }
+                ]
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "const": 10
+                  },
+                  {
+                    "op": "cos",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "const": 6.283185307179586
+                          },
+                          {
+                            "var": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "descriptors": [
+    {
+      "name": "x0_region",
+      "expression": {
+        "var": 0
+      },
+      "minimum": -5.12,
+      "maximum": 5.12,
+      "bins": 20
+    },
+    {
+      "name": "x1_region",
+      "expression": {
+        "var": 1
+      },
+      "minimum": -5.12,
+      "maximum": 5.12,
+      "bins": 20
+    }
+  ],
+  "mutation_sigma": 0.08,
+  "random_injection_probability": 0.1,
+  "initial_random_fraction": 0.2
+}
