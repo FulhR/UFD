@@ -117,7 +117,7 @@ UFD mantiene dos modos coordinados, no dos estándares de verdad:
 - **EXPLORATION:** búsqueda permisiva y barata. Exige representación definida, variables/tipos compatibles, límites explícitos, evaluación finita cuando aplique y restricciones críticas de seguridad. No exige un expediente probatorio completo para cada candidato ni descarta una forma por ser irregular, asimétrica o desconocida.
 - **VALIDATION:** aplica el protocolo completo a los candidatos promovidos: baseline congelado, unidades, dominio del modelo, sensibilidad, contraejemplos, evidencia y comprobación independiente.
 
-Para espacios multimodales, utiliza Quality-Diversity / MAP-Elites cuando existan descriptores de comportamiento defendibles. Mantén un archivo con el mejor candidato por celda; compara cobertura y calidad con búsqueda aleatoria usando idéntica definición de descriptores, rejilla, presupuesto y semillas. El archivo no acredita novedad científica ni optimalidad global. Consulta references/QUALITY_DIVERSITY_SEARCH.md y ejecuta tools/ufd_qd.py cuando el problema admita una función objetivo escalar y descriptores deterministas.
+Para espacios multimodales, utiliza Quality-Diversity / MAP-Elites cuando existan descriptores de comportamiento defendibles. Mantén un archivo con el mejor candidato por celda; compara cobertura y calidad con búsqueda aleatoria usando idéntica definición de descriptores, rejilla, presupuesto y semillas. El archivo no acredita novedad científica ni optimalidad global. Consulta references/QUALITY_DIVERSITY_SEARCH.md y ejecuta tools/ufd_qd.py cuando el problema admita una función objetivo escalar y descriptores deterministas.\n\nCuando el objetivo sea descubrir la forma de una ecuación a partir de observaciones numéricas, utiliza la búsqueda simbólica gramática de tools/ufd_symbolic.py. Genera expresiones con operadores/constantes declarados, respeta unidades físicas, reserva holdout para evaluación posterior y conserva un frente error-complejidad; no uses el holdout para seleccionar candidatos. Consulta references/SYMBOLIC_DISCOVERY.md. Esto sigue siendo regresión simbólica acotada, no demostración de causalidad o novedad.
 
 No relajes G0, coherencia formal esencial ni G6 para experimentos de riesgo o despliegues reales. La separación de fases reduce fricción exploratoria; no autoriza ejecutar hipótesis inseguras ni presentar scores como evidencia.
 
@@ -275,6 +275,24 @@ Crea una copia editable del manifiesto; no uses directamente las fechas ilustrat
     python tools/ufd_protocol.py verify research/run-0001.json --protocol-lock research/protocol.lock.json --artifact-root ./research
 
 La herramienta no ejecuta experimentos, no verifica identidad del operador ni certifica aprobación ética. Su verificación comprueba el vínculo con la versión congelada del protocolo, la integridad de los archivos y la forma de los datos registrados. Una corrida failed o inconclusive también debe conservarse. Para límites y salvaguardas, consulta references/EXPERIMENT_PROTOCOLS.md.
+
+### 5.5.4 Descubrimiento simbólico de ecuaciones
+
+Usa tools/ufd_symbolic.py cuando existan observaciones numéricas y la pregunta sea qué forma matemática podría explicar los datos, en vez de optimizar parámetros dentro de una forma ya fijada.
+
+Ejecuta una búsqueda y verifica el artefacto:
+
+    python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out research/symbolic-run.json
+    python tools/ufd_symbolic.py verify research/symbolic-run.json
+
+Compara programación genética con muestreo aleatorio de la misma gramática, presupuesto y divisiones entrenamiento/holdout:
+
+    python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out research/symbolic-comparison.json
+    python tools/ufd_symbolic.py verify research/symbolic-comparison.json
+
+La herramienta genera árboles de expresiones mediante inicialización gramatical, mutación de subárboles/constantes y cruce de subárboles compatibles. Mantiene un frente de Pareto entre error de entrenamiento y tamaño de expresión. Si se declaran unidades, rechaza operaciones dimensionalmente incoherentes; las funciones trigonométricas/exponenciales/logarítmicas requieren argumentos adimensionales.
+
+El holdout no participa en selección ni reproducción; solo evalúa el archivo final. Esto reduce una fuente de fuga de información, pero no garantiza generalización: protege un conjunto de prueba externo o utiliza validación cruzada anidada para comparaciones importantes. Una fórmula que ajusta observaciones no demuestra causalidad, mecanismo físico, novedad bibliográfica ni ley universal. Consulta references/SYMBOLIC_DISCOVERY.md.
 
 ## 6. Sprint UFD de 10–20 ciclos
 
