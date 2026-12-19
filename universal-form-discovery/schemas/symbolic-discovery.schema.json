@@ -239,6 +239,11 @@
       "minimum": 0,
       "maximum": 1
     },
+    "random_injection_probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
     "constant_mutation_sigma": {
       "type": "number",
       "exclusiveMinimum": 0,
