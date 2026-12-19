@@ -76,7 +76,7 @@ class EngineTests(unittest.TestCase):
             ledger=workspace/"events.jsonl"
             raw=json.loads(ledger.read_text(encoding="utf-8"))
             raw["summary"]="Changed without a new hash."
-            ledger.write_text(json.dumps(raw)+"\\n",encoding="utf-8")
+            ledger.write_text(json.dumps(raw)+"\n",encoding="utf-8")
             content,status=build_dossier(workspace)
             self.assertEqual(status,1)
             self.assertIn("Integrity: FAIL at event 1",content)
