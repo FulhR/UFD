@@ -26,6 +26,8 @@ python tools/ufd_qd.py compare templates/quality-diversity-search.example.json -
 python tools/ufd_qd.py verify ./research/qd-comparison.json
 python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/symbolic-comparison.json
 python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
+python tools/ufd_representations.py run templates/representation-tournament.example.json --out ./research/representations.json
+python tools/ufd_representations.py verify ./research/representations.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 python tools/ufd_sources.py providers
@@ -38,6 +40,10 @@ Grammar-guided symbolic discovery (tools/ufd_symbolic.py) searches expression tr
 Quality-diversity search reports archive coverage and an oriented QD-score (the sum of elite objective values, sign-adjusted so higher is better). Its comparison command evaluates MAP-Elites and random search under the same specification, budget and predeclared seed labels, then reports paired descriptive differences and a bootstrap interval for the median difference. The QD-score depends on the objective's scale and zero point; compare it only for the same objective definition. Paired seed labels do not imply common-random-number coupling, and the interval is not confirmatory evidence.
 
 Scalar search supports random search and Differential Evolution. Pareto search supports NSGA-II and random baseline for exactly two objectives. Both optimize declared bounded mathematical expressions; neither runs physical models or experiments. Pareto hypervolume depends on a reference point selected before comparisons.
+
+## Representation tournament
+
+Use tools/ufd_representations.py to compare bounded coordinate reparameterizations (affine, quadratic, asymmetric, cosine, logarithmic and reciprocal) under common unit-cube samples and equal evaluation budgets. The supported transformations are bijections of the same declared box; they change sampling density, not the feasible set. Results are finite-budget candidate comparisons, not proof of superiority or global optimality. See references/REPRESENTATION_TOURNAMENT.md.
 
 ## Quality-diversity exploration (MAP-Elites)
 
