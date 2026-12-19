@@ -62,8 +62,8 @@ def normalize_unit(raw: Any) -> dict[str, int]:
         raise ValueError("a unit must be an object with at most eight base dimensions")
     result: dict[str, int] = {}
     for symbol, exponent in raw.items():
-        if not isinstance(symbol, str) or not symbol or len(symbol) > 24:
-            raise ValueError("unit symbols must be non-empty strings of at most 24 characters")
+        if not isinstance(symbol, str) or re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,23}", symbol) is None:
+            raise ValueError("unit symbols must start with a letter and contain only letters, digits or underscores (max 24 characters)")
         if isinstance(exponent, bool) or not isinstance(exponent, int) or not -6 <= exponent <= 6:
             raise ValueError("unit exponents must be integers from -6 to 6")
         if exponent:
@@ -593,8 +593,16 @@ def rmse(node: dict[str, Any], rows: list[dict[str, Any]], indices: list[int]) -
         row = rows[index]
         prediction = evaluate_expression(expression, row["x"])
         residual = prediction - row["y"]
-        squared.append(residual * residual)
-    return math.sqrt(statistics.fmean(squared)) if squared else math.inf
+        if not math.isfinite(residual):
+            raise ValueError("prediction residual is not finite")
+        squared_error = residual * residual
+        if not math.isfinite(squared_error):
+            raise ValueError("squared prediction error overflowed")
+        squared.append(squared_error)
+    result = math.sqrt(statistics.fmean(squared)) if squared else math.inf
+    if not math.isfinite(result):
+        raise ValueError("RMSE is not finite")
+    return result
 
 
 def evaluate_candidate(node: dict[str, Any], spec: dict[str, Any], train_indices: list[int],
@@ -886,6 +894,8 @@ def compare_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def make_compare_artifact(raw_spec: dict[str, Any], seeds: list[int]) -> dict[str, Any]:
+    if not isinstance(raw_spec, dict):
+        raise ValueError("comparison specification must be a JSON object")
     if not isinstance(seeds, list) or not 2 <= len(seeds) <= 100:
         raise ValueError("comparison requires 2 to 100 unique paired seeds")
     if any(isinstance(seed, bool) or not isinstance(seed, int) or not -(2**63) <= seed < 2**63 for seed in seeds):
