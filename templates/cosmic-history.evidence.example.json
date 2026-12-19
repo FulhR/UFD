@@ -1,0 +1,63 @@
+{
+  "schema_version": "ufd.evidence-graph.v2",
+  "created_at": "2026-12-19T09:32:00Z",
+  "updated_at": "2026-12-19T09:32:00Z",
+  "claims": [
+    {
+      "id": "C-CMB-AGE",
+      "statement": "NASA describes recombination as occurring around 380,000 years after the Big Bang, when atomic nuclei captured electrons.",
+      "type": "observation",
+      "status": "proposed",
+      "scope": "The recombination section of NASA's Cosmic History educational overview.",
+      "uncertainty": "The epoch is approximate and the account is model-based; the primary observations were not independently analyzed here.",
+      "reviewer_level": "I0",
+      "created_at": "2026-12-19T09:32:00Z",
+      "updated_at": "2026-12-19T09:32:00Z"
+    },
+    {
+      "id": "C-CMB-LIGHT",
+      "statement": "NASA identifies a glow still detectable today as the cosmic microwave background and describes it as the oldest observable light.",
+      "type": "observation",
+      "status": "proposed",
+      "scope": "The recombination section of NASA's Cosmic History educational overview.",
+      "uncertainty": "This records the overview's account, not an independent analysis of the cosmic microwave background.",
+      "reviewer_level": "I0",
+      "created_at": "2026-12-19T09:32:00Z",
+      "updated_at": "2026-12-19T09:32:00Z"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-NASA-COSMIC",
+      "kind": "webpage",
+      "title": "Cosmic History: Recombination",
+      "locator": "https://science.nasa.gov/universe/overview/#recombination",
+      "provider": "NASA Science",
+      "method": "Educational overview with a WMAP image caption, not a primary data analysis.",
+      "added_at": "2026-12-19T09:32:00Z",
+      "retrieved_at": "2026-12-19T09:32:00Z",
+      "review_status": "reviewed",
+      "reviewed_at": "2026-12-19T09:32:00Z",
+      "review_note": "Compared both statements with the recombination section. This is a secondary overview; no primary data were independently analyzed. Times are rounded to the minute."
+    }
+  ],
+  "relations": [
+    {
+      "id": "R-000001",
+      "from_id": "C-CMB-AGE",
+      "to_id": "E-NASA-COSMIC",
+      "relation": "supports",
+      "note": "The overview states the approximate epoch and describes nuclei capturing electrons. This link establishes what the overview says, not an independent test of the cosmological model.",
+      "created_at": "2026-12-19T09:32:00Z"
+    },
+    {
+      "id": "R-000002",
+      "from_id": "C-CMB-LIGHT",
+      "to_id": "E-NASA-COSMIC",
+      "relation": "supports",
+      "note": "The overview describes the persisting glow as the cosmic microwave background and the oldest observable light. This link records the source's account, not a primary-data analysis.",
+      "created_at": "2026-12-19T09:32:00Z"
+    }
+  ]
+}
+  

@@ -4,14 +4,35 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      canvas_preview:
+        description: Upload public cosmic canvas preview
+        type: boolean
+        required: false
+        default: false
 jobs:
   tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
+      - name: Render public canvas preview
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.canvas_preview && matrix.python-version == '3.12' }}
+        run: python tools/ufd_canvas.py templates/cosmic-history.evidence.example.json --out "$RUNNER_TEMP/cosmic-history-canvas.html"
+      - name: Upload public canvas preview
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.canvas_preview && matrix.python-version == '3.12' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cosmic-history-canvas
+          path: ${{ runner.temp }}/cosmic-history-canvas.html
+          if-no-files-found: error
+          retention-days: 7
       - name: Repository unit tests
         run: python -m unittest discover -s tests -v
       - name: Repository package-path check
@@ -30,7 +51,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ufd-artifacts/results"
           printf '{"score":0.05}\n' > "$RUNNER_TEMP/ufd-artifacts/results/result.json"
           python tools/ufd_protocol.py freeze templates/experiment-protocol.example.json --out "$RUNNER_TEMP/protocol.lock.json"
-          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol.lock.json" templates/experiment-run.example.json --artifact-root "$RUNNER_TEMP/ufd-artifacts" --out "$RUNNER_TEMP/run.json"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          source = Path("templates/experiment-run.example.json")
+          manifest = json.loads(source.read_text(encoding="utf-8"))
+          timestamp = datetime.now(timezone.utc).isoformat()
+          manifest["started_at"] = timestamp
+          manifest["ended_at"] = timestamp
+          target = Path(os.environ["RUNNER_TEMP"]) / "run-manifest.json"
+          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol.lock.json" "$RUNNER_TEMP/run-manifest.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts" --out "$RUNNER_TEMP/run.json"
           python tools/ufd_protocol.py verify "$RUNNER_TEMP/run.json" --protocol-lock "$RUNNER_TEMP/protocol.lock.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts"
       - name: List repository metadata providers
         run: python tools/ufd_sources.py providers
@@ -46,6 +79,99 @@ jobs:
         run: |
           python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out "$RUNNER_TEMP/zdt1.json"
           python tools/ufd_pareto.py verify "$RUNNER_TEMP/zdt1.json"
+      - name: Quality-diversity MAP-Elites and paired random comparison
+        run: |
+          python tools/ufd_qd.py run templates/quality-diversity-search.example.json --out "$RUNNER_TEMP/ufd-qd.json"
+          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd.json"
+          python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-qd-comparison.json"
+          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-comparison.json"
+          python - "$RUNNER_TEMP/ufd-qd-comparison.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert len(artifact["runs"]) == 20
+          expected = {(seed, algorithm) for seed in artifact["seeds"] for algorithm in artifact["algorithms"]}
+          actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
+          assert actual == expected
+          paired = artifact["summary"]["paired_map_elites_minus_random"]
+          assert all(paired[metric]["paired_runs"] == 10 for metric in ("coverage", "qd_score"))
+          PY
+          python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out "$RUNNER_TEMP/ufd-symbolic.json"
+          python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic.json"
+          python - "$RUNNER_TEMP/ufd-symbolic.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["result"]
+          assert result["archive_size"] > 0
+          assert result["structural_family_count"] > 0
+          assert result["unique_structural_families_seen"] >= result["structural_family_count"]
+          assert result["random_injected_candidates"] > 0
+          assert len({entry["structure_family_id"] for entry in result["structural_families"]}) == result["structural_family_count"]
+          assert "holdout data is not used for selection" in result["selection_rule"]
+          assert all(entry["complexity_nodes"] <= 31 for entry in result["archive"])
+          PY
+          python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 --out "$RUNNER_TEMP/ufd-symbolic-comparison.json"
+          python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-comparison.json"
+          python - "$RUNNER_TEMP/ufd-symbolic-comparison.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert len(artifact["runs"]) == 4
+          expected = {(seed, algorithm) for seed in artifact["seeds"] for algorithm in artifact["algorithms"]}
+          actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
+          assert actual == expected
+          paired = artifact["summary"]["paired_genetic_programming_minus_random"]
+          holdout = paired["holdout_rmse"]
+          assert holdout["paired_runs"] + len(holdout["missing_or_undefined_seeds"]) == 2
+          diversity = artifact["summary"]["paired_search_diversity"]
+          assert all(diversity[key]["paired_runs"] == 2 for key in ("unique_formulas", "unique_structural_families_seen", "preserved_structural_families"))
+          PY
+      - name: Skill-bundle quality-diversity MAP-Elites and paired random comparison
+        working-directory: universal-form-discovery
+        run: |
+          python tools/ufd_qd.py run templates/quality-diversity-search.example.json --out "$RUNNER_TEMP/ufd-qd-skill.json"
+          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill.json"
+          python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
+          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
+          python - "$RUNNER_TEMP/ufd-qd-skill-comparison.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert len(artifact["runs"]) == 20
+          expected = {(seed, algorithm) for seed in artifact["seeds"] for algorithm in artifact["algorithms"]}
+          actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
+          assert actual == expected
+          paired = artifact["summary"]["paired_map_elites_minus_random"]
+          assert all(paired[metric]["paired_runs"] == 10 for metric in ("coverage", "qd_score"))
+          PY
+          python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out "$RUNNER_TEMP/ufd-symbolic-skill.json"
+          python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-skill.json"
+          python - "$RUNNER_TEMP/ufd-symbolic-skill.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["result"]
+          assert result["archive_size"] > 0
+          assert result["structural_family_count"] > 0
+          assert len({entry["structure_family_id"] for entry in result["structural_families"]}) == result["structural_family_count"]
+          assert "holdout data is not used for selection" in result["selection_rule"]
+          assert all(entry["complexity_nodes"] <= 31 for entry in result["archive"])
+          PY
+          python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 --out "$RUNNER_TEMP/ufd-symbolic-skill-comparison.json"
+          python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-skill-comparison.json"
+          python - "$RUNNER_TEMP/ufd-symbolic-skill-comparison.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert len(artifact["runs"]) == 4
+          expected = {(seed, algorithm) for seed in artifact["seeds"] for algorithm in artifact["algorithms"]}
+          actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
+          assert actual == expected
+          paired = artifact["summary"]["paired_genetic_programming_minus_random"]
+          holdout = paired["holdout_rmse"]
+          assert holdout["paired_runs"] + len(holdout["missing_or_undefined_seeds"]) == 2
+          diversity = artifact["summary"]["paired_search_diversity"]
+          assert all(diversity[key]["paired_runs"] == 2 for key in ("unique_formulas", "unique_structural_families_seen", "preserved_structural_families"))
+          PY
       - name: Skill-bundle unit tests
         working-directory: universal-form-discovery
         run: python -m unittest discover -s tests -v
@@ -68,7 +194,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ufd-artifacts-skill/results"
           printf '{"score":0.05}\n' > "$RUNNER_TEMP/ufd-artifacts-skill/results/result.json"
           python tools/ufd_protocol.py freeze templates/experiment-protocol.example.json --out "$RUNNER_TEMP/protocol-skill.lock.json"
-          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol-skill.lock.json" templates/experiment-run.example.json --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill" --out "$RUNNER_TEMP/run-skill.json"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          source = Path("templates/experiment-run.example.json")
+          manifest = json.loads(source.read_text(encoding="utf-8"))
+          timestamp = datetime.now(timezone.utc).isoformat()
+          manifest["started_at"] = timestamp
+          manifest["ended_at"] = timestamp
+          target = Path(os.environ["RUNNER_TEMP"]) / "run-manifest-skill.json"
+          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol-skill.lock.json" "$RUNNER_TEMP/run-manifest-skill.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill" --out "$RUNNER_TEMP/run-skill.json"
           python tools/ufd_protocol.py verify "$RUNNER_TEMP/run-skill.json" --protocol-lock "$RUNNER_TEMP/protocol-skill.lock.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill"
       - name: List skill-bundle metadata providers
         working-directory: universal-form-discovery

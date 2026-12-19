@@ -217,8 +217,13 @@ def build_run(lock, manifest, root):
     start, end = manifest.get("started_at"), manifest.get("ended_at")
     if not timestamp(start) or not timestamp(end):
         raise ValueError("started_at and ended_at must be timezone-aware ISO-8601")
-    if datetime.fromisoformat(end.replace("Z","+00:00")) < datetime.fromisoformat(start.replace("Z","+00:00")):
+    start_dt = datetime.fromisoformat(start.replace("Z","+00:00"))
+    end_dt = datetime.fromisoformat(end.replace("Z","+00:00"))
+    registered_dt = datetime.fromisoformat(lock["registered_at"].replace("Z","+00:00"))
+    if end_dt < start_dt:
         raise ValueError("ended_at cannot precede started_at")
+    if start_dt < registered_dt:
+        raise ValueError("started_at cannot precede protocol registered_at; runs must start after preregistration")
     outcome = manifest.get("outcome")
     if not isinstance(outcome, str) or outcome not in OUTCOMES:
         raise ValueError("outcome must be completed, failed or inconclusive")
@@ -330,8 +335,14 @@ def verify_run(record, lock, root):
         errors.append("invalid run outcome")
     if not timestamp(record.get("started_at")) or not timestamp(record.get("ended_at")) or not timestamp(record.get("recorded_at")):
         errors.append("invalid run timestamps")
-    elif datetime.fromisoformat(record["ended_at"].replace("Z","+00:00")) < datetime.fromisoformat(record["started_at"].replace("Z","+00:00")):
-        errors.append("ended_at precedes started_at")
+    else:
+        start_dt = datetime.fromisoformat(record["started_at"].replace("Z","+00:00"))
+        end_dt = datetime.fromisoformat(record["ended_at"].replace("Z","+00:00"))
+        registered_dt = datetime.fromisoformat(lock["registered_at"].replace("Z","+00:00"))
+        if end_dt < start_dt:
+            errors.append("ended_at precedes started_at")
+        if start_dt < registered_dt:
+            errors.append("started_at precedes protocol registered_at")
     env = record.get("environment")
     if not isinstance(env, dict) or not env or any(not isinstance(k,str) or not text(v,1000) for k,v in env.items()):
         errors.append("invalid environment record")

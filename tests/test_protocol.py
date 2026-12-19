@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, _bootstrap_mean_interval, compare_metrics, verify_comparison, verify_multi_comparison, make_paired_sample_size_plan, verify_paired_sample_size_plan, make_paired_sample_size_sensitivity, verify_paired_sample_size_sensitivity, _normal_quantile, sha_text, canonical
 
@@ -26,8 +27,9 @@ def protocol():
 
 
 def manifest():
-    return {"run_id":"R-000001","operator":"researcher","started_at":"2026-12-18T10:00:00+00:00",
-      "ended_at":"2026-12-18T10:01:00+00:00","outcome":"completed","environment":{"python":"3.11","platform":"CI runner"},
+    started_at = datetime.now(timezone.utc).isoformat()
+    return {"run_id":"R-000001","operator":"researcher","started_at":started_at,
+      "ended_at":started_at,"outcome":"completed","environment":{"python":"3.11","platform":"CI runner"},
       "seed":42,"deviations":[],"metrics":[{"name":"best score","value":0.05,"unit":"objective units","uncertainty":0.01,"uncertainty_type":"measurement_uncertainty","sample_size":1}],
       "artifacts":[{"path":"results/result.json","role":"result artifact"}],"summary":"Test run."}
 
@@ -462,6 +464,43 @@ class ProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             make_lock(make_lock(protocol())["protocol"])
 
+    def test_record_rejects_run_started_before_preregistration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text('{"score":0.05}',encoding="utf-8")
+            lock=make_lock(protocol())
+            item=manifest()
+            registered=datetime.fromisoformat(lock["registered_at"].replace("Z","+00:00"))
+            item["started_at"]=(registered-timedelta(seconds=1)).isoformat()
+            item["ended_at"]=item["started_at"]
+            with self.assertRaisesRegex(ValueError,"cannot precede protocol registered_at"):
+                build_run(lock,item,root)
+
+    def test_record_accepts_run_start_equal_to_registration_instant(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text('{"score":0.05}',encoding="utf-8")
+            lock=make_lock(protocol())
+            item=manifest()
+            item["started_at"]=lock["registered_at"]
+            item["ended_at"]=lock["registered_at"]
+            record=build_run(lock,item,root)
+            self.assertEqual(verify_run(record,lock,root),[])
+
+    def test_verify_rejects_pre_registration_run_even_when_record_is_rehashed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); artifact=root/"results"/"result.json"
+            artifact.parent.mkdir(); artifact.write_text('{"score":0.05}',encoding="utf-8")
+            lock=make_lock(protocol())
+            record=build_run(lock,manifest(),root)
+            registered=datetime.fromisoformat(lock["registered_at"].replace("Z","+00:00"))
+            record["started_at"]=(registered-timedelta(seconds=1)).isoformat()
+            record["ended_at"]=record["started_at"]
+            body=dict(record); body.pop("run_sha256",None)
+            record["run_sha256"]=sha_text(canonical(body))
+            errors=verify_run(record,lock,root)
+            self.assertTrue(any("started_at precedes protocol registered_at" in error for error in errors))
+
     def test_record_verify_and_detect_artifact_tampering(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); artifact=root/"results"/"result.json"
@@ -485,7 +524,9 @@ class ProtocolTests(unittest.TestCase):
 
     def test_missing_artifact_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
-            with self.assertRaises(ValueError): build_run(make_lock(protocol()),manifest(),Path(tmp))
+            lock=make_lock(protocol())
+            item=manifest()
+            with self.assertRaises(ValueError): build_run(lock,item,Path(tmp))
 
     def test_protocol_revision_mismatch_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -501,10 +542,11 @@ class ProtocolTests(unittest.TestCase):
             root=Path(tmp)
             artifact=root/"results"/"result.json"
             artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol())
             item=manifest()
             item["metrics"][0].pop("uncertainty_type",None)
             with self.assertRaisesRegex(ValueError,"uncertainty_type is required"):
-                build_run(make_lock(protocol()),item,root)
+                build_run(lock,item,root)
 
     def test_confidence_interval_uncertainty_requires_valid_confidence_level(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -535,9 +577,10 @@ class ProtocolTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); artifact=root/"results"/"result.json"
             artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol())
             bad=manifest(); bad["operator_name"]="typo field"
             with self.assertRaises(ValueError):
-                build_run(make_lock(protocol()),bad,root)
+                build_run(lock,bad,root)
 
     def test_verify_run_rejects_unknown_fields_even_if_rehashed(self):
         import hashlib
@@ -555,8 +598,9 @@ class ProtocolTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); artifact=root/"results"/"result.json"
             artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol())
             bad=manifest(); bad["metrics"][0]["value"]=float("nan")
-            with self.assertRaises(ValueError): build_run(make_lock(protocol()),bad,root)
+            with self.assertRaises(ValueError): build_run(lock,bad,root)
 
     def test_lock_tampering_detected(self):
         lock=make_lock(protocol()); lock["protocol"]["objective"]="changed"

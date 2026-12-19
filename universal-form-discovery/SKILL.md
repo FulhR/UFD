@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.22.0-dev (unreleased)  
+**Version:** 4.23.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -110,6 +110,19 @@ Cuando el problema admita múltiples representaciones, no presupongas geometría
 
 **Búsqueda multirruta:** cuando la incertidumbre lo justifique, abre de 2 a 4 rutas con mecanismos realmente distintos: (A) mejor explicación/diseño convencional, (B) alternativa mecanística, (C) alternativa estructural o geométrica, y (D) hipótesis nula o explicación de fallo. Para cada ruta registra supuestos, predicciones y una prueba discriminante. Usa subagentes o herramientas independientes solo si están disponibles; varias perspectivas generadas por el mismo modelo amplían la exploración, pero no cuentan como verificación independiente. Converge en las rutas que sobrevivan a pruebas baratas y a refutación.
 
+### Paso 3.1 — Separar exploración y validación
+
+UFD mantiene dos modos coordinados, no dos estándares de verdad:
+
+- **EXPLORATION:** búsqueda permisiva y barata. Exige representación definida, variables/tipos compatibles, límites explícitos, evaluación finita cuando aplique y restricciones críticas de seguridad. No exige un expediente probatorio completo para cada candidato ni descarta una forma por ser irregular, asimétrica o desconocida.
+- **VALIDATION:** aplica el protocolo completo a los candidatos promovidos: baseline congelado, unidades, dominio del modelo, sensibilidad, contraejemplos, evidencia y comprobación independiente.
+
+Para espacios multimodales, utiliza Quality-Diversity / MAP-Elites cuando existan descriptores de comportamiento defendibles. Mantén un archivo con el mejor candidato por celda; compara cobertura y calidad con búsqueda aleatoria usando idéntica definición de descriptores, rejilla, presupuesto y semillas. El archivo no acredita novedad científica ni optimalidad global. Consulta references/QUALITY_DIVERSITY_SEARCH.md y ejecuta tools/ufd_qd.py cuando el problema admita una función objetivo escalar y descriptores deterministas.
+
+Cuando el objetivo sea descubrir la forma de una ecuación a partir de observaciones numéricas, utiliza la búsqueda simbólica guiada por gramática de tools/ufd_symbolic.py. Genera expresiones con operadores/constantes declarados, respeta unidades físicas, reserva holdout para evaluación posterior y conserva un frente error-complejidad; no uses el holdout para seleccionar candidatos. Consulta references/SYMBOLIC_DISCOVERY.md. Esto sigue siendo regresión simbólica acotada, no demostración de causalidad o novedad.
+
+No relajes G0, coherencia formal esencial ni G6 para experimentos de riesgo o despliegues reales. La separación de fases reduce fricción exploratoria; no autoriza ejecutar hipótesis inseguras ni presentar scores como evidencia.
+
 ### Paso 4 — Modelar antes de optimizar
 
 - Define variables, parámetros, unidades, ecuaciones, supuestos y dominio de validez.
@@ -161,7 +174,7 @@ Una puntuación alta, una correlación, un patrón numérico o una simulación a
 
 Registra qué cambió respecto al comienzo y cuál es el siguiente paso con mayor valor informativo.
 
-## 5. Motor UFD 4.6: estados, puertas y trazabilidad
+## 5. Modelo operativo UFD 4.23: estados, puertas y trazabilidad
 
 UFD funciona como una máquina de estados, no como una lista de prompts. Consulta `references/OPERATING_MODEL.md` para el flujo completo y aplica solo las etapas necesarias.
 
@@ -245,6 +258,8 @@ Comandos desde la raíz de la skill:
 
 import-search registra metadatos y evita duplicados por proveedor/localizador; no lee texto completo ni evalúa calidad científica. Cada fuente inicia como recorded; antes de enlazarla como supports, contradicts o qualifies, usa review-evidence y añade una nota de evaluación con lo inspeccionado y sus limitaciones. Esta nota es una declaración del operador, no prueba independiente de calidad o identidad. La importación no vincula automáticamente fuentes a afirmaciones ni las marca como respaldo. Un estatus supported solo describe el conjunto de evidencias registradas y el alcance escrito; no significa verdad universal. Consulta references/CLAIM_SCHEMA.md.
 
+Para explorar visualmente un grafo validado, usa opcionalmente `tools/ufd_canvas.py` y sigue `references/EVIDENCE_CANVAS.md`. El lienzo es una vista derivada y acotada: contrasta IDs, relaciones, alcance e incertidumbre con el JSON y las fuentes. Una celda vacía indica que no hay relación registrada, no que no exista. Si el entorno no admite HTML interactivo, inspecciona el grafo directamente. La estructura por sí sola no prueba verdad científica ni una mejora de comprensión.
+
 ### 5.5.3 Protocolos pre-registrados y manifiestos de ejecución
 
 Usa tools/ufd_protocol.py cuando una investigación requiera una prueba experimental o computacional reproducible. El protocolo debe registrar antes de ejecutar: objetivo, afirmaciones vinculadas, sistema, unidad de análisis, muestreo/tamaño planeado, variables, comparador, procedimiento, resultado primario, plan de análisis, criterios de éxito/fracaso, riesgos, ética y limitaciones.
@@ -256,10 +271,32 @@ Valida y congela el plan antes de observar resultados:
 
 Después crea un manifiesto de corrida y registra los artefactos con sus hashes:
 
-    python tools/ufd_protocol.py record research/protocol.lock.json templates/experiment-run.example.json --artifact-root ./research --out research/run-0001.json
+Crea una copia editable del manifiesto; no uses directamente las fechas ilustrativas de la plantilla:
+
+    python -c "from pathlib import Path; Path('research').mkdir(exist_ok=True); Path('research/run-manifest.json').write_text(Path('templates/experiment-run.example.json').read_text(encoding='utf-8'), encoding='utf-8')"
+    # Edita started_at y ended_at con las horas reales, después de freeze, con zona horaria y precisión sub-segundo.
+    python tools/ufd_protocol.py record research/protocol.lock.json research/run-manifest.json --artifact-root ./research --out research/run-0001.json
     python tools/ufd_protocol.py verify research/run-0001.json --protocol-lock research/protocol.lock.json --artifact-root ./research
 
 La herramienta no ejecuta experimentos, no verifica identidad del operador ni certifica aprobación ética. Su verificación comprueba el vínculo con la versión congelada del protocolo, la integridad de los archivos y la forma de los datos registrados. Una corrida failed o inconclusive también debe conservarse. Para límites y salvaguardas, consulta references/EXPERIMENT_PROTOCOLS.md.
+
+### 5.5.4 Descubrimiento simbólico de ecuaciones
+
+Usa tools/ufd_symbolic.py cuando existan observaciones numéricas y la pregunta sea qué forma matemática podría explicar los datos, en vez de optimizar parámetros dentro de una forma ya fijada.
+
+Ejecuta una búsqueda y verifica el artefacto:
+
+    python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out research/symbolic-run.json
+    python tools/ufd_symbolic.py verify research/symbolic-run.json
+
+Compara programación genética con muestreo aleatorio de la misma gramática, presupuesto y divisiones entrenamiento/holdout:
+
+    python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out research/symbolic-comparison.json
+    python tools/ufd_symbolic.py verify research/symbolic-comparison.json
+
+La herramienta genera árboles de expresiones mediante inicialización gramatical, mutación de subárboles/constantes y cruce de subárboles compatibles. Mantiene un frente de Pareto entre error de entrenamiento y tamaño de expresión, además de representantes de familias estructurales distintas. La comparación informa por separado el error predictivo y la diversidad de fórmulas/familias encontradas y conservadas. La programación genética reinserta candidatos nuevos con una probabilidad aleatoria configurable (por defecto 0.10) para reducir la convergencia prematura; el artefacto registra cuántas inyecciones ocurrieron. Si se declaran unidades, rechaza operaciones dimensionalmente incoherentes; las funciones trigonométricas/exponenciales/logarítmicas requieren argumentos adimensionales.
+
+El holdout no participa en selección ni reproducción; solo evalúa el archivo final. Esto reduce una fuente de fuga de información, pero no garantiza generalización: protege un conjunto de prueba externo o utiliza validación cruzada anidada para comparaciones importantes. Una fórmula que ajusta observaciones no demuestra causalidad, mecanismo físico, novedad bibliográfica ni ley universal. Los datos se incrustan en el artefacto reproducible: no incluyas credenciales, identificadores personales, mediciones confidenciales ni conjuntos de datos restringidos en un repositorio o artefacto sin autorización de almacenamiento. SHA-256 aporta integridad, no confidencialidad ni control de acceso. Consulta references/SYMBOLIC_DISCOVERY.md.
 
 ## 6. Sprint UFD de 10–20 ciclos
 
@@ -343,7 +380,9 @@ python tools/ufd_pareto.py verify research/pareto-comparison.json
 
 Cada corrida preserva su frontera no dominada, vectores, valores originales, puntuaciones orientadas a minimización, evaluaciones válidas/inválidas e hipervolumen 2D. El punto de referencia del hipervolumen debe definirse antes de comparar y permanecer fijo; un hipervolumen mayor no significa una solución universalmente mejor, sino mayor área dominada dentro de ese marco.
 
-La implementación no soporta aún más de dos objetivos, restricciones generales, objetivos ruidosos, simuladores externos ni experimentos físicos. No uses NSGA-II como prueba de optimalidad. Consulta `references/PARETO_SEARCH.md` para los criterios de comparación y limitaciones.\n\nEl bundle incluye `templates/pareto-zdt1.example.json`, un caso de referencia ZDT1 con frontera analítica (f_2=1-\sqrt{f_1}) y punto de referencia [1.1, 1.1]. Úsalo para comprobar convergencia y cálculo de hipervolumen antes de interpretar un resultado nuevo:
+La implementación no soporta aún más de dos objetivos, restricciones generales, objetivos ruidosos, simuladores externos ni experimentos físicos. No uses NSGA-II como prueba de optimalidad. Consulta `references/PARETO_SEARCH.md` para los criterios de comparación y limitaciones.
+
+El bundle incluye `templates/pareto-zdt1.example.json`, un caso de referencia ZDT1 con frontera analítica (f_2=1-\sqrt{f_1}) y punto de referencia [1.1, 1.1]. Úsalo para comprobar convergencia y cálculo de hipervolumen antes de interpretar un resultado nuevo:
 
 ```bash
 python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out research/zdt1.json

@@ -1,24 +1,35 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.22.0-dev (unreleased)  
+**Package version:** 4.23.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
-This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
+This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only SKILL.md.
 
 ## Install for Claude Code
 
-Project scope: `.claude/skills/universal-form-discovery/`. User scope: `~/.claude/skills/universal-form-discovery/`.
+Project scope: .claude/skills/universal-form-discovery/. User scope: ~/.claude/skills/universal-form-discovery/.
 
 PowerShell from the UFD repository root:
 
-```powershell
+~~~powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force ".\universal-form-discovery" "$HOME\.claude\skills\"
-```
+~~~
+
+## Install the standalone noncanonical-optimization skill
+
+This cross-domain skill can be used independently of UFD. From inside this package directory:
+
+~~~powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force ".\skills\noncanonical-optimization" "$HOME\.claude\skills\"
+~~~
+
+Use it for tasks where changing the representation, structure, assumptions, or simulator may improve the outcome. It applies to software, engineering, research, design, planning, learning systems, and workflows. It is deliberately proportional: simple tasks remain simple.
 
 ## Verify
 
-```bash
+~~~bash
 python -m unittest discover -s tests -v
 python tools/ufd_check.py
 python tools/ufd_search.py compare templates/optimization.example.json --out ./research/scalar.json
@@ -27,62 +38,53 @@ python tools/ufd_pareto.py compare templates/pareto-search.example.json --out ./
 python tools/ufd_pareto.py verify ./research/pareto.json
 python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out ./research/zdt1.json
 python tools/ufd_pareto.py verify ./research/zdt1.json
+python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/qd-comparison.json
+python tools/ufd_qd.py verify ./research/qd-comparison.json
+python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/symbolic-comparison.json
+python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
-```
+~~~
 
 ## Contents
 
-- `SKILL.md`: research protocol.
-- `references/`: domain methods, scientific quality gates, scalar and Pareto search, claim/evidence and experiment protocols.
-- `schemas/`: machine-readable claim/evidence, experiment protocol and Pareto search schemas.
-- `tools/`: plan, metadata search, evidence graph, protocol manifest, scalar search and NSGA-II Pareto search.
-- `templates/`: research plans, scalar optimization, Pareto search and experiment manifests.
-- `tests/`: offline tests for packaged tools.
+- SKILL.md: research protocol.
+- skills/noncanonical-optimization/SKILL.md: standalone cross-domain optimization skill; also included in the development repository at skills/noncanonical-optimization/SKILL.md.
+- references/: domain methods, scientific quality gates, scalar, Pareto, quality-diversity and symbolic search, claim/evidence and experiment protocols.
+- schemas/: machine-readable claim/evidence, experiment protocol, Pareto search and symbolic-discovery schemas.
+- tools/: plan, metadata search, evidence graph, protocol manifest, scalar search, NSGA-II Pareto search, MAP-Elites quality-diversity search and grammar-guided symbolic discovery.
+- templates/: research plans, scalar optimization, Pareto search, symbolic discovery and experiment manifests.
+- tests/: offline tests for packaged tools.
 
-Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives and includes a ZDT1 analytic reference benchmark. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
-
+Symbolic discovery evolves expression trees from numerical observations using a finite grammar, unit checks, a training-only error/complexity Pareto archive, representatives of distinct structural families and configurable random injection to reduce premature convergence. Comparisons report predictive performance and formula/family diversity separately. Its holdout results are diagnostics, not proof of generalization. Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives and includes a ZDT1 analytic reference benchmark. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
 
 ## Evidence appraisal
 
-Evidence graph v2 requires every source to begin as `recorded`. Run `review-evidence` with a substantive note before linking it to a claim as support, contradiction or qualification. Previous v1 claim conclusions are kept as legacy metadata and must be reassessed.
-
+Evidence graph v2 requires every source to begin as recorded. Run review-evidence with a substantive note before linking it to a claim as support, contradiction or qualification. Previous v1 claim conclusions are kept as legacy metadata and must be reassessed.
 
 Comparison artifacts include paired per-seed differences and a deterministic bootstrap interval for their median. Treat this as a descriptive uncertainty summary, not a significance test. Ten seeds are exploratory.
 
-
 Protocol locks and run records use exclusive output paths; choose a new path for every revision/run. Verification also checks metric and artifact structure, not just the SHA-256.
-
 
 Dossiers omit local absolute paths and include core-file SHA-256/size metadata. Symlinks that escape the workspace are rejected; the inventory is limited to core project files.
 
+Protocol JSON contracts: schemas/experiment-run-manifest.schema.json documents operator input; schemas/experiment-run-record.schema.json documents the generated, protocol-bound output record.
 
-Protocol JSON contracts: `schemas/experiment-run-manifest.schema.json` documents operator input; `schemas/experiment-run-record.schema.json` documents the generated, protocol-bound output record.
-
-
-Verified run comparison is available through `tools/ufd_protocol.py compare` and `verify-comparison`. Each report binds its source run files and hashes and can be rebuilt during verification. Failed/inconclusive outcomes are counted separately.
-
+Verified run comparison is available through tools/ufd_protocol.py compare and verify-comparison. Each report binds its source run files and hashes and can be rebuilt during verification. Failed/inconclusive outcomes are counted separately.
 
 Comparisons require matching non-group environment fields; only the declared grouping factor may vary, preventing obvious environment confounding.
 
+Metric uncertainty requires an explicit uncertainty_type; confidence-interval half-width also requires a confidence level. Comparisons preserve the per-run uncertainty metadata and do not average unlike definitions.
 
-Metric uncertainty requires an explicit `uncertainty_type`; confidence-interval half-width also requires a confidence level. Comparisons preserve the per-run uncertainty metadata and do not average unlike definitions.
-
-
-Multi-metric comparisons can analyze several outcomes from the same verified run set using repeated `--metric` arguments. Each outcome keeps its own units and uncertainty metadata; UFD does not combine them into a weighted score or apply multiple-testing correction.
-
+Multi-metric comparisons can analyze several outcomes from the same verified run set using repeated --metric arguments. Each outcome keeps its own units and uncertainty metadata; UFD does not combine them into a weighted score or apply multiple-testing correction.
 
 Paired protocol comparisons also report sample standard deviation and deterministic percentile-bootstrap 95% intervals for mean and median deltas. These remain descriptive, not confirmatory; fewer than ten paired seeds are labelled exploratory.
 
-
-Paired sample-size planning requires `sampling.paired_design: true` in the frozen protocol and is available as a transparent normal-approximation aid for one predeclared primary outcome. It is not an exact power analysis or guarantee; see `references/EXPERIMENT_PROTOCOLS.md`.
-
+Paired sample-size planning requires sampling.paired_design: true in the frozen protocol and is available as a transparent normal-approximation aid for one predeclared primary outcome. It is not an exact power analysis or guarantee; see references/EXPERIMENT_PROTOCOLS.md.
 
 Paired comparisons expose unmatched and missing-seed coverage so users can distinguish group summaries from the subset used for paired deltas.
 
-
 Paired sample-size sensitivity grids evaluate combinations of predeclared effect and paired-difference SD scenarios. They assign no scenario probabilities and do not turn extrema into confidence bounds.
-
 
 The sample-size plan reports whether its attrition-adjusted estimate exceeds the sample size declared in the frozen protocol. It reports a shortfall but never edits that protocol.
