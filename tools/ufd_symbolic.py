@@ -225,8 +225,9 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
         constants.append({"value": float(value), "unit": normalize_unit(item["unit"])})
 
     operators = raw.get("operators", ["add", "sub", "mul", "div", "pow", "sin", "cos", "exp", "log", "sqrt", "abs", "neg"])
-    if (not isinstance(operators, list) or not operators or len(set(operators)) != len(operators)
-        or any(not isinstance(op, str) or op not in ALLOWED_OPERATORS for op in operators)):
+    if (not isinstance(operators, list) or not operators
+        or any(not isinstance(op, str) or op not in ALLOWED_OPERATORS for op in operators)
+        or len(set(operators)) != len(operators)):
         raise ValueError("operators must be a non-empty list of unique supported operators")
 
     algorithm = raw.get("algorithm", "genetic_programming")
@@ -248,7 +249,7 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("population_size must be 8..128 and no greater than budget")
     if isinstance(max_depth, bool) or not isinstance(max_depth, int) or not 1 <= max_depth <= MAX_DEPTH:
         raise ValueError("max_depth must be an integer from 1 to " + str(MAX_DEPTH))
-    if isinstance(max_nodes, bool) or not isinstance(max_nodes, int) or 3 <= max_nodes <= MAX_NODES:
+    if isinstance(max_nodes, bool) or not isinstance(max_nodes, int) or not 3 <= max_nodes <= MAX_NODES:
         raise ValueError("max_nodes must be an integer from 3 to " + str(MAX_NODES))
     if isinstance(seed, bool) or not isinstance(seed, int) or not -(2**63) <= seed < 2**63:
         raise ValueError("seed must be a signed 64-bit integer")
@@ -363,7 +364,7 @@ def _operator_options(unit: dict[str, int], depth: int, spec: dict[str, Any], po
             if all(exponent % power == 0 for exponent in unit.values()):
                 child_unit = {symbol: exponent // power for symbol, exponent in unit.items() if exponent // power}
                 if any(unit_key(candidate) == unit_key(child_unit) for candidate in pool):
-                    add("pow", (child_unit, {}), power)
+                    add("pow", (child_unit,), power)
         except (ArithmeticError, ValueError):
             pass
     try:
