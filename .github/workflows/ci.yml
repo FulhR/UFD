@@ -126,6 +126,10 @@ jobs:
           diversity = artifact["summary"]["paired_search_diversity"]
           assert all(diversity[key]["paired_runs"] == 2 for key in ("unique_formulas", "unique_structural_families_seen", "preserved_structural_families"))
           PY
+      - name: Representation tournament run and replay
+        run: |
+          python tools/ufd_representations.py run templates/representation-tournament.example.json --out "$RUNNER_TEMP/representations.json"
+          python tools/ufd_representations.py verify "$RUNNER_TEMP/representations.json"
       - name: Skill-bundle quality-diversity MAP-Elites and paired random comparison
         working-directory: universal-form-discovery
         run: |
@@ -172,6 +176,11 @@ jobs:
           diversity = artifact["summary"]["paired_search_diversity"]
           assert all(diversity[key]["paired_runs"] == 2 for key in ("unique_formulas", "unique_structural_families_seen", "preserved_structural_families"))
           PY
+      - name: Skill-bundle representation tournament run and replay
+        working-directory: universal-form-discovery
+        run: |
+          python tools/ufd_representations.py run templates/representation-tournament.example.json --out "$RUNNER_TEMP/representations-skill.json"
+          python tools/ufd_representations.py verify "$RUNNER_TEMP/representations-skill.json"
       - name: Skill-bundle unit tests
         working-directory: universal-form-discovery
         run: python -m unittest discover -s tests -v
