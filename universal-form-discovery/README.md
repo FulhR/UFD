@@ -45,7 +45,7 @@ python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 - `templates/`: research plans, scalar optimization, Pareto search, symbolic discovery and experiment manifests.
 - `tests/`: offline tests for packaged tools.
 
-Symbolic discovery evolves expression trees from numerical observations using a finite grammar, unit checks, a training-only error/complexity Pareto archive, representatives of distinct structural families and configurable random injection to reduce premature convergence. Its holdout results are diagnostics, not proof of generalization. Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives and includes a ZDT1 analytic reference benchmark. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
+Symbolic discovery evolves expression trees from numerical observations using a finite grammar, unit checks, a training-only error/complexity Pareto archive, representatives of distinct structural families and configurable random injection to reduce premature convergence. Comparisons report predictive performance and formula/family diversity separately. Its holdout results are diagnostics, not proof of generalization. Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives and includes a ZDT1 analytic reference benchmark. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
 
 
 ## Evidence appraisal
