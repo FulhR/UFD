@@ -10,7 +10,7 @@
       "status": "proposed",
       "scope": "The recombination section of NASA's Cosmic History educational overview.",
       "uncertainty": "The epoch is approximate and the account is model-based; the primary observations were not independently analyzed here.",
-      "reviewer_level": "T0",
+      "reviewer_level": "I0",
       "created_at": "2026-12-19T09:32:00Z",
       "updated_at": "2026-12-19T09:32:00Z"
     },
@@ -21,7 +21,7 @@
       "status": "proposed",
       "scope": "The recombination section of NASA's Cosmic History educational overview.",
       "uncertainty": "This records the overview's account, not an independent analysis of the cosmic microwave background.",
-      "reviewer_level": "T0",
+      "reviewer_level": "I0",
       "created_at": "2026-12-19T09:32:00Z",
       "updated_at": "2026-12-19T09:32:00Z"
     }
