@@ -267,7 +267,11 @@ Valida y congela el plan antes de observar resultados:
 
 Después crea un manifiesto de corrida y registra los artefactos con sus hashes:
 
-    python tools/ufd_protocol.py record research/protocol.lock.json templates/experiment-run.example.json --artifact-root ./research --out research/run-0001.json
+Crea una copia editable del manifiesto; no uses directamente las fechas ilustrativas de la plantilla:
+
+    python -c "from pathlib import Path; Path('research').mkdir(exist_ok=True); Path('research/run-manifest.json').write_text(Path('templates/experiment-run.example.json').read_text(encoding='utf-8'), encoding='utf-8')"
+    # Edita started_at y ended_at con las horas reales, después de freeze, con zona horaria y precisión sub-segundo.
+    python tools/ufd_protocol.py record research/protocol.lock.json research/run-manifest.json --artifact-root ./research --out research/run-0001.json
     python tools/ufd_protocol.py verify research/run-0001.json --protocol-lock research/protocol.lock.json --artifact-root ./research
 
 La herramienta no ejecuta experimentos, no verifica identidad del operador ni certifica aprobación ética. Su verificación comprueba el vínculo con la versión congelada del protocolo, la integridad de los archivos y la forma de los datos registrados. Una corrida failed o inconclusive también debe conservarse. Para límites y salvaguardas, consulta references/EXPERIMENT_PROTOCOLS.md.
