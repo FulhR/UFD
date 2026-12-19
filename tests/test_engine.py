@@ -85,19 +85,24 @@ class EngineTests(unittest.TestCase):
             self.assertIn("Dossier checks: FAIL",content)
 
 
-    def test_dossier_cli_refuses_to_overwrite_existing_file(self):
+    def test_dossier_cli_creates_snapshot_and_refuses_overwrite(self):
         with tempfile.TemporaryDirectory() as directory:
             source=Path(directory)/"plan.json"
             source.write_text(json.dumps(self.valid_plan()),encoding="utf-8")
             workspace=Path(directory)/"study"
             init(source,workspace)
-            output=Path(directory)/"existing-dossier.md"
-            output.write_text("preserve this earlier snapshot",encoding="utf-8")
+            output=Path(directory)/"dossier.md"
             script=Path(__file__).resolve().parents[1]/"tools"/"ufd_engine.py"
-            result=subprocess.run([sys.executable,str(script),"dossier",str(workspace),"--out",str(output)],
-                                  capture_output=True,text=True)
-            self.assertEqual(result.returncode,2)
-            self.assertEqual(output.read_text(encoding="utf-8"),"preserve this earlier snapshot")
+            command=[sys.executable,str(script),"dossier",str(workspace),"--out",str(output)]
+            first=subprocess.run(command,capture_output=True,text=True)
+            self.assertEqual(first.returncode,0,first.stderr)
+            self.assertTrue(output.is_file())
+            self.assertIn("# Research dossier — T",output.read_text(encoding="utf-8"))
+            original=output.read_bytes()
+            second=subprocess.run(command,capture_output=True,text=True)
+            self.assertEqual(second.returncode,2)
+            self.assertIn("File exists",second.stderr)
+            self.assertEqual(output.read_bytes(),original)
 
     def test_dossier_malformed_domains_do_not_crash(self):
         with tempfile.TemporaryDirectory() as directory:

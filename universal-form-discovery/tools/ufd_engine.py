@@ -261,7 +261,7 @@ def main():
             if args.out:
                 output_path = Path(args.out)
                 output_path.parent.mkdir(parents=True, exist_ok=True)
-                with output_path.open("x", encoding="utf-8", newline="\\n") as stream:
+                with output_path.open("x", encoding="utf-8") as stream:
                     stream.write(content)
                 print(str(output_path))
             else:
