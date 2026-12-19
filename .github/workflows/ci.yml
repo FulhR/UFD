@@ -68,6 +68,17 @@ jobs:
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd.json"
           python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-qd-comparison.json"
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-comparison.json"
+          python - "$RUNNER_TEMP/ufd-qd-comparison.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert len(artifact["runs"]) == 20
+          expected = {(seed, algorithm) for seed in artifact["seeds"] for algorithm in artifact["algorithms"]}
+          actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
+          assert actual == expected
+          paired = artifact["summary"]["paired_map_elites_minus_random"]
+          assert all(paired[metric]["paired_runs"] == 10 for metric in ("coverage", "qd_score"))
+          PY
           python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out "$RUNNER_TEMP/ufd-symbolic.json"
           python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic.json"
           python - "$RUNNER_TEMP/ufd-symbolic.json" <<'PY'
@@ -94,6 +105,14 @@ jobs:
           holdout = paired["holdout_rmse"]
           assert holdout["paired_runs"] + len(holdout["missing_or_undefined_seeds"]) == 2
           PY
+      - name: Skill-bundle quality-diversity MAP-Elites and paired random comparison
+        working-directory: universal-form-discovery
+        run: |
+          python tools/ufd_qd.py run templates/quality-diversity-search.example.json --out "$RUNNER_TEMP/ufd-qd-skill.json"
+          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill.json"
+          python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
+          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
+          python - "$RUNNER_TEMP/ufd-qd-skill-comparison.json" <<'PY'
           import json, sys
           from pathlib import Path
           artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
@@ -104,13 +123,6 @@ jobs:
           paired = artifact["summary"]["paired_map_elites_minus_random"]
           assert all(paired[metric]["paired_runs"] == 10 for metric in ("coverage", "qd_score"))
           PY
-      - name: Skill-bundle quality-diversity MAP-Elites and paired random comparison
-        working-directory: universal-form-discovery
-        run: |
-          python tools/ufd_qd.py run templates/quality-diversity-search.example.json --out "$RUNNER_TEMP/ufd-qd-skill.json"
-          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill.json"
-          python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
-          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
           python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out "$RUNNER_TEMP/ufd-symbolic-skill.json"
           python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-skill.json"
           python - "$RUNNER_TEMP/ufd-symbolic-skill.json" <<'PY'
