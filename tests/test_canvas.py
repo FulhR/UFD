@@ -1,0 +1,51 @@
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from tools import ufd_canvas, ufd_evidence
+
+class CanvasTests(unittest.TestCase):
+  def setUp(self):
+    self.graph = ufd_evidence.empty_graph()
+    ufd_evidence.add_claim(self.graph, claim_id="C-000001", statement="<script>alert(1)</script>", claim_type="hypothesis", scope="System S", uncertainty="Unknown.")
+    ufd_evidence.add_evidence(self.graph, evidence_id="E-000001", kind="publication", title="Study", locator="https://example.org/paper", provider="Example", method="Observation", published_on="2025-04-02")
+    ufd_evidence.review_evidence(self.graph, "E-000001", "Reviewed methods and limitations.")
+    ufd_evidence.add_relation(self.graph, from_id="C-000001", to_id="E-000001", relation="supports", note="Example relation.")
+
+  def test_render_is_escaped_and_read_only(self):
+    before = copy.deepcopy(self.graph)
+    page = ufd_canvas.render_canvas(self.graph)
+    self.assertEqual(self.graph, before)
+    self.assertIn("R-000001: supports", page)
+    self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", page)
+    self.assertNotIn("<script>", page)
+    self.assertIn("E-000001", page)
+  def test_invalid_graph_and_limit_are_rejected(self):
+    broken = copy.deepcopy(self.graph)
+    broken["relations"][0]["to_id"] = "E-999999"
+    with self.assertRaises(ValueError):
+      ufd_canvas.render_canvas(broken)
+    with patch.object(ufd_canvas, "MAX_NODES", 1):
+      with self.assertRaises(ValueError):
+        ufd_canvas.render_canvas(self.graph)
+  def test_duplicate_json_keys_rejected(self):
+    with self.assertRaises(ValueError):
+      json.loads('{"a": 1, "a": 2}', object_pairs_hook=ufd_canvas.unique_pairs)
+  def test_cli_wont_overwrite(self):
+    with tempfile.TemporaryDirectory() as directory:
+      graph = Path(directory) / "graph.json"
+      out = Path(directory) / "canvas.html"
+      graph.write_text(json.dumps(self.graph), encoding="utf-8")
+      args = ["ufd_canvas", str(graph), "--out", str(out)]
+      with patch.object(sys, "argv", args):
+        self.assertEqual(ufd_canvas.main(), 0)
+      original = out.read_text(encoding="utf-8")
+      self.assertIn("R-000001", original)
+      with patch.object(sys, "argv", args):
+        self.assertEqual(ufd_canvas.main(), 2)
+      self.assertEqual(out.read_text(encoding="utf-8"), original)
+      
