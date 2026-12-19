@@ -24,8 +24,8 @@ class CanvasTests(unittest.TestCase):
     self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", page)
     self.assertNotIn("<script>", page)
     self.assertIn("E-000001", page)
-    self.assertEqual(page.count('<a href="#node-C-000001">C-000001</a>'), 2)
-    self.assertEqual(page.count('<a href="#node-E-000001">E-000001</a>'), 1)
+    self.assertEqual(page.count('<a href="#node-C-000001">C-000001</a>'), 3)
+    self.assertEqual(page.count('<a href="#node-E-000001">E-000001</a>'), 2)
     self.assertEqual(page.count('<section id="node-C-000001">'), 1)
     self.assertEqual(page.count('<section id="node-E-000001">'), 1)
     self.assertEqual(page.count('<a href="#relation-R-000001">R-000001: supports</a>'), 1)
@@ -37,6 +37,15 @@ class CanvasTests(unittest.TestCase):
     self.assertEqual(self.graph, before)
     self.assertIn('<td><a href="#relation-R-000001">R-000001: supports</a><br><a href="#relation-R-000002">R-000002: qualifies</a></td>', page)
     self.assertEqual(page.count('<section id="relation-R-000002">'), 1)
+  def test_node_key_escapes_labels_and_handles_empty_graph(self):
+    self.graph["evidence"][0]["title"] = 'Study <b> & "quote"'
+    page = ufd_canvas.render_canvas(self.graph)
+    key = page.split('<details><summary>Node key: claims and evidence</summary><ul>', 1)[1].split('</ul></details>', 1)[0]
+    self.assertIn('<li>Claim <a href="#node-C-000001">C-000001</a>: &lt;script&gt;alert(1)&lt;/script&gt;</li>', key)
+    self.assertIn('<li>Evidence <a href="#node-E-000001">E-000001</a>: Study &lt;b&gt; &amp; &quot;quote&quot;</li>', key)
+    self.assertNotIn("<script>", key)
+    empty = ufd_canvas.render_canvas(ufd_evidence.empty_graph())
+    self.assertIn('<li>No nodes recorded.</li></ul></details>', empty)
   def test_invalid_graph_and_limit_are_rejected(self):
     broken = copy.deepcopy(self.graph)
     broken["relations"][0]["to_id"] = "E-999999"
