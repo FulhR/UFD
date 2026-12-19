@@ -136,7 +136,7 @@ def build_dossier(path):
             ledger_events = load_events(root)
             ledger_ok, bad_event = verify_ledger(root)
             ledger_status = "PASS" if ledger_ok else "FAIL at event " + str(bad_event)
-        except (OSError, ValueError, json.JSONDecodeError) as exc:
+        except (OSError, ValueError, TypeError, AttributeError, KeyError, json.JSONDecodeError) as exc:
             ledger_status = "FAIL to parse ledger: " + str(exc)
     else:
         ledger_status = "NOT PRESENT"
@@ -168,7 +168,11 @@ def build_dossier(path):
         "## Domains",
         "",
     ]
-    lines.extend("- " + str(item) for item in plan.get("domains", []) if isinstance(plan.get("domains", []), list))
+    domains = plan.get("domains", [])
+    if isinstance(domains, list):
+        lines.extend("- " + str(item) for item in domains)
+    else:
+        lines.append("- Invalid domains field type: " + type(domains).__name__)
     lines.extend(["", "## Constraints", ""])
     constraints = plan.get("constraints", [])
     if isinstance(constraints, list):

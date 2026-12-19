@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -82,6 +84,35 @@ class EngineTests(unittest.TestCase):
             self.assertIn("Integrity: FAIL at event 1",content)
             self.assertIn("Dossier checks: FAIL",content)
 
+
+    def test_dossier_cli_refuses_to_overwrite_existing_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source=Path(directory)/"plan.json"
+            source.write_text(json.dumps(self.valid_plan()),encoding="utf-8")
+            workspace=Path(directory)/"study"
+            init(source,workspace)
+            output=Path(directory)/"existing-dossier.md"
+            output.write_text("preserve this earlier snapshot",encoding="utf-8")
+            script=Path(__file__).resolve().parents[1]/"tools"/"ufd_engine.py"
+            result=subprocess.run([sys.executable,str(script),"dossier",str(workspace),"--out",str(output)],
+                                  capture_output=True,text=True)
+            self.assertEqual(result.returncode,2)
+            self.assertEqual(output.read_text(encoding="utf-8"),"preserve this earlier snapshot")
+
+    def test_dossier_malformed_domains_do_not_crash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source=Path(directory)/"plan.json"
+            malformed=self.valid_plan()
+            malformed["domains"]="not-a-list"
+            source.write_text(json.dumps(malformed),encoding="utf-8")
+            workspace=Path(directory)/"study"
+            init_path=Path(directory)/"valid.json"
+            init_path.write_text(json.dumps(self.valid_plan()),encoding="utf-8")
+            init(init_path,workspace)
+            (workspace/"plan.json").write_text(json.dumps(malformed),encoding="utf-8")
+            content,status=build_dossier(workspace)
+            self.assertEqual(status,1)
+            self.assertIn("Invalid domains field type: str",content)
     def test_dossier_requires_plan_and_claims_file(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(FileNotFoundError):
