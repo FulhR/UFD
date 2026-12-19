@@ -75,3 +75,14 @@ class CanvasTests(unittest.TestCase):
         self.assertEqual(ufd_canvas.main(), 2)
       self.assertEqual(out.read_text(encoding="utf-8"), original)
       
+  def test_cosmic_history_example_validates_and_renders(self):
+    path = Path(__file__).resolve().parent.parent / "templates" / "cosmic-history.evidence.example.json"
+    graph = json.loads(path.read_text(encoding="utf-8"))
+    self.assertEqual(ufd_evidence.validate_graph(graph), [])
+    page = ufd_canvas.render_canvas(graph)
+    self.assertIn('href="#node-C-CMB-AGE"', page)
+    self.assertIn('href="#node-C-CMB-LIGHT"', page)
+    self.assertIn('href="#node-E-NASA-COSMIC"', page)
+    self.assertIn('href="#relation-R-000001"', page)
+    self.assertIn('href="#relation-R-000002"', page)
+    self.assertIn("not independently analyzed here", page)
