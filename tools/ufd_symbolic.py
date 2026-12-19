@@ -171,7 +171,7 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
         "problem_id", "dimension", "rows", "variable_names", "variable_units", "target_units",
         "constant_library", "operators", "algorithm", "budget", "population_size", "max_depth",
         "max_nodes", "seed", "holdout_fraction", "mutation_probability", "crossover_probability",
-        "constant_mutation_sigma",
+        "random_injection_probability", "constant_mutation_sigma",
     }
     unknown = set(raw) - allowed
     if unknown:
@@ -242,6 +242,7 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
     holdout_fraction = raw.get("holdout_fraction", 0.2)
     mutation_probability = raw.get("mutation_probability", 0.75)
     crossover_probability = raw.get("crossover_probability", 0.35)
+    random_injection_probability = raw.get("random_injection_probability", 0.10)
     constant_mutation_sigma = raw.get("constant_mutation_sigma", 0.2)
 
     if isinstance(budget, bool) or not isinstance(budget, int) or not 20 <= budget <= MAX_BUDGET:
@@ -258,6 +259,7 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
         ("holdout_fraction", holdout_fraction, 0.1, 0.5, False),
         ("mutation_probability", mutation_probability, 0.0, 1.0, True),
         ("crossover_probability", crossover_probability, 0.0, 1.0, True),
+        ("random_injection_probability", random_injection_probability, 0.0, 1.0, True),
         ("constant_mutation_sigma", constant_mutation_sigma, 0.0, 2.0, False),
     ):
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
@@ -289,6 +291,7 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
         "holdout_fraction": float(holdout_fraction),
         "mutation_probability": float(mutation_probability),
         "crossover_probability": float(crossover_probability),
+        "random_injection_probability": float(random_injection_probability),
         "constant_mutation_sigma": float(constant_mutation_sigma),
     }
     if budget * len(rows) > 10_000_000:
@@ -741,10 +744,17 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
     archive: dict[str, dict[str, Any]] = {}
     family_archive: dict[str, dict[str, Any]] = {}
     seen: set[str] = set()
-    invalid = duplicates = 0
+    invalid = duplicates = random_injections = 0
     for evaluation_index in range(spec["budget"]):
-        if spec["algorithm"] == "random" or len(population) < spec["population_size"]:
+        inject_random = (
+            spec["algorithm"] == "genetic_programming"
+            and len(population) >= spec["population_size"]
+            and rng.random() < spec["random_injection_probability"]
+        )
+        if spec["algorithm"] == "random" or len(population) < spec["population_size"] or inject_random:
             expression = generate_bounded_expression(rng, spec, pool)
+            if inject_random:
+                random_injections += 1
         else:
             first = tournament(rng, population)
             second = tournament(rng, population)
@@ -794,6 +804,7 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
         "evaluations": spec["budget"],
         "invalid_candidates": invalid,
         "duplicate_candidates": duplicates,
+        "random_injected_candidates": random_injections,
         "unique_candidates": len(seen),
         "archive_size": len(final_archive),
         "structural_family_count": len(final_families),
