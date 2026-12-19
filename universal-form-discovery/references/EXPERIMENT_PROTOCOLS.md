@@ -15,7 +15,7 @@ Freeze assigns registered_at and status=registered, canonicalizes the protocol a
 
 ## Record a run
 
-Create a run manifest using templates/experiment-run.example.json. It declares operator, timezone-aware start/end, environment, seed when relevant, deviations, metrics with units and optional uncertainty/sample size, and artifact paths.
+Create a run manifest using templates/experiment-run.example.json. It declares operator, timezone-aware start/end, environment, seed when relevant, deviations, metrics with units and optional uncertainty/sample size, and artifact paths. The example timestamps are illustrative only: replace them with the actual run start/end after the protocol has been frozen. A run whose declared started_at predates registered_at is rejected.
 
 From the repository root, with artifact paths relative to the artifact root:
 
