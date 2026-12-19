@@ -2,6 +2,10 @@
 
 ## 4.23.0-dev — 2026-12-19 (unreleased)
 
+- Integrated NCX noncanonical optimization guidance, MAP-Elites quality-diversity search, grammar-guided symbolic discovery, evidence canvas and Universal Creation Loop protocol.
+- Added the first executable representation tournament: deterministic common-sample comparison of bijective affine, nonlinear, asymmetric, logarithmic and reciprocal coordinate maps under equal budgets, with hash-bound replay and mirrored tests.
+- Added a strict limitation statement: v1 changes sampling density over the same box; it does not learn arbitrary representations, run physical simulators or establish global optimality.
+
 - Added a bounded MAP-Elites quality-diversity search engine with problem-bound descriptor archives, deterministic mutation/random injection and a random archive baseline.
 - Added strict specifications, safe-expression reuse, SHA-256 artifact sealing/replay, CLI, Rastrigin example and mirrored package tests.
 - Enforced that declared run start times cannot precede the frozen protocol registration time, both when recording and when verifying a rehashed record.
