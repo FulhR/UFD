@@ -225,6 +225,7 @@ class ProtocolTests(unittest.TestCase):
             paired=result["paired_comparisons"]["candidate"]
             self.assertEqual(paired["n_paired"],10)
             self.assertEqual(paired["interpretation_limit"],"descriptive_only_not_confirmatory")
+            self.assertEqual(verify_comparison(result,lock,root),[])
 
     def test_multi_metric_comparison_keeps_metrics_independent_and_verifiable(self):
         with tempfile.TemporaryDirectory() as tmp:
