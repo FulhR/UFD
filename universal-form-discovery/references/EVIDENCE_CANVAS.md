@@ -1,0 +1,21 @@
+# Evidence canvas (prototype)
+
+`tools/ufd_canvas.py` renders a bounded UFD v2 evidence graph as a self-contained, read-only HTML snapshot. It is a navigation aid, not a model of the universe or proof of any claim.
+
+## Generate
+
+From the repository root, use a valid v2 graph JSON and a new output path:
+
+`python tools/ufd_canvas.py GRAPH.json --out canvas.html`
+
+The command validates the graph and rejects duplicate JSON keys, inputs over 5,000,000 bytes, more than 40 claim-plus-evidence nodes, or more than 100 relations. It refuses to overwrite an existing output and does not modify the graph.
+
+## Read the matrix
+
+Rows are source claims; columns are claims and evidence. A cell lists relation IDs and types from its row to its column. An empty cell means no link was recorded, not disproof.
+
+Record sections retain original fields, including review notes and uncertainty. A recorded link is an assertion, not verification; inspect provenance, methods, limitations, scope and competing evidence.
+
+The static output contains complete records and may include sensitive information; review it before sharing. It does not retrieve sources, infer missing links, assess truth or update itself.
+
+`tests/test_canvas.py` and its package mirror cover escaping, validation, bounds, duplicate keys and refusal to overwrite. Tests do not establish scientific validity.
