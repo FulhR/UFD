@@ -19,7 +19,9 @@ Create a run manifest using templates/experiment-run.example.json. It declares o
 
 From the repository root, with artifact paths relative to the artifact root:
 
-    python tools/ufd_protocol.py record research/protocol.lock.json templates/experiment-run.example.json --artifact-root ./research --out research/run-0001.json
+    cp templates/experiment-run.example.json research/run-manifest.json
+    # Edit started_at and ended_at to the actual run timestamps (after freeze).
+    python tools/ufd_protocol.py record research/protocol.lock.json research/run-manifest.json --artifact-root ./research --out research/run-0001.json
 
 The tool hashes every artifact file and records its byte size. Paths must be relative and cannot escape the artifact root, including through symlinks. Do not include credentials, confidential data or identifiable sensitive data in a workspace.
 
