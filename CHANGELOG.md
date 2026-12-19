@@ -1,29 +1,18 @@
 # Changelog — UFD
 
-## 4.6.0-dev — 2026-12-18 (unreleased)
+## 4.7.0-dev — 2026-12-19 (unreleased)
 
-- Added two-objective NSGA-II Pareto search with non-dominated sorting, crowding distance, simulated binary crossover and polynomial mutation.
-- Added a random-search baseline, paired seed comparisons, equal evaluation budgets, a predeclared 2D hypervolume reference point, complete front retention and deterministic artifact replay.
-- Added bounded safe-expression specifications, Pareto schema/template, offline tests and comparison documentation.
-- Integrated Pareto search into the research skill, installer guide and root/package CI.
+- Upgraded the claim/evidence graph to v2 with explicit recorded/reviewed appraisal state.
+- Blocked supports/contradicts/qualifies relations to unreviewed evidence.
+- Required reviewed direct evidence before evaluated/supported/contested/refuted claim states.
+- Required contested status when both supporting and contradicting reviewed evidence exist.
+- Added a conservative v1 migration: legacy sources become recorded, prior claim conclusions are preserved in legacy_status and reopened for reassessment.
+- Added incremental review-evidence workflow and regression tests for multi-source legacy graphs.
 
-## 4.5.0-dev — 2026-12-18
+## 4.6.0-dev — 2026-12-18
 
-- Added preregistered protocol freezing, run manifests, artifact hashes and revision-aware verification.
-- Added artifact-root containment and symlink-escape protection.
-
-## 4.4.0-dev — 2026-12-18
-
-- Added the versioned claim/evidence graph, JSON Schema, provenance import and rationale-required status transitions.
-
-## 4.3.0-dev — 2026-12-18
-
-- Added bounded scalar search and a pinned review of selected Cursor pstack practices.
-
-## 4.2.0-dev — 2026-12-18
-
-- Made the Agent Skill package self-contained and repaired plan/CI validation.
+- Added SHA-256 artifact provenance, evidence graph, protocol registry, bounded scalar and two-objective Pareto search.
 
 ## Implementation boundary
 
-The multiobjective engine supports exactly two bounded scalar objectives and box constraints. Neither search engine proves global optimality or validates an objective against physical reality. Protocol and evidence ledgers verify structure and provenance, not scientific truth.
+Appraisal notes record declared human review; UFD does not verify reviewer identity, source authenticity, appraisal quality or scientific truth. Search engines generate candidates, not proofs or physical validation.

@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.6.0-dev (unreleased)  
+**Version:** 4.7.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -224,7 +224,7 @@ El destino de `init` debe ser una carpeta nueva. `ufd_check.py` comprueba que la
 
 ### 5.5.2 Grafo de afirmaciones y evidencia
 
-Cada investigación debe usar claims.json como grafo versionado ufd.evidence-graph.v1. El esquema de campos está en schemas/evidence-graph.schema.json y la validación ejecutable está en tools/ufd_evidence.py.
+Cada investigación debe usar claims.json como grafo versionado ufd.evidence-graph.v2. El esquema de campos está en schemas/evidence-graph.schema.json y la validación ejecutable está en tools/ufd_evidence.py.
 
 - Una afirmación debe ser atómica, acotada y describir su incertidumbre.
 - La evidencia conserva título, localizador, proveedor, fecha de recuperación y, cuando aplique, fecha de publicación/observación y método.
@@ -237,12 +237,13 @@ Comandos desde la raíz de la skill:
 
     python tools/ufd_evidence.py add-claim ./research/demo --id C-000001 --statement "The candidate mechanism changes P." --type hypothesis --scope "System S under condition X." --uncertainty "Mechanism and confounders remain uncertain."
     python tools/ufd_evidence.py import-search ./research/demo ./research/literature.json
+    python tools/ufd_evidence.py review-evidence ./research/demo --id E-000001 --note "Inspected methods, sample, comparator, outcomes and limitations."
     python tools/ufd_evidence.py link ./research/demo --from C-000001 --to E-000001 --relation supports --note "The reported outcome agrees with prediction P."
     python tools/ufd_evidence.py set-status ./research/demo --id C-000001 --status evaluated --rationale "The source was inspected against the stated scope."
     python tools/ufd_evidence.py validate ./research/demo
     python tools/ufd_evidence.py report ./research/demo
 
-import-search registra metadatos y evita duplicados por proveedor/localizador; no lee texto completo ni evalúa calidad científica. La importación no vincula automáticamente fuentes a afirmaciones ni las marca como respaldo. Un estatus supported solo describe el conjunto de evidencias registradas y el alcance escrito; no significa verdad universal. Consulta references/CLAIM_SCHEMA.md.
+import-search registra metadatos y evita duplicados por proveedor/localizador; no lee texto completo ni evalúa calidad científica. Cada fuente inicia como recorded; antes de enlazarla como supports, contradicts o qualifies, usa review-evidence y añade una nota de evaluación con lo inspeccionado y sus limitaciones. Esta nota es una declaración del operador, no prueba independiente de calidad o identidad. La importación no vincula automáticamente fuentes a afirmaciones ni las marca como respaldo. Un estatus supported solo describe el conjunto de evidencias registradas y el alcance escrito; no significa verdad universal. Consulta references/CLAIM_SCHEMA.md.
 
 ### 5.5.3 Protocolos pre-registrados y manifiestos de ejecución
 

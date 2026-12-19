@@ -9,14 +9,19 @@ States are reversible when new evidence invalidates an earlier conclusion. A pro
 ## Artifacts
 
 - plan.json: question, objective, domains, constraints, baseline, rival hypotheses and predeclared success/failure criteria.
-- claims.json: ufd.evidence-graph.v1 with claims, evidence and directed relationships. See CLAIM_SCHEMA.md and schemas/evidence-graph.schema.json.
+- claims.json: ufd.evidence-graph.v2 with claims, evidence appraisal state and directed relationships. See CLAIM_SCHEMA.md and schemas/evidence-graph.schema.json.
 - decisions.md: dated decisions and reasons, including rejected approaches.
 - events.jsonl: optional SHA-256 chained event ledger. Tamper-evident, not immutable or signed.
 - Search artifacts: normalized specifications, engine/spec digests, seeds, budgets, candidate vectors and replayable results.
+- Protocol locks and run manifests: preregistered protocol digest, declared outcome/deviations, environment and artifact hashes.
 
-## Evidence status
+## Evidence appraisal
 
-A claim is proposed until evidence is explicitly linked and reviewed. The allowed transition to evaluated requires a direct evidence link. supported, refuted and contested require corresponding direct relation edges. Each status change has a written rationale. A record's structural validity never certifies its scientific truth.
+Every evidence record starts as recorded. Search metadata and newly attached local artifacts are not appraised evidence. Before using a source in supports, contradicts or qualifies, the operator must run review-evidence and write a note describing the inspected source and its limitations. The CLI records the declared appraisal but cannot verify the reviewer or guarantee review quality.
+
+A claim is proposed until reviewed evidence is explicitly linked and assessed. evaluated requires a direct reviewed evidence link. supported and refuted require reviewed evidence on the matching side and no reviewed evidence on the opposite side. If both supporting and contradicting reviewed evidence exist, the claim must be contested. Each status change has a written rationale. Structural validity never certifies scientific truth.
+
+Version-1 graphs migrate conservatively: legacy evidence becomes recorded, legacy conclusions are preserved in legacy_status, and current claims return to proposed for reassessment. Existing relation records remain; review-evidence allows sources to be appraised incrementally while strict validation stays blocked until all interpreted sources have been reviewed.
 
 ## Operational gates
 
@@ -32,8 +37,4 @@ A critical failed gate cannot be compensated by an average score.
 
 ## Computational search
 
-Use tools/ufd_search.py only when the objective is represented by the supported bounded scalar problem. Compare algorithms with equal evaluation budgets, paired seeds and a predeclared baseline. Preserve all runs. Deterministic replay is not an independent implementation or scientific validation.
-
-## Reproducibility trail
-
-Record engine and dataset versions, seeds, parameters, command, evaluation counts, invalid evaluations and artifact hashes when available. Keep rejected candidates when they change a decision. The SHA-256 event ledger is a separate convenience for detecting partial tampering and is not a signature.
+Use the scalar or two-objective engine only when the objective is represented by its supported bounded expression model. Compare algorithms with equal evaluation budgets, paired seeds and a predeclared baseline. Preserve all runs. Deterministic replay is not an independent implementation or scientific validation.
