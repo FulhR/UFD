@@ -31,6 +31,12 @@ class CanvasTests(unittest.TestCase):
     self.assertEqual(page.count('<a href="#relation-R-000001">R-000001: supports</a>'), 1)
     self.assertEqual(page.count('<section id="relation-R-000001">'), 1)
     self.assertNotIn('<section id="node-R-000001">', page)
+    ufd_evidence.add_relation(self.graph, from_id="C-000001", to_id="E-000001", relation="qualifies", note="Boundary conditions.")
+    before = copy.deepcopy(self.graph)
+    page = ufd_canvas.render_canvas(self.graph)
+    self.assertEqual(self.graph, before)
+    self.assertIn('<td><a href="#relation-R-000001">R-000001: supports</a><br><a href="#relation-R-000002">R-000002: qualifies</a></td>', page)
+    self.assertEqual(page.count('<section id="relation-R-000002">'), 1)
   def test_invalid_graph_and_limit_are_rejected(self):
     broken = copy.deepcopy(self.graph)
     broken["relations"][0]["to_id"] = "E-999999"
