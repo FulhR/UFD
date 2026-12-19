@@ -1,5 +1,12 @@
 # Changelog — UFD
 
+## 4.20.0-dev — 2026-12-19 (unreleased)
+
+- Added an auditable paired sample-size sensitivity grid over supplied effect and paired-difference SD scenarios.
+- Added per-scenario hashes, scenario verification, schema, CLI and monotonicity/invalid-grid regression tests.
+- Explicitly documented that scenario grids assign no probabilities and are not confidence bounds or exact power analyses.
+
+
 ## 4.19.0-dev — 2026-12-19 (unreleased)
 
 - Added explicit paired-seed coverage, unmatched-seed lists and counts of completed metric values excluded from paired deltas.

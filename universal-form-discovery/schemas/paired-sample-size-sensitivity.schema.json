@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UFD Paired Sample Size Sensitivity Grid",
+  "description": "A hash-bound grid of independent paired-mean sample-size planning approximations; scenarios have no assigned probabilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "protocol_sha256",
+    "method",
+    "effect_values",
+    "sd_difference_values",
+    "shared_assumptions",
+    "scenarios",
+    "scenario_count",
+    "planned_pairs_range",
+    "interpretation",
+    "limitations",
+    "sensitivity_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ufd.paired-sample-size-sensitivity.v1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "method": {
+      "const": "grid_of_independent_large_sample_normal_paired_mean_approximations"
+    },
+    "effect_values": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "number",
+        "not": {
+          "const": 0
+        }
+      }
+    },
+    "sd_difference_values": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "shared_assumptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alpha",
+        "target_power",
+        "tail",
+        "attrition_rate"
+      ],
+      "properties": {
+        "alpha": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 0.5
+        },
+        "target_power": {
+          "type": "number",
+          "exclusiveMinimum": 0.5,
+          "exclusiveMaximum": 1
+        },
+        "tail": {
+          "enum": [
+            "two-sided",
+            "one-sided"
+          ]
+        },
+        "attrition_rate": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "effect",
+          "sd_difference",
+          "continuous_required_pairs",
+          "required_evaluable_pairs",
+          "planned_pairs_with_attrition_allowance",
+          "scenario_plan_sha256"
+        ],
+        "properties": {
+          "effect": {
+            "type": "number",
+            "not": {
+              "const": 0
+            }
+          },
+          "sd_difference": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "continuous_required_pairs": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "required_evaluable_pairs": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "planned_pairs_with_attrition_allowance": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "scenario_plan_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "scenario_count": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 400
+    },
+    "planned_pairs_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "properties": {
+        "minimum": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "interpretation": {
+      "const": "scenario_grid_not_a_probability_distribution_or_exact_power_analysis"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "sensitivity_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

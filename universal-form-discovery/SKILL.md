@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.19.0-dev (unreleased)  
+**Version:** 4.20.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -455,3 +455,8 @@ No presentes el valor como potencia exacta ni como garantía. La aproximación n
 
 
 Los informes emparejados muestran cobertura de semillas: pares comunes, semillas no emparejadas y ejecuciones completadas sin semilla. Las observaciones sin pareja pueden permanecer en los resúmenes descriptivos de grupo, pero no entran en los deltas ni en sus intervalos bootstrap.
+
+
+### Cuadrícula de sensibilidad del tamaño de muestra
+
+Cuando el efecto relevante o la desviación estándar de las diferencias emparejadas sean inciertos, usa `tools/ufd_protocol.py plan-sample-size-sensitivity` con varios `--effect` y `--sd-difference`. Evalúa el producto cartesiano de escenarios con el mismo cálculo aproximado, y verifica el artefacto con `verify-sample-size-sensitivity`. La cuadrícula no asigna probabilidades ni convierte sus extremos en límites de confianza; cada valor debe justificarse y documentarse.

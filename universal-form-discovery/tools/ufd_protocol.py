@@ -423,6 +423,7 @@ def verify_run(record, lock, root):
 COMPARISON_SCHEMA = "ufd.experiment-comparison.v1"
 MULTI_COMPARISON_SCHEMA = "ufd.experiment-multi-comparison.v1"
 PLAN_SCHEMA = "ufd.paired-sample-size-plan.v1"
+SENSITIVITY_SCHEMA = "ufd.paired-sample-size-sensitivity.v1"
 
 
 def _bootstrap_median_interval(values, resamples=2000):
@@ -991,6 +992,107 @@ def verify_paired_sample_size_plan(plan, lock):
     return [] if canonical(rebuilt) == canonical(plan) else ["sample-size plan does not match protocol and declared inputs"]
 
 
+
+def make_paired_sample_size_sensitivity(lock, effect_values, sd_difference_values,
+                                        alpha=0.05, power=0.80, tail="two-sided",
+                                        attrition_rate=0.0):
+    """Evaluate a bounded grid of plausible paired-effect and SD assumptions."""
+    def scenarios(values, name, positive=False):
+        if not isinstance(values, list) or not 2 <= len(values) <= 20:
+            raise ValueError(name + " must contain 2 to 20 scenario values")
+        parsed = []
+        for value in values:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+                raise ValueError(name + " values must be finite numbers")
+            number = float(value)
+            if positive and number <= 0.0:
+                raise ValueError(name + " values must be positive")
+            if not positive and number == 0.0:
+                raise ValueError(name + " values must be non-zero")
+            parsed.append(number)
+        if len(set(parsed)) != len(parsed):
+            raise ValueError(name + " values must be unique")
+        return parsed
+
+    effects = scenarios(effect_values, "effect_values")
+    deviations = scenarios(sd_difference_values, "sd_difference_values", positive=True)
+    if len(effects) * len(deviations) > 400:
+        raise ValueError("sensitivity grid exceeds 400 scenarios")
+    if tail == "one-sided" and len({math.copysign(1.0, value) for value in effects}) != 1:
+        raise ValueError("one-sided effect scenarios must all have the same predeclared sign")
+
+    child_plans = []
+    for effect in sorted(effects):
+        for sd_difference in sorted(deviations):
+            plan = make_paired_sample_size_plan(
+                lock, effect, sd_difference, alpha, power, tail, attrition_rate
+            )
+            child_plans.append({
+                "effect": effect,
+                "sd_difference": sd_difference,
+                "continuous_required_pairs": plan["calculation"]["continuous_required_pairs"],
+                "required_evaluable_pairs": plan["calculation"]["required_evaluable_pairs"],
+                "planned_pairs_with_attrition_allowance": plan["calculation"]["planned_pairs_with_attrition_allowance"],
+                "scenario_plan_sha256": plan["plan_sha256"]
+            })
+
+    planned = [item["planned_pairs_with_attrition_allowance"] for item in child_plans]
+    result = {
+        "schema_version": SENSITIVITY_SCHEMA,
+        "protocol_id": lock["protocol_id"],
+        "protocol_sha256": lock["protocol_sha256"],
+        "method": "grid_of_independent_large_sample_normal_paired_mean_approximations",
+        "effect_values": sorted(effects),
+        "sd_difference_values": sorted(deviations),
+        "shared_assumptions": {
+            "alpha": alpha,
+            "target_power": power,
+            "tail": tail,
+            "attrition_rate": attrition_rate
+        },
+        "scenarios": child_plans,
+        "scenario_count": len(child_plans),
+        "planned_pairs_range": {
+            "minimum": min(planned),
+            "maximum": max(planned)
+        },
+        "interpretation": "scenario_grid_not_a_probability_distribution_or_exact_power_analysis",
+        "limitations": [
+            "Each cell is a separate normal-approximation calculation for paired mean differences.",
+            "The grid assigns no probability or plausibility weight to any scenario.",
+            "Effect and paired-difference SD assumptions must be justified from domain knowledge or pilot data.",
+            "The calculation does not propagate uncertainty in pilot estimates, model clustering or apply multiplicity correction.",
+            "The range is conditional on the supplied assumptions and is not a guaranteed sample-size bound."
+        ]
+    }
+    result["sensitivity_sha256"] = sha_text(canonical(result))
+    return result
+
+
+def verify_paired_sample_size_sensitivity(sensitivity, lock):
+    if not isinstance(sensitivity, dict) or sensitivity.get("schema_version") != SENSITIVITY_SCHEMA:
+        return ["invalid paired-sample-size-sensitivity schema"]
+    body = dict(sensitivity)
+    claimed = body.pop("sensitivity_sha256", None)
+    try:
+        if claimed != sha_text(canonical(body)):
+            return ["sample-size sensitivity SHA-256 mismatch"]
+    except (TypeError, ValueError):
+        return ["sample-size sensitivity cannot be canonically encoded"]
+    assumptions = sensitivity.get("shared_assumptions")
+    if not isinstance(assumptions, dict):
+        return ["sample-size sensitivity assumptions are invalid"]
+    try:
+        rebuilt = make_paired_sample_size_sensitivity(
+            lock, sensitivity.get("effect_values"), sensitivity.get("sd_difference_values"),
+            assumptions.get("alpha"), assumptions.get("target_power"),
+            assumptions.get("tail"), assumptions.get("attrition_rate")
+        )
+    except (KeyError, TypeError, ValueError) as exc:
+        return ["cannot rebuild sample-size sensitivity: " + str(exc)]
+    return [] if canonical(rebuilt) == canonical(sensitivity) else ["sample-size sensitivity does not match protocol and declared scenario grid"]
+
+
 def atomic_write(path, value):
     path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
     data=json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+"\n"
@@ -1021,6 +1123,9 @@ def main():
     p=sub.add_parser("plan-sample-size"); p.add_argument("protocol_lock"); p.add_argument("--effect",type=float,required=True); p.add_argument("--sd-difference",type=float,required=True)
     p.add_argument("--alpha",type=float,default=0.05); p.add_argument("--power",type=float,default=0.80); p.add_argument("--tail",choices=("two-sided","one-sided"),default="two-sided"); p.add_argument("--attrition",type=float,default=0.0); p.add_argument("--out",required=True)
     p=sub.add_parser("verify-sample-size-plan"); p.add_argument("plan"); p.add_argument("--protocol-lock",required=True)
+    p=sub.add_parser("plan-sample-size-sensitivity"); p.add_argument("protocol_lock"); p.add_argument("--effect",type=float,action="append",required=True); p.add_argument("--sd-difference",type=float,action="append",required=True)
+    p.add_argument("--alpha",type=float,default=0.05); p.add_argument("--power",type=float,default=0.80); p.add_argument("--tail",choices=("two-sided","one-sided"),default="two-sided"); p.add_argument("--attrition",type=float,default=0.0); p.add_argument("--out",required=True)
+    p=sub.add_parser("verify-sample-size-sensitivity"); p.add_argument("sensitivity"); p.add_argument("--protocol-lock",required=True)
     args=parser.parse_args()
     try:
         if args.cmd=="validate":
@@ -1071,6 +1176,19 @@ def main():
             return 0
         if args.cmd=="verify-sample-size-plan":
             errors=verify_paired_sample_size_plan(load(args.plan),load(args.protocol_lock))
+            print("VERIFIED" if not errors else "NOT VERIFIED")
+            for item in errors: print("- "+item)
+            return 0 if not errors else 1
+        if args.cmd=="plan-sample-size-sensitivity":
+            result=make_paired_sample_size_sensitivity(
+                load(args.protocol_lock),args.effect,args.sd_difference,args.alpha,
+                args.power,args.tail,args.attrition
+            )
+            atomic_write(args.out,result)
+            print("PLANNED "+str(result["scenario_count"])+" sample-size scenarios")
+            return 0
+        if args.cmd=="verify-sample-size-sensitivity":
+            errors=verify_paired_sample_size_sensitivity(load(args.sensitivity),load(args.protocol_lock))
             print("VERIFIED" if not errors else "NOT VERIFIED")
             for item in errors: print("- "+item)
             return 0 if not errors else 1

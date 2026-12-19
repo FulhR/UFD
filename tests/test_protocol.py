@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, _bootstrap_mean_interval, compare_metrics, verify_comparison, verify_multi_comparison, make_paired_sample_size_plan, verify_paired_sample_size_plan, _normal_quantile, sha_text, canonical
+from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, _bootstrap_mean_interval, compare_metrics, verify_comparison, verify_multi_comparison, make_paired_sample_size_plan, verify_paired_sample_size_plan, make_paired_sample_size_sensitivity, verify_paired_sample_size_sensitivity, _normal_quantile, sha_text, canonical
 
 
 def protocol():
@@ -258,6 +258,56 @@ class ProtocolTests(unittest.TestCase):
             result=subprocess.run(command,capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
             verify_command=[sys.executable,str(script),"verify-sample-size-plan",str(out),
+                            "--protocol-lock",str(lock_path)]
+            verified=subprocess.run(verify_command,capture_output=True,text=True)
+            self.assertEqual(verified.returncode,0,verified.stdout+verified.stderr)
+
+
+    def test_sample_size_sensitivity_is_monotonic_and_hash_bound(self):
+        lock=make_lock(protocol())
+        result=make_paired_sample_size_sensitivity(
+            lock,[-0.20,-0.10],[0.10,0.20],alpha=0.05,power=0.80,
+            tail="two-sided",attrition_rate=0.10
+        )
+        self.assertEqual(result["schema_version"],"ufd.paired-sample-size-sensitivity.v1")
+        self.assertEqual(result["scenario_count"],4)
+        lookup={(item["effect"],item["sd_difference"]):item for item in result["scenarios"]}
+        self.assertGreater(lookup[(-0.10,0.20)]["required_evaluable_pairs"],
+                           lookup[(-0.20,0.20)]["required_evaluable_pairs"])
+        self.assertGreater(lookup[(-0.10,0.20)]["required_evaluable_pairs"],
+                           lookup[(-0.10,0.10)]["required_evaluable_pairs"])
+        self.assertEqual(verify_paired_sample_size_sensitivity(result,lock),[])
+        changed=dict(result)
+        changed["scenarios"]=[dict(item) for item in result["scenarios"]]
+        changed["scenarios"][0]["required_evaluable_pairs"]+=1
+        body=dict(changed); body.pop("sensitivity_sha256",None)
+        changed["sensitivity_sha256"]=sha_text(canonical(body))
+        self.assertTrue(verify_paired_sample_size_sensitivity(changed,lock))
+
+    def test_sample_size_sensitivity_rejects_invalid_grid(self):
+        lock=make_lock(protocol())
+        with self.assertRaisesRegex(ValueError,"2 to 20"):
+            make_paired_sample_size_sensitivity(lock,[-0.1],[0.1,0.2])
+        with self.assertRaisesRegex(ValueError,"unique"):
+            make_paired_sample_size_sensitivity(lock,[-0.1,-0.1],[0.1,0.2])
+        with self.assertRaisesRegex(ValueError,"same predeclared sign"):
+            make_paired_sample_size_sensitivity(lock,[-0.1,0.1],[0.1,0.2],tail="one-sided")
+
+    def test_sample_size_sensitivity_cli_and_verification(self):
+        import subprocess, sys
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock=make_lock(protocol())
+            lock_path=root/"protocol.lock.json"
+            lock_path.write_text(json.dumps(lock),encoding="utf-8")
+            out=root/"sensitivity.json"
+            script=Path(__file__).resolve().parents[1]/"tools"/"ufd_protocol.py"
+            command=[sys.executable,str(script),"plan-sample-size-sensitivity",str(lock_path),
+                     "--effect","-0.2","--effect","-0.1","--sd-difference","0.1","--sd-difference","0.2",
+                     "--out",str(out)]
+            result=subprocess.run(command,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            verify_command=[sys.executable,str(script),"verify-sample-size-sensitivity",str(out),
                             "--protocol-lock",str(lock_path)]
             verified=subprocess.run(verify_command,capture_output=True,text=True)
             self.assertEqual(verified.returncode,0,verified.stdout+verified.stderr)

@@ -106,3 +106,17 @@ This is a planning approximation, not an exact noncentral-`t` power calculation.
 
 
 Paired-seed coverage is reported explicitly: the report lists how many completed records had seeds, how many lacked a seed, which seeds were unmatched on each side, and how many metric values did not contribute to paired deltas. Unpaired completed values remain in each group's descriptive summary but are never silently included in a paired bootstrap interval.
+
+
+## Paired sample-size sensitivity grid
+
+When the minimum relevant effect or paired-difference standard deviation is uncertain, evaluate a small grid rather than pretending one guessed input is certain:
+
+```bash
+python tools/ufd_protocol.py plan-sample-size-sensitivity protocol.lock.json --effect -0.20 --effect -0.10 --sd-difference 0.10 --sd-difference 0.20 --alpha 0.05 --power 0.80 --tail two-sided --attrition 0.10 --out sample-size-sensitivity.json
+python tools/ufd_protocol.py verify-sample-size-sensitivity sample-size-sensitivity.json --protocol-lock protocol.lock.json
+```
+
+The command evaluates every combination of the supplied effect and paired-difference SD scenarios, using the same normal approximation as `plan-sample-size`. It reports the required evaluable pairs, the attrition-adjusted planned pairs, and a child-plan SHA-256 for each scenario. Each child plan is independently reproducible from the frozen protocol and its listed inputs.
+
+The grid is conditional on the supplied values: it assigns no probabilities to scenarios and does not claim that the minimum/maximum is a statistical confidence bound. It does not remove the approximation's assumptions or limitations. Keep scenarios scientifically justified and predeclare the primary outcome.
