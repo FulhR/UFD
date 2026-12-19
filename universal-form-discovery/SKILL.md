@@ -294,7 +294,7 @@ Compara programación genética con muestreo aleatorio de la misma gramática, p
 
 La herramienta genera árboles de expresiones mediante inicialización gramatical, mutación de subárboles/constantes y cruce de subárboles compatibles. Mantiene un frente de Pareto entre error de entrenamiento y tamaño de expresión, además de representantes de familias estructurales distintas. Si se declaran unidades, rechaza operaciones dimensionalmente incoherentes; las funciones trigonométricas/exponenciales/logarítmicas requieren argumentos adimensionales.
 
-El holdout no participa en selección ni reproducción; solo evalúa el archivo final. Esto reduce una fuente de fuga de información, pero no garantiza generalización: protege un conjunto de prueba externo o utiliza validación cruzada anidada para comparaciones importantes. Una fórmula que ajusta observaciones no demuestra causalidad, mecanismo físico, novedad bibliográfica ni ley universal. Consulta references/SYMBOLIC_DISCOVERY.md.
+El holdout no participa en selección ni reproducción; solo evalúa el archivo final. Esto reduce una fuente de fuga de información, pero no garantiza generalización: protege un conjunto de prueba externo o utiliza validación cruzada anidada para comparaciones importantes. Una fórmula que ajusta observaciones no demuestra causalidad, mecanismo físico, novedad bibliográfica ni ley universal. Los datos se incrustan en el artefacto reproducible: no incluyas credenciales, identificadores personales, mediciones confidenciales ni conjuntos de datos restringidos en un repositorio o artefacto sin autorización de almacenamiento. SHA-256 aporta integridad, no confidencialidad ni control de acceso. Consulta references/SYMBOLIC_DISCOVERY.md.
 
 ## 6. Sprint UFD de 10–20 ciclos
 
