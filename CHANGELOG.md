@@ -1,5 +1,12 @@
 # Changelog — UFD
 
+## 4.23.0-dev — 2026-12-19 (unreleased)
+
+- Added a bounded MAP-Elites quality-diversity search engine with problem-bound descriptor archives, deterministic mutation/random injection and a random archive baseline.
+- Added strict specifications, safe-expression reuse, SHA-256 artifact sealing/replay, CLI, Rastrigin example and mirrored package tests.
+- Enforced that declared run start times cannot precede the frozen protocol registration time, both when recording and when verifying a rehashed record.
+- Added explicit Explore/Validate separation; descriptor diversity is not proof of scientific novelty or physical validity.
+
 ## 4.22.0-dev — 2026-12-19 (unreleased)
 
 - Compared paired sample-size estimates with the frozen protocol's declared sample size.

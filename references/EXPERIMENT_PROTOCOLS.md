@@ -11,7 +11,7 @@ Validate and freeze:
     python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
     python tools/ufd_protocol.py freeze templates/experiment-protocol.example.json --out research/protocol.lock.json
 
-Freeze assigns registered_at and status=registered, canonicalizes the protocol and records its SHA-256. Do not rewrite a frozen protocol to fit observed results. A changed design requires a new protocol ID/revision and an explicit explanation. The hash is not a digital signature or trusted timestamp.
+Freeze assigns registered_at and status=registered, canonicalizes the protocol and records its SHA-256. Do not rewrite a frozen protocol to fit observed results. A changed design requires a new protocol ID/revision and an explicit explanation. The hash is not a digital signature or trusted timestamp. The run recorder rejects a started_at earlier than registered_at, and verification repeats the same chronology check even if a record is rehashed. Equality is allowed because the timestamp precision and clock source are declared rather than authenticated.
 
 ## Record a run
 
@@ -27,7 +27,7 @@ Verify against the exact frozen protocol and artifact root:
 
     python tools/ufd_protocol.py verify research/run-0001.json --protocol-lock research/protocol.lock.json --artifact-root ./research
 
-Verification detects protocol mismatch, changes to the result manifest, changed/missing artifacts, size changes, malformed timestamps and invalid metrics. It proves only that the manifest matches the specified protocol lock and files currently present; it does not prove those files came from the claimed instrument, operator or procedure.
+Verification detects protocol mismatch, a run start earlier than protocol registration, changes to the result manifest, changed/missing artifacts, size changes, malformed timestamps and invalid metrics. It proves only that the manifest matches the specified protocol lock and files currently present; it does not prove those files came from the claimed instrument, operator or procedure, nor that the operator's clock was correct.
 
 ## Interpretation and safety
 
@@ -125,3 +125,8 @@ The grid is conditional on the supplied values: it assigns no probabilities to s
 
 
 The plan also compares its estimate with the frozen protocol's declared sample size. It reports whether the declaration is below or meets/exceeds the attrition-adjusted estimate and, when applicable, the additional paired units needed. This is a diagnostic only: it never edits the frozen protocol, retroactively changes a study plan, or validates whether the chosen effect/SD assumptions are scientifically justified. The field is interpreted as a count of paired units because the planner requires `sampling.paired_design: true`.
+
+
+## Anchoring the preregistration
+
+The chronology check compares operator-declared timestamps; it is not a trusted timestamping service. To make retrospective alteration more detectable, commit the frozen lock to the research repository before beginning the run and preserve the exact commit SHA with the run artifacts. A signed Git commit can authenticate the signing key's approval of that commit, but its commit date is still not an independent trusted timestamp. For legal or forensic timing, use a suitable external timestamp authority and preserve its verification evidence. Do not describe an ordinary Git commit or a SHA-256 digest as proof of when a physical run occurred.

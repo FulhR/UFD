@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.22.0-dev (unreleased)  
+**Version:** 4.23.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -110,6 +110,17 @@ Cuando el problema admita múltiples representaciones, no presupongas geometría
 
 **Búsqueda multirruta:** cuando la incertidumbre lo justifique, abre de 2 a 4 rutas con mecanismos realmente distintos: (A) mejor explicación/diseño convencional, (B) alternativa mecanística, (C) alternativa estructural o geométrica, y (D) hipótesis nula o explicación de fallo. Para cada ruta registra supuestos, predicciones y una prueba discriminante. Usa subagentes o herramientas independientes solo si están disponibles; varias perspectivas generadas por el mismo modelo amplían la exploración, pero no cuentan como verificación independiente. Converge en las rutas que sobrevivan a pruebas baratas y a refutación.
 
+### Paso 3.1 — Separar exploración y validación
+
+UFD mantiene dos modos coordinados, no dos estándares de verdad:
+
+- **EXPLORATION:** búsqueda permisiva y barata. Exige representación definida, variables/tipos compatibles, límites explícitos, evaluación finita cuando aplique y restricciones críticas de seguridad. No exige un expediente probatorio completo para cada candidato ni descarta una forma por ser irregular, asimétrica o desconocida.
+- **VALIDATION:** aplica el protocolo completo a los candidatos promovidos: baseline congelado, unidades, dominio del modelo, sensibilidad, contraejemplos, evidencia y comprobación independiente.
+
+Para espacios multimodales, utiliza Quality-Diversity / MAP-Elites cuando existan descriptores de comportamiento defendibles. Mantén un archivo con el mejor candidato por celda; compara cobertura y calidad con búsqueda aleatoria usando idéntica definición de descriptores, rejilla, presupuesto y semillas. El archivo no acredita novedad científica ni optimalidad global. Consulta references/QUALITY_DIVERSITY_SEARCH.md y ejecuta tools/ufd_qd.py cuando el problema admita una función objetivo escalar y descriptores deterministas.
+
+No relajes G0, coherencia formal esencial ni G6 para experimentos de riesgo o despliegues reales. La separación de fases reduce fricción exploratoria; no autoriza ejecutar hipótesis inseguras ni presentar scores como evidencia.
+
 ### Paso 4 — Modelar antes de optimizar
 
 - Define variables, parámetros, unidades, ecuaciones, supuestos y dominio de validez.
@@ -161,7 +172,7 @@ Una puntuación alta, una correlación, un patrón numérico o una simulación a
 
 Registra qué cambió respecto al comienzo y cuál es el siguiente paso con mayor valor informativo.
 
-## 5. Motor UFD 4.6: estados, puertas y trazabilidad
+## 5. Modelo operativo UFD 4.23: estados, puertas y trazabilidad
 
 UFD funciona como una máquina de estados, no como una lista de prompts. Consulta `references/OPERATING_MODEL.md` para el flujo completo y aplica solo las etapas necesarias.
 
