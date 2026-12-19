@@ -6,6 +6,8 @@ from tools.ufd_symbolic import (
     make_run_artifact,
     compare_summary,
     node_paths,
+    normalize_unit,
+    rmse,
     structure_family_id,
     update_family_archive,
     normalize_spec,
@@ -106,6 +108,19 @@ class SymbolicDiscoveryTests(unittest.TestCase):
     def test_transcendental_operator_rejects_dimensional_input(self):
         with self.assertRaisesRegex(ValueError, "dimensionless"):
             infer_unit({"op": "sin", "args": [{"var": 0}]}, [{"m": 1}])
+
+    def test_unit_symbols_match_schema_identifier_contract(self):
+        self.assertEqual(normalize_unit({"m_per_s": 1}), {"m_per_s": 1})
+        for invalid in ("bad unit", "1m", "m/s", "m-symbol"):
+            with self.subTest(symbol=invalid):
+                with self.assertRaises(ValueError):
+                    normalize_unit({invalid: 1})
+
+    def test_rmse_rejects_nonfinite_residual_and_squared_error(self):
+        with self.assertRaisesRegex(ValueError, "residual is not finite"):
+            rmse({"const": 1e308}, [{"x": [0.0], "y": -1e308}], [0])
+        with self.assertRaisesRegex(ValueError, "squared prediction error overflowed"):
+            rmse({"const": 1e200}, [{"x": [0.0], "y": 0.0}], [0])
 
     def test_unknown_operator_is_rejected(self):
         with self.assertRaises(ValueError):
