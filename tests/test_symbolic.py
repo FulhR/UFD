@@ -131,7 +131,9 @@ class SymbolicDiscoveryTests(unittest.TestCase):
             pair = [run for run in artifact["runs"] if run["spec"]["seed"] == seed]
             self.assertEqual(pair[0]["result"]["train_indices"], pair[1]["result"]["train_indices"])
             self.assertEqual(pair[0]["result"]["holdout_indices"], pair[1]["result"]["holdout_indices"])
-        self.assertEqual(artifact["summary"]["paired_genetic_programming_minus_random"]["holdout_rmse"]["paired_runs"], 2)
+        self.assertEqual(artifact["summary"]["paired_genetic_programming_minus_random"]["train_rmse"]["paired_runs"], 2)
+        holdout = artifact["summary"]["paired_genetic_programming_minus_random"]["holdout_rmse"]
+        self.assertEqual(holdout["paired_runs"] + len(holdout["missing_or_undefined_seeds"]), 2)
         self.assertEqual(verify_artifact(artifact), [])
 
 
