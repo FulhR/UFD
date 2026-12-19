@@ -65,3 +65,8 @@ The comparison binds each input run-file path and SHA-256, the run-record hash, 
 All outcomes remain visible. Completed runs contribute metric summaries; failed and inconclusive runs are counted separately and excluded from those numeric summaries. A completed run missing the requested metric, inconsistent units, duplicate completed seeds within a group, protocol mismatch or unverified artifact aborts the comparison.
 
 When a baseline and direction are supplied, matched integer seeds receive paired differences and a deterministic bootstrap interval for the median. These are descriptive summaries, not significance tests or automatic proof that one method is superior.
+
+
+### Controlled environment requirement
+
+The only environment field allowed to vary across comparison groups is the selected `group_by` field (for example, `optimizer`). All other declared environment fields, such as runtime version, operating system or device configuration, must match exactly. A mismatch aborts the comparison rather than silently attributing a hardware/runtime difference to the grouped factor. If a field is genuinely part of the study design, declare it as the grouping factor or design a separate stratified analysis.

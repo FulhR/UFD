@@ -57,3 +57,6 @@ Protocol JSON contracts are documented separately for run-manifest input and gen
 
 
 Compare recorded experimental runs with `ufd_protocol.py compare`, then re-verify the report with `verify-comparison`. Each input run file and hash is bound into the report; failed and inconclusive outcomes remain counted separately from completed metric summaries.
+
+
+Comparisons require matching non-group environment fields (runtime, platform and other declared controls); only the selected grouping factor may vary.

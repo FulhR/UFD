@@ -436,3 +436,6 @@ The protocol runner exposes separate JSON schemas for operator input and generat
 
 
 To compare experimental runs, use `tools/ufd_protocol.py compare` and then `verify-comparison`. Each run record is bound by relative path and SHA-256; verification reloads the originals and rebuilds the comparison. Failed/inconclusive outcomes are counted but not mixed with completed metric values. Paired seed deltas and bootstrap intervals are descriptive, not significance tests.
+
+
+Run comparisons also require all non-group environment fields to match exactly; only the declared `group_by` factor may differ. This prevents attributing runtime, platform or hardware differences to the tested method.

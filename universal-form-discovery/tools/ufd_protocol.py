@@ -436,6 +436,7 @@ def compare_runs(records, lock, root, metric_name, group_by,
     seen_run_ids = set()
     seen_runs = []
     metric_unit = None
+    shared_control_environment = None
 
     for index, record in enumerate(records):
         errors = verify_run(record, lock, root)
@@ -451,6 +452,14 @@ def compare_runs(records, lock, root, metric_name, group_by,
         group_name = environment.get(group_by)
         if not text(group_name, 1000):
             raise ValueError("run " + run_id + " lacks a non-empty environment field: " + group_by)
+        control_environment = {key: value for key, value in environment.items() if key != group_by}
+        if shared_control_environment is None:
+            shared_control_environment = control_environment
+        elif canonical(control_environment) != canonical(shared_control_environment):
+            raise ValueError(
+                "non-group environment mismatch in run " + run_id
+                + "; only the declared grouping field may differ"
+            )
 
         group = groups.setdefault(group_name, {
             "runs_total": 0, "completed": 0, "failed": 0, "inconclusive": 0,
@@ -569,6 +578,7 @@ def compare_runs(records, lock, root, metric_name, group_by,
         "group_by": group_by,
         "baseline_group": baseline,
         "direction": direction,
+        "shared_control_environment": shared_control_environment or {},
         "groups": group_results,
         "paired_comparisons": paired_results,
         "input_runs": seen_runs,

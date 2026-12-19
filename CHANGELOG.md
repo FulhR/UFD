@@ -2,6 +2,9 @@
 
 ## 4.14.0-dev — 2026-12-19 (unreleased)
 
+- Enforced identical non-group environment fields across comparison groups to prevent unreported runtime/platform/hardware confounding.
+
+
 - Added protocol-verified multi-run comparison grouped by declared environment fields.
 - Added file-level provenance for each run input and a verify-comparison command that reloads/rebuilds the report.
 - Preserved failed/inconclusive outcome counts separately from completed metric summaries; added paired-seed descriptive intervals.

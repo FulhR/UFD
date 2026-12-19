@@ -62,3 +62,6 @@ Protocol JSON contracts: `schemas/experiment-run-manifest.schema.json` documents
 
 
 Verified run comparison is available through `tools/ufd_protocol.py compare` and `verify-comparison`. Each report binds its source run files and hashes and can be rebuilt during verification. Failed/inconclusive outcomes are counted separately.
+
+
+Comparisons require matching non-group environment fields; only the declared grouping factor may vary, preventing obvious environment confounding.

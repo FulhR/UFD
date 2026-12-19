@@ -125,6 +125,16 @@ class ProtocolTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compare_runs(records,lock,root,"best score","optimizer")
 
+    def test_compare_runs_rejects_non_group_environment_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            records[3]["environment"]["python"]="3.12"
+            body=dict(records[3]); body.pop("run_sha256",None)
+            records[3]["run_sha256"]=sha_text(canonical(body))
+            with self.assertRaisesRegex(ValueError,"non-group environment mismatch"):
+                compare_runs(records,lock,root,"best score","optimizer")
+
     def test_compare_runs_rejects_duplicate_completed_seeds(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
