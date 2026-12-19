@@ -62,15 +62,19 @@ jobs:
         run: |
           python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out "$RUNNER_TEMP/zdt1.json"
           python tools/ufd_pareto.py verify "$RUNNER_TEMP/zdt1.json"
-      - name: Quality-diversity MAP-Elites benchmark
+      - name: Quality-diversity MAP-Elites and paired random comparison
         run: |
           python tools/ufd_qd.py run templates/quality-diversity-search.example.json --out "$RUNNER_TEMP/ufd-qd.json"
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd.json"
-      - name: Skill-bundle quality-diversity MAP-Elites benchmark
+          python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-qd-comparison.json"
+          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-comparison.json"
+      - name: Skill-bundle quality-diversity MAP-Elites and paired random comparison
         working-directory: universal-form-discovery
         run: |
           python tools/ufd_qd.py run templates/quality-diversity-search.example.json --out "$RUNNER_TEMP/ufd-qd-skill.json"
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill.json"
+          python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
+          python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
       - name: Skill-bundle unit tests
         working-directory: universal-form-discovery
         run: python -m unittest discover -s tests -v
