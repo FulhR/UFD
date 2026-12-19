@@ -29,6 +29,8 @@ python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out ./resear
 python tools/ufd_pareto.py verify ./research/zdt1.json
 python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/qd-comparison.json
 python tools/ufd_qd.py verify ./research/qd-comparison.json
+python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/symbolic-comparison.json
+python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
@@ -37,13 +39,13 @@ python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 ## Contents
 
 - `SKILL.md`: research protocol.
-- `references/`: domain methods, scientific quality gates, scalar and Pareto search, claim/evidence and experiment protocols.
-- `schemas/`: machine-readable claim/evidence, experiment protocol and Pareto search schemas.
-- `tools/`: plan, metadata search, evidence graph, protocol manifest, scalar search, NSGA-II Pareto search and MAP-Elites quality-diversity search.
-- `templates/`: research plans, scalar optimization, Pareto search and experiment manifests.
+- `references/`: domain methods, scientific quality gates, scalar, Pareto, quality-diversity and symbolic search, claim/evidence and experiment protocols.
+- `schemas/`: machine-readable claim/evidence, experiment protocol, Pareto search and symbolic-discovery schemas.
+- `tools/`: plan, metadata search, evidence graph, protocol manifest, scalar search, NSGA-II Pareto search, MAP-Elites quality-diversity search and grammar-guided symbolic discovery.
+- `templates/`: research plans, scalar optimization, Pareto search, symbolic discovery and experiment manifests.
 - `tests/`: offline tests for packaged tools.
 
-Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives and includes a ZDT1 analytic reference benchmark. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
+Symbolic discovery evolves expression trees from numerical observations using a finite grammar, unit checks and a training-only Pareto archive. Its holdout results are diagnostics, not proof of generalization. Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives and includes a ZDT1 analytic reference benchmark. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
 
 
 ## Evidence appraisal
