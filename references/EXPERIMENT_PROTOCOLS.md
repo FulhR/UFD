@@ -11,7 +11,7 @@ Validate and freeze:
     python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
     python tools/ufd_protocol.py freeze templates/experiment-protocol.example.json --out research/protocol.lock.json
 
-Freeze assigns registered_at and status=registered, canonicalizes the protocol and records its SHA-256. Do not rewrite a frozen protocol to fit observed results. A changed design requires a new protocol ID/revision and an explicit explanation. The hash is not a digital signature or trusted timestamp. The run recorder rejects a started_at earlier than registered_at, and verification repeats the same chronology check even if a record is rehashed. Equality is allowed because the timestamp precision and clock source are declared rather than authenticated.
+Freeze assigns registered_at and status=registered, canonicalizes the protocol and records its SHA-256. Do not rewrite a frozen protocol to fit observed results. A changed design requires a new protocol ID/revision and an explicit explanation. The hash is not a digital signature or trusted timestamp. The run recorder rejects a started_at earlier than registered_at, and verification repeats the same chronology check even if a record is rehashed. Equality is allowed because the timestamp precision and clock source are declared rather than authenticated. Preserve fractional seconds (the freeze timestamp includes microseconds): a second-only timestamp rounded down within the same second can appear earlier than a valid post-freeze start and be rejected.
 
 ## Record a run
 
