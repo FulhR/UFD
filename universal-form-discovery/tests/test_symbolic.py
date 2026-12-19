@@ -41,7 +41,15 @@ class SymbolicDiscoveryTests(unittest.TestCase):
             if item["train_rmse"] < 1e-12 and item["holdout_rmse"] < 1e-12
         ]
         self.assertTrue(exact, "the bounded grammar should rediscover y=x^2 on noiseless observations")
+        self.assertIn("(x ** 2)", exact[0]["expression_text"])
         self.assertIn("holdout data is not used for selection", result["selection_rule"])
+
+
+    def test_archive_respects_maximum_tree_size(self):
+        result = run_search(make_spec(budget=60, population_size=8, max_nodes=3, max_depth=5))
+        for item in result["archive"]:
+            self.assertLessEqual(item["complexity_nodes"], 3)
+            self.assertLessEqual(item["depth"], 5)
 
     def test_replay_is_deterministic_and_sealed(self):
         artifact = make_run_artifact(make_spec())
