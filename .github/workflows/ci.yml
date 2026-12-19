@@ -68,7 +68,21 @@ jobs:
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd.json"
           python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-qd-comparison.json"
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-comparison.json"
-          python - "$RUNNER_TEMP/ufd-qd-comparison.json" <<'PY'
+          python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out "$RUNNER_TEMP/ufd-symbolic.json"
+          python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic.json"
+          python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 --out "$RUNNER_TEMP/ufd-symbolic-comparison.json"
+          python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-comparison.json"
+          python - "$RUNNER_TEMP/ufd-symbolic-comparison.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert len(artifact["runs"]) == 4
+          expected = {(seed, algorithm) for seed in artifact["seeds"] for algorithm in artifact["algorithms"]}
+          actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
+          assert actual == expected
+          paired = artifact["summary"]["paired_genetic_programming_minus_random"]
+          assert paired["holdout_rmse"]["paired_runs"] == 2
+          PY
           import json, sys
           from pathlib import Path
           artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
@@ -86,7 +100,21 @@ jobs:
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill.json"
           python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
           python tools/ufd_qd.py verify "$RUNNER_TEMP/ufd-qd-skill-comparison.json"
-          python - "$RUNNER_TEMP/ufd-qd-skill-comparison.json" <<'PY'
+          python tools/ufd_symbolic.py run templates/symbolic-discovery.example.json --out "$RUNNER_TEMP/ufd-symbolic-skill.json"
+          python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-skill.json"
+          python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 --out "$RUNNER_TEMP/ufd-symbolic-skill-comparison.json"
+          python tools/ufd_symbolic.py verify "$RUNNER_TEMP/ufd-symbolic-skill-comparison.json"
+          python - "$RUNNER_TEMP/ufd-symbolic-skill-comparison.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert len(artifact["runs"]) == 4
+          expected = {(seed, algorithm) for seed in artifact["seeds"] for algorithm in artifact["algorithms"]}
+          actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
+          assert actual == expected
+          paired = artifact["summary"]["paired_genetic_programming_minus_random"]
+          assert paired["holdout_rmse"]["paired_runs"] == 2
+          PY
           import json, sys
           from pathlib import Path
           artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
