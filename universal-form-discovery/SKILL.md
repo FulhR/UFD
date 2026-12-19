@@ -121,6 +121,8 @@ Para espacios multimodales, utiliza Quality-Diversity / MAP-Elites cuando exista
 
 Cuando el objetivo sea descubrir la forma de una ecuación a partir de observaciones numéricas, utiliza la búsqueda simbólica guiada por gramática de tools/ufd_symbolic.py. Genera expresiones con operadores/constantes declarados, respeta unidades físicas, reserva holdout para evaluación posterior y conserva un frente error-complejidad; no uses el holdout para seleccionar candidatos. Consulta references/SYMBOLIC_DISCOVERY.md. Esto sigue siendo regresión simbólica acotada, no demostración de causalidad o novedad.
 
+Cuando la tarea sea optimización escalar acotada y existan varias parametrizaciones plausibles, ejecuta tools/ufd_representations.py para comparar transformaciones biyectivas del mismo dominio con muestras comunes y presupuesto idéntico. Las transformaciones disponibles solo cambian la densidad de muestreo; no cambian la función objetivo ni el conjunto factible. Verifica el artefacto y repite con semillas y problemas preregistrados antes de concluir superioridad. Consulta references/REPRESENTATION_TOURNAMENT.md. Esta primera versión no aprende representaciones arbitrarias ni ejecuta simuladores físicos.
+
 No relajes G0, coherencia formal esencial ni G6 para experimentos de riesgo o despliegues reales. La separación de fases reduce fricción exploratoria; no autoriza ejecutar hipótesis inseguras ni presentar scores como evidencia.
 
 ### Paso 4 — Modelar antes de optimizar
