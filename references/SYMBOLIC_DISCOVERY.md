@@ -31,7 +31,9 @@ Expressions are JSON trees with variable, constant and operator nodes. The initi
 
 The grammar is explicit in the input specification. It is not arbitrary Python: imports, callbacks, shell commands, attribute access and executable source strings are not accepted. Constants come from a declared finite library; mutation may perturb a constant while retaining its unit.
 
-The engine uses grammar-guided initialization, compatible-subtree crossover and subtree/constant mutation. It keeps a Pareto archive over training RMSE and tree-node count instead of hiding accuracy and expression complexity inside one weighted score. The genetic-programming population uses the same two objectives. Random search samples the same grammar and supplies a baseline.\n\nThe search maintains two complementary archives: a Pareto front over training RMSE and expression node count, plus up to 128 representatives of distinct structural families. A family is the same operator/tree pattern with constant values abstracted but variable positions and constant units retained. The family archive preserves alternative mathematical forms even when one candidate is dominated on the error/size trade-off; its representative is selected using training data only.
+The engine uses grammar-guided initialization, compatible-subtree crossover and subtree/constant mutation. It keeps a Pareto archive over training RMSE and tree-node count instead of hiding accuracy and expression complexity inside one weighted score. The genetic-programming population uses the same two objectives. Random search samples the same grammar and supplies a baseline.
+
+The search maintains two complementary archives: a Pareto front over training RMSE and expression node count, plus up to 128 representatives of distinct structural families. A family is the same operator/tree pattern with constant values abstracted but variable positions and constant units retained. The family archive preserves alternative mathematical forms even when one candidate is dominated on the error/size trade-off; its representative is selected using training data only.
 
 ## Dimensional analysis
 
