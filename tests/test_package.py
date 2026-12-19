@@ -1,8 +1,12 @@
+import tempfile
 import unittest
-from tools.ufd_check import check, referenced_paths
+from pathlib import Path
+
+from tools.ufd_check import check, referenced_paths, mirror_issues
+
 
 class PackageTests(unittest.TestCase):
-    def test_skill_resources_exist(self):
+    def test_skill_resources_exist_and_mirrors_match(self):
         self.assertEqual(check(), [])
 
     def test_path_extractor_finds_nested_resources(self):
@@ -18,6 +22,47 @@ class PackageTests(unittest.TestCase):
     def test_schema_resources_are_checked(self):
         self.assertIn("schemas/evidence-graph.schema.json",
                       referenced_paths("Validate using schemas/evidence-graph.schema.json."))
+
+    def test_mirror_parity_detects_content_drift(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repository = Path(temp)
+            package = repository / "universal-form-discovery"
+            (repository / "tools").mkdir()
+            (repository / "tools" / "ufd_check.py").write_text("root copy", encoding="utf-8")
+            (package / "tools").mkdir(parents=True)
+            (package / "tools" / "ufd_check.py").write_text("package copy", encoding="utf-8")
+            issues = mirror_issues(package)
+            self.assertTrue(any("repository/package mismatch: tools/ufd_check.py" in issue for issue in issues))
+
+    def test_mirror_parity_detects_missing_and_extra_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            repository = Path(temp)
+            package = repository / "universal-form-discovery"
+            (repository / "tools").mkdir()
+            (repository / "tools" / "root_only.py").write_text("x", encoding="utf-8")
+            (package / "tools").mkdir(parents=True)
+            (package / "tools" / "package_only.py").write_text("y", encoding="utf-8")
+            issues = mirror_issues(package)
+            self.assertTrue(any("missing mirrored file: tools/root_only.py" in issue for issue in issues))
+            self.assertTrue(any("unmirrored file: tools/package_only.py" in issue for issue in issues))
+
+    def test_json_resources_are_parsed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            package = Path(temp) / "universal-form-discovery"
+            (package / "schemas").mkdir(parents=True)
+            (package / "SKILL.md").write_text("Use schemas/bad.json.", encoding="utf-8")
+            (package / "schemas" / "bad.json").write_text('{"ok":', encoding="utf-8")
+            issues = check(package)
+            self.assertTrue(any("invalid JSON resource: schemas/bad.json" in issue for issue in issues))
+
+    def test_standalone_skill_does_not_require_development_tree(self):
+        with tempfile.TemporaryDirectory() as temp:
+            package = Path(temp) / "universal-form-discovery"
+            (package / "tools").mkdir(parents=True)
+            (package / "SKILL.md").write_text("Self-contained.", encoding="utf-8")
+            (package / "tools" / "tool.py").write_text("pass", encoding="utf-8")
+            self.assertEqual(mirror_issues(package), [])
+
 
 if __name__ == "__main__":
     unittest.main()
