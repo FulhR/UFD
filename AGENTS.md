@@ -1,4 +1,4 @@
-# UFD 4.1 — Instrucciones para agentes de proyecto
+# UFD 4.23.0-dev — Instrucciones para agentes de proyecto
 
 Para investigación sustancial, carga `universal-form-discovery/SKILL.md` (o la ruta configurada por el proyecto) y solo las referencias pertinentes.
 
@@ -32,3 +32,11 @@ Usa la metodología proporcionalmente: una pregunta simple merece una respuesta 
 - Para búsqueda no convencional consulta `references/UNCONVENTIONAL_SEARCH.md`; para transporte y espacio-tiempo consulta `references/TRANSPORT_SPACETIME.md`.
 - Usa `integrations/SOURCE_CATALOG.json` y el CLI `tools/ufd_sources.py` para metadatos científicos públicos. No confundas una fuente listada con una integración instalada.
 - La skill externa Google DeepMind Science Skills es opcional; solo invócala después de verificar instalación y términos.
+
+
+## Quality-diversity exploration
+
+- When a design space is multimodal, consider `tools/ufd_qd.py` (MAP-Elites) to preserve high-quality candidates across declared behavior descriptors rather than selecting only one optimum.
+- Keep `problem_id`, objective, bounds, descriptor definitions, grid resolution, budget and seeds fixed when comparing coverage or archive quality.
+- A QD archive records descriptor diversity, not literature novelty, scientific validity or global optimality.
+- Promote promising elites to the normal UFD validation process: fixed baseline, domain checks, sensitivity, counterexamples and independent verification.

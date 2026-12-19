@@ -1,4 +1,4 @@
-# UFD 4.1 — Instrucciones para Claude Code
+# UFD 4.23.0-dev — Instrucciones para Claude Code
 
 - Activa `universal-form-discovery` para investigaciones sustanciales, problemas abiertos, mecanismos nuevos, análisis matemático/científico, experimentos, diseño inverso, optimización o auditoría de descubrimientos.
 - Lee `universal-form-discovery/SKILL.md`; carga solo las referencias necesarias para el campo y método.
@@ -15,3 +15,8 @@
 - Para preguntas sencillas, responde directamente sin desplegar UFD completo.
 
 Para dominios científicos especializados, verifica primero `integrations/SOURCE_CATALOG.json` y si Google DeepMind Science Skills está realmente instalada. En geometrías y transporte no convencionales carga los módulos dedicados. No afirmes que una predicción de IA o una fuente extraterrestre no verificada constituye evidencia experimental.
+
+
+## Quality-diversity exploration
+
+For multimodal search spaces, consider `tools/ufd_qd.py` (MAP-Elites). Define meaningful behavior descriptors before running; preserve the same problem identity, expressions, bounds, descriptor ranges/grid, budget and paired seeds for fair comparisons. Descriptor coverage is not evidence of scientific novelty or physical validity. Promote selected elites to the full validation protocol before making scientific claims.
