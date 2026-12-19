@@ -33,6 +33,8 @@ The grammar is explicit in the input specification. It is not arbitrary Python: 
 
 The engine uses grammar-guided initialization, compatible-subtree crossover and subtree/constant mutation. It keeps a Pareto archive over training RMSE and tree-node count instead of hiding accuracy and expression complexity inside one weighted score. The genetic-programming population uses the same two objectives. Random search samples the same grammar and supplies a baseline.
 
+La programación genética reinyecta candidatos generados desde cero con la probabilidad declarada en `random_injection_probability` (por defecto 0.10). El resultado informa el número de inyecciones; reduce la dependencia exclusiva de recombinación y mutación, pero no garantiza escapar de mínimos locales.
+
 The search maintains two complementary archives: a Pareto front over training RMSE and expression node count, plus up to 128 representatives of distinct structural families. A family is the same operator/tree pattern with constant values abstracted but variable positions and constant units retained. The family archive preserves alternative mathematical forms even when one candidate is dominated on the error/size trade-off; its representative is selected using training data only.
 
 ## Dimensional analysis
