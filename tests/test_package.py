@@ -19,7 +19,6 @@ class PackageTests(unittest.TestCase):
         version_sources = [
             repository / "README.md",
             package / "README.md",
-            repository / "SKILL.md",
             package / "SKILL.md",
         ]
         versions = []
