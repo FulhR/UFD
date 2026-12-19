@@ -61,3 +61,25 @@ A larger hypervolume means a larger region dominated by the candidate front unde
 - No guarantee that the returned front is globally optimal or evenly covers every useful trade-off.
 - Deterministic replay verifies the artifact against the same implementation, not an independent implementation.
 - The output is candidate generation, not experimental evidence.
+
+
+## Reference benchmark: ZDT1
+
+The bundle includes `templates/pareto-zdt1.example.json`, a ten-variable ZDT1 problem with the standard objectives:
+
+- (f_1(x)=x_1)
+- (g(x)=1+9\sum_{i=2}^{10}x_i/9)
+- (f_2(x)=g(x)(1-\sqrt{f_1(x)/g(x)}))
+
+The Pareto-optimal set has (x_2=\cdots=x_{10}=0), producing the analytic front (f_2=1-\sqrt{f_1}) for (0\le f_1\le1). With reference point (1.1, 1.1), its continuous-front hypervolume is approximately 0.876667. UFD tests the theoretical front metric and checks that NSGA-II reaches a preregistered minimum hypervolume on a finite budget. The finite approximation is not expected to reproduce the continuous front exactly.
+
+Run the reference case:
+
+```bash
+python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out research/zdt1.json
+python tools/ufd_pareto.py verify research/zdt1.json
+```
+
+## Workload limit
+
+NSGA-II rejects configurations where `budget × population_size` exceeds 20,000,000. This is a conservative proxy for the repeated pairwise non-dominated sorting workload, not a wall-clock guarantee. It prevents extreme configurations from being accepted merely because their objective-evaluation count is below the general budget cap.

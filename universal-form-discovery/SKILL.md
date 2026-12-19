@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.7.0-dev (unreleased)  
+**Version:** 4.8.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -343,7 +343,14 @@ python tools/ufd_pareto.py verify research/pareto-comparison.json
 
 Cada corrida preserva su frontera no dominada, vectores, valores originales, puntuaciones orientadas a minimización, evaluaciones válidas/inválidas e hipervolumen 2D. El punto de referencia del hipervolumen debe definirse antes de comparar y permanecer fijo; un hipervolumen mayor no significa una solución universalmente mejor, sino mayor área dominada dentro de ese marco.
 
-La implementación no soporta aún más de dos objetivos, restricciones generales, objetivos ruidosos, simuladores externos ni experimentos físicos. No uses NSGA-II como prueba de optimalidad. Consulta `references/PARETO_SEARCH.md` para los criterios de comparación y limitaciones.
+La implementación no soporta aún más de dos objetivos, restricciones generales, objetivos ruidosos, simuladores externos ni experimentos físicos. No uses NSGA-II como prueba de optimalidad. Consulta `references/PARETO_SEARCH.md` para los criterios de comparación y limitaciones.\n\nEl bundle incluye `templates/pareto-zdt1.example.json`, un caso de referencia ZDT1 con frontera analítica (f_2=1-\sqrt{f_1}) y punto de referencia [1.1, 1.1]. Úsalo para comprobar convergencia y cálculo de hipervolumen antes de interpretar un resultado nuevo:
+
+```bash
+python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out research/zdt1.json
+python tools/ufd_pareto.py verify research/zdt1.json
+```
+
+NSGA-II también limita el proxy de carga `budget × population_size` a 20,000,000 para evitar configuraciones con coste cuadrático extremo. Este límite no garantiza duración ni consumo de memoria concretos.
 
 ## 10. Módulos por disciplina
 

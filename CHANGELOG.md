@@ -1,13 +1,18 @@
 # Changelog — UFD
 
-## 4.7.0-dev — 2026-12-19 (unreleased)
+## 4.8.0-dev — 2026-12-19 (unreleased)
+
+- Added an analytic ZDT1 reference benchmark with a known continuous Pareto front and hypervolume.
+- Added a regression test for the theoretical hypervolume and a finite-budget NSGA-II convergence threshold.
+- Added a conservative NSGA-II sorting-work cap based on budget × population_size.
+
+## 4.7.0-dev — 2026-12-19
 
 - Upgraded the claim/evidence graph to v2 with explicit recorded/reviewed appraisal state.
 - Blocked supports/contradicts/qualifies relations to unreviewed evidence.
 - Required reviewed direct evidence before evaluated/supported/contested/refuted claim states.
 - Required contested status when both supporting and contradicting reviewed evidence exist.
-- Added a conservative v1 migration: legacy sources become recorded, prior claim conclusions are preserved in legacy_status and reopened for reassessment.
-- Added incremental review-evidence workflow and regression tests for multi-source legacy graphs.
+- Added a conservative v1 migration and incremental review-evidence workflow.
 
 ## 4.6.0-dev — 2026-12-18
 
@@ -15,4 +20,4 @@
 
 ## Implementation boundary
 
-Appraisal notes record declared human review; UFD does not verify reviewer identity, source authenticity, appraisal quality or scientific truth. Search engines generate candidates, not proofs or physical validation.
+The ZDT1 test validates the optimizer against a mathematical benchmark; it does not validate any physical model. Appraisal notes record declared human review; they do not verify reviewer identity, source authenticity, appraisal quality or scientific truth.

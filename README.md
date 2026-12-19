@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery
 
-**Development line:** 4.7.0-dev (unreleased)
+**Development line:** 4.8.0-dev (unreleased)
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
@@ -18,6 +18,8 @@ python tools/ufd_search.py compare templates/optimization.example.json --out ./r
 python tools/ufd_search.py verify ./research/scalar-comparison.json
 python tools/ufd_pareto.py compare templates/pareto-search.example.json --out ./research/pareto-comparison.json
 python tools/ufd_pareto.py verify ./research/pareto-comparison.json
+python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out ./research/zdt1.json
+python tools/ufd_pareto.py verify ./research/zdt1.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 python tools/ufd_sources.py providers

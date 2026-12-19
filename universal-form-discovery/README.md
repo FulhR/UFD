@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.7.0-dev (unreleased)  
+**Package version:** 4.8.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -25,6 +25,8 @@ python tools/ufd_search.py compare templates/optimization.example.json --out ./r
 python tools/ufd_search.py verify ./research/scalar.json
 python tools/ufd_pareto.py compare templates/pareto-search.example.json --out ./research/pareto.json
 python tools/ufd_pareto.py verify ./research/pareto.json
+python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out ./research/zdt1.json
+python tools/ufd_pareto.py verify ./research/zdt1.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 ```
@@ -38,7 +40,7 @@ python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 - `templates/`: research plans, scalar optimization, Pareto search and experiment manifests.
 - `tests/`: offline tests for packaged tools.
 
-Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
+Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives and includes a ZDT1 analytic reference benchmark. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
 
 
 ## Evidence appraisal
