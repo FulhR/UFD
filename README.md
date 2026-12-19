@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery
 
-**Development line:** 4.6.0-dev (unreleased)
+**Development line:** 4.7.0-dev (unreleased)
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
@@ -26,3 +26,14 @@ python tools/ufd_sources.py providers
 ## Capability boundaries
 
 Scalar search supports random search and Differential Evolution. Pareto search supports NSGA-II and random baseline for exactly two objectives. Both optimize declared bounded mathematical expressions; neither runs physical models or experiments. Pareto hypervolume depends on a reference point selected before comparisons.
+
+
+## Evidence appraisal (graph v2)
+
+New and imported evidence starts as `recorded`. Before linking a source to a claim as support, contradiction or qualification, add an appraisal note:
+
+```bash
+python tools/ufd_evidence.py review-evidence ./research/demo --id E-000001 --note "Inspected methods, sample, comparator, outcomes and limitations."
+```
+
+A review note records a declared appraisal, not verified reviewer identity or scientific validity. V1 graphs migrate conservatively; their previous claim statuses are preserved as legacy metadata and reopened for reassessment.

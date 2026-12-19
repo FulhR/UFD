@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.6.0-dev (unreleased)  
+**Package version:** 4.7.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -39,3 +39,8 @@ python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 - `tests/`: offline tests for packaged tools.
 
 Limits: Candidate search is not proof or physical validation. The Pareto front is limited to two declared objectives. Protocol manifests do not prove an experiment occurred. Metadata search is not full-text appraisal.
+
+
+## Evidence appraisal
+
+Evidence graph v2 requires every source to begin as `recorded`. Run `review-evidence` with a substantive note before linking it to a claim as support, contradiction or qualification. Previous v1 claim conclusions are kept as legacy metadata and must be reassessed.
