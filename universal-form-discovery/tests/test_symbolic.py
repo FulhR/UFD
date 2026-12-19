@@ -183,9 +183,14 @@ class SymbolicDiscoveryTests(unittest.TestCase):
             pair = [run for run in artifact["runs"] if run["spec"]["seed"] == seed]
             self.assertEqual(pair[0]["result"]["train_indices"], pair[1]["result"]["train_indices"])
             self.assertEqual(pair[0]["result"]["holdout_indices"], pair[1]["result"]["holdout_indices"])
-        self.assertEqual(artifact["summary"]["paired_genetic_programming_minus_random"]["train_rmse"]["paired_runs"], 2)
-        holdout = artifact["summary"]["paired_genetic_programming_minus_random"]["holdout_rmse"]
+        paired = artifact["summary"]["paired_genetic_programming_minus_random"]
+        self.assertEqual(paired["train_rmse"]["paired_runs"], 2)
+        holdout = paired["holdout_rmse"]
         self.assertEqual(holdout["paired_runs"] + len(holdout["missing_or_undefined_seeds"]), 2)
+        diversity = artifact["summary"]["paired_search_diversity"]
+        self.assertEqual(diversity["unique_structural_families_seen"]["paired_runs"], 2)
+        self.assertEqual(diversity["preserved_structural_families"]["paired_runs"], 2)
+        self.assertIn("median_unique_structural_families_seen", artifact["summary"]["by_algorithm"]["genetic_programming"])
         self.assertEqual(verify_artifact(artifact), [])
 
 
