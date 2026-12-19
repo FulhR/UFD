@@ -35,6 +35,13 @@ class QualityDiversityTests(unittest.TestCase):
         self.assertGreater(result["coverage"], 0.0)
         self.assertLessEqual(result["coverage"], 1.0)
 
+    def test_archive_contains_one_elite_per_unique_cell(self):
+        result = run_search(spec(budget=1000))
+        cells = [tuple(item["cell"]) for item in result["elites"]]
+        self.assertEqual(len(cells), len(set(cells)))
+        self.assertEqual(len(cells), result["archive_size"])
+        self.assertEqual(result["coverage"], result["archive_size"] / result["grid_cells"])
+
     def test_random_baseline_uses_same_archive_contract(self):
         result = run_search(spec(algorithm="random"))
         self.assertEqual(result["evaluations"], 300)

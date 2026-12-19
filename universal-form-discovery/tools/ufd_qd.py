@@ -155,6 +155,7 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
     spec = normalize_spec(raw_spec)
     rng, (lower, upper) = random.Random(spec["seed"]), spec["bounds"]
     archive: dict[tuple[int, ...], dict[str, Any]] = {}
+    archive_cells: list[tuple[int, ...]] = []
     evaluations = invalid_evaluations = out_of_map_domain = 0
     initial_random_count = max(1, min(spec["budget"], int(math.ceil(spec["budget"] * spec["initial_random_fraction"]))))
 
@@ -169,7 +170,8 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
         if use_random:
             candidate = random_vector(rng, spec["dimension"], lower, upper)
         else:
-            parent = rng.choice(list(archive.values()))
+            parent_cell = rng.choice(archive_cells)
+            parent = archive[parent_cell]
             candidate = mutate_vector(rng, parent["vector"], lower, upper, spec["mutation_sigma"])
         evaluations += 1
         try:
@@ -186,7 +188,10 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
             "descriptor_values": descriptor_values, "evaluation_index": evaluation_index,
         }
         incumbent = archive.get(cell)
-        if incumbent is None or oriented_score(quality) < oriented_score(incumbent["objective_value"]):
+        if incumbent is None:
+            archive[cell] = record
+            archive_cells.append(cell)
+        elif oriented_score(quality) < oriented_score(incumbent["objective_value"]):
             archive[cell] = record
 
     grid_cells = math.prod(item["bins"] for item in spec["descriptors"])
