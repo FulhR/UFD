@@ -4,6 +4,8 @@ from tools.ufd_symbolic import (
     infer_unit,
     make_compare_artifact,
     make_run_artifact,
+    compare_summary,
+    node_paths,
     normalize_spec,
     run_search,
     verify_artifact,
@@ -96,6 +98,25 @@ class SymbolicDiscoveryTests(unittest.TestCase):
             self.assertEqual(pair[0]["result"]["holdout_indices"], pair[1]["result"]["holdout_indices"])
         self.assertEqual(artifact["summary"]["paired_genetic_programming_minus_random"]["holdout_rmse"]["paired_runs"], 2)
         self.assertEqual(verify_artifact(artifact), [])
+
+
+    def test_pow_exponent_is_not_a_mutable_or_crossover_subtree(self):
+        expression = {"op": "pow", "args": [{"var": 0}, {"const": 2.0, "unit": {}}]}
+        paths = [path for path, _ in node_paths(expression, [{}])]
+        self.assertEqual(paths, [(), (0,)])
+
+    def test_comparison_reports_undefined_holdout_without_crashing(self):
+        records = [
+            {"spec": {"seed": 5, "algorithm": "random"},
+             "result": {"archive": [{"train_rmse": 0.2, "holdout_rmse": None}]}},
+            {"spec": {"seed": 5, "algorithm": "genetic_programming"},
+             "result": {"archive": [{"train_rmse": 0.1, "holdout_rmse": 0.12}]}},
+        ]
+        summary = compare_summary(records)
+        paired = summary["paired_genetic_programming_minus_random"]["holdout_rmse"]
+        self.assertEqual(paired["paired_runs"], 0)
+        self.assertEqual(paired["missing_or_undefined_seeds"], [5])
+        self.assertIsNone(paired["median_delta"])
 
     def test_comparison_rejects_duplicate_seeds(self):
         with self.assertRaises(ValueError):
