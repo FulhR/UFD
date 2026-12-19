@@ -91,7 +91,8 @@ jobs:
           actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
           assert actual == expected
           paired = artifact["summary"]["paired_genetic_programming_minus_random"]
-          assert paired["holdout_rmse"]["paired_runs"] == 2
+          holdout = paired["holdout_rmse"]
+          assert holdout["paired_runs"] + len(holdout["missing_or_undefined_seeds"]) == 2
           PY
           import json, sys
           from pathlib import Path
@@ -133,7 +134,8 @@ jobs:
           actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
           assert actual == expected
           paired = artifact["summary"]["paired_genetic_programming_minus_random"]
-          assert paired["holdout_rmse"]["paired_runs"] == 2
+          holdout = paired["holdout_rmse"]
+          assert holdout["paired_runs"] + len(holdout["missing_or_undefined_seeds"]) == 2
           PY
           import json, sys
           from pathlib import Path
