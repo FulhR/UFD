@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UFD Adaptive Portfolio Specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "objective",
+    "dimension"
+  ],
+  "properties": {
+    "objective": {
+      "enum": [
+        "sphere",
+        "rastrigin",
+        "rosenbrock",
+        "ackley",
+        "custom"
+      ]
+    },
+    "dimension": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "bounds": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "algorithms": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "random",
+          "differential_evolution"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "population_size": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 500
+    },
+    "pilot_budget": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "allocation_chunk": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "total_budget": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2000000
+    },
+    "direction": {
+      "enum": [
+        "minimize",
+        "maximize"
+      ]
+    },
+    "expression": {
+      "type": "object"
+    }
+  }
+}

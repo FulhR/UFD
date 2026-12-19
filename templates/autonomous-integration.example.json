@@ -1,0 +1,18 @@
+{
+  "objective": "rastrigin",
+  "dimension": 5,
+  "bounds": [
+    -5.12,
+    5.12
+  ],
+  "algorithms": [
+    "random",
+    "differential_evolution"
+  ],
+  "seed": 23,
+  "population_size": 16,
+  "pilot_budget": 64,
+  "allocation_chunk": 64,
+  "total_budget": 640,
+  "direction": "minimize"
+}
