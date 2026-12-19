@@ -28,6 +28,9 @@ class CanvasTests(unittest.TestCase):
     self.assertEqual(page.count('<a href="#node-E-000001">E-000001</a>'), 1)
     self.assertEqual(page.count('<section id="node-C-000001">'), 1)
     self.assertEqual(page.count('<section id="node-E-000001">'), 1)
+    self.assertEqual(page.count('<a href="#relation-R-000001">R-000001: supports</a>'), 1)
+    self.assertEqual(page.count('<section id="relation-R-000001">'), 1)
+    self.assertNotIn('<section id="node-R-000001">', page)
   def test_invalid_graph_and_limit_are_rejected(self):
     broken = copy.deepcopy(self.graph)
     broken["relations"][0]["to_id"] = "E-999999"
