@@ -1,5 +1,12 @@
 # Changelog — UFD
 
+## 4.12.0-dev — 2026-12-19 (unreleased)
+
+- Removed absolute local workspace paths from exported dossiers.
+- Added size/SHA-256 inventory for core plan, evidence graph, decisions and event ledger files.
+- Rejected dossier core-file symlinks that resolve outside the workspace; added regression tests.
+
+
 ## 4.11.0-dev — 2026-12-19 (unreleased)
 
 - Made protocol-lock and run-record output creation exclusive to prevent overwriting prior records.

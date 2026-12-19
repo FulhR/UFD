@@ -48,3 +48,6 @@ Scalar and Pareto comparisons report paired seed deltas, median/mean, minimum/ma
 
 
 Protocol locks and run records are created exclusively; existing output files are never silently replaced. Run verification checks metric fields and artifact metadata in addition to the record hash.
+
+
+Dossiers omit local absolute paths and include a SHA-256/size inventory of core project files. The check rejects core workspace symlinks that resolve outside the project root.

@@ -63,6 +63,9 @@ class EngineTests(unittest.TestCase):
             append(workspace,{"kind":"analysis","status":"observed","summary":"Recorded a deterministic fixture event.","claims":["C-000001"]})
             content,status=build_dossier(workspace)
             self.assertEqual(status,0)
+            self.assertNotIn(str(workspace.resolve()),content)
+            self.assertIn("Core file inventory",content)
+            self.assertRegex(content,r"plan\\.json \\| bytes=[0-9]+ \\| sha256=[0-9a-f]{64}")
             for marker in ("Predeclared success criteria","Predeclared failure criteria","Rival hypotheses",
                            "Primary study","review=reviewed","Inspected methods","Rejected the first model",
                            "Event ledger","Integrity: PASS","Dossier checks: PASS"):
@@ -118,6 +121,23 @@ class EngineTests(unittest.TestCase):
             content,status=build_dossier(workspace)
             self.assertEqual(status,1)
             self.assertIn("Invalid domains field type: str",content)
+
+    def test_dossier_rejects_symlink_escape(self):
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            source=Path(directory)/"plan.json"
+            source.write_text(json.dumps(self.valid_plan()),encoding="utf-8")
+            workspace=Path(directory)/"study"
+            init(source,workspace)
+            external=Path(outside)/"claims.json"
+            external.write_text(json.dumps(load_graph(workspace/"claims.json")),encoding="utf-8")
+            (workspace/"claims.json").unlink()
+            try:
+                (workspace/"claims.json").symlink_to(external)
+            except (OSError,NotImplementedError):
+                self.skipTest("symlink creation unavailable")
+            with self.assertRaises(ValueError):
+                build_dossier(workspace)
+
     def test_dossier_requires_plan_and_claims_file(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(FileNotFoundError):

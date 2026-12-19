@@ -427,3 +427,6 @@ El comando no sobrescribe un dossier existente. PASS confirma comprobaciones est
 ### Protección de registros de protocolo
 
 Los comandos `freeze` y `record` no sobrescriben locks ni manifiestos anteriores: cada revisión/corrida necesita una ruta nueva. El verificador comprueba también estructura de métricas, incertidumbre, roles, hashes, tamaños y rutas duplicadas; un hash recalculado no basta para que un registro malformado pase.
+
+
+El dossier no muestra rutas absolutas del equipo local. Incluye hashes SHA-256 y tamaños de `plan.json`, `claims.json`, `decisions.md` y `events.jsonl`; rechaza los archivos clave que sean enlaces simbólicos fuera del workspace. El inventario identifica esos archivos centrales, no todos los archivos recursivos del proyecto.

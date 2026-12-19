@@ -49,3 +49,6 @@ python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 ```
 
 The command refuses to overwrite an existing output path. PASS means the available artifacts pass structural checks; it does not certify source authenticity, scientific validity or physical execution. A tampered event ledger makes the dossier fail.
+
+
+The dossier omits absolute local workspace paths to avoid leaking usernames or machine-specific directory names. It records byte sizes and SHA-256 hashes for the core plan/claims/decisions/ledger files, and refuses symlinks that resolve outside the workspace. The inventory covers those core files only, not every nested project artifact.

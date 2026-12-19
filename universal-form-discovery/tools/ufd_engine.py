@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate and initialize evidence-first UFD research plans. Standard library only."""
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime, timezone
@@ -112,15 +113,28 @@ def report(path):
 
 
 
+
+def _workspace_file(root, name):
+    """Resolve a workspace file and reject symlink escapes."""
+    base = Path(root).resolve()
+    candidate = base / name
+    resolved = candidate.resolve()
+    try:
+        resolved.relative_to(base)
+    except ValueError as exc:
+        raise ValueError("workspace file resolves outside project root: " + name) from exc
+    return resolved
+
+
 def build_dossier(path):
     """Build a Markdown snapshot from the project plan and recorded research artifacts."""
-    root = Path(path)
-    plan_path = root / "plan.json"
-    claims_path = root / "claims.json"
+    root = Path(path).resolve()
+    plan_path = _workspace_file(root, "plan.json")
+    claims_path = _workspace_file(root, "claims.json")
     if not plan_path.is_file():
-        raise FileNotFoundError("research plan does not exist: " + str(plan_path))
+        raise FileNotFoundError("research plan does not exist: " + str(plan_path.name))
     if not claims_path.is_file():
-        raise FileNotFoundError("evidence graph does not exist: " + str(claims_path))
+        raise FileNotFoundError("evidence graph does not exist: " + str(claims_path.name))
 
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     if not isinstance(plan, dict):
@@ -129,7 +143,7 @@ def build_dossier(path):
     graph = load_graph(claims_path)
     graph_errors = validate_graph(graph)
 
-    ledger_path = root / "events.jsonl"
+    ledger_path = _workspace_file(root, "events.jsonl")
     ledger_events = []
     if ledger_path.is_file():
         try:
@@ -152,7 +166,7 @@ def build_dossier(path):
         "# Research dossier — " + str(plan.get("title", "Untitled research")),
         "",
         "- Generated (UTC): " + stamp,
-        "- Workspace: " + str(root.resolve()),
+        "- Workspace: project root (paths are relative to this dossier)",
         "- Dossier checks: " + ("PASS" if overall else "FAIL"),
         "",
         "## Research question",
@@ -206,12 +220,21 @@ def build_dossier(path):
     lines.extend("- " + error for error in plan_errors)
     lines.extend(["", "## Evidence graph", "", graph_report, ""])
     lines.extend(["## Decision log", ""])
-    decision_path = root / "decisions.md"
+    decision_path = _workspace_file(root, "decisions.md")
     if decision_path.is_file():
         decision_text = decision_path.read_text(encoding="utf-8").strip()
         lines.append(decision_text if decision_text else "(empty)")
     else:
         lines.append("(not present)")
+    lines.extend(["", "## Core file inventory", ""])
+    for filename in ("plan.json", "claims.json", "decisions.md", "events.jsonl"):
+        file_path = _workspace_file(root, filename)
+        if file_path.is_file():
+            raw = file_path.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            lines.append("- " + filename + " | bytes=" + str(len(raw)) + " | sha256=" + digest)
+        else:
+            lines.append("- " + filename + " | not present")
     lines.extend(["", "## Event ledger", "", "Integrity: " + ledger_status,
                   "", "Recorded events: " + str(len(ledger_events))])
     for event in ledger_events:
@@ -223,8 +246,9 @@ def build_dossier(path):
         "",
         "## Interpretation boundary",
         "",
-        "This dossier consolidates recorded project artifacts. It does not certify source authenticity, "
-        "scientific validity, replication, model correctness or physical execution. PASS means the "
+        "This dossier consolidates recorded project artifacts. Core-file hashes identify the exact plan, graph, "
+        "decision log and optional ledger bytes included. The inventory is not a complete recursive workspace inventory. "
+        "It does not certify source authenticity, scientific validity, replication, model correctness or physical execution. PASS means the "
         "available plan, evidence graph and optional event ledger satisfy their declared structural checks.",
         "",
     ])

@@ -53,3 +53,6 @@ Comparison artifacts include paired per-seed differences and a deterministic boo
 
 
 Protocol locks and run records use exclusive output paths; choose a new path for every revision/run. Verification also checks metric and artifact structure, not just the SHA-256.
+
+
+Dossiers omit local absolute paths and include core-file SHA-256/size metadata. Symlinks that escape the workspace are rejected; the inventory is limited to core project files.
