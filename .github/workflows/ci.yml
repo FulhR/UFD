@@ -87,6 +87,8 @@ jobs:
           result = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["result"]
           assert result["archive_size"] > 0
           assert result["structural_family_count"] > 0
+          assert result["unique_structural_families_seen"] >= result["structural_family_count"]
+          assert result["random_injected_candidates"] > 0
           assert len({entry["structure_family_id"] for entry in result["structural_families"]}) == result["structural_family_count"]
           assert "holdout data is not used for selection" in result["selection_rule"]
           assert all(entry["complexity_nodes"] <= 31 for entry in result["archive"])
