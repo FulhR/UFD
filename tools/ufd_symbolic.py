@@ -743,6 +743,7 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
     population: list[dict[str, Any]] = []
     archive: dict[str, dict[str, Any]] = {}
     family_archive: dict[str, dict[str, Any]] = {}
+    family_ids_seen: set[str] = set()
     seen: set[str] = set()
     invalid = duplicates = random_injections = 0
     for evaluation_index in range(spec["budget"]):
@@ -773,6 +774,7 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
         if digest in seen:
             duplicates += 1
         seen.add(digest)
+        family_ids_seen.add(structure_family_id(expression))
         try:
             candidate = evaluate_candidate(expression, spec, train_indices, target_scale)
         except (ArithmeticError, OverflowError, ValueError):
@@ -806,6 +808,7 @@ def run_search(raw_spec: dict[str, Any]) -> dict[str, Any]:
         "duplicate_candidates": duplicates,
         "random_injected_candidates": random_injections,
         "unique_candidates": len(seen),
+        "unique_structural_families_seen": len(family_ids_seen),
         "archive_size": len(final_archive),
         "structural_family_count": len(final_families),
         "structural_families": final_families,
