@@ -23,12 +23,16 @@ python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out ./resear
 python tools/ufd_pareto.py verify ./research/zdt1.json
 python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/qd-comparison.json
 python tools/ufd_qd.py verify ./research/qd-comparison.json
+python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/symbolic-comparison.json
+python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 python tools/ufd_sources.py providers
 ```
 
 ## Capability boundaries
+
+Grammar-guided symbolic discovery (`tools/ufd_symbolic.py`) searches expression trees from observed numeric data using genetic programming and a random-grammar baseline. It separates training from holdout evaluation, keeps a Pareto archive over training error and expression size, and enforces dimensional consistency when units are declared. It remains bounded symbolic regression: a formula fitted to finite observations is not automatically causal, novel, generalizable or physically valid. See `references/SYMBOLIC_DISCOVERY.md`.
 
 Quality-diversity search reports archive coverage and an oriented QD-score (the sum of elite objective values, sign-adjusted so higher is better). Its comparison command evaluates MAP-Elites and random search under the same specification, budget and predeclared seed labels, then reports paired descriptive differences and a bootstrap interval for the median difference. The QD-score depends on the objective's scale and zero point; compare it only for the same objective definition. Paired seed labels do not imply common-random-number coupling, and the interval is not confirmatory evidence.
 
