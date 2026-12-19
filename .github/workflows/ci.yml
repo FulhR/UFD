@@ -34,7 +34,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ufd-artifacts/results"
           printf '{"score":0.05}\n' > "$RUNNER_TEMP/ufd-artifacts/results/result.json"
           python tools/ufd_protocol.py freeze templates/experiment-protocol.example.json --out "$RUNNER_TEMP/protocol.lock.json"
-          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol.lock.json" templates/experiment-run.example.json --artifact-root "$RUNNER_TEMP/ufd-artifacts" --out "$RUNNER_TEMP/run.json"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          source = Path("templates/experiment-run.example.json")
+          manifest = json.loads(source.read_text(encoding="utf-8"))
+          timestamp = datetime.now(timezone.utc).isoformat()
+          manifest["started_at"] = timestamp
+          manifest["ended_at"] = timestamp
+          target = Path(os.environ["RUNNER_TEMP"]) / "run-manifest.json"
+          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol.lock.json" "$RUNNER_TEMP/run-manifest.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts" --out "$RUNNER_TEMP/run.json"
           python tools/ufd_protocol.py verify "$RUNNER_TEMP/run.json" --protocol-lock "$RUNNER_TEMP/protocol.lock.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts"
       - name: List repository metadata providers
         run: python tools/ufd_sources.py providers
@@ -81,7 +93,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ufd-artifacts-skill/results"
           printf '{"score":0.05}\n' > "$RUNNER_TEMP/ufd-artifacts-skill/results/result.json"
           python tools/ufd_protocol.py freeze templates/experiment-protocol.example.json --out "$RUNNER_TEMP/protocol-skill.lock.json"
-          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol-skill.lock.json" templates/experiment-run.example.json --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill" --out "$RUNNER_TEMP/run-skill.json"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          source = Path("templates/experiment-run.example.json")
+          manifest = json.loads(source.read_text(encoding="utf-8"))
+          timestamp = datetime.now(timezone.utc).isoformat()
+          manifest["started_at"] = timestamp
+          manifest["ended_at"] = timestamp
+          target = Path(os.environ["RUNNER_TEMP"]) / "run-manifest-skill.json"
+          target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+          python tools/ufd_protocol.py record "$RUNNER_TEMP/protocol-skill.lock.json" "$RUNNER_TEMP/run-manifest-skill.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill" --out "$RUNNER_TEMP/run-skill.json"
           python tools/ufd_protocol.py verify "$RUNNER_TEMP/run-skill.json" --protocol-lock "$RUNNER_TEMP/protocol-skill.lock.json" --artifact-root "$RUNNER_TEMP/ufd-artifacts-skill"
       - name: List skill-bundle metadata providers
         working-directory: universal-form-discovery
