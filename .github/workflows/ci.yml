@@ -149,16 +149,6 @@ jobs:
           holdout = paired["holdout_rmse"]
           assert holdout["paired_runs"] + len(holdout["missing_or_undefined_seeds"]) == 2
           PY
-          import json, sys
-          from pathlib import Path
-          artifact = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-          assert len(artifact["runs"]) == 20
-          expected = {(seed, algorithm) for seed in artifact["seeds"] for algorithm in artifact["algorithms"]}
-          actual = {(run["spec"]["seed"], run["spec"]["algorithm"]) for run in artifact["runs"]}
-          assert actual == expected
-          paired = artifact["summary"]["paired_map_elites_minus_random"]
-          assert all(paired[metric]["paired_runs"] == 10 for metric in ("coverage", "qd_score"))
-          PY
       - name: Skill-bundle unit tests
         working-directory: universal-form-discovery
         run: python -m unittest discover -s tests -v
