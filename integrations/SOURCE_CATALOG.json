@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-12-18",
-  "note": "Catalog entries are discovery pointers, not proof of uptime, integration, free access or license permission. Verify current terms.",
+  "note": "Catalog entries are discovery pointers, not proof of uptime, integration, free access or license permission. Verify current terms. All entries marked implemented refer only to metadata-search adapters in tools/ufd_sources.py; all other entries are discovery pointers.",
   "sources": [
     {
       "id": "europepmc",
@@ -94,5 +94,6 @@
       "auth": "install separately",
       "implemented": false
     }
-  ]
-}\n
+  ],
+  "last_validated": "2026-12-19"
+}

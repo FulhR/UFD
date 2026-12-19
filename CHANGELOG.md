@@ -2,6 +2,9 @@
 
 ## 4.10.0-dev — 2026-12-19 (unreleased)
 
+- Fixed the source catalog's trailing non-JSON characters, and added package CI checks for valid JSON resources and exact mirror parity.
+
+
 - Added consolidated Markdown research dossiers covering predeclared plans, rival hypotheses, evidence graph/appraisal, decisions and event-ledger integrity.
 - Added strict output-path no-overwrite behavior and regression tests for valid and tampered ledgers.
 

@@ -39,6 +39,7 @@ class PackageTests(unittest.TestCase):
             repository = Path(temp)
             package = repository / "universal-form-discovery"
             (repository / "tools").mkdir()
+            (repository / "tools" / "ufd_check.py").write_text("checker sentinel", encoding="utf-8")
             (repository / "tools" / "root_only.py").write_text("x", encoding="utf-8")
             (package / "tools").mkdir(parents=True)
             (package / "tools" / "package_only.py").write_text("y", encoding="utf-8")
