@@ -33,6 +33,12 @@ def render_canvas(graph):
     out.append('<style>body{font:16px sans-serif;max-width:1200px;margin:auto;padding:1em}table{border-collapse:collapse}th,td{border:1px solid #aaa;padding:.4em}section{border:1px solid #aaa;padding:1em;margin:1em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>')
     out.append('<h1>Evidence canvas</h1><p>Structure is not scientific truth.</p>')
     out.append('<p>Rows are from_id; columns are to_id. Empty means no link recorded, not disproof. See relation records for notes.</p>')
+    out.append('<details><summary>Node key: claims and evidence</summary><ul>')
+    out.extend('<li>Claim ' + node_link(n) + ': ' + esc(n["statement"]) + '</li>' for n in claims)
+    out.extend('<li>Evidence ' + node_link(n) + ': ' + esc(n["title"]) + '</li>' for n in evidence)
+    if not nodes:
+        out.append('<li>No nodes recorded.</li>')
+    out.append('</ul></details>')
     out.append('<div style="overflow-x:auto"><table><thead><tr><th>from / to</th>')
     out.extend('<th scope="col">' + node_link(n) + '</th>' for n in nodes)
     out.append('</tr></thead><tbody>')
