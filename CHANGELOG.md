@@ -13,6 +13,7 @@
 - Added deterministic train/holdout splits, paired algorithm comparisons, SHA-256 data/spec/engine binding, replay verification, schemas, synthetic square-law example and package regression tests.
 - Preserved best representatives of distinct symbolic tree/operator families alongside the error/complexity Pareto archive.
 - Aligned unit-symbol validation with the JSON schema, rejected non-finite RMSE calculations, and documented that raw observations are embedded in reproducible artifacts.
+- Added configurable random-candidate injection and a counter for the number of distinct expression-tree families encountered.
 
 ## 4.22.0-dev — 2026-12-19 (unreleased)
 
