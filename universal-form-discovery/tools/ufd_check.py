@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PATH_PATTERN = re.compile(r"(?<![A-Za-z0-9_.-])((?:references|integrations|tools|templates|schemas)/[A-Za-z0-9_./-]+)")
-MIRROR_DIRS = ("tools", "tests", "schemas", "templates", "references", "integrations")
+PATH_PATTERN = re.compile(r"(?<![A-Za-z0-9_.-])((?:references|integrations|tools|templates|schemas|skills)/[A-Za-z0-9_./-]+)")
+MIRROR_DIRS = ("tools", "tests", "schemas", "templates", "references", "integrations", "skills")
 JSON_DIRS = ("schemas", "templates", "integrations")
 
 

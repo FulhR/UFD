@@ -4,13 +4,14 @@
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
-## Agent Skill package
+## Agent Skill packages
 
-`universal-form-discovery/` is the self-contained Agent Skill bundle. Copy the entire directory when installing it.
+- universal-form-discovery/ is the self-contained UFD research skill bundle. Copy the entire directory when installing it.
+- skills/noncanonical-optimization/ is a standalone cross-domain skill. It challenges conventional representations, explores irregular and idealized candidates, and chooses mathematics/simulators proportionally. It can be installed alongside UFD or used independently.
 
 ## Quick start (Python 3.10+)
 
-```bash
+~~~bash
 python -m unittest discover -s tests -v
 python tools/ufd_check.py
 python tools/ufd_engine.py validate templates/research-plan.example.json
@@ -28,16 +29,15 @@ python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 python tools/ufd_sources.py providers
-```
+~~~
 
 ## Capability boundaries
 
-Grammar-guided symbolic discovery (`tools/ufd_symbolic.py`) searches expression trees from observed numeric data using genetic programming and a random-grammar baseline. It separates training from holdout evaluation, keeps both an error/complexity Pareto archive and representatives of structurally distinct equation families, injects fresh grammar-generated candidates to reduce premature convergence, and compares predictive error and search diversity separately. It enforces dimensional consistency when units are declared. It remains bounded symbolic regression: a formula fitted to finite observations is not automatically causal, novel, generalizable or physically valid. See `references/SYMBOLIC_DISCOVERY.md`.
+Grammar-guided symbolic discovery (tools/ufd_symbolic.py) searches expression trees from observed numeric data using genetic programming and a random-grammar baseline. It separates training from holdout evaluation, keeps both an error/complexity Pareto archive and representatives of structurally distinct equation families, injects fresh grammar-generated candidates to reduce premature convergence, and compares predictive error and search diversity separately. It enforces dimensional consistency when units are declared. It remains bounded symbolic regression: a formula fitted to finite observations is not automatically causal, novel, generalizable or physically valid. See references/SYMBOLIC_DISCOVERY.md.
 
 Quality-diversity search reports archive coverage and an oriented QD-score (the sum of elite objective values, sign-adjusted so higher is better). Its comparison command evaluates MAP-Elites and random search under the same specification, budget and predeclared seed labels, then reports paired descriptive differences and a bootstrap interval for the median difference. The QD-score depends on the objective's scale and zero point; compare it only for the same objective definition. Paired seed labels do not imply common-random-number coupling, and the interval is not confirmatory evidence.
 
 Scalar search supports random search and Differential Evolution. Pareto search supports NSGA-II and random baseline for exactly two objectives. Both optimize declared bounded mathematical expressions; neither runs physical models or experiments. Pareto hypervolume depends on a reference point selected before comparisons.
-
 
 ## Quality-diversity exploration (MAP-Elites)
 
@@ -45,54 +45,42 @@ Use tools/ufd_qd.py to retain the best candidate in each declared behavior-descr
 
 ## Evidence appraisal (graph v2)
 
-New and imported evidence starts as `recorded`. Before linking a source to a claim as support, contradiction or qualification, add an appraisal note:
+New and imported evidence starts as recorded. Before linking a source to a claim as support, contradiction or qualification, add an appraisal note:
 
-```bash
+~~~bash
 python tools/ufd_evidence.py review-evidence ./research/demo --id E-000001 --note "Inspected methods, sample, comparator, outcomes and limitations."
-```
+~~~
 
 A review note records a declared appraisal, not verified reviewer identity or scientific validity. V1 graphs migrate conservatively; their previous claim statuses are preserved as legacy metadata and reopened for reassessment.
-
 
 ## Statistical comparison outputs
 
 Scalar, Pareto and protocol comparisons report paired seed deltas, sample standard deviation and deterministic percentile-bootstrap 95% intervals for both median and mean deltas. These are descriptive summaries, not p-values or proof of algorithmic superiority; fewer than ten paired seeds are labelled exploratory, and ten or more remain non-confirmatory.
 
-
 Protocol locks and run records are created exclusively; existing output files are never silently replaced. Run verification checks metric fields and artifact metadata in addition to the record hash.
-
 
 Dossiers omit local absolute paths and include a SHA-256/size inventory of core project files. The check rejects core workspace symlinks that resolve outside the project root.
 
+Protocol JSON contracts are documented separately for run-manifest input and generated run-record output in schemas/experiment-run-manifest.schema.json and schemas/experiment-run-record.schema.json.
 
-Protocol JSON contracts are documented separately for run-manifest input and generated run-record output in `schemas/experiment-run-manifest.schema.json` and `schemas/experiment-run-record.schema.json`.
-
-
-Compare recorded experimental runs with `ufd_protocol.py compare`, then re-verify the report with `verify-comparison`. Each input run file and hash is bound into the report; failed and inconclusive outcomes remain counted separately from completed metric summaries.
-
+Compare recorded experimental runs with ufd_protocol.py compare, then re-verify the report with verify-comparison. Each input run file and hash is bound into the report; failed and inconclusive outcomes remain counted separately from completed metric summaries.
 
 Comparisons require matching non-group environment fields (runtime, platform and other declared controls); only the selected grouping factor may vary.
 
-
 Run metrics now distinguish standard deviation, standard error, confidence-interval half-width, measurement uncertainty and other uncertainty types. A confidence interval half-width requires an explicit confidence level; comparison outputs retain rather than combine unlike uncertainty definitions.
-
 
 ## Multi-metric experiment comparisons
 
-Run `tools/ufd_protocol.py compare` with repeated `--metric` arguments to compare outcomes such as quality and runtime independently from the same verified run records. Each metric retains its own units and uncertainty semantics; no weighted composite score or multiple-testing correction is implied. See `references/EXPERIMENT_PROTOCOLS.md` and `schemas/experiment-multi-comparison.schema.json`.
-
+Run tools/ufd_protocol.py compare with repeated --metric arguments to compare outcomes such as quality and runtime independently from the same verified run records. Each metric retains its own units and uncertainty semantics; no weighted composite score or multiple-testing correction is implied. See references/EXPERIMENT_PROTOCOLS.md and schemas/experiment-multi-comparison.schema.json.
 
 ## Paired sample-size planning
 
-`tools/ufd_protocol.py plan-sample-size` requires `sampling.paired_design: true` in the frozen protocol and creates a hash-bound, large-sample normal approximation for paired mean differences, with explicit alpha, target power and attrition assumptions. It is an initial planning aid only, not an exact noncentral-`t` calculation or a guarantee of achieved power. The artifact can be re-verified with `verify-sample-size-plan`.
-
+tools/ufd_protocol.py plan-sample-size requires sampling.paired_design: true in the frozen protocol and creates a hash-bound, large-sample normal approximation for paired mean differences, with explicit alpha, target power and attrition assumptions. It is an initial planning aid only, not an exact noncentral-t calculation or a guarantee of achieved power. The artifact can be re-verified with verify-sample-size-plan.
 
 Paired comparisons report seed coverage explicitly, including missing seeds, unmatched seeds and completed metric values excluded from paired deltas. Unpaired observations are not silently treated as paired data.
-
 
 ## Paired sample-size sensitivity
 
 Paired sample-size sensitivity grids evaluate combinations of predeclared effect and paired-difference SD assumptions. They are scenario comparisons, not probability distributions or statistical confidence bounds, and can be re-verified against the frozen protocol.
-
 
 Sample-size plans compare the attrition-adjusted estimate with the frozen protocol's declared sample-size field and report any shortfall without modifying the registered protocol.

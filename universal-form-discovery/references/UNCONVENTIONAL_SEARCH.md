@@ -1,4 +1,6 @@
-# Unconventional search
+# Unconventional search and noncanonical optimization
+
+For a cross-domain method that can be applied independently to software, engineering, research, design, planning, learning systems, workflows, and other work products, load skills/noncanonical-optimization/SKILL.md. It formalizes assumption-challenging, irregular candidate generation, idealized/relaxed models, mathematical reformulation, simulator selection, and adversarial validation.
 
 Do not reject candidates merely because they are irregular, asymmetric or unfamiliar. Do not reward novelty without measurable performance.
 
@@ -17,3 +19,7 @@ For multimodal design spaces, use quality-diversity methods such as MAP-Elites: 
 ## Minimum protocol
 
 Define problem identity, design space, hard constraints, baseline/null model, objective units/direction and behavior descriptors before search. Generate diverse candidates with recorded seeds; evaluate within a stated model domain; preserve failures and out-of-map candidates; independently test top candidates; report budget, evaluations, coverage, invalid candidates and sensitivity. Heuristics do not prove global optimality. Optimizers can exploit simulator defects, so validate the evaluator independently.
+
+## Cross-task integration
+
+Use the noncanonical-optimization skill as a proportional lens, not as a mandatory long workflow. For a routine task, at most challenge one assumption and offer one useful alternative. For substantial tasks, compare a conventional baseline with genuinely different representations. For difficult tasks, use the reality ladder (idealized bound → relaxed model → constrained candidate → simulation → independent validation) and preserve structurally diverse candidates. Keep hard invariants intact and never present an idealized or simulated result as real-world validation.
