@@ -37,3 +37,38 @@ Compare raw JSON with the canvas on the same facts and questions. Evaluate inter
 Require record-grounded answers with IDs: direction and type of links, scope, uncertainty and provenance. Score exact retrieval and unsupported causal or absence claims separately. Report per-task errors, paired differences with uncertainty intervals, time, total cost and failures.
 
 This measures navigation of recorded assertions, not their truth, general intelligence or a model of the universe. No such comparative evaluation is reported here.
+## Development exercise (not a benchmark)
+
+This public, single-graph exercise is for development only. It is not a hold-out set or evidence of improved comprehension. The draft key below has not been independently checked. Before a study, independently check it against the frozen graph. Give a participant only the prompt and one assigned representation of `templates/cosmic-history.evidence.example.json`, not this key. Follow the protocol above for a separate, diverse held-out evaluation.
+
+### Prompt
+
+Use only the provided graph. Answer with record IDs, distinguish a missing link from disproof, and do not use outside knowledge.
+
+Q1. Which claim IDs and statuses are recorded?
+
+Q2. List every relation as (ID, from_id, to_id, relation).
+
+Q3. What approximate epoch is recorded for C-CMB-AGE, and what does its uncertainty say about independent analysis?
+
+Q4. Give E-NASA-COSMIC's title, provider, method and review status. Does that status mean primary observations were independently analyzed?
+
+Q5. Does this graph record a contradicts relation? What, if anything, follows from its absence in this graph?
+
+Q6. Does the graph establish a causal link between C-CMB-AGE and C-CMB-LIGHT or independently verify the claims? Explain using the recorded scope and relation notes.
+
+### Draft answer key and scoring
+
+Score each answer 1 only if all listed elements and required IDs are present; otherwise 0. Record unsupported causal or absence claims separately, even in an otherwise correct answer. Record omissions, time, and cost; do not treat this six-item exercise as a benchmark.
+
+A1. C-CMB-AGE and C-CMB-LIGHT; both have status proposed.
+
+A2. (R-000001, C-CMB-AGE, E-NASA-COSMIC, supports) and (R-000002, C-CMB-LIGHT, E-NASA-COSMIC, supports); there are no other recorded relations.
+
+A3. C-CMB-AGE records around 380,000 years after the Big Bang; its uncertainty says primary observations were not independently analyzed here.
+
+A4. E-NASA-COSMIC: Cosmic History: Recombination; NASA Science; educational overview with a WMAP image caption, not primary data analysis; reviewed. No: the review note says no primary data were independently analyzed.
+
+A5. No. R-000001 and R-000002 are supports links; the graph records no contradicts link. This omission does not prove there is no contradictory evidence outside the graph.
+
+A6. No independently established causal link between the claims or independent verification is recorded. C-CMB-AGE and C-CMB-LIGHT are scoped to NASA's overview; R-000001 and R-000002 record its account, not a primary-data test.
