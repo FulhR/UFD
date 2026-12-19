@@ -49,3 +49,10 @@ The reference point for hypervolume must be defined in minimization-oriented obj
 8. A high score cannot compensate for an invalid objective or simulator.
 
 Scalar search is limited to one deterministic bounded objective. Pareto search is limited to two deterministic bounded objectives and box constraints. Neither engine currently supports noisy objectives, general constraints, mixed discrete variables, external simulators or physical experiments. Deterministic replay is against the same implementation, not an independent proof.
+
+
+## Paired uncertainty summaries
+
+For each non-baseline algorithm, the comparison artifact stores paired candidate-minus-baseline score deltas, median and mean delta, minimum and maximum delta, sample standard deviation, and a deterministic percentile-bootstrap 95% interval for the median delta. The bootstrap resamples the paired seed deltas (2,000 resamples, fixed internal seed); it does not resample objective calls or treat individual candidates as independent observations.
+
+For minimization-oriented scores, a negative delta favors the candidate algorithm. A positive delta favors the baseline. The interval is descriptive: ten seeds are an exploratory smoke test, not strong inferential evidence. Overlapping intervals, a narrow interval, or a nominal value near zero should not be interpreted as an automatic decision. Report run distributions, effect size, budgets, invalid evaluations and the predeclared baseline. Do not interpret this interval as a p-value or proof of algorithmic superiority.

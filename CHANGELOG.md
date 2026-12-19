@@ -1,5 +1,10 @@
 # Changelog — UFD
 
+## 4.9.0-dev — 2026-12-19 (unreleased)
+
+- Added paired bootstrap 95% intervals for median seed differences in scalar and Pareto comparisons.
+- Added min/max and sample standard deviation of paired deltas with deterministic resampling and tests.
+
 ## 4.8.0-dev — 2026-12-19 (unreleased)
 
 - Added an analytic ZDT1 reference benchmark with a known continuous Pareto front and hypervolume.

@@ -83,3 +83,10 @@ python tools/ufd_pareto.py verify research/zdt1.json
 ## Workload limit
 
 NSGA-II rejects configurations where `budget × population_size` exceeds 20,000,000. This is a conservative proxy for the repeated pairwise non-dominated sorting workload, not a wall-clock guarantee. It prevents extreme configurations from being accepted merely because their objective-evaluation count is below the general budget cap.
+
+
+## Paired uncertainty summaries
+
+For each non-baseline algorithm, the comparison artifact stores paired candidate-minus-baseline hypervolume deltas, median and mean delta, minimum and maximum delta, sample standard deviation, and a deterministic percentile-bootstrap 95% interval for the median delta. The bootstrap resamples paired seed differences (2,000 resamples with a fixed internal seed). Positive hypervolume deltas favor the candidate algorithm; negative deltas favor the baseline.
+
+These intervals are descriptive only. Ten seeds are a smoke-test baseline, not strong inferential evidence. They are not p-values, do not account for benchmark-selection bias or multiple comparisons, and do not establish practical importance or scientific validity. Keep the same reference point fixed across all compared runs.

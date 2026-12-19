@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.8.0-dev (unreleased)  
+**Package version:** 4.9.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -46,3 +46,6 @@ Limits: Candidate search is not proof or physical validation. The Pareto front i
 ## Evidence appraisal
 
 Evidence graph v2 requires every source to begin as `recorded`. Run `review-evidence` with a substantive note before linking it to a claim as support, contradiction or qualification. Previous v1 claim conclusions are kept as legacy metadata and must be reassessed.
+
+
+Comparison artifacts include paired per-seed differences and a deterministic bootstrap interval for their median. Treat this as a descriptive uncertainty summary, not a significance test. Ten seeds are exploratory.

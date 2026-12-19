@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.8.0-dev (unreleased)  
+**Version:** 4.9.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -311,7 +311,7 @@ Estas clases describen la naturaleza de la afirmación, no una escala de superio
 
 Elige herramientas según el tipo de espacio de búsqueda: búsqueda sistemática, Sobol/Latin Hypercube, algoritmos genéticos, Differential Evolution, CMA-ES, Bayesian Optimization, Active Learning, NSGA-II/III, MAP-Elites o Novelty Search. No los uses por moda.
 
-Para cada búsqueda define representación, operadores, restricciones, función(es) objetivo, diversidad, criterio de parada y comparadores. Compara con una línea base sencilla. Usa múltiples semillas y conserva un archivo de soluciones no dominadas o diversas cuando sea útil.
+Para cada búsqueda define representación, operadores, restricciones, función(es) objetivo, diversidad, criterio de parada y comparadores. Compara con una línea base sencilla. Usa múltiples semillas y conserva un archivo de soluciones no dominadas o diversas cuando sea útil. Los informes de comparación escalar/Pareto incluyen deltas emparejados y un intervalo bootstrap descriptivo del 95% para la mediana; no es un p-valor ni una prueba de superioridad. Diez semillas siguen siendo exploratorias.
 
 Registra versión de código, dependencias, datos y hash si está disponible, hardware relevante, semilla, configuración, comando, número de evaluaciones, fallos y métricas. Los modelos sustitutos requieren validación periódica contra el modelo de referencia. La optimización jamás corrige por sí sola un modelo físico o estadístico defectuoso.
 
