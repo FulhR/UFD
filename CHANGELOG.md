@@ -1,5 +1,12 @@
 # Changelog — UFD
 
+## 4.19.0-dev — 2026-12-19 (unreleased)
+
+- Added explicit paired-seed coverage, unmatched-seed lists and counts of completed metric values excluded from paired deltas.
+- Kept unpaired values in descriptive group summaries without mixing them into paired bootstrap calculations.
+- Added schema fields and a regression test that verifies the comparison can be rebuilt from source run files.
+
+
 ## 4.18.0-dev — 2026-12-19 (unreleased)
 
 - Added a hash-bound paired sample-size planning estimate using a documented large-sample normal approximation.

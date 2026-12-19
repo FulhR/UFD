@@ -103,6 +103,27 @@ class ProtocolTests(unittest.TestCase):
             self.assertEqual(paired["interpretation_limit"],"exploratory_fewer_than_10_paired_seeds")
             self.assertEqual(verify_comparison(result,lock,root),[])
 
+
+    def test_pairwise_comparison_exposes_unpaired_seed_coverage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            records[4]["seed"]=None
+            body=dict(records[4]); body.pop("run_sha256",None)
+            records[4]["run_sha256"]=sha_text(canonical(body))
+            source=root/paths[4]
+            source.write_text(json.dumps(records[4],sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
+            result=compare_runs(records,lock,root,"best score","optimizer","random","minimize",source_files=paths)
+            paired=result["paired_comparisons"]["differential_evolution"]
+            self.assertEqual(paired["n_paired"],1)
+            self.assertEqual(paired["baseline_completed_with_seed"],2)
+            self.assertEqual(paired["candidate_completed_with_seed"],1)
+            self.assertEqual(paired["candidate_completed_without_seed"],1)
+            self.assertEqual(paired["unmatched_baseline_seeds"],[2])
+            self.assertEqual(paired["n_unpaired_baseline_metric_values"],1)
+            self.assertEqual(paired["n_unpaired_candidate_metric_values"],1)
+            self.assertEqual(verify_comparison(result,lock,root),[])
+
     def test_compare_runs_requires_two_groups(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

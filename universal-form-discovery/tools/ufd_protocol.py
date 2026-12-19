@@ -592,7 +592,13 @@ def compare_runs(records, lock, root, metric_name, group_by,
             if group_name == baseline:
                 continue
             candidate_map = group["seed_map"]
+            baseline_entries = groups[baseline]["metric_values"]
+            candidate_entries = group["metric_values"]
             common_seeds = sorted(set(baseline_map) & set(candidate_map))
+            unmatched_baseline_seeds = sorted(set(baseline_map) - set(candidate_map))
+            unmatched_candidate_seeds = sorted(set(candidate_map) - set(baseline_map))
+            baseline_without_seed = sum(entry["seed"] is None for entry in baseline_entries)
+            candidate_without_seed = sum(entry["seed"] is None for entry in candidate_entries)
             deltas = [candidate_map[seed] - baseline_map[seed] for seed in common_seeds]
             wins = ties = losses = None
             interpretation = "candidate minus baseline; sign is descriptive only"
@@ -610,6 +616,14 @@ def compare_runs(records, lock, root, metric_name, group_by,
                 "baseline": baseline,
                 "paired_seeds": common_seeds,
                 "n_paired": len(deltas),
+                "baseline_completed_with_seed": len(baseline_map),
+                "candidate_completed_with_seed": len(candidate_map),
+                "baseline_completed_without_seed": baseline_without_seed,
+                "candidate_completed_without_seed": candidate_without_seed,
+                "unmatched_baseline_seeds": unmatched_baseline_seeds,
+                "unmatched_candidate_seeds": unmatched_candidate_seeds,
+                "n_unpaired_baseline_metric_values": len(baseline_entries) - len(deltas),
+                "n_unpaired_candidate_metric_values": len(candidate_entries) - len(deltas),
                 "median_delta_candidate_minus_baseline": float(statistics.median(deltas)) if deltas else None,
                 "mean_delta_candidate_minus_baseline": float(statistics.fmean(deltas)) if deltas else None,
                 "minimum_delta": min(deltas) if deltas else None,

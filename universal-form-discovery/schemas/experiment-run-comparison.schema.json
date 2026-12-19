@@ -263,6 +263,44 @@
               "exploratory_fewer_than_10_paired_seeds",
               "descriptive_only_not_confirmatory"
             ]
+          },
+          "baseline_completed_with_seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "candidate_completed_with_seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "baseline_completed_without_seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "candidate_completed_without_seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unmatched_baseline_seeds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "uniqueItems": true
+          },
+          "unmatched_candidate_seeds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "uniqueItems": true
+          },
+          "n_unpaired_baseline_metric_values": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "n_unpaired_candidate_metric_values": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       }
