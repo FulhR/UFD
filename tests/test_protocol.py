@@ -219,7 +219,7 @@ class ProtocolTests(unittest.TestCase):
                     run_path="run-records/"+run_id+".json"
                     run_file=root/run_path
                     run_file.parent.mkdir(parents=True,exist_ok=True)
-                    run_file.write_text(json.dumps(record,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\\n",encoding="utf-8")
+                    run_file.write_text(json.dumps(record,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
                     paths.append(run_path)
             result=compare_runs(records,lock,root,"best score","optimizer","random","minimize",source_files=paths)
             paired=result["paired_comparisons"]["candidate"]
