@@ -540,10 +540,11 @@ class ProtocolTests(unittest.TestCase):
             root=Path(tmp)
             artifact=root/"results"/"result.json"
             artifact.parent.mkdir(); artifact.write_text("{}",encoding="utf-8")
+            lock=make_lock(protocol())
             item=manifest()
             item["metrics"][0].pop("uncertainty_type",None)
             with self.assertRaisesRegex(ValueError,"uncertainty_type is required"):
-                build_run(make_lock(protocol()),item,root)
+                build_run(lock,item,root)
 
     def test_confidence_interval_uncertainty_requires_valid_confidence_level(self):
         with tempfile.TemporaryDirectory() as tmp:
