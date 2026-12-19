@@ -1,5 +1,12 @@
 # Changelog — UFD
 
+## 4.17.0-dev — 2026-12-19 (unreleased)
+
+- Added deterministic percentile-bootstrap 95% intervals for paired mean deltas alongside median intervals.
+- Added sample standard deviation, explicit bootstrap method/seeds and conservative interpretation labels for paired-seed counts.
+- Kept all paired summaries descriptive and non-confirmatory; expanded tests and schema documentation.
+
+
 ## 4.16.0-dev — 2026-12-19 (unreleased)
 
 - Added hash-bound multi-metric experiment comparisons over one verified run set and frozen protocol.

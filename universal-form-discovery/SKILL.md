@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.16.0-dev (unreleased)  
+**Version:** 4.17.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -311,7 +311,7 @@ Estas clases describen la naturaleza de la afirmación, no una escala de superio
 
 Elige herramientas según el tipo de espacio de búsqueda: búsqueda sistemática, Sobol/Latin Hypercube, algoritmos genéticos, Differential Evolution, CMA-ES, Bayesian Optimization, Active Learning, NSGA-II/III, MAP-Elites o Novelty Search. No los uses por moda.
 
-Para cada búsqueda define representación, operadores, restricciones, función(es) objetivo, diversidad, criterio de parada y comparadores. Compara con una línea base sencilla. Usa múltiples semillas y conserva un archivo de soluciones no dominadas o diversas cuando sea útil. Los informes de comparación escalar/Pareto incluyen deltas emparejados y un intervalo bootstrap descriptivo del 95% para la mediana; no es un p-valor ni una prueba de superioridad. Diez semillas siguen siendo exploratorias.
+Para cada búsqueda define representación, operadores, restricciones, función(es) objetivo, diversidad, criterio de parada y comparadores. Compara con una línea base sencilla. Usa múltiples semillas y conserva un archivo de soluciones no dominadas o diversas cuando sea útil. Los informes de comparación escalar/Pareto incluyen deltas emparejados, desviación estándar muestral e intervalos bootstrap percentiles deterministas del 95% para la mediana y la media; no son p-valores ni pruebas de superioridad. Menos de diez pares se etiquetan como exploratorios; diez o más siguen siendo descriptivos y no confirmatorios.
 
 Registra versión de código, dependencias, datos y hash si está disponible, hardware relevante, semilla, configuración, comando, número de evaluaciones, fallos y métricas. Los modelos sustitutos requieren validación periódica contra el modelo de referencia. La optimización jamás corrige por sí sola un modelo físico o estadístico defectuoso.
 
@@ -435,7 +435,7 @@ El dossier no muestra rutas absolutas del equipo local. Incluye hashes SHA-256 y
 The protocol runner exposes separate JSON schemas for operator input and generated output: `schemas/experiment-run-manifest.schema.json` and `schemas/experiment-run-record.schema.json`. The first describes declarations; the second describes UFD's normalized, hash-bound record.
 
 
-To compare experimental runs, use `tools/ufd_protocol.py compare` and then `verify-comparison`. Each run record is bound by relative path and SHA-256; verification reloads the originals and rebuilds the comparison. Failed/inconclusive outcomes are counted but not mixed with completed metric values. Paired seed deltas and bootstrap intervals are descriptive, not significance tests.
+To compare experimental runs, use `tools/ufd_protocol.py compare` and then `verify-comparison`. Each run record is bound by relative path and SHA-256; verification reloads the originals and rebuilds the comparison. Failed/inconclusive outcomes are counted but not mixed with completed metric values. Paired seed deltas include sample standard deviation and deterministic percentile-bootstrap intervals for both mean and median; they are descriptive, not significance tests.
 
 
 Run comparisons also require all non-group environment fields to match exactly; only the declared `group_by` factor may differ. This prevents attributing runtime, platform or hardware differences to the tested method.

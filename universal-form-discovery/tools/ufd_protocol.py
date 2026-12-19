@@ -438,6 +438,20 @@ def _bootstrap_median_interval(values, resamples=2000):
     ]
 
 
+def _bootstrap_mean_interval(values, resamples=2000):
+    if len(values) < 2:
+        return None
+    rng = random.Random(0xB0075)
+    samples = sorted(
+        float(statistics.fmean(rng.choices(values, k=len(values))))
+        for _ in range(resamples)
+    )
+    return [
+        samples[int(0.025 * (resamples - 1))],
+        samples[int(0.975 * (resamples - 1))]
+    ]
+
+
 def compare_runs(records, lock, root, metric_name, group_by,
                  baseline=None, direction=None, source_files=None):
     """Verify and summarize records from one frozen protocol; keep failures visible."""
@@ -599,8 +613,14 @@ def compare_runs(records, lock, root, metric_name, group_by,
                 "mean_delta_candidate_minus_baseline": float(statistics.fmean(deltas)) if deltas else None,
                 "minimum_delta": min(deltas) if deltas else None,
                 "maximum_delta": max(deltas) if deltas else None,
+                "sample_stdev_delta": statistics.stdev(deltas) if len(deltas) > 1 else (0.0 if deltas else None),
                 "bootstrap_95_ci_median_delta": _bootstrap_median_interval(deltas),
+                "bootstrap_95_ci_mean_delta": _bootstrap_mean_interval(deltas),
                 "bootstrap_resamples": 2000 if len(deltas) > 1 else 0,
+                "bootstrap_method": "percentile_bootstrap_with_replacement",
+                "bootstrap_seed_median": 659918,
+                "bootstrap_seed_mean": 721013,
+                "interpretation_limit": "exploratory_fewer_than_10_paired_seeds" if len(deltas) < 10 else "descriptive_only_not_confirmatory",
                 "candidate_wins": wins,
                 "ties": ties,
                 "candidate_losses": losses,
@@ -640,6 +660,8 @@ def compare_metrics(records, lock, root, metric_names, group_by,
         raise ValueError("every metric name must be non-empty text")
     if len(set(metric_names)) != len(metric_names):
         raise ValueError("metric names must be unique")
+    if source_files is None:
+        raise ValueError("multi-metric comparisons require source_files for reproducible verification")
     if directions is None:
         directions = {}
     if not isinstance(directions, dict) or set(directions) - set(metric_names):

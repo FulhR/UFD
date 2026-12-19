@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, compare_metrics, verify_comparison, verify_multi_comparison, sha_text, canonical
+from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, _bootstrap_mean_interval, compare_metrics, verify_comparison, verify_multi_comparison, sha_text, canonical
 
 
 def protocol():
@@ -94,6 +94,11 @@ class ProtocolTests(unittest.TestCase):
             self.assertEqual(paired["candidate_wins"],2)
             self.assertLess(paired["median_delta_candidate_minus_baseline"],0.0)
             self.assertEqual(paired["bootstrap_resamples"],2000)
+            self.assertIsNotNone(paired["bootstrap_95_ci_mean_delta"])
+            self.assertEqual(len(paired["bootstrap_95_ci_mean_delta"]),2)
+            self.assertGreater(paired["sample_stdev_delta"],0.0)
+            self.assertEqual(paired["bootstrap_method"],"percentile_bootstrap_with_replacement")
+            self.assertEqual(paired["interpretation_limit"],"exploratory_fewer_than_10_paired_seeds")
             self.assertEqual(verify_comparison(result,lock,root),[])
 
     def test_compare_runs_requires_two_groups(self):
@@ -180,6 +185,46 @@ class ProtocolTests(unittest.TestCase):
                             "--artifact-root",str(root)]
             verified=subprocess.run(verify_command,capture_output=True,text=True)
             self.assertEqual(verified.returncode,0,verified.stdout+verified.stderr)
+
+
+    def test_bootstrap_mean_interval_is_deterministic_and_requires_two_values(self):
+        self.assertIsNone(_bootstrap_mean_interval([1.0]))
+        first=_bootstrap_mean_interval([-0.2,-0.1,0.0,0.1])
+        second=_bootstrap_mean_interval([-0.2,-0.1,0.0,0.1])
+        self.assertEqual(first,second)
+        self.assertEqual(len(first),2)
+        self.assertLessEqual(first[0],first[1])
+
+    def test_ten_paired_seeds_remain_descriptive_not_confirmatory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock=make_lock(protocol())
+            records=[]
+            paths=[]
+            for group,offset in (("random",0.0),("candidate",-0.1)):
+                for seed in range(10):
+                    run_id=group+"-"+str(seed)
+                    artifact_rel="results/"+run_id+".json"
+                    artifact=root/artifact_rel
+                    artifact.parent.mkdir(parents=True,exist_ok=True)
+                    artifact.write_text(json.dumps({"seed":seed}),encoding="utf-8")
+                    item=manifest()
+                    item["run_id"]=run_id
+                    item["environment"]["optimizer"]=group
+                    item["seed"]=seed
+                    item["metrics"]=[{"name":"best score","value":float(seed)+offset,"unit":"objective units"}]
+                    item["artifacts"]=[{"path":artifact_rel,"role":"result artifact"}]
+                    record=build_run(lock,item,root)
+                    records.append(record)
+                    run_path="run-records/"+run_id+".json"
+                    run_file=root/run_path
+                    run_file.parent.mkdir(parents=True,exist_ok=True)
+                    run_file.write_text(json.dumps(record,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False)+"\\n",encoding="utf-8")
+                    paths.append(run_path)
+            result=compare_runs(records,lock,root,"best score","optimizer","random","minimize",source_files=paths)
+            paired=result["paired_comparisons"]["candidate"]
+            self.assertEqual(paired["n_paired"],10)
+            self.assertEqual(paired["interpretation_limit"],"descriptive_only_not_confirmatory")
 
     def test_multi_metric_comparison_keeps_metrics_independent_and_verifiable(self):
         with tempfile.TemporaryDirectory() as tmp:

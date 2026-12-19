@@ -214,7 +214,57 @@
     "paired_comparisons": {
       "type": "object",
       "additionalProperties": {
-        "type": "object"
+        "type": "object",
+        "properties": {
+          "sample_stdev_delta": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "bootstrap_95_ci_median_delta": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "bootstrap_95_ci_mean_delta": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "bootstrap_resamples": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bootstrap_method": {
+            "const": "percentile_bootstrap_with_replacement"
+          },
+          "bootstrap_seed_median": {
+            "const": 659918
+          },
+          "bootstrap_seed_mean": {
+            "const": 721013
+          },
+          "interpretation_limit": {
+            "enum": [
+              "exploratory_fewer_than_10_paired_seeds",
+              "descriptive_only_not_confirmatory"
+            ]
+          }
+        }
       }
     },
     "input_runs": {

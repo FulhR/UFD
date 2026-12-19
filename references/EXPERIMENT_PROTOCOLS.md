@@ -64,7 +64,7 @@ The comparison binds each input run-file path and SHA-256, the run-record hash, 
 
 All outcomes remain visible. Completed runs contribute metric summaries; failed and inconclusive runs are counted separately and excluded from those numeric summaries. A completed run missing the requested metric, inconsistent units, duplicate completed seeds within a group, protocol mismatch or unverified artifact aborts the comparison.
 
-When a baseline and direction are supplied, matched integer seeds receive paired differences and a deterministic bootstrap interval for the median. These are descriptive summaries, not significance tests or automatic proof that one method is superior.
+When a baseline and direction are supplied, matched integer seeds receive paired differences, the sample standard deviation of those differences, and deterministic 2,000-resample percentile-bootstrap intervals for both the median and mean. The bootstrap seeds and method are recorded so the calculation can be reproduced. These are descriptive intervals, not significance tests or automatic proof that one method is superior. Fewer than ten matched seeds are explicitly labelled exploratory; ten or more are still labelled descriptive and non-confirmatory.
 
 
 ### Controlled environment requirement
@@ -82,7 +82,7 @@ When a metric contains a numeric `uncertainty`, it must also declare `uncertaint
 When each run records several outcomes (for example, quality and runtime), pass `--metric` more than once. The `--direction` arguments, when used, must appear once per metric in the same order. Omit all directions when you only want independent descriptive summaries.
 
 ```bash
-python tools/ufd_protocol.py compare run-records/*.json --protocol-lock protocol.lock.json --artifact-root ./research --metric "solution error" --metric "runtime" --group-by optimizer --baseline random --direction minimize --direction minimize --out multi-comparison.json
+python tools/ufd_protocol.py compare run-records/run-a.json run-records/run-b.json --protocol-lock protocol.lock.json --artifact-root ./research --metric "solution error" --metric "runtime" --group-by optimizer --baseline random --direction minimize --direction minimize --out multi-comparison.json
 python tools/ufd_protocol.py verify-comparison multi-comparison.json --protocol-lock protocol.lock.json --artifact-root ./research
 ```
 

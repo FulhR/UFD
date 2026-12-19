@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery
 
-**Development line:** 4.16.0-dev (unreleased)
+**Development line:** 4.17.0-dev (unreleased)
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
@@ -44,7 +44,7 @@ A review note records a declared appraisal, not verified reviewer identity or sc
 
 ## Statistical comparison outputs
 
-Scalar and Pareto comparisons report paired seed deltas, median/mean, minimum/maximum, sample standard deviation and a deterministic bootstrap 95% interval for the median delta. These are descriptive uncertainty summaries, not p-values or proof of algorithmic superiority; ten seeds remain exploratory.
+Scalar, Pareto and protocol comparisons report paired seed deltas, sample standard deviation and deterministic percentile-bootstrap 95% intervals for both median and mean deltas. These are descriptive summaries, not p-values or proof of algorithmic superiority; fewer than ten paired seeds are labelled exploratory, and ten or more remain non-confirmatory.
 
 
 Protocol locks and run records are created exclusively; existing output files are never silently replaced. Run verification checks metric fields and artifact metadata in addition to the record hash.
