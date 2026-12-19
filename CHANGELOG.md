@@ -14,6 +14,7 @@
 - Preserved best representatives of distinct symbolic tree/operator families alongside the error/complexity Pareto archive.
 - Aligned unit-symbol validation with the JSON schema, rejected non-finite RMSE calculations, and documented that raw observations are embedded in reproducible artifacts.
 - Added configurable random-candidate injection and a counter for the number of distinct expression-tree families encountered.
+- Added paired symbolic-search diversity summaries for unique formulas and structural families, kept separate from predictive-error comparisons.
 
 ## 4.22.0-dev — 2026-12-19 (unreleased)
 
