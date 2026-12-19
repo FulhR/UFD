@@ -4,7 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from tools.ufd_qd import descriptor_cell, make_run_artifact, normalize_spec, run_search, verify_artifact
+from tools.ufd_qd import (bootstrap_median_ci, descriptor_cell, make_compare_artifact, make_run_artifact, normalize_spec, run_search, verify_artifact)
 
 
 def spec(**overrides):
@@ -112,6 +112,39 @@ class QualityDiversityTests(unittest.TestCase):
         self.assertEqual(result["archive_size"], 0)
         self.assertIsNone(result["best_value"])
         self.assertEqual(result["out_of_map_domain"], result["evaluations"])
+
+
+    def test_qd_score_is_direction_oriented_sum_of_elite_qualities(self):
+        result = run_search(spec())
+        expected = sum(-item["objective_value"] for item in result["elites"])
+        self.assertAlmostEqual(result["qd_score"], expected)
+
+    def test_bootstrap_interval_is_deterministic(self):
+        values = [0.4, -0.1, 0.2, 0.3, 0.0]
+        self.assertEqual(bootstrap_median_ci(values), bootstrap_median_ci(values))
+        interval = bootstrap_median_ci(values)
+        self.assertEqual(len(interval), 2)
+        self.assertLessEqual(interval[0], interval[1])
+
+    def test_compare_pairs_map_elites_and_random_by_seed_and_replays(self):
+        artifact = make_compare_artifact(spec(budget=120), [1, 2, 3])
+        self.assertEqual(len(artifact["runs"]), 6)
+        paired = artifact["summary"]["paired_map_elites_minus_random"]
+        self.assertEqual(paired["coverage"]["paired_runs"], 3)
+        self.assertEqual(paired["qd_score"]["paired_runs"], 3)
+        self.assertEqual(artifact["algorithms"], ["random", "map_elites"])
+        self.assertEqual(artifact["baseline"], "random")
+        self.assertEqual(verify_artifact(artifact), [])
+        self.assertEqual(artifact, make_compare_artifact(spec(budget=120), [1, 2, 3]))
+
+    def test_comparison_rejects_duplicate_seeds(self):
+        with self.assertRaises(ValueError):
+            make_compare_artifact(spec(budget=100), [1, 1])
+
+    def test_comparison_tampering_is_detected(self):
+        artifact = make_compare_artifact(spec(budget=100), [1, 2])
+        artifact["summary"]["paired_map_elites_minus_random"]["coverage"]["median_delta"] += 1
+        self.assertTrue(any("artifact SHA-256 mismatch" in error for error in verify_artifact(artifact)))
 
     def test_cli_refuses_to_overwrite_an_existing_artifact(self):
         with tempfile.TemporaryDirectory() as directory:
