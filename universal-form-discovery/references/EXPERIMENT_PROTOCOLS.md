@@ -89,3 +89,17 @@ python tools/ufd_protocol.py verify-comparison multi-comparison.json --protocol-
 The output uses `ufd.experiment-multi-comparison.v1` and is described by `schemas/experiment-multi-comparison.schema.json`. It contains a separate full comparison for each named metric, with that metric's own unit, uncertainty semantics, summaries and optional paired-seed direction. It reuses one set of input-run file hashes and one frozen protocol revision. A completed run missing any selected metric, or a unit mismatch within a metric, aborts the entire multi-metric report.
 
 UFD does not add metrics together, normalize unlike units, choose weights, or manufacture a composite score. It also does not apply a multiple-testing correction or make confirmatory claims across the metric set. Treat all intervals and summaries as descriptive and predeclare a primary outcome in the frozen protocol when confirmatory inference is intended.
+
+
+## Paired sample-size planning estimate
+
+For a paired design with one predeclared primary outcome, UFD can calculate a transparent large-sample normal approximation:
+
+```bash
+python tools/ufd_protocol.py plan-sample-size protocol.lock.json --effect -0.1 --sd-difference 0.15 --alpha 0.05 --power 0.80 --tail two-sided --attrition 0.10 --out sample-size-plan.json
+python tools/ufd_protocol.py verify-sample-size-plan sample-size-plan.json --protocol-lock protocol.lock.json
+```
+
+`--effect` is the minimum relevant mean paired difference in the primary outcome's declared unit; its sign records the expected direction for a one-sided alternative. `--sd-difference` is the standard deviation of paired differences, not the standard deviation of either group separately. The output reports evaluable pairs and a simple gross-up for the declared attrition rate. The estimate is bound to the frozen protocol and can be re-verified.
+
+This is a planning approximation, not an exact noncentral-`t` power calculation. It assumes independent paired units, approximately normal paired differences and a reasonably known paired-difference standard deviation. It does not propagate pilot-SD uncertainty, model clustering, correct for multiple testing, adjust for interim stopping, or guarantee achieved power. Confirm the design with an exact test or simulation appropriate to the study before treating the sample size as final. The command does not run experiments or interpret their results.

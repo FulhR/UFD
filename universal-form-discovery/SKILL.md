@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.17.0-dev (unreleased)  
+**Version:** 4.18.0-dev (unreleased)  
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -445,3 +445,10 @@ Cuando registres una métrica con `uncertainty`, añade también `uncertainty_ty
 
 
 Multi-metric run comparisons: repeat `--metric` for each outcome. If supplying directions, provide one `--direction minimize|maximize` per metric in the same order; otherwise omit directions. Each metric is analyzed independently with its own unit and uncertainty metadata. UFD does not create a composite score or perform multiple-testing correction. The full report is bound to the same verified input run files and frozen protocol, and can be checked with `verify-comparison`.
+
+
+### Estimación de tamaño de muestra emparejada
+
+Puedes usar `tools/ufd_protocol.py plan-sample-size` solo para una estimación inicial por aproximación normal de la media de diferencias emparejadas, con un único resultado primario predeclarado. `--effect` representa la diferencia media mínima relevante con signo y en la unidad del resultado primario; `--sd-difference` es la desviación estándar de las diferencias, no la desviación de cada grupo. Verifica el artefacto con `verify-sample-size-plan`.
+
+No presentes el valor como potencia exacta ni como garantía. La aproximación no sustituye un cálculo exacto con distribución t no central o una simulación del diseño; no modela la incertidumbre de la desviación piloto, agrupamiento, multiplicidad ni análisis interinos. Predeclara el resultado primario y valida el tamaño final con un método apropiado a la disciplina.

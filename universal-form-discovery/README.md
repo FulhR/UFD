@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.17.0-dev (unreleased)  
+**Package version:** 4.18.0-dev (unreleased)  
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only `SKILL.md`.
@@ -74,3 +74,6 @@ Multi-metric comparisons can analyze several outcomes from the same verified run
 
 
 Paired protocol comparisons also report sample standard deviation and deterministic percentile-bootstrap 95% intervals for mean and median deltas. These remain descriptive, not confirmatory; fewer than ten paired seeds are labelled exploratory.
+
+
+Paired sample-size planning is available as a transparent normal-approximation aid for one predeclared primary outcome. It is not an exact power analysis or guarantee; see `references/EXPERIMENT_PROTOCOLS.md`.

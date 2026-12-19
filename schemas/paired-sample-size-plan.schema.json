@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UFD Paired Sample Size Planning Record",
+  "description": "A hash-bound planning approximation for paired-mean sample size. It is not an exact power analysis or a guarantee.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "protocol_sha256",
+    "primary_outcome",
+    "method",
+    "inputs",
+    "calculation",
+    "assumptions",
+    "planning_status",
+    "limitations",
+    "plan_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ufd.paired-sample-size-plan.v1"
+    },
+    "protocol_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "primary_outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "unit",
+        "unit_of_analysis"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit_of_analysis": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "method": {
+      "const": "large_sample_normal_approximation_for_paired_mean"
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_relevant_mean_difference",
+        "paired_difference_standard_deviation",
+        "alpha",
+        "target_power",
+        "tail",
+        "attrition_rate"
+      ],
+      "properties": {
+        "minimum_relevant_mean_difference": {
+          "type": "number",
+          "not": {
+            "const": 0
+          }
+        },
+        "paired_difference_standard_deviation": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alpha": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 0.5
+        },
+        "target_power": {
+          "type": "number",
+          "exclusiveMinimum": 0.5,
+          "exclusiveMaximum": 1
+        },
+        "tail": {
+          "enum": [
+            "two-sided",
+            "one-sided"
+          ]
+        },
+        "attrition_rate": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        }
+      }
+    },
+    "calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "critical_z",
+        "power_z",
+        "standardized_effect_magnitude",
+        "continuous_required_pairs",
+        "required_evaluable_pairs",
+        "planned_pairs_with_attrition_allowance"
+      ],
+      "properties": {
+        "critical_z": {
+          "type": "number"
+        },
+        "power_z": {
+          "type": "number"
+        },
+        "standardized_effect_magnitude": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "continuous_required_pairs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "required_evaluable_pairs": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "planned_pairs_with_attrition_allowance": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "assumptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "independent_paired_units",
+        "approximately_normal_paired_differences",
+        "paired_difference_sd_is_known_or_reasonably_estimated",
+        "one_predeclared_primary_outcome",
+        "multiple_testing_adjustment_applied",
+        "interim_stopping_adjustment_applied",
+        "alternative"
+      ],
+      "properties": {
+        "independent_paired_units": {
+          "const": true
+        },
+        "approximately_normal_paired_differences": {
+          "const": true
+        },
+        "paired_difference_sd_is_known_or_reasonably_estimated": {
+          "const": true
+        },
+        "one_predeclared_primary_outcome": {
+          "const": true
+        },
+        "multiple_testing_adjustment_applied": {
+          "const": false
+        },
+        "interim_stopping_adjustment_applied": {
+          "const": false
+        },
+        "alternative": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "planning_status": {
+      "const": "approximation_only_not_a_final_power_analysis"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "plan_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

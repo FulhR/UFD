@@ -422,6 +422,7 @@ def verify_run(record, lock, root):
 
 COMPARISON_SCHEMA = "ufd.experiment-comparison.v1"
 MULTI_COMPARISON_SCHEMA = "ufd.experiment-multi-comparison.v1"
+PLAN_SCHEMA = "ufd.paired-sample-size-plan.v1"
 
 
 def _bootstrap_median_interval(values, resamples=2000):
@@ -822,6 +823,160 @@ def verify_comparison(comparison, lock, root):
 
 
 
+
+def _normal_quantile(probability):
+    """Acklam rational approximation to the standard-normal inverse CDF."""
+    if not isinstance(probability, (int, float)) or isinstance(probability, bool):
+        raise ValueError("normal probability must be numeric")
+    p = float(probability)
+    if not math.isfinite(p) or not 0.0 < p < 1.0:
+        raise ValueError("normal probability must be strictly between zero and one")
+    a = (-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02,
+         1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00)
+    b = (-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02,
+         6.680131188771972e+01, -1.328068155288572e+01)
+    c = (-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00,
+         -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00)
+    d = (7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00,
+         3.754408661907416e+00)
+    lower = 0.02425
+    upper = 1.0 - lower
+    if p < lower:
+        q = math.sqrt(-2.0 * math.log(p))
+        return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1.0)
+    if p > upper:
+        q = math.sqrt(-2.0 * math.log(1.0-p))
+        return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1.0)
+    q = p - 0.5
+    r = q*q
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+b[5])*r+1.0
+
+
+def make_paired_sample_size_plan(lock, effect, sd_difference,
+                                 alpha=0.05, power=0.80, tail="two-sided",
+                                 attrition_rate=0.0):
+    """Estimate paired units with a large-sample normal approximation only."""
+    lock_errors = validate_lock(lock)
+    if lock_errors:
+        raise ValueError("invalid protocol lock: " + "; ".join(lock_errors))
+
+    def numeric(value, name):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+            raise ValueError(name + " must be a finite number")
+        return float(value)
+
+    effect = numeric(effect, "effect")
+    sd_difference = numeric(sd_difference, "sd_difference")
+    alpha = numeric(alpha, "alpha")
+    power = numeric(power, "power")
+    attrition_rate = numeric(attrition_rate, "attrition_rate")
+    if effect == 0.0:
+        raise ValueError("minimum relevant mean difference must be non-zero")
+    if sd_difference <= 0.0:
+        raise ValueError("paired-difference standard deviation must be positive")
+    if not 0.0 < alpha < 0.5:
+        raise ValueError("alpha must be strictly between zero and 0.5")
+    if not 0.5 < power < 1.0:
+        raise ValueError("target power must be strictly between 0.5 and 1")
+    if not isinstance(tail, str) or tail not in {"two-sided", "one-sided"}:
+        raise ValueError("tail must be two-sided or one-sided")
+    if not 0.0 <= attrition_rate < 1.0:
+        raise ValueError("attrition_rate must be at least zero and less than one")
+
+    protocol = lock["protocol"]
+    primary = protocol.get("primary_outcome")
+    sampling = protocol.get("sampling")
+    if not isinstance(primary, dict) or not text(primary.get("name"), 4000):
+        raise ValueError("protocol must declare a named primary_outcome")
+    if not isinstance(sampling, dict) or not text(sampling.get("unit_of_analysis"), 1000):
+        raise ValueError("protocol must declare sampling.unit_of_analysis")
+
+    z_alpha = _normal_quantile(1.0 - alpha / 2.0 if tail == "two-sided" else 1.0 - alpha)
+    z_power = _normal_quantile(power)
+    continuous_pairs = ((z_alpha + z_power) * sd_difference / abs(effect)) ** 2
+    if not math.isfinite(continuous_pairs) or continuous_pairs > 100000000:
+        raise ValueError("calculated sample size exceeds the supported bound")
+    required_pairs = max(2, math.ceil(continuous_pairs))
+    planned_pairs = math.ceil(required_pairs / (1.0 - attrition_rate))
+    if planned_pairs > 100000000:
+        raise ValueError("planned sample size exceeds the supported bound")
+
+    alternative = ("mean paired difference is not equal to zero" if tail == "two-sided"
+                   else "mean paired difference has the predeclared sign of effect")
+    result = {
+        "schema_version": PLAN_SCHEMA,
+        "protocol_id": lock["protocol_id"],
+        "protocol_sha256": lock["protocol_sha256"],
+        "primary_outcome": {
+            "name": primary["name"],
+            "unit": primary.get("unit"),
+            "unit_of_analysis": sampling["unit_of_analysis"]
+        },
+        "method": "large_sample_normal_approximation_for_paired_mean",
+        "inputs": {
+            "minimum_relevant_mean_difference": effect,
+            "paired_difference_standard_deviation": sd_difference,
+            "alpha": alpha,
+            "target_power": power,
+            "tail": tail,
+            "attrition_rate": attrition_rate
+        },
+        "calculation": {
+            "critical_z": z_alpha,
+            "power_z": z_power,
+            "standardized_effect_magnitude": abs(effect) / sd_difference,
+            "continuous_required_pairs": continuous_pairs,
+            "required_evaluable_pairs": required_pairs,
+            "planned_pairs_with_attrition_allowance": planned_pairs
+        },
+        "assumptions": {
+            "independent_paired_units": True,
+            "approximately_normal_paired_differences": True,
+            "paired_difference_sd_is_known_or_reasonably_estimated": True,
+            "one_predeclared_primary_outcome": True,
+            "multiple_testing_adjustment_applied": False,
+            "interim_stopping_adjustment_applied": False,
+            "alternative": alternative
+        },
+        "planning_status": "approximation_only_not_a_final_power_analysis",
+        "limitations": [
+            "Uses a large-sample normal approximation, not an exact noncentral-t power calculation.",
+            "Assumes independent paired units and approximately normal paired differences.",
+            "Treats the paired-difference standard deviation as known or adequately estimated; pilot SD uncertainty is not propagated.",
+            "Does not model clustering, repeated-measures dependence, missingness beyond the simple attrition allowance, or interim stopping.",
+            "Does not apply multiplicity correction; use one predeclared primary outcome for this estimate.",
+            "A numerical target power is a planning assumption, not a guarantee of achieved power or scientific validity."
+        ]
+    }
+    result["plan_sha256"] = sha_text(canonical(result))
+    return result
+
+
+def verify_paired_sample_size_plan(plan, lock):
+    if not isinstance(plan, dict) or plan.get("schema_version") != PLAN_SCHEMA:
+        return ["invalid paired-sample-size-plan schema"]
+    body = dict(plan)
+    claimed = body.pop("plan_sha256", None)
+    try:
+        if claimed != sha_text(canonical(body)):
+            return ["sample-size plan SHA-256 mismatch"]
+    except (TypeError, ValueError):
+        return ["sample-size plan cannot be canonically encoded"]
+    inputs = plan.get("inputs")
+    if not isinstance(inputs, dict):
+        return ["sample-size plan inputs are invalid"]
+    try:
+        rebuilt = make_paired_sample_size_plan(
+            lock, inputs.get("minimum_relevant_mean_difference"),
+            inputs.get("paired_difference_standard_deviation"),
+            inputs.get("alpha"), inputs.get("target_power"),
+            inputs.get("tail"), inputs.get("attrition_rate")
+        )
+    except (KeyError, TypeError, ValueError) as exc:
+        return ["cannot rebuild sample-size plan: " + str(exc)]
+    return [] if canonical(rebuilt) == canonical(plan) else ["sample-size plan does not match protocol and declared inputs"]
+
+
 def atomic_write(path, value):
     path=Path(path); path.parent.mkdir(parents=True,exist_ok=True)
     data=json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+"\n"
@@ -849,6 +1004,9 @@ def main():
     p=sub.add_parser("compare"); p.add_argument("run_records",nargs="+"); p.add_argument("--protocol-lock",required=True); p.add_argument("--artifact-root",default=".")
     p.add_argument("--metric",action="append",required=True); p.add_argument("--group-by",required=True); p.add_argument("--baseline"); p.add_argument("--direction",action="append",choices=("minimize","maximize")); p.add_argument("--out",required=True)
     p=sub.add_parser("verify-comparison"); p.add_argument("comparison"); p.add_argument("--protocol-lock",required=True); p.add_argument("--artifact-root",default=".")
+    p=sub.add_parser("plan-sample-size"); p.add_argument("protocol_lock"); p.add_argument("--effect",type=float,required=True); p.add_argument("--sd-difference",type=float,required=True)
+    p.add_argument("--alpha",type=float,default=0.05); p.add_argument("--power",type=float,default=0.80); p.add_argument("--tail",choices=("two-sided","one-sided"),default="two-sided"); p.add_argument("--attrition",type=float,default=0.0); p.add_argument("--out",required=True)
+    p=sub.add_parser("verify-sample-size-plan"); p.add_argument("plan"); p.add_argument("--protocol-lock",required=True)
     args=parser.parse_args()
     try:
         if args.cmd=="validate":
@@ -888,6 +1046,17 @@ def main():
                 errors=verify_multi_comparison(comparison,load(args.protocol_lock),Path(args.artifact_root))
             else:
                 errors=verify_comparison(comparison,load(args.protocol_lock),Path(args.artifact_root))
+            print("VERIFIED" if not errors else "NOT VERIFIED")
+            for item in errors: print("- "+item)
+            return 0 if not errors else 1
+        if args.cmd=="plan-sample-size":
+            plan=make_paired_sample_size_plan(load(args.protocol_lock),args.effect,args.sd_difference,
+                                              args.alpha,args.power,args.tail,args.attrition)
+            atomic_write(args.out,plan)
+            print("PLANNED "+str(plan["calculation"]["required_evaluable_pairs"])+" evaluable pairs")
+            return 0
+        if args.cmd=="verify-sample-size-plan":
+            errors=verify_paired_sample_size_plan(load(args.plan),load(args.protocol_lock))
             print("VERIFIED" if not errors else "NOT VERIFIED")
             for item in errors: print("- "+item)
             return 0 if not errors else 1

@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery
 
-**Development line:** 4.17.0-dev (unreleased)
+**Development line:** 4.18.0-dev (unreleased)
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
@@ -68,3 +68,8 @@ Run metrics now distinguish standard deviation, standard error, confidence-inter
 ## Multi-metric experiment comparisons
 
 Run `tools/ufd_protocol.py compare` with repeated `--metric` arguments to compare outcomes such as quality and runtime independently from the same verified run records. Each metric retains its own units and uncertainty semantics; no weighted composite score or multiple-testing correction is implied. See `references/EXPERIMENT_PROTOCOLS.md` and `schemas/experiment-multi-comparison.schema.json`.
+
+
+## Paired sample-size planning
+
+`tools/ufd_protocol.py plan-sample-size` creates a hash-bound, large-sample normal approximation for paired mean differences, with explicit alpha, target power and attrition assumptions. It is an initial planning aid only, not an exact noncentral-`t` calculation or a guarantee of achieved power. The artifact can be re-verified with `verify-sample-size-plan`.

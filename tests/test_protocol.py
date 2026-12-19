@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, _bootstrap_mean_interval, compare_metrics, verify_comparison, verify_multi_comparison, sha_text, canonical
+from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, _bootstrap_mean_interval, compare_metrics, verify_comparison, verify_multi_comparison, make_paired_sample_size_plan, verify_paired_sample_size_plan, _normal_quantile, sha_text, canonical
 
 
 def protocol():
@@ -37,6 +37,8 @@ class ProtocolTests(unittest.TestCase):
         root=Path(__file__).resolve().parents[1]
         manifest_schema=json.loads((root/"schemas"/"experiment-run-manifest.schema.json").read_text(encoding="utf-8"))
         record_schema=json.loads((root/"schemas"/"experiment-run-record.schema.json").read_text(encoding="utf-8"))
+        sample_plan_schema=json.loads((root/"schemas"/"paired-sample-size-plan.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(sample_plan_schema["properties"]["schema_version"]["const"],"ufd.paired-sample-size-plan.v1")
         sample=manifest()
         self.assertTrue(set(sample).issubset(set(manifest_schema["properties"])))
         self.assertEqual(record_schema["properties"]["schema_version"]["const"],"ufd.experiment-run.v1")
@@ -186,6 +188,58 @@ class ProtocolTests(unittest.TestCase):
             verified=subprocess.run(verify_command,capture_output=True,text=True)
             self.assertEqual(verified.returncode,0,verified.stdout+verified.stderr)
 
+
+
+    def test_normal_quantile_matches_reference_values(self):
+        self.assertAlmostEqual(_normal_quantile(0.975),1.9599639845,places=7)
+        self.assertAlmostEqual(_normal_quantile(0.80),0.8416212336,places=7)
+
+    def test_paired_sample_size_plan_is_hash_bound_and_explicitly_approximate(self):
+        lock=make_lock(protocol())
+        plan=make_paired_sample_size_plan(lock,-0.1,0.15,alpha=0.05,power=0.80,
+                                          tail="two-sided",attrition_rate=0.10)
+        self.assertEqual(plan["schema_version"],"ufd.paired-sample-size-plan.v1")
+        self.assertEqual(plan["primary_outcome"]["name"],"best score")
+        self.assertEqual(plan["calculation"]["required_evaluable_pairs"],18)
+        self.assertEqual(plan["calculation"]["planned_pairs_with_attrition_allowance"],20)
+        self.assertEqual(plan["planning_status"],"approximation_only_not_a_final_power_analysis")
+        self.assertEqual(verify_paired_sample_size_plan(plan,lock),[])
+        changed=dict(plan)
+        changed["calculation"]=dict(plan["calculation"])
+        changed["calculation"]["required_evaluable_pairs"]+=1
+        body=dict(changed); body.pop("plan_sha256",None)
+        changed["plan_sha256"]=sha_text(canonical(body))
+        self.assertTrue(verify_paired_sample_size_plan(changed,lock))
+
+    def test_paired_sample_size_plan_rejects_invalid_assumptions(self):
+        lock=make_lock(protocol())
+        with self.assertRaisesRegex(ValueError,"non-zero"):
+            make_paired_sample_size_plan(lock,0.0,0.15)
+        with self.assertRaisesRegex(ValueError,"must be positive"):
+            make_paired_sample_size_plan(lock,0.1,0.0)
+        with self.assertRaisesRegex(ValueError,"target power"):
+            make_paired_sample_size_plan(lock,0.1,0.15,power=0.5)
+        with self.assertRaisesRegex(ValueError,"attrition_rate"):
+            make_paired_sample_size_plan(lock,0.1,0.15,attrition_rate=1.0)
+
+    def test_paired_sample_size_cli_plan_and_verification(self):
+        import subprocess, sys
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock=make_lock(protocol())
+            lock_path=root/"protocol.lock.json"
+            lock_path.write_text(json.dumps(lock),encoding="utf-8")
+            out=root/"sample-size-plan.json"
+            script=Path(__file__).resolve().parents[1]/"tools"/"ufd_protocol.py"
+            command=[sys.executable,str(script),"plan-sample-size",str(lock_path),
+                     "--effect","-0.1","--sd-difference","0.15","--alpha","0.05",
+                     "--power","0.8","--attrition","0.1","--out",str(out)]
+            result=subprocess.run(command,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            verify_command=[sys.executable,str(script),"verify-sample-size-plan",str(out),
+                            "--protocol-lock",str(lock_path)]
+            verified=subprocess.run(verify_command,capture_output=True,text=True)
+            self.assertEqual(verified.returncode,0,verified.stdout+verified.stderr)
 
     def test_bootstrap_mean_interval_is_deterministic_and_requires_two_values(self):
         self.assertIsNone(_bootstrap_mean_interval([1.0]))

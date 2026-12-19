@@ -1,5 +1,12 @@
 # Changelog — UFD
 
+## 4.18.0-dev — 2026-12-19 (unreleased)
+
+- Added a hash-bound paired sample-size planning estimate using a documented large-sample normal approximation.
+- Added protocol-bound plan verification, explicit alpha/power/effect/paired-SD/attrition inputs, schema and CLI regression tests.
+- Documented assumptions and limitations; explicitly did not claim exact power or guaranteed achieved power.
+
+
 ## 4.17.0-dev — 2026-12-19 (unreleased)
 
 - Added deterministic percentile-bootstrap 95% intervals for paired mean deltas alongside median intervals.
