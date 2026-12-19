@@ -45,7 +45,7 @@ class CanvasTests(unittest.TestCase):
     self.assertIn('<li>Evidence <a href="#node-E-000001">E-000001</a>: Study &lt;b&gt; &amp; &quot;quote&quot;</li>', key)
     self.assertNotIn("<script>", key)
     empty = ufd_canvas.render_canvas(ufd_evidence.empty_graph())
-    self.assertIn('<li>No nodes recorded.</li></ul></details>', empty)
+    self.assertEqual(empty.split('<details><summary>Node key: claims and evidence</summary><ul>', 1)[1].split('</ul></details>', 1)[0].strip(), '<li>No nodes recorded.</li>')
   def test_invalid_graph_and_limit_are_rejected(self):
     broken = copy.deepcopy(self.graph)
     broken["relations"][0]["to_id"] = "E-999999"
