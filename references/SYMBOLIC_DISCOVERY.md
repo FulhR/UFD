@@ -18,7 +18,7 @@ Compare genetic programming with random grammar sampling on matching train/holdo
     python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out research/symbolic-comparison.json
     python tools/ufd_symbolic.py verify research/symbolic-comparison.json
 
-The comparison uses the same dataset and deterministic split for both algorithms within each seed. It reports paired differences for training and holdout RMSE. The holdout set is evaluated only after search and is never used to select or breed candidates. Seed labels pair data splits; the algorithms' random streams are not coupled. The bootstrap interval is descriptive and is not a significance test.
+The comparison uses the same dataset and deterministic split for both algorithms within each seed. It reports paired differences for training and holdout RMSE, plus separate paired differences in unique formulas and structural-family counts. Positive diversity deltas mean the genetic search encountered or preserved more distinct forms; they do not mean those forms are scientifically novel. The holdout set is evaluated only after search and is never used to select or breed candidates. Seed labels pair data splits; the algorithms' random streams are not coupled. The bootstrap interval is descriptive and is not a significance test.
 
 ## Representation and grammar
 
