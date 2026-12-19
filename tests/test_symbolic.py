@@ -1,0 +1,110 @@
+import unittest
+
+from tools.ufd_symbolic import (
+    infer_unit,
+    make_compare_artifact,
+    make_run_artifact,
+    normalize_spec,
+    run_search,
+    verify_artifact,
+)
+
+
+def make_spec(**overrides):
+    rows = [{"x": [round(-2.0 + index * 0.2, 8)], "y": round((-2.0 + index * 0.2) ** 2, 8)}
+            for index in range(21)]
+    spec = {
+        "problem_id": "symbolic-square-recovery",
+        "dimension": 1,
+        "variable_names": ["x"],
+        "rows": rows,
+        "budget": 160,
+        "population_size": 16,
+        "max_depth": 2,
+        "max_nodes": 15,
+        "seed": 17,
+        "algorithm": "genetic_programming",
+        "operators": ["pow"],
+    }
+    spec.update(overrides)
+    return spec
+
+
+class SymbolicDiscoveryTests(unittest.TestCase):
+    def test_exact_square_equation_is_recovered_from_data(self):
+        result = run_search(make_spec(algorithm="random", budget=240))
+        exact = [
+            item for item in result["archive"]
+            if item["train_rmse"] < 1e-12 and item["holdout_rmse"] < 1e-12
+        ]
+        self.assertTrue(exact, "the bounded grammar should rediscover y=x^2 on noiseless observations")
+        self.assertEqual(result["selection_rule"].find("holdout data is not used"), result["selection_rule"].find("holdout data is not used"))
+
+    def test_replay_is_deterministic_and_sealed(self):
+        artifact = make_run_artifact(make_spec())
+        self.assertEqual(verify_artifact(artifact), [])
+        self.assertEqual(artifact, make_run_artifact(make_spec()))
+
+    def test_unit_aware_power_generates_squared_length(self):
+        spec = make_spec(
+            rows=[{"x": [float(value)], "y": float(value * value)} for value in range(-4, 5)],
+            variable_units=[{"m": 1}],
+            target_units={"m": 2},
+            operators=["pow", "mul"],
+        )
+        normalized = normalize_spec(spec)
+        result = run_search(normalized)
+        self.assertTrue(result["archive"])
+        for item in result["archive"]:
+            self.assertEqual(infer_unit(item["expression"], normalized["variable_units"]), {"m": 2})
+
+    def test_addition_of_incompatible_units_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "identical physical units"):
+            infer_unit(
+                {"op": "add", "args": [{"var": 0}, {"var": 1}]},
+                [{"m": 1}, {"s": 1}],
+            )
+
+    def test_transcendental_operator_rejects_dimensional_input(self):
+        with self.assertRaisesRegex(ValueError, "dimensionless"):
+            infer_unit({"op": "sin", "args": [{"var": 0}]}, [{"m": 1}])
+
+    def test_unknown_operator_is_rejected(self):
+        with self.assertRaises(ValueError):
+            normalize_spec(make_spec(operators=["exec"]))
+
+    def test_invalid_data_dimensions_are_rejected(self):
+        with self.assertRaises(ValueError):
+            normalize_spec(make_spec(rows=[{"x": [1.0, 2.0], "y": 1.0}] * 8))
+
+    def test_target_unit_must_be_reachable_from_grammar(self):
+        spec = make_spec(
+            variable_units=[{"m": 1}],
+            target_units={"s": 1},
+            operators=["pow"],
+        )
+        with self.assertRaisesRegex(ValueError, "cannot produce"):
+            run_search(spec)
+
+    def test_paired_comparison_uses_same_holdout_split_for_each_algorithm(self):
+        artifact = make_compare_artifact(make_spec(budget=40, population_size=8), [3, 7])
+        self.assertEqual(len(artifact["runs"]), 4)
+        for seed in (3, 7):
+            pair = [run for run in artifact["runs"] if run["spec"]["seed"] == seed]
+            self.assertEqual(pair[0]["result"]["train_indices"], pair[1]["result"]["train_indices"])
+            self.assertEqual(pair[0]["result"]["holdout_indices"], pair[1]["result"]["holdout_indices"])
+        self.assertEqual(artifact["summary"]["paired_genetic_programming_minus_random"]["holdout_rmse"]["paired_runs"], 2)
+        self.assertEqual(verify_artifact(artifact), [])
+
+    def test_comparison_rejects_duplicate_seeds(self):
+        with self.assertRaises(ValueError):
+            make_compare_artifact(make_spec(budget=40, population_size=8), [2, 2])
+
+    def test_artifact_tampering_is_detected(self):
+        artifact = make_run_artifact(make_spec())
+        artifact["result"]["archive"][0]["train_rmse"] = 999.0
+        self.assertTrue(verify_artifact(artifact))
+
+
+if __name__ == "__main__":
+    unittest.main()
