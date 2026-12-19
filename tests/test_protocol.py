@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, verify_comparison, sha_text, canonical
+from tools.ufd_protocol import validate_protocol, make_lock, validate_lock, build_run, verify_run, resolve_artifact, atomic_write, load, compare_runs, compare_metrics, verify_comparison, verify_multi_comparison, sha_text, canonical
 
 
 def protocol():
@@ -62,8 +62,12 @@ class ProtocolTests(unittest.TestCase):
                 item["outcome"]=outcome
                 item["environment"]["optimizer"]=group
                 item["seed"]=index
-                item["metrics"]=[{"name":"best score","value":value,"unit":"objective units","uncertainty":0.01,
-                                  "uncertainty_type":"measurement_uncertainty","sample_size":1}]
+                item["metrics"]=[
+                    {"name":"best score","value":value,"unit":"objective units","uncertainty":0.01,
+                     "uncertainty_type":"measurement_uncertainty","sample_size":1},
+                    {"name":"runtime","value":20.0 + index + (0.0 if group == "random" else 0.25),
+                     "unit":"seconds","uncertainty":0.1,"uncertainty_type":"measurement_uncertainty","sample_size":1}
+                ]
                 item["artifacts"]=[{"path":relative,"role":"optimizer output"}]
                 record=build_run(lock,item,root)
                 records.append(record)
@@ -176,6 +180,70 @@ class ProtocolTests(unittest.TestCase):
                             "--artifact-root",str(root)]
             verified=subprocess.run(verify_command,capture_output=True,text=True)
             self.assertEqual(verified.returncode,0,verified.stdout+verified.stderr)
+
+    def test_multi_metric_comparison_keeps_metrics_independent_and_verifiable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            result=compare_metrics(
+                records,lock,root,["best score","runtime"],"optimizer","random",
+                {"best score":"minimize","runtime":"maximize"},source_files=paths
+            )
+            self.assertEqual(result["schema_version"],"ufd.experiment-multi-comparison.v1")
+            self.assertEqual(set(result["metrics"]),{"best score","runtime"})
+            self.assertEqual(result["metrics"]["best score"]["unit"],"objective units")
+            self.assertEqual(result["metrics"]["runtime"]["unit"],"seconds")
+            self.assertEqual(result["metrics"]["best score"]["direction"],"minimize")
+            self.assertEqual(result["metrics"]["runtime"]["direction"],"maximize")
+            self.assertEqual(verify_multi_comparison(result,lock,root),[])
+
+    def test_multi_metric_comparison_rejects_metric_unit_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            records[3]["metrics"][1]["unit"]="milliseconds"
+            body=dict(records[3]); body.pop("run_sha256",None)
+            records[3]["run_sha256"]=sha_text(canonical(body))
+            with self.assertRaisesRegex(ValueError,"metric unit mismatch"):
+                compare_metrics(records,lock,root,["best score","runtime"],"optimizer",source_files=paths)
+
+    def test_multi_metric_comparison_rejects_missing_metric_in_completed_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            records[0]["metrics"]=[records[0]["metrics"][0]]
+            body=dict(records[0]); body.pop("run_sha256",None)
+            records[0]["run_sha256"]=sha_text(canonical(body))
+            with self.assertRaisesRegex(ValueError,"must contain exactly one metric named runtime"):
+                compare_metrics(records,lock,root,["best score","runtime"],"optimizer",source_files=paths)
+
+    def test_multi_metric_comparison_rejects_duplicate_metric_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            with self.assertRaisesRegex(ValueError,"must be unique"):
+                compare_metrics(records,lock,root,["runtime","runtime"],"optimizer",source_files=paths)
+
+    def test_multi_metric_cli_and_verification(self):
+        import subprocess, sys
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            lock,records,paths=self._build_group_runs(root)
+            lock_path=root/"protocol.lock.json"
+            lock_path.write_text(json.dumps(lock),encoding="utf-8")
+            out=root/"multi-comparison.json"
+            script=Path(__file__).resolve().parents[1]/"tools"/"ufd_protocol.py"
+            command=[sys.executable,str(script),"compare",*paths,"--protocol-lock",str(lock_path),
+                     "--artifact-root",str(root),"--metric","best score","--metric","runtime",
+                     "--group-by","optimizer","--baseline","random","--direction","minimize",
+                     "--direction","maximize","--out",str(out)]
+            result=subprocess.run(command,capture_output=True,text=True)
+            self.assertEqual(result.returncode,0,result.stderr)
+            verify_command=[sys.executable,str(script),"verify-comparison",str(out),"--protocol-lock",str(lock_path),
+                            "--artifact-root",str(root)]
+            verified=subprocess.run(verify_command,capture_output=True,text=True)
+            self.assertEqual(verified.returncode,0,verified.stdout+verified.stderr)
+
     def test_protocol_validates(self):
         self.assertEqual(validate_protocol(protocol()), [])
 

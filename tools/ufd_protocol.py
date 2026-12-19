@@ -421,6 +421,7 @@ def verify_run(record, lock, root):
 
 
 COMPARISON_SCHEMA = "ufd.experiment-comparison.v1"
+MULTI_COMPARISON_SCHEMA = "ufd.experiment-multi-comparison.v1"
 
 
 def _bootstrap_median_interval(values, resamples=2000):
@@ -629,6 +630,121 @@ def compare_runs(records, lock, root, metric_name, group_by,
     return result
 
 
+
+def compare_metrics(records, lock, root, metric_names, group_by,
+                    baseline=None, directions=None, source_files=None):
+    """Create independent, protocol-verified comparisons for multiple metrics."""
+    if not isinstance(metric_names, list) or not 2 <= len(metric_names) <= 50:
+        raise ValueError("multi-metric comparison needs 2 to 50 metric names")
+    if any(not text(name, 4000) for name in metric_names):
+        raise ValueError("every metric name must be non-empty text")
+    if len(set(metric_names)) != len(metric_names):
+        raise ValueError("metric names must be unique")
+    if directions is None:
+        directions = {}
+    if not isinstance(directions, dict) or set(directions) - set(metric_names):
+        raise ValueError("directions must map only selected metric names")
+    if any(value not in {"minimize", "maximize", None} for value in directions.values()):
+        raise ValueError("metric directions must be minimize, maximize, or null")
+
+    reports = {}
+    for metric_name in sorted(metric_names):
+        reports[metric_name] = compare_runs(
+            records, lock, root, metric_name, group_by, baseline,
+            directions.get(metric_name), source_files=source_files
+        )
+
+    first = reports[sorted(reports)[0]]
+    result = {
+        "schema_version": MULTI_COMPARISON_SCHEMA,
+        "protocol_id": lock["protocol_id"],
+        "protocol_sha256": lock["protocol_sha256"],
+        "group_by": group_by,
+        "baseline_group": baseline,
+        "metrics": reports,
+        "input_runs": first["input_runs"],
+        "comparison_limits": {
+            "metrics_are_analyzed_independently": True,
+            "no_composite_score_is_created": True,
+            "no_multiple_testing_correction_or_confirmatory_inference_is_performed": True,
+            "each_metric_retains_its_own_unit_and_uncertainty_metadata": True
+        }
+    }
+    result["multi_comparison_sha256"] = sha_text(canonical(result))
+    return result
+
+
+def verify_multi_comparison(comparison, lock, root):
+    if not isinstance(comparison, dict) or comparison.get("schema_version") != MULTI_COMPARISON_SCHEMA:
+        return ["invalid experiment-multi-comparison schema"]
+    body = dict(comparison)
+    claimed = body.pop("multi_comparison_sha256", None)
+    try:
+        if claimed != sha_text(canonical(body)):
+            return ["multi-comparison SHA-256 mismatch"]
+    except (TypeError, ValueError):
+        return ["multi-comparison cannot be canonically encoded"]
+
+    metrics = comparison.get("metrics")
+    source_runs = comparison.get("input_runs")
+    if not isinstance(metrics, dict) or not 2 <= len(metrics) <= 50:
+        return ["multi-comparison metrics must contain 2 to 50 entries"]
+    if not isinstance(source_runs, list) or not 1 <= len(source_runs) <= 10000:
+        return ["multi-comparison input_runs must contain 1 to 10,000 entries"]
+    expected_limits = {
+        "metrics_are_analyzed_independently": True,
+        "no_composite_score_is_created": True,
+        "no_multiple_testing_correction_or_confirmatory_inference_is_performed": True,
+        "each_metric_retains_its_own_unit_and_uncertainty_metadata": True
+    }
+    if comparison.get("comparison_limits") != expected_limits:
+        return ["multi-comparison limits declaration is invalid"]
+
+    records = []
+    paths = []
+    for index, item in enumerate(source_runs):
+        if not isinstance(item, dict):
+            return ["multi-comparison input run entry is invalid at index " + str(index)]
+        relative = item.get("source_path")
+        if not isinstance(relative, str) or not relative:
+            return ["multi-comparison lacks source_path at index " + str(index)]
+        try:
+            source_path = resolve_artifact(root, relative)
+            if item.get("source_file_sha256") != sha_file(source_path):
+                return ["input run file SHA-256 mismatch: " + relative]
+            record = load(source_path)
+            if not isinstance(record, dict) or record.get("run_sha256") != item.get("run_sha256"):
+                return ["input run record hash mismatch: " + relative]
+            records.append(record)
+            paths.append(relative)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            return ["input run verification failed: " + relative + ": " + str(exc)]
+
+    directions = {}
+    for metric_name, report in metrics.items():
+        if not isinstance(metric_name, str) or not text(metric_name, 4000) or not isinstance(report, dict):
+            return ["multi-comparison contains an invalid metric entry"]
+        if (report.get("metric") != metric_name
+                or report.get("protocol_id") != comparison.get("protocol_id")
+                or report.get("protocol_sha256") != comparison.get("protocol_sha256")
+                or report.get("group_by") != comparison.get("group_by")
+                or report.get("baseline_group") != comparison.get("baseline_group")
+                or canonical(report.get("input_runs")) != canonical(source_runs)):
+            return ["metric report does not share the declared protocol and input runs: " + metric_name]
+        directions[metric_name] = report.get("direction")
+
+    try:
+        rebuilt = compare_metrics(
+            records, lock, root, sorted(metrics), comparison["group_by"],
+            comparison.get("baseline_group"), directions, source_files=paths
+        )
+    except (KeyError, TypeError, ValueError) as exc:
+        return ["cannot rebuild multi-comparison: " + str(exc)]
+    if canonical(rebuilt) != canonical(comparison):
+        return ["multi-comparison contents do not match the verified source run records"]
+    return []
+
+
 def verify_comparison(comparison, lock, root):
     errors = []
     if not isinstance(comparison, dict) or comparison.get("schema_version") != COMPARISON_SCHEMA:
@@ -709,7 +825,7 @@ def main():
     p=sub.add_parser("record"); p.add_argument("protocol_lock"); p.add_argument("manifest"); p.add_argument("--artifact-root",default="."); p.add_argument("--out",required=True)
     p=sub.add_parser("verify"); p.add_argument("run_record"); p.add_argument("--protocol-lock",required=True); p.add_argument("--artifact-root",default=".")
     p=sub.add_parser("compare"); p.add_argument("run_records",nargs="+"); p.add_argument("--protocol-lock",required=True); p.add_argument("--artifact-root",default=".")
-    p.add_argument("--metric",required=True); p.add_argument("--group-by",required=True); p.add_argument("--baseline"); p.add_argument("--direction",choices=("minimize","maximize")); p.add_argument("--out",required=True)
+    p.add_argument("--metric",action="append",required=True); p.add_argument("--group-by",required=True); p.add_argument("--baseline"); p.add_argument("--direction",action="append",choices=("minimize","maximize")); p.add_argument("--out",required=True)
     p=sub.add_parser("verify-comparison"); p.add_argument("comparison"); p.add_argument("--protocol-lock",required=True); p.add_argument("--artifact-root",default=".")
     args=parser.parse_args()
     try:
@@ -729,13 +845,27 @@ def main():
             relative_paths=[Path(item).as_posix() for item in args.run_records]
             resolved_paths=[resolve_artifact(root,item) for item in relative_paths]
             records=[load(item) for item in resolved_paths]
-            comparison=compare_runs(records,lock,root,args.metric,args.group_by,args.baseline,args.direction,source_files=relative_paths)
+            if len(args.metric) == 1:
+                if args.direction and len(args.direction) != 1:
+                    raise ValueError("single-metric comparison accepts at most one --direction")
+                direction = args.direction[0] if args.direction else None
+                comparison=compare_runs(records,lock,root,args.metric[0],args.group_by,args.baseline,direction,source_files=relative_paths)
+                group_count=len(comparison["groups"])
+            else:
+                if args.direction and len(args.direction) != len(args.metric):
+                    raise ValueError("multi-metric comparison requires one --direction per --metric, or none")
+                directions=dict(zip(args.metric,args.direction or []))
+                comparison=compare_metrics(records,lock,root,args.metric,args.group_by,args.baseline,directions,source_files=relative_paths)
+                group_count=len(next(iter(comparison["metrics"].values()))["groups"])
             atomic_write(args.out,comparison)
-            print("COMPARED "+str(len(comparison["input_runs"]))+" runs across "+str(len(comparison["groups"]))+" groups")
+            print("COMPARED "+str(len(comparison["input_runs"]))+" runs across "+str(group_count)+" groups")
             return 0
         if args.cmd=="verify-comparison":
             comparison=load(args.comparison)
-            errors=verify_comparison(comparison,load(args.protocol_lock),Path(args.artifact_root))
+            if isinstance(comparison, dict) and comparison.get("schema_version") == MULTI_COMPARISON_SCHEMA:
+                errors=verify_multi_comparison(comparison,load(args.protocol_lock),Path(args.artifact_root))
+            else:
+                errors=verify_comparison(comparison,load(args.protocol_lock),Path(args.artifact_root))
             print("VERIFIED" if not errors else "NOT VERIFIED")
             for item in errors: print("- "+item)
             return 0 if not errors else 1

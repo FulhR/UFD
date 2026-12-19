@@ -1,5 +1,13 @@
 # Changelog — UFD
 
+## 4.16.0-dev — 2026-12-19 (unreleased)
+
+- Added hash-bound multi-metric experiment comparisons over one verified run set and frozen protocol.
+- Preserved separate units, uncertainty semantics, per-metric directions and paired-seed summaries.
+- Added strict multi-metric schema, verification/rebuild path, CLI support and regression tests.
+- Explicitly avoided composite scores, multiple-testing corrections and confirmatory interpretations.
+
+
 ## 4.15.0-dev — 2026-12-19 (unreleased)
 
 - Required explicit `uncertainty_type` when a metric reports uncertainty.

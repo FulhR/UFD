@@ -75,3 +75,17 @@ The only environment field allowed to vary across comparison groups is the selec
 ## Explicit uncertainty semantics
 
 When a metric contains a numeric `uncertainty`, it must also declare `uncertainty_type`: `standard_deviation`, `standard_error`, `confidence_interval_half_width`, `measurement_uncertainty`, or `other`. For a confidence-interval half-width, specify `confidence_level` as a fraction strictly between zero and one, such as 0.95. A confidence level is rejected for other uncertainty types. The record and comparisons preserve the type and level per run; UFD does not combine unlike uncertainty definitions into one aggregate number.
+
+
+## Compare multiple metrics without collapsing them
+
+When each run records several outcomes (for example, quality and runtime), pass `--metric` more than once. The `--direction` arguments, when used, must appear once per metric in the same order. Omit all directions when you only want independent descriptive summaries.
+
+```bash
+python tools/ufd_protocol.py compare run-records/*.json --protocol-lock protocol.lock.json --artifact-root ./research --metric "solution error" --metric "runtime" --group-by optimizer --baseline random --direction minimize --direction minimize --out multi-comparison.json
+python tools/ufd_protocol.py verify-comparison multi-comparison.json --protocol-lock protocol.lock.json --artifact-root ./research
+```
+
+The output uses `ufd.experiment-multi-comparison.v1` and is described by `schemas/experiment-multi-comparison.schema.json`. It contains a separate full comparison for each named metric, with that metric's own unit, uncertainty semantics, summaries and optional paired-seed direction. It reuses one set of input-run file hashes and one frozen protocol revision. A completed run missing any selected metric, or a unit mismatch within a metric, aborts the entire multi-metric report.
+
+UFD does not add metrics together, normalize unlike units, choose weights, or manufacture a composite score. It also does not apply a multiple-testing correction or make confirmatory claims across the metric set. Treat all intervals and summaries as descriptive and predeclare a primary outcome in the frozen protocol when confirmatory inference is intended.
