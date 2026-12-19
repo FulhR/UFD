@@ -858,28 +858,58 @@ def selected_candidate(result: dict[str, Any]) -> dict[str, Any]:
 
 def compare_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
     by_seed: dict[tuple[int, str], dict[str, Any]] = {}
+    run_by_seed: dict[tuple[int, str], dict[str, Any]] = {}
     grouped: dict[str, list[float]] = {algorithm: [] for algorithm in ALGORITHMS}
     grouped_holdout: dict[str, list[float]] = {algorithm: [] for algorithm in ALGORITHMS}
     holdout_unavailable: dict[str, int] = {algorithm: 0 for algorithm in ALGORITHMS}
+    diversity_fields = (
+        "unique_candidates",
+        "unique_structural_families_seen",
+        "structural_family_count",
+    )
+    grouped_diversity: dict[str, dict[str, list[float]]] = {
+        algorithm: {field: [] for field in diversity_fields} for algorithm in ALGORITHMS
+    }
+    grouped_injections: dict[str, list[float]] = {algorithm: [] for algorithm in ALGORITHMS}
+
     for record in records:
         algorithm = record["spec"]["algorithm"]
-        selected = selected_candidate(record["result"])
+        result = record["result"]
+        selected = selected_candidate(result)
         grouped[algorithm].append(selected["train_rmse"])
         if selected["holdout_rmse"] is None:
             holdout_unavailable[algorithm] += 1
         else:
             grouped_holdout[algorithm].append(selected["holdout_rmse"])
-        by_seed[(record["spec"]["seed"], algorithm)] = selected
+        for field in diversity_fields:
+            grouped_diversity[algorithm][field].append(result[field])
+        grouped_injections[algorithm].append(result["random_injected_candidates"])
+        seed_key = (record["spec"]["seed"], algorithm)
+        by_seed[seed_key] = selected
+        run_by_seed[seed_key] = result
+
     summary = {}
     for algorithm in ALGORITHMS:
         values = grouped_holdout[algorithm]
         summary[algorithm] = {
             "runs": len(grouped[algorithm]),
             "median_selected_train_rmse": float(statistics.median(grouped[algorithm])),
+            "median_selected_complexity_nodes": float(statistics.median(
+                selected["complexity_nodes"]
+                for selected in (
+                    selected_candidate(record["result"]) for record in records
+                    if record["spec"]["algorithm"] == algorithm
+                )
+            )),
             "holdout_evaluable_runs": len(values),
             "holdout_undefined_runs": holdout_unavailable[algorithm],
             "median_selected_holdout_rmse": float(statistics.median(values)) if values else None,
+            "median_unique_formulas": float(statistics.median(grouped_diversity[algorithm]["unique_candidates"])),
+            "median_unique_structural_families_seen": float(statistics.median(grouped_diversity[algorithm]["unique_structural_families_seen"])),
+            "median_preserved_structural_families": float(statistics.median(grouped_diversity[algorithm]["structural_family_count"])),
+            "median_random_injected_candidates": float(statistics.median(grouped_injections[algorithm])),
         }
+
     paired = {}
     seeds = sorted({seed for seed, _ in by_seed})
     for metric, key in (("train_rmse", "train_rmse"), ("holdout_rmse", "holdout_rmse")):
@@ -905,7 +935,36 @@ def compare_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
             "bootstrap_95_ci_median_delta": bootstrap_median_ci(deltas),
             "bootstrap_resamples": 2000,
         }
-    return {"by_algorithm": summary, "paired_genetic_programming_minus_random": paired}
+
+    diversity_comparison = {}
+    for metric, key in (
+        ("unique_formulas", "unique_candidates"),
+        ("unique_structural_families_seen", "unique_structural_families_seen"),
+        ("preserved_structural_families", "structural_family_count"),
+    ):
+        deltas = [
+            run_by_seed[(seed, "genetic_programming")][key]
+            - run_by_seed[(seed, "random")][key]
+            for seed in seeds
+        ]
+        diversity_comparison[metric] = {
+            "paired_runs": len(deltas),
+            "wins": sum(delta > 0 for delta in deltas),
+            "ties": sum(delta == 0 for delta in deltas),
+            "losses": sum(delta < 0 for delta in deltas),
+            "delta_definition": "genetic_programming minus random; positive means more search diversity or coverage",
+            "median_delta": float(statistics.median(deltas)),
+            "mean_delta": float(statistics.fmean(deltas)),
+            "stdev_delta": float(statistics.stdev(deltas)) if len(deltas) > 1 else 0.0,
+            "bootstrap_95_ci_median_delta": bootstrap_median_ci(deltas),
+            "bootstrap_resamples": 2000,
+        }
+
+    return {
+        "by_algorithm": summary,
+        "paired_genetic_programming_minus_random": paired,
+        "paired_search_diversity": diversity_comparison,
+    }
 
 
 def make_compare_artifact(raw_spec: dict[str, Any], seeds: list[int]) -> dict[str, Any]:
