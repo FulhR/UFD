@@ -25,6 +25,7 @@ def make_spec(**overrides):
         "seed": 17,
         "algorithm": "genetic_programming",
         "operators": ["pow"],
+        "constant_library": [{"value": 1.0, "unit": {}}, {"value": 2.0, "unit": {}}],
     }
     spec.update(overrides)
     return spec
@@ -38,7 +39,7 @@ class SymbolicDiscoveryTests(unittest.TestCase):
             if item["train_rmse"] < 1e-12 and item["holdout_rmse"] < 1e-12
         ]
         self.assertTrue(exact, "the bounded grammar should rediscover y=x^2 on noiseless observations")
-        self.assertEqual(result["selection_rule"].find("holdout data is not used"), result["selection_rule"].find("holdout data is not used"))
+        self.assertIn("holdout data is not used for selection", result["selection_rule"])
 
     def test_replay_is_deterministic_and_sealed(self):
         artifact = make_run_artifact(make_spec())
