@@ -90,3 +90,14 @@ Paired comparisons report seed coverage explicitly, including missing seeds, unm
 Paired sample-size sensitivity grids evaluate combinations of predeclared effect and paired-difference SD assumptions. They are scenario comparisons, not probability distributions or statistical confidence bounds, and can be re-verified against the frozen protocol.
 
 Sample-size plans compare the attrition-adjusted estimate with the frozen protocol's declared sample-size field and report any shortfall without modifying the registered protocol.
+
+## Adaptive orchestration and integration foundations
+
+Use `tools/ufd_orchestrator.py` to pilot declared search algorithms equally and adaptively allocate a fixed evaluation budget:
+
+```bash
+python tools/ufd_orchestrator.py run templates/autonomous-integration.example.json --out research/portfolio.json
+python tools/ufd_orchestrator.py verify research/portfolio.json
+```
+
+The current scheduler supports UFD random search and Differential Evolution. It does not yet jointly schedule MAP-Elites, symbolic search and representation transformations. The local simulator JSON adapter, numerical validation checks and append-only-by-convention discovery memory are documented in `references/AUTONOMOUS_INTEGRATION.md`. Numerical checks are not formal proofs; simulator subprocesses are not sandboxed; memory records are not tamper-proof.

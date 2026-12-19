@@ -504,3 +504,23 @@ Cuando el efecto relevante o la desviación estándar de las diferencias emparej
 
 
 El plan de tamaño de muestra compara su estimación con `sampling.planned_sample_size` del protocolo congelado, informa si queda por debajo y cuántas unidades emparejadas adicionales faltarían. Es solo diagnóstico: nunca modifica el protocolo ni justifica retrospectivamente cambiar un plan ya registrado.
+
+
+### Adaptive orchestration and external tools
+
+When the task is a bounded scalar optimization and both supported algorithms are applicable, consider an equal-pilot, adaptive-budget comparison with the orchestrator:
+
+```bash
+python tools/ufd_orchestrator.py run templates/autonomous-integration.example.json --out research/portfolio.json
+python tools/ufd_orchestrator.py verify research/portfolio.json
+```
+
+Do not claim this scheduler coordinates every UFD engine: v1 allocates budget only between random search and Differential Evolution. It launches fresh independent runs and does not transfer optimizer state. Keep the existing representation tournament, MAP-Elites and symbolic discovery as separately controlled experiments until their candidate spaces and evaluation budgets have explicit adapters.
+
+For an explicitly configured, trusted local simulator, use the Python API `run_simulator(argv, payload, timeout_seconds)`. Pass an argv list, never a shell command string. The executable runs with the current user's permissions: this adapter is **not a sandbox** and does not isolate files, network access, CPU or memory.
+
+Use `validate_candidate` to independently check finite coordinates, declared bounds and optional objective recomputation. Label its result as a numerical validation report only. It is not a formal proof, theorem-prover result, physical validation or scientific confirmation.
+
+Use `add_memory_record` and `query_memory` to preserve outcome records linked to source artifact hashes. Keep failed and inconclusive results; do not promote any record to established knowledge automatically. The local store is not tamper-proof and a hash link does not authenticate its source.
+
+Read `references/AUTONOMOUS_INTEGRATION.md` before using these components. Report the exact supported scope and limitations; never imply an external simulator, theorem prover, or autonomous scientific discovery has been integrated when it has not.
