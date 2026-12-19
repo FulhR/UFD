@@ -84,6 +84,8 @@ def validate_protocol(p):
         for key in ("unit_of_analysis","sampling_method","sample_size_rationale"):
             if not text(sampling.get(key)):
                 errors.append("sampling." + key + " must be non-empty text")
+        if "paired_design" in sampling and not isinstance(sampling.get("paired_design"), bool):
+            errors.append("sampling.paired_design must be a boolean when supplied")
         size = sampling.get("planned_sample_size")
         if size is not None and (isinstance(size, bool) or not isinstance(size, int) or size < 1):
             errors.append("sampling.planned_sample_size must be a positive integer or null")
@@ -905,6 +907,8 @@ def make_paired_sample_size_plan(lock, effect, sd_difference,
         raise ValueError("protocol must declare a named primary_outcome")
     if not isinstance(sampling, dict) or not text(sampling.get("unit_of_analysis"), 1000):
         raise ValueError("protocol must declare sampling.unit_of_analysis")
+    if sampling.get("paired_design") is not True:
+        raise ValueError("paired sample-size planning requires explicit sampling.paired_design=true")
 
     z_alpha = _normal_quantile(1.0 - alpha / 2.0 if tail == "two-sided" else 1.0 - alpha)
     z_power = _normal_quantile(power)

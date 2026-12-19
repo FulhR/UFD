@@ -19,7 +19,8 @@
     ],
     "exclusion_criteria": [
       "none unless predeclared"
-    ]
+    ],
+    "paired_design": true
   },
   "variables": {
     "independent": [

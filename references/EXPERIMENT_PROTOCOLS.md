@@ -93,6 +93,8 @@ UFD does not add metrics together, normalize unlike units, choose weights, or ma
 
 ## Paired sample-size planning estimate
 
+Before running this command, the frozen protocol must explicitly declare `sampling.paired_design: true`. The example protocol sets this because its unit is a seeded optimizer run compared across the same predeclared seeds. Older protocol locks remain valid for other workflows, but they cannot use paired sample-size planning until a new revision explicitly declares the paired design.
+
 For a paired design with one predeclared primary outcome, UFD can calculate a transparent large-sample normal approximation:
 
 ```bash

@@ -10,7 +10,7 @@ def protocol():
         "schema_version":"ufd.experiment-protocol.v1","protocol_id":"X-000001","title":"Test protocol",
         "domain":"computational mathematics","design_type":"computational","objective":"Compare candidate optimizer A to baseline B.",
         "linked_claims":["C-000001"],"system":"A deterministic benchmark objective.",
-        "sampling":{"unit_of_analysis":"seeded run","sampling_method":"predeclared seeds","planned_sample_size":10,
+        "sampling":{"unit_of_analysis":"seeded run","sampling_method":"predeclared seeds","planned_sample_size":10,"paired_design":True,
           "sample_size_rationale":"Ten seeds are a smoke test, not strong inference.","inclusion_criteria":["valid run"],"exclusion_criteria":["none unless predeclared"]},
         "variables":{"independent":["optimizer"],"dependent":["best score"],"controlled":["objective","budget"],"potential_confounders":["runtime"]},
         "comparator":"random search with equal evaluation budget","procedure":["freeze objective","run paired seeds","retain outcomes"],
@@ -214,6 +214,19 @@ class ProtocolTests(unittest.TestCase):
     def test_normal_quantile_matches_reference_values(self):
         self.assertAlmostEqual(_normal_quantile(0.975),1.9599639845,places=7)
         self.assertAlmostEqual(_normal_quantile(0.80),0.8416212336,places=7)
+
+
+    def test_paired_sample_size_plan_requires_explicit_paired_design(self):
+        p=protocol()
+        p["sampling"].pop("paired_design")
+        lock=make_lock(p)
+        with self.assertRaisesRegex(ValueError,"paired_design=true"):
+            make_paired_sample_size_plan(lock,-0.1,0.15)
+        p=protocol()
+        p["sampling"]["paired_design"]=False
+        lock=make_lock(p)
+        with self.assertRaisesRegex(ValueError,"paired_design=true"):
+            make_paired_sample_size_plan(lock,-0.1,0.15)
 
     def test_paired_sample_size_plan_is_hash_bound_and_explicitly_approximate(self):
         lock=make_lock(protocol())

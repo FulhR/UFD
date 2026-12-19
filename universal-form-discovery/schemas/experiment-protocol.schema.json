@@ -121,6 +121,10 @@
           "items": {
             "type": "string"
           }
+        },
+        "paired_design": {
+          "type": "boolean",
+          "description": "Must be true before using paired sample-size planning. Optional for backward compatibility with older protocol locks."
         }
       }
     },

@@ -1,5 +1,11 @@
 # Changelog — UFD
 
+## 4.21.0-dev — 2026-12-19 (unreleased)
+
+- Required an explicit `sampling.paired_design: true` declaration before paired sample-size estimation.
+- Kept the field optional for legacy protocol compatibility, while updating the example protocol, schema, docs and regression tests.
+
+
 ## 4.20.0-dev — 2026-12-19 (unreleased)
 
 - Added an auditable paired sample-size sensitivity grid over supplied effect and paired-difference SD scenarios.

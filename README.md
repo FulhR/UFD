@@ -1,6 +1,6 @@
 # UFD — Universal Form Discovery
 
-**Development line:** 4.20.0-dev (unreleased)
+**Development line:** 4.21.0-dev (unreleased)
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
@@ -72,7 +72,7 @@ Run `tools/ufd_protocol.py compare` with repeated `--metric` arguments to compar
 
 ## Paired sample-size planning
 
-`tools/ufd_protocol.py plan-sample-size` creates a hash-bound, large-sample normal approximation for paired mean differences, with explicit alpha, target power and attrition assumptions. It is an initial planning aid only, not an exact noncentral-`t` calculation or a guarantee of achieved power. The artifact can be re-verified with `verify-sample-size-plan`.
+`tools/ufd_protocol.py plan-sample-size` requires `sampling.paired_design: true` in the frozen protocol and creates a hash-bound, large-sample normal approximation for paired mean differences, with explicit alpha, target power and attrition assumptions. It is an initial planning aid only, not an exact noncentral-`t` calculation or a guarantee of achieved power. The artifact can be re-verified with `verify-sample-size-plan`.
 
 
 Paired comparisons report seed coverage explicitly, including missing seeds, unmatched seeds and completed metric values excluded from paired deltas. Unpaired observations are not silently treated as paired data.
