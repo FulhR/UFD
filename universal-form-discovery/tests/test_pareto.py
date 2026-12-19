@@ -27,6 +27,14 @@ def spec(**overrides):
 
 
 class ParetoSearchTests(unittest.TestCase):
+    def test_bootstrap_interval_is_deterministic(self):
+        from tools.ufd_pareto import bootstrap_median_ci
+        values = [0.4, -0.1, 0.2, 0.3, 0.0]
+        self.assertEqual(bootstrap_median_ci(values), bootstrap_median_ci(values))
+        interval = bootstrap_median_ci(values)
+        self.assertEqual(len(interval), 2)
+        self.assertLessEqual(interval[0], interval[1])
+
     def test_dominance_relation(self):
         self.assertTrue(dominates([1, 2], [2, 3]))
         self.assertFalse(dominates([1, 3], [2, 2]))

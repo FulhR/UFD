@@ -383,6 +383,27 @@ def make_run_artifact(raw_spec: dict[str, Any]) -> dict[str, Any]:
     })
 
 
+def bootstrap_median_ci(values: list[float], resamples: int = 2000) -> list[float] | None:
+    """Deterministic percentile bootstrap interval for a paired median difference.
+
+    With small seed counts this is descriptive only, not strong inferential evidence.
+    """
+    if not values:
+        return None
+    if isinstance(resamples, bool) or not isinstance(resamples, int) or resamples < 100:
+        raise ValueError("resamples must be an integer of at least 100")
+    if len(values) == 1:
+        return [float(values[0]), float(values[0])]
+    rng = random.Random(0x5EED)
+    sampled = sorted(
+        float(statistics.median(rng.choices(values, k=len(values))))
+        for _ in range(resamples)
+    )
+    lower = sampled[int(0.025 * (resamples - 1))]
+    upper = sampled[int(0.975 * (resamples - 1))]
+    return [lower, upper]
+
+
 def compare_summary(records: list[dict[str, Any]], algorithms: list[str], baseline: str) -> dict[str, Any]:
     grouped = {name: [r["result"]["hypervolume_2d"] for r in records if r["spec"]["algorithm"] == name] for name in algorithms}
     by_algorithm = {}
@@ -407,6 +428,11 @@ def compare_summary(records: list[dict[str, Any]], algorithms: list[str], baseli
             "delta_definition": "candidate hypervolume minus baseline hypervolume; positive favors candidate",
             "median_delta_hypervolume_2d": float(statistics.median(deltas)),
             "mean_delta_hypervolume_2d": float(statistics.fmean(deltas)),
+            "min_delta_hypervolume_2d": min(deltas),
+            "max_delta_hypervolume_2d": max(deltas),
+            "stdev_delta_hypervolume_2d": float(statistics.stdev(deltas)) if len(deltas) > 1 else 0.0,
+            "bootstrap_95_ci_median_delta": bootstrap_median_ci(deltas),
+            "bootstrap_resamples": 2000,
         }
     return {"by_algorithm": by_algorithm, "paired_vs_baseline": paired}
 

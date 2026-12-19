@@ -124,6 +124,14 @@ class SearchTests(unittest.TestCase):
                 algorithms=["random", "differential_evolution"], baseline="random",
             )
 
+    def test_bootstrap_interval_is_deterministic(self):
+        from tools.ufd_search import bootstrap_median_ci
+        values = [-1.0, -0.5, 0.2, -0.8, -0.4]
+        self.assertEqual(bootstrap_median_ci(values), bootstrap_median_ci(values))
+        interval = bootstrap_median_ci(values)
+        self.assertEqual(len(interval), 2)
+        self.assertLessEqual(interval[0], interval[1])
+
     def test_json_output_is_reproducible(self):
         first = make_run_artifact(self.spec())
         second = make_run_artifact(self.spec())

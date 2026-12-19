@@ -306,6 +306,27 @@ def median_or_none(values: list[float]) -> float | None:
     return float(statistics.median(values)) if values else None
 
 
+def bootstrap_median_ci(values: list[float], resamples: int = 2000) -> list[float] | None:
+    """Deterministic percentile bootstrap interval for a paired median difference.
+
+    With small seed counts this is descriptive only, not strong inferential evidence.
+    """
+    if not values:
+        return None
+    if isinstance(resamples, bool) or not isinstance(resamples, int) or resamples < 100:
+        raise ValueError("resamples must be an integer of at least 100")
+    if len(values) == 1:
+        return [float(values[0]), float(values[0])]
+    rng = random.Random(0x5EED)
+    sampled = sorted(
+        float(statistics.median(rng.choices(values, k=len(values))))
+        for _ in range(resamples)
+    )
+    lower = sampled[int(0.025 * (resamples - 1))]
+    upper = sampled[int(0.975 * (resamples - 1))]
+    return [lower, upper]
+
+
 def summarize_runs(records: list[dict[str, Any]], algorithms: list[str], baseline: str) -> dict[str, Any]:
     grouped = {name: [r["result"]["best_value"] for r in records if r["result"]["algorithm"] == name] for name in algorithms}
     grouped_scores = {name: [r["result"]["best_score"] for r in records if r["result"]["algorithm"] == name] for name in algorithms}
@@ -336,6 +357,11 @@ def summarize_runs(records: list[dict[str, Any]], algorithms: list[str], baselin
             "delta_definition": "candidate best_score minus baseline best_score; negative favors candidate",
             "median_delta_candidate_minus_baseline": median_or_none(deltas),
             "mean_delta_candidate_minus_baseline": float(statistics.fmean(deltas)) if deltas else None,
+            "min_delta_candidate_minus_baseline": min(deltas) if deltas else None,
+            "max_delta_candidate_minus_baseline": max(deltas) if deltas else None,
+            "stdev_delta_candidate_minus_baseline": float(statistics.stdev(deltas)) if len(deltas) > 1 else 0.0,
+            "bootstrap_95_ci_median_delta": bootstrap_median_ci(deltas),
+            "bootstrap_resamples": 2000,
         }
     return {"by_algorithm": summary, "paired_vs_baseline": paired}
 
