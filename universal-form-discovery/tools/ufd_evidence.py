@@ -14,7 +14,9 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "ufd.evidence-graph.v1"
+SCHEMA_VERSION = "ufd.evidence-graph.v2"
+LEGACY_SCHEMA_VERSION = "ufd.evidence-graph.v1"
+EVIDENCE_REVIEW_STATUSES = {"recorded", "reviewed"}
 CLAIM_TYPES = {"established_fact", "observation", "derivation", "computation", "hypothesis", "speculation"}
 CLAIM_STATUSES = {"proposed", "evaluated", "supported", "contested", "refuted", "inconclusive", "withdrawn"}
 REVIEW_LEVELS = {"I0", "I1", "I2", "I3", "I4"}
@@ -50,9 +52,30 @@ def load_graph(path: Path) -> dict[str, Any]:
     graph = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_no_duplicate_keys)
     if not isinstance(graph, dict):
         raise ValueError("evidence graph root must be a JSON object")
-    # Backward-compatible upgrade for the empty placeholder emitted by UFD <=4.3.
+    # Upgrade the legacy empty placeholder and v1 graphs conservatively.
     if set(graph) == {"claims"} and graph.get("claims") == []:
         return empty_graph()
+    if graph.get("schema_version") == LEGACY_SCHEMA_VERSION:
+        migrated = copy.deepcopy(graph)
+        migrated["schema_version"] = SCHEMA_VERSION
+        for evidence in migrated.get("evidence", []):
+            if isinstance(evidence, dict):
+                evidence.setdefault("review_status", "recorded")
+        for claim in migrated.get("claims", []):
+            if not isinstance(claim, dict):
+                continue
+            old_status = claim.get("status")
+            if old_status not in {"proposed", "withdrawn"}:
+                claim["legacy_status"] = old_status
+                if claim.get("status_rationale") is not None:
+                    claim["legacy_status_rationale"] = claim["status_rationale"]
+                claim["status"] = "proposed"
+                claim["status_rationale"] = (
+                    "Migrated from evidence-graph.v1; prior status="
+                    + str(old_status) + ". Reassess only after reviewing linked evidence."
+                )
+                claim["updated_at"] = now_iso()
+        return migrated
     return graph
 
 
@@ -63,8 +86,8 @@ def graph_path(workspace: str | Path) -> Path:
     return path / "claims.json"
 
 
-def save_graph(path: Path, graph: dict[str, Any]) -> None:
-    _raise_if_invalid(graph)
+def save_graph(path: Path, graph: dict[str, Any], require_reviewed_evidence: bool = True) -> None:
+    _raise_if_invalid(graph, require_reviewed_evidence=require_reviewed_evidence)
     path.parent.mkdir(parents=True, exist_ok=True)
     graph["updated_at"] = now_iso()
     payload = json.dumps(graph, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
@@ -107,7 +130,7 @@ def _is_iso_date(value: Any) -> bool:
         return False
 
 
-def validate_graph(graph: dict[str, Any]) -> list[str]:
+def validate_graph(graph: dict[str, Any], require_reviewed_evidence: bool = True) -> list[str]:
     if not isinstance(graph, dict):
         return ["evidence graph root must be an object"]
     errors: list[str] = []
@@ -137,7 +160,8 @@ def validate_graph(graph: dict[str, Any]) -> list[str]:
         if not isinstance(claim, dict):
             errors.append(prefix + " must be an object")
             continue
-        allowed = {"id", "statement", "type", "status", "scope", "uncertainty", "reviewer_level", "status_rationale", "created_at", "updated_at"}
+        allowed = {"id", "statement", "type", "status", "scope", "uncertainty", "reviewer_level",
+                   "status_rationale", "legacy_status", "legacy_status_rationale", "created_at", "updated_at"}
         unknown = set(claim) - allowed
         if unknown:
             errors.append(prefix + " has unknown fields: " + ", ".join(sorted(map(str, unknown))))
@@ -165,13 +189,18 @@ def validate_graph(graph: dict[str, Any]) -> list[str]:
             errors.append(prefix + ".status_rationale is required after proposed")
         elif "status_rationale" in claim and not _is_text(claim.get("status_rationale")):
             errors.append(prefix + ".status_rationale must be non-empty text when supplied")
+        if "legacy_status" in claim and claim.get("legacy_status") not in CLAIM_STATUSES:
+            errors.append(prefix + ".legacy_status is invalid")
+        if "legacy_status_rationale" in claim and not _is_text(claim.get("legacy_status_rationale")):
+            errors.append(prefix + ".legacy_status_rationale must be non-empty text when supplied")
 
     for index, evidence in enumerate(graph["evidence"]):
         prefix = f"evidence[{index}]"
         if not isinstance(evidence, dict):
             errors.append(prefix + " must be an object")
             continue
-        allowed = {"id", "kind", "title", "locator", "provider", "added_at", "retrieved_at", "method", "published_on", "observed_on", "content_sha256", "notes"}
+        allowed = {"id", "kind", "title", "locator", "provider", "added_at", "retrieved_at", "method",
+                   "published_on", "observed_on", "content_sha256", "notes", "review_status", "reviewed_at", "review_note"}
         unknown = set(evidence) - allowed
         if unknown:
             errors.append(prefix + " has unknown fields: " + ", ".join(sorted(map(str, unknown))))
@@ -190,6 +219,18 @@ def validate_graph(graph: dict[str, Any]) -> list[str]:
             errors.append(prefix + ".kind is not a supported evidence kind")
         if not _is_iso_datetime(evidence.get("added_at")) or not _is_iso_datetime(evidence.get("retrieved_at")):
             errors.append(prefix + " timestamps must be ISO-8601 with timezone")
+        if "review_status" not in evidence:
+            errors.append(prefix + ".review_status is required by evidence-graph.v2")
+        review_status = evidence.get("review_status")
+        if not isinstance(review_status, str) or review_status not in EVIDENCE_REVIEW_STATUSES:
+            errors.append(prefix + ".review_status must be recorded or reviewed")
+        elif review_status == "reviewed":
+            if not _is_iso_datetime(evidence.get("reviewed_at")):
+                errors.append(prefix + ".reviewed_at is required and must be timezone-aware")
+            if not _is_text(evidence.get("review_note"), maximum=4000):
+                errors.append(prefix + ".review_note is required for reviewed evidence")
+        elif evidence.get("reviewed_at") is not None or evidence.get("review_note") is not None:
+            errors.append(prefix + " recorded evidence cannot contain review metadata")
         for field in ("published_on", "observed_on"):
             if evidence.get(field) is not None and not _is_iso_date(evidence.get(field)):
                 errors.append(prefix + "." + field + " must be YYYY-MM-DD when supplied")
@@ -246,6 +287,10 @@ def validate_graph(graph: dict[str, Any]) -> list[str]:
             dependency_edges[source].add(target)
         if source_is_claim and target_is_evidence and isinstance(rel, str) and rel in {"depends_on", "derived_from"}:
             errors.append(prefix + " dependency relations must target another claim")
+        if (require_reviewed_evidence and source_is_claim and target_is_evidence
+            and isinstance(rel, str) and rel in {"supports", "contradicts", "qualifies"}
+            and evidence_map[target].get("review_status") != "reviewed"):
+            errors.append(prefix + " cannot interpret unreviewed evidence; use review-evidence with a substantive appraisal first")
         if _is_text(relation.get("note"), maximum=4000) is False:
             errors.append(prefix + ".note must be non-empty text")
         if not _is_iso_datetime(relation.get("created_at")):
@@ -271,18 +316,30 @@ def validate_graph(graph: dict[str, Any]) -> list[str]:
 
     for cid, claim in claim_map.items():
         relations = claim_links[cid]
-        has_support = any(r.get("relation") == "supports" and isinstance(r.get("to_id"), str) and r.get("to_id") in evidence_map for r in relations)
-        has_contradiction = any(r.get("relation") == "contradicts" and isinstance(r.get("to_id"), str) and r.get("to_id") in evidence_map for r in relations)
-        has_any_evidence_link = any(isinstance(r.get("to_id"), str) and r.get("to_id") in evidence_map for r in relations)
+        reviewed_targets = {
+            r.get("to_id") for r in relations
+            if isinstance(r.get("to_id"), str)
+            and r.get("to_id") in evidence_map
+            and evidence_map[r.get("to_id")].get("review_status") == "reviewed"
+        }
+        has_support = any(r.get("relation") == "supports" and r.get("to_id") in reviewed_targets for r in relations)
+        has_contradiction = any(r.get("relation") == "contradicts" and r.get("to_id") in reviewed_targets for r in relations)
+        has_any_reviewed_evidence_link = bool(reviewed_targets)
         status = claim.get("status")
-        if status == "evaluated" and not has_any_evidence_link:
-            errors.append(cid + " is evaluated but has no direct evidence link")
-        elif status == "supported" and not has_support:
-            errors.append(cid + " is supported but has no direct supporting evidence link")
-        elif status == "refuted" and not has_contradiction:
-            errors.append(cid + " is refuted but has no direct contradicting evidence link")
+        if status == "evaluated" and not has_any_reviewed_evidence_link:
+            errors.append(cid + " is evaluated but has no direct reviewed evidence link")
+        elif status == "supported":
+            if not has_support:
+                errors.append(cid + " is supported but has no direct reviewed supporting evidence link")
+            if has_contradiction:
+                errors.append(cid + " has reviewed evidence on both sides; use contested, not supported")
+        elif status == "refuted":
+            if not has_contradiction:
+                errors.append(cid + " is refuted but has no direct reviewed contradicting evidence link")
+            if has_support:
+                errors.append(cid + " has reviewed evidence on both sides; use contested, not refuted")
         elif status == "contested" and not (has_support and has_contradiction):
-            errors.append(cid + " is contested but lacks direct supporting and contradicting evidence links")
+            errors.append(cid + " is contested but lacks direct reviewed supporting and contradicting evidence links")
 
     return errors
 
@@ -309,7 +366,8 @@ def add_evidence(graph: dict[str, Any], *, evidence_id: str, kind: str, title: s
     staged = copy.deepcopy(graph)
     stamp = now_iso()
     record = {"id": evidence_id, "kind": kind, "title": title, "locator": locator,
-              "provider": provider, "added_at": stamp, "retrieved_at": retrieved_at or stamp}
+              "provider": provider, "added_at": stamp, "retrieved_at": retrieved_at or stamp,
+              "review_status": "recorded"}
     for key, value in (("method", method), ("published_on", published_on), ("observed_on", observed_on),
                        ("content_sha256", content_sha256), ("notes", notes)):
         if value is not None:
@@ -317,6 +375,27 @@ def add_evidence(graph: dict[str, Any], *, evidence_id: str, kind: str, title: s
     staged["evidence"].append(record)
     _raise_if_invalid(staged)
     graph.clear(); graph.update(staged)
+
+
+
+def review_evidence(graph: dict[str, Any], evidence_id: str, review_note: str) -> None:
+    """Record a declared human appraisal; this does not verify reviewer identity or quality."""
+    evidence = next((item for item in graph.get("evidence", [])
+                     if isinstance(item, dict) and item.get("id") == evidence_id), None)
+    if evidence is None:
+        raise ValueError("unknown evidence id: " + evidence_id)
+    if evidence.get("review_status") == "reviewed":
+        raise ValueError("evidence is already reviewed; create a new evidence revision to change the appraisal")
+    if not _is_text(review_note, maximum=4000):
+        raise ValueError("review_note must describe what was inspected and important limitations")
+    staged = copy.deepcopy(graph)
+    target = next(item for item in staged["evidence"] if item.get("id") == evidence_id)
+    target["review_status"] = "reviewed"
+    target["reviewed_at"] = now_iso()
+    target["review_note"] = review_note.strip()
+    _raise_if_invalid(staged, require_reviewed_evidence=False)
+    graph.clear()
+    graph.update(staged)
 
 
 def add_relation(graph: dict[str, Any], *, from_id: str, to_id: str, relation: str, note: str) -> str:
@@ -363,8 +442,8 @@ def set_claim_status(graph: dict[str, Any], claim_id: str, status: str, rational
     graph.clear(); graph.update(staged)
 
 
-def _raise_if_invalid(graph: dict[str, Any]) -> None:
-    errors = validate_graph(graph)
+def _raise_if_invalid(graph: dict[str, Any], require_reviewed_evidence: bool = True) -> None:
+    errors = validate_graph(graph, require_reviewed_evidence=require_reviewed_evidence)
     if errors:
         raise ValueError("\n".join(errors))
 
@@ -450,6 +529,8 @@ def report(graph: dict[str, Any]) -> str:
         links = [r for r in graph.get("relations", []) if isinstance(r, dict) and r.get("from_id") == claim.get("id")]
         lines.append(f"## {claim.get('id', '?')} [{claim.get('status', '?')}] {claim.get('statement', '')}")
         lines.append(f"Type: {claim.get('type', '?')} | Reviewer: {claim.get('reviewer_level', '?')} | Direct links: {len(links)}")
+        if claim.get("legacy_status"):
+            lines.append("Legacy v1 status (not revalidated): " + str(claim["legacy_status"]))
         if claim.get("status_rationale"):
             lines.append("Rationale: " + claim["status_rationale"])
         for relation in links:
@@ -461,7 +542,9 @@ def report(graph: dict[str, Any]) -> str:
     if evidence_map:
         lines.append("## Evidence register")
         for evidence in evidence_map.values():
-            lines.append(f"- {evidence.get('id')}: {evidence.get('title')} | {evidence.get('provider')} | {evidence.get('locator')} | retrieved {evidence.get('retrieved_at')}")
+            lines.append(f"- {evidence.get('id')}: {evidence.get('title')} | {evidence.get('provider')} | review={evidence.get('review_status', 'missing')} | {evidence.get('locator')} | retrieved {evidence.get('retrieved_at')}")
+            if evidence.get("review_note"):
+                lines.append("  - Appraisal: " + evidence["review_note"])
             if evidence.get("content_sha256"):
                 lines.append("  - SHA-256: " + evidence["content_sha256"])
     lines.append("")
@@ -493,6 +576,8 @@ def command() -> int:
     p.add_argument("--method"); p.add_argument("--published-on"); p.add_argument("--observed-on"); p.add_argument("--content-sha256"); p.add_argument("--file", help="local artifact whose SHA-256 should be calculated"); p.add_argument("--notes"); p.add_argument("--retrieved-at")
     p = sub.add_parser("import-search")
     p.add_argument("workspace"); p.add_argument("results_json")
+    p = sub.add_parser("review-evidence")
+    p.add_argument("workspace"); p.add_argument("--id", required=True); p.add_argument("--note", required=True)
     p = sub.add_parser("link")
     p.add_argument("workspace"); p.add_argument("--from", dest="from_id", required=True); p.add_argument("--to", dest="to_id", required=True)
     p.add_argument("--relation", choices=sorted(RELATIONS), required=True); p.add_argument("--note", required=True)
@@ -531,13 +616,16 @@ def command() -> int:
             payload = json.loads(Path(args.results_json).read_text(encoding="utf-8"), object_pairs_hook=_no_duplicate_keys)
             imported, skipped, ids = import_source_results(graph, payload)
             print(f"IMPORTED {imported}; SKIPPED_DUPLICATES {skipped}; IDS {','.join(ids)}")
+        elif args.command == "review-evidence":
+            review_evidence(graph, args.id, args.note)
         elif args.command == "link":
             relation_id = add_relation(graph, from_id=args.from_id, to_id=args.to_id, relation=args.relation, note=args.note)
             print(relation_id)
         elif args.command == "set-status":
             set_claim_status(graph, args.id, args.status, args.rationale)
-        _raise_if_invalid(graph)
-        save_graph(path, graph)
+        require_reviewed = args.command != "review-evidence"
+        _raise_if_invalid(graph, require_reviewed_evidence=require_reviewed)
+        save_graph(path, graph, require_reviewed_evidence=require_reviewed)
         if args.command != "link":
             print("UPDATED " + str(path))
         return 0
