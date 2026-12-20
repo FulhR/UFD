@@ -1,0 +1,12 @@
+{
+  "ackley": "de05",
+  "alpine": "de05",
+  "cigar": "de05",
+  "ellipsoid": "de05",
+  "griewank": "de05",
+  "rastrigin": "de05",
+  "rosenbrock": "de05",
+  "schwefel12": "de05",
+  "sphere": "de05",
+  "zakharov": "de05"
+}

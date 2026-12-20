@@ -1,0 +1,134 @@
+{
+  "misra1a": {
+    "continuous": {
+      "calls_per_run": 640,
+      "hits": 0,
+      "median_rss": 1.1362041102650409,
+      "runs": 30
+    },
+    "de": {
+      "calls_per_run": 640,
+      "hits": 0,
+      "median_rss": 0.12813613693518955,
+      "runs": 30
+    },
+    "de05": {
+      "calls_per_run": 640,
+      "hits": 1,
+      "median_rss": 0.12459558148790088,
+      "runs": 30
+    },
+    "profile": {
+      "calls_per_run": 62,
+      "hits": 1,
+      "median_rss": 0.12455138894439649,
+      "runs": 1
+    },
+    "random": {
+      "calls_per_run": 640,
+      "hits": 0,
+      "median_rss": 2.78252927927735,
+      "runs": 30
+    },
+    "restart": {
+      "calls_per_run": 640,
+      "hits": 0,
+      "median_rss": 3.225164148971483,
+      "runs": 30
+    },
+    "scipy_de": {
+      "calls_per_run": 640,
+      "hits": 6,
+      "median_rss": 0.12455144682560157,
+      "runs": 30
+    },
+    "scipy_ls": {
+      "calls_per_run": 87,
+      "hits": 1,
+      "median_rss": 0.12455138894441425,
+      "runs": 1
+    }
+  },
+  "sha256": {
+    "PROTOCOL.md": "b90555bf2341793c02a715d3ed5b22e5d2587d96bc5bd962e6710c462fb8e968",
+    "compare.py": "67fb7053225b26e6b4e74daf8983f27a712a421cad9a7c57636ae52c3dabfb84",
+    "misra1a.csv": "ed4f36c4bd0c61a7c4b8df389096a7a2bfcc071b4d497ab3fcb9faaaa229243a",
+    "misra1a.example.json": "ccef16fb69971339724f87af81e36b062333e43e1100d45c8aecd6d44b4803a2",
+    "policy.json": "8b2ef17d1a62fc9ec279dd6155bdfcc7f20417f8967a64e7290739dd9c021e3b",
+    "regression.csv": "87c4d55761c6759c9e444d244427bc1aa262ac5a415283d430ac516d6170b98b",
+    "test.csv": "7e9eea7b6fe611dd027bd04726ded81b4d3ae0678d1f51fbf7c4910556aff59a",
+    "train.csv": "56647a14831c9ddbb425aa4d0418e2b8f2dff21a1f6768d318429024cc0f07a8",
+    "ufd_orchestrator.py": "cd0bf3880938ad4b4e2474e485be9e4db9df048eaabe71ead1ce9c7f9a5d8f7c",
+    "ufd_profile.py": "445c2d22be74a881bbbbabbac061912f05a64ff65c0da50646c19e88cb3e34b3",
+    "ufd_search.py": "199597ab48d581f42822cdc4a01989ec43fe3c7b97289a329d694e0c53ded0a7"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "python": "3.11.9",
+    "scipy": "1.17.1"
+  },
+  "win_tie_loss_regression": {
+    "de": [
+      33,
+      1,
+      166
+    ],
+    "restart": [
+      133,
+      20,
+      47
+    ]
+  },
+  "win_tie_loss_test": {
+    "continuous_vs_de": [
+      2,
+      0,
+      48
+    ],
+    "continuous_vs_de05": [
+      0,
+      0,
+      50
+    ],
+    "continuous_vs_random": [
+      47,
+      3,
+      0
+    ],
+    "continuous_vs_restart": [
+      44,
+      0,
+      6
+    ],
+    "continuous_vs_scipy_de": [
+      2,
+      0,
+      48
+    ],
+    "policy_vs_de": [
+      49,
+      0,
+      1
+    ],
+    "policy_vs_de05": [
+      0,
+      50,
+      0
+    ],
+    "policy_vs_random": [
+      50,
+      0,
+      0
+    ],
+    "policy_vs_restart": [
+      50,
+      0,
+      0
+    ],
+    "policy_vs_scipy_de": [
+      5,
+      0,
+      45
+    ]
+  }
+}

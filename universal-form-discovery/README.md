@@ -5,6 +5,23 @@
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only SKILL.md.
 
+## Continuous search and exponential fitting
+
+The v2 scheduler resumes each optimizer in memory after each allocation. Set
+`"mode": "restart"` in a portfolio spec to compare the old independent restarts.
+Use the original engine revision to verify v1 artifacts.
+See [allocation and replay semantics](references/AUTONOMOUS_INTEGRATION.md).
+
+For pressure-volume data with a specified model y = a (1 − exp(−b x)), try
+
+```sh
+python tools/ufd_profile.py templates/misra1a.example.json
+```
+
+Supply [x, y] rows and nonnegative bounds for both parameters. The tool
+solves for amplitude at each rate and assumes the resulting one-dimensional
+loss is unimodal. The input includes the NIST source URL.
+
 ## Install for Claude Code
 
 Project scope: .claude/skills/universal-form-discovery/. User scope: ~/.claude/skills/universal-form-discovery/.

@@ -515,7 +515,7 @@ python tools/ufd_orchestrator.py run templates/autonomous-integration.example.js
 python tools/ufd_orchestrator.py verify research/portfolio.json
 ```
 
-Do not claim this scheduler coordinates every UFD engine: v1 allocates budget only between random search and Differential Evolution. It launches fresh independent runs and does not transfer optimizer state. Keep the existing representation tournament, MAP-Elites and symbolic discovery as separately controlled experiments until their candidate spaces and evaluation budgets have explicit adapters.
+Do not claim this scheduler coordinates every UFD engine: v2 allocates budget only between random search and Differential Evolution. By default each arm retains its trajectory across allocations. Use mode "restart" for the previous independent-run policy. Keep the existing representation tournament, MAP-Elites and symbolic discovery as separately controlled experiments until their candidate spaces and evaluation budgets have explicit adapters.
 
 For an explicitly configured, trusted local simulator, use the Python API `run_simulator(argv, payload, timeout_seconds)`. Pass an argv list, never a shell command string. The executable runs with the current user's permissions: this adapter is **not a sandbox** and does not isolate files, network access, CPU or memory.
 

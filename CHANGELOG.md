@@ -2,6 +2,8 @@
 
 ## 4.23.0-dev — 2026-12-19 (unreleased)
 
+- Added continuous optimizer trajectories to the v2 scheduler with an explicit restart control and per-prefix replay.
+- Added an optional 100-instance evaluation, frozen per-family selector and a bounded exponential fitting tool with the NIST Misra1a example.
 - Integrated NCX noncanonical optimization guidance, MAP-Elites quality-diversity search, grammar-guided symbolic discovery, evidence canvas and Universal Creation Loop protocol.
 - Added the first executable representation tournament: deterministic common-sample comparison of bijective affine, nonlinear, asymmetric, logarithmic and reciprocal coordinate maps under equal budgets, with hash-bound replay and mirrored tests.
 - Added a strict limitation statement: v1 changes sampling density over the same box; it does not learn arbitrary representations, run physical simulators or establish global optimality.

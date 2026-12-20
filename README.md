@@ -4,6 +4,28 @@
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
+## Continuous search and exponential fitting
+
+The v2 scheduler resumes each optimizer in memory after each allocation. Set
+`"mode": "restart"` in a portfolio spec to compare the old independent restarts.
+Use the original engine revision to verify v1 artifacts.
+See [allocation and replay semantics](references/AUTONOMOUS_INTEGRATION.md).
+
+For pressure-volume data with a specified model y = a (1 − exp(−b x)), try
+
+```sh
+python tools/ufd_profile.py templates/misra1a.example.json
+```
+
+Supply [x, y] rows and nonnegative bounds for both parameters. The tool
+solves for amplitude at each rate and assumes the resulting one-dimensional
+loss is unimodal. The input includes the NIST source URL.
+
+In the [100-instance comparison](benchmarks/README.md), continuous scheduling
+beat restarting on 44 of 50 held-out instances. SciPy differential evolution
+beat continuous scheduling on 48. See the [fixed protocol](benchmarks/PROTOCOL.md)
+and [raw results](benchmarks/results/) for evaluation costs and limitations.
+
 ## Agent Skill packages
 
 - universal-form-discovery/ is the self-contained UFD research skill bundle. Copy the entire directory when installing it.

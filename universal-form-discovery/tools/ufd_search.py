@@ -14,7 +14,7 @@ import random
 import statistics
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 SCHEMA_RUN = "ufd.search.run.v1"
 SCHEMA_COMPARE = "ufd.search.compare.v1"
@@ -145,7 +145,7 @@ def objective_value(name: str, x: list[float], expression: dict[str, Any] | None
     return float(value)
 
 
-def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
+def normalize_spec(raw: dict[str, Any], *, max_budget: int = 1_000_000) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise ValueError("spec must be a JSON object")
     objective = raw.get("objective")
@@ -164,8 +164,8 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
 
     if isinstance(dimension, bool) or not isinstance(dimension, int) or not 1 <= dimension <= 100:
         raise ValueError("dimension must be an integer from 1 to 100")
-    if isinstance(budget, bool) or not isinstance(budget, int) or not 1 <= budget <= 1_000_000:
-        raise ValueError("budget must be an integer from 1 to 1,000,000")
+    if isinstance(budget, bool) or not isinstance(budget, int) or not 1 <= budget <= max_budget:
+        raise ValueError(f"budget must be an integer from 1 to {max_budget:,}")
     if algorithm not in ALGORITHMS:
         raise ValueError("algorithm must be one of: " + ", ".join(ALGORITHMS))
     if direction not in ("minimize", "maximize"):
@@ -217,77 +217,82 @@ def random_vector(rng: random.Random, dimension: int, lower: float, upper: float
     return [rng.uniform(lower, upper) for _ in range(dimension)]
 
 
+class SearchState:
+    """One trajectory. Snapshots are cumulative, advance() charges only new calls."""
+
+    def __init__(self, spec: dict[str, Any], *,
+                 evaluator: Callable[[list[float]], float] | None = None):
+        self.spec = normalize_spec(spec, max_budget=2_000_000)
+        self.rng = random.Random(self.spec["seed"])
+        self.population: list[list[float]] = []
+        self.scores: list[float] = []
+        self.evaluations = self.invalid = 0
+        self.best_score = math.inf
+        self.best_vector: list[float] | None = None
+        self._evaluator = evaluator
+
+    def _candidate(self) -> tuple[list[float], int | None]:
+        spec, rng = self.spec, self.rng
+        lo, hi = spec["bounds"]
+        n, size = spec["dimension"], spec["population_size"]
+        if spec["algorithm"] == "random" or self.evaluations < size:
+            return random_vector(rng, n, lo, hi), None
+
+        # The cursor survives pauses in the middle of a generation.
+        i = self.evaluations % size
+        indices = rng.sample([j for j in range(size) if j != i], 3)
+        a, b, c = (self.population[j] for j in indices)
+        mutant = [min(hi, max(lo, a[k] + spec["mutation"] * (b[k] - c[k])))
+                  for k in range(n)]
+        forced = rng.randrange(n)
+        trial = [mutant[k] if k == forced or rng.random() < spec["crossover_probability"]
+                 else self.population[i][k] for k in range(n)]
+        return trial, i
+
+    def advance(self, count: int) -> dict[str, Any]:
+        spec = self.spec
+        if type(count) is not int or not 0 < count <= spec["budget"] - self.evaluations:
+            raise ValueError("advance requires a positive count within the remaining budget")
+        for _ in range(count):
+            point, index = self._candidate()
+            self.evaluations += 1
+            try:
+                if self._evaluator is None:
+                    value = objective_value(spec["objective"], point, spec["expression"])
+                else:
+                    value = float(self._evaluator(point))
+                if not math.isfinite(value):
+                    raise ValueError("non-finite objective")
+                score = value if spec["direction"] == "minimize" else -value
+            except (ArithmeticError, ValueError):
+                self.invalid += 1
+                score = math.inf
+            if score < self.best_score:
+                self.best_score, self.best_value, self.best_vector = score, value, point[:]
+            if spec["algorithm"] == "differential_evolution":
+                if index is None:
+                    self.population.append(point)
+                    self.scores.append(score)
+                elif score <= self.scores[index]:
+                    self.population[index], self.scores[index] = point, score
+
+        if self.best_vector is None:
+            raise ValueError("all objective evaluations were invalid; inspect the expression and search bounds")
+        keys = ("algorithm", "objective", "objective_name", "direction", "dimension", "seed")
+        return {
+            **{key: spec[key] for key in keys},
+            "budget": self.evaluations,
+            "evaluations": self.evaluations,
+            "invalid_evaluations": self.invalid,
+            "best_value": self.best_value,
+            "best_score": self.best_score,
+            "best_vector": self.best_vector[:],
+        }
+
+
 def optimize(spec: dict[str, Any]) -> dict[str, Any]:
-    spec = normalize_spec(spec)
-    rng = random.Random(spec["seed"])
-    name = spec["objective"]
-    dimension = spec["dimension"]
-    budget = spec["budget"]
-    lower, upper = spec["bounds"]
-    best_vector: list[float] | None = None
-    best_value = math.inf if spec["direction"] == "minimize" else -math.inf
-    best_score = math.inf
-    evaluations = 0
-    invalid_evaluations = 0
-
-    def evaluate(candidate: list[float]) -> float:
-        nonlocal best_vector, best_value, best_score, evaluations, invalid_evaluations
-        evaluations += 1
-        try:
-            value = objective_value(name, candidate, spec.get("expression"))
-        except (ArithmeticError, ValueError):
-            invalid_evaluations += 1
-            return math.inf
-        score = value if spec["direction"] == "minimize" else -value
-        if score < best_score:
-            best_score = score
-            best_value = value
-            best_vector = candidate[:]
-        return score
-
-    if spec["algorithm"] == "random":
-        while evaluations < budget:
-            evaluate(random_vector(rng, dimension, lower, upper))
-    else:
-        size = spec["population_size"]
-        population = [random_vector(rng, dimension, lower, upper) for _ in range(size)]
-        scores = [evaluate(candidate) for candidate in population]
-        f = spec["mutation"]
-        cr = spec["crossover_probability"]
-        while evaluations < budget:
-            for i in range(size):
-                if evaluations >= budget:
-                    break
-                pool = [j for j in range(size) if j != i]
-                a_idx, b_idx, c_idx = rng.sample(pool, 3)
-                a, b, c = population[a_idx], population[b_idx], population[c_idx]
-                mutant = [min(upper, max(lower, a[k] + f * (b[k] - c[k]))) for k in range(dimension)]
-                forced = rng.randrange(dimension)
-                trial = [
-                    mutant[k] if k == forced or rng.random() < cr else population[i][k]
-                    for k in range(dimension)
-                ]
-                trial_score = evaluate(trial)
-                if trial_score <= scores[i]:
-                    population[i] = trial
-                    scores[i] = trial_score
-
-    if best_vector is None:
-        raise ValueError("all objective evaluations were invalid; inspect the expression and search bounds")
-    return {
-        "algorithm": spec["algorithm"],
-        "objective": name,
-        "objective_name": spec["objective_name"],
-        "direction": spec["direction"],
-        "dimension": dimension,
-        "seed": spec["seed"],
-        "budget": budget,
-        "evaluations": evaluations,
-        "invalid_evaluations": invalid_evaluations,
-        "best_value": best_value,
-        "best_score": best_score,
-        "best_vector": best_vector,
-    }
+    normalized = normalize_spec(spec)
+    return SearchState(normalized).advance(normalized["budget"])
 
 
 def make_run_artifact(raw_spec: dict[str, Any]) -> dict[str, Any]:
