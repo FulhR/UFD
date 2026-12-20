@@ -524,3 +524,13 @@ Use `validate_candidate` to independently check finite coordinates, declared bou
 Use `add_memory_record` and `query_memory` to preserve outcome records linked to source artifact hashes. Keep failed and inconclusive results; do not promote any record to established knowledge automatically. The local store is not tamper-proof and a hash link does not authenticate its source.
 
 Read `references/AUTONOMOUS_INTEGRATION.md` before using these components. Report the exact supported scope and limitations; never imply an external simulator, theorem prover, or autonomous scientific discovery has been integrated when it has not.
+
+
+### Mathematical consistency checks
+
+For delayed integral fields, parallel Gaussian channels, photon recoil or
+damped mechanical systems, consult references/INQUIRY.md. Adapt the cases in
+templates/inquiry.example.json and run tools/ufd_inquiry.py. Identify the
+origin of every assumption, include a case where it is weakened and keep
+conclusions local to each submodel. A successful replay only verifies
+the recorded computation, never the parent conjecture.
