@@ -534,3 +534,13 @@ templates/inquiry.example.json and run tools/ufd_inquiry.py. Identify the
 origin of every assumption, include a case where it is weakened and keep
 conclusions local to each submodel. A successful replay only verifies
 the recorded computation, never the parent conjecture.
+
+### Exact feasibility certificates
+
+For shared affine control, an interval of scalar gains or ideal planar
+photon balance, read references/CERTIFICATES.md and adapt
+templates/certify.example.json. Run tools/ufd_certify.py with the original
+specification and --out, then check the report against that same input
+using --verify. Inspect the modeling assumptions separately. Never infer
+an impossibility from a resource limit or extend the result to an
+undeclared physical or biological system.

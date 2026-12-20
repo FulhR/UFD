@@ -2,6 +2,7 @@
 
 ## 4.23.0-dev — 2026-12-19 (unreleased)
 
+- Added rational witness and infeasibility certificates, an independent arithmetic checker and an interval gain reduction.
 - Added replayable inquiry batches with conditional regularity, spectral, momentum and Hessian checks.
 - Added continuous optimizer trajectories to the v2 scheduler with an explicit restart control and per-prefix replay.
 - Added an optional 100-instance evaluation, frozen per-family selector and a bounded exponential fitting tool with the NIST Misra1a example.

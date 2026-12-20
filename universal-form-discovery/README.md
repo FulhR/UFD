@@ -5,6 +5,15 @@
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only SKILL.md.
 
+## Exact linear feasibility
+
+Run `python tools/ufd_certify.py --out checks.json` to solve seven examples.
+Then use `python tools/ufd_certify.py --verify checks.json` to check witnesses
+and contradictions without running the solver. For custom cases, pass the
+same original input file before either option. The command covers bounded
+shared controls, uncertain scalar gains and ideal planar beam balance.
+[Guía, demostraciones y límites](references/CERTIFICATES.md).
+
 ## Mathematical checks
 
 Run `python tools/ufd_inquiry.py` to try eight paired examples. Supply a JSON

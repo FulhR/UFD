@@ -4,6 +4,15 @@
 
 UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
 
+## Exact linear feasibility
+
+Run `python tools/ufd_certify.py --out checks.json` to solve seven examples.
+Then use `python tools/ufd_certify.py --verify checks.json` to check witnesses
+and contradictions without running the solver. For custom cases, pass the
+same original input file before either option. The command covers bounded
+shared controls, uncertain scalar gains and ideal planar beam balance.
+[Guía, demostraciones y límites](references/CERTIFICATES.md).
+
 ## Mathematical checks
 
 Run `python tools/ufd_inquiry.py` to try eight paired examples. Supply a JSON
