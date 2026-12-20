@@ -1,4 +1,4 @@
-# UFD 4.23.0-dev — Instrucciones para agentes de proyecto
+# UFD 4.24.0-dev — Instrucciones para agentes de proyecto
 
 Para investigación sustancial, carga universal-form-discovery/SKILL.md (o la ruta configurada por el proyecto) y solo las referencias pertinentes.
 

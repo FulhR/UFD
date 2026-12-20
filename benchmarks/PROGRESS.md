@@ -26,3 +26,23 @@ El registro inicial está en feasibility-results.json. Los índices 164, 310 y 6
 **Pruebas.** En ambas copias se ejecutaron 260 pruebas, con 258 aprobadas y dos omisiones por la creación de enlaces simbólicos en Windows. Las copias contienen las mismas pruebas.
 
 **Siguiente prioridad.** Estudiar el índice 955 de la semilla 9876 (4 variables, 13 filas, presupuesto de pares agotado). Medir orden de eliminación o reducción de restricciones redundantes en otro lote reservado, sin forzar conclusiones al agotar recursos. Mantener la independencia del verificador. Conservar los certificados anteriores y comprobar su validez.
+
+## 2026-12-20 · Reformulación automática y caso 955
+
+Resuelto con 234 combinaciones y 1010 evaluaciones de cotas en el sistema completo.
+La reducción certificada de 13 a 5 filas dejó 16 combinaciones tras el preprocesamiento.
+Cada ruta se verificó sobre las filas originales. Véanse [el informe](case955.json) y
+[la demostración](../references/REFORMULATION.md). Se mantiene el límite de 8192 pares.
+
+| Semilla | Uso | Factibles | Incompatibles | Inconclusos | Diferencias con HiGHS |
+|---|---|---:|---:|---:|---:|
+| [123](projection-123.json) | Regresión | 454 | 546 | 0 | 0 |
+| [9876](projection-9876.json) | Regresión, incluye 955 | 445 | 555 | 0 | 0 |
+| [42679](projection-42679.json) | Validación nueva | 460 | 540 | 0 | 0 |
+
+Estos tres paneles evalúan el solucionador con matrices racionales. El traductor y
+la reducción se prueban por separado. Los resultados anteriores se conservan.
+La coincidencia se limita a estos sistemas pequeños. Para repetir, ejecuta
+`python -m benchmarks.feasibility 42679` y cambia la semilla cuando corresponda.
+El siguiente objetivo es contrastar el coste total de las reformulaciones y ampliar
+el conjunto de problemas de prueba con ejemplos externos de mayor dimensión.

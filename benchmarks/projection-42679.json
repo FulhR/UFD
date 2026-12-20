@@ -1,0 +1,12 @@
+{
+  "seed": 42679,
+  "cases": 1000,
+  "python": "3.11.9",
+  "scipy": "1.17.1",
+  "outcomes": {
+    "feasible": 460,
+    "infeasible": 540
+  },
+  "inconclusive_indices": [],
+  "disagreements": []
+}

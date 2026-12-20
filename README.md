@@ -1,142 +1,94 @@
-# UFD — Universal Form Discovery
+<p align="center">
+  <img src="docs/ufd.svg" alt="UFD · Universal Form Discovery. A feasible region with two active constraints meeting at (2, 2)." width="100%">
+</p>
 
-**Development line:** 4.23.0-dev (unreleased)
+<p align="center">
+  <a href="https://github.com/FulhR/UFD/actions/workflows/ci.yml"><img alt="UFD CI" src="https://github.com/FulhR/UFD/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-315998?style=flat">
+  <img alt="Core dependencies: standard library" src="https://img.shields.io/badge/core-standard_library-157a68?style=flat">
+</p>
 
-UFD is an evidence-first interdisciplinary research workflow and computational toolkit. It helps formulate testable questions, compare hypotheses, search scholarly metadata, run bounded scalar and multiobjective optimization, register protocols, maintain claims/evidence relations and verify artifact provenance. It is not an autonomous scientist, theorem prover, laboratory or guarantee of discovery.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#one-decision-for-every-gain">Worked example</a> ·
+  <a href="#results">Results</a> ·
+  <a href="GUIDE.md">CLI guide</a> ·
+  <a href="references/REFORMULATION.md">Guía en español</a>
+</p>
 
-## Exact linear feasibility
+**Universal Form Discovery** turns mathematical questions into reproducible experiments. Write constraints as equations, search for candidates, and check the evidence behind a result. For supported linear models, UFD returns a point you can substitute or a weighted sum of constraints that proves a contradiction.
 
-Run `python tools/ufd_certify.py --out checks.json` to solve seven examples.
-Then use `python tools/ufd_certify.py --verify checks.json` to check witnesses
-and contradictions without running the solver. For custom cases, pass the
-same original input file before either option. The command covers bounded
-shared controls, uncertain scalar gains and ideal planar beam balance.
-[Guía, demostraciones y límites](references/CERTIFICATES.md).
+**Development line:** 4.24.0-dev · [What changed](CHANGELOG.md)
 
-## Mathematical checks
+## Quick start
 
-Run `python tools/ufd_inquiry.py` to try eight paired examples. Supply a JSON
-batch for conditional regularity, Gaussian capacity, photon recoil and exact
-Hessian checks. Use `--out result.json` followed by
-`python tools/ufd_inquiry.py --verify result.json` for deterministic replay.
-[Guía y argumentos matemáticos en español](references/INQUIRY.md).
-
-## Continuous search and exponential fitting
-
-The v2 scheduler resumes each optimizer in memory after each allocation. Set
-`"mode": "restart"` in a portfolio spec to compare the old independent restarts.
-Use the original engine revision to verify v1 artifacts.
-See [allocation and replay semantics](references/AUTONOMOUS_INTEGRATION.md).
-
-For pressure-volume data with a specified model y = a (1 − exp(−b x)), try
+Python 3.10 or later is enough for the core tools. From a terminal, run
 
 ```sh
-python tools/ufd_profile.py templates/misra1a.example.json
+git clone https://github.com/FulhR/UFD.git
+cd UFD
+python tools/ufd_certify.py templates/reformulate.example.json --out checks.json
+python tools/ufd_certify.py templates/reformulate.example.json --verify checks.json
 ```
 
-Supply [x, y] rows and nonnegative bounds for both parameters. The tool
-solves for amplitude at each rate and assumes the resulting one-dimensional
-loss is unimodal. The input includes the NIST source URL.
+The first command inside the project solves five models. The second reconstructs the constraints and checks the certificates without calling the solver. Expect `VERIFIED`. Use a new output name on subsequent runs.
 
-In the [100-instance comparison](benchmarks/README.md), continuous scheduling
-beat restarting on 44 of 50 held-out instances. SciPy differential evolution
-beat continuous scheduling on 48. See the [fixed protocol](benchmarks/PROTOCOL.md)
-and [raw results](benchmarks/results/) for evaluation costs and limitations.
+## One decision for every gain
 
-## Agent Skill packages
+Can one value of $u$ keep $|ku-1|$ at or below $1/3$ for **every** gain $k$ between 1 and 2?
 
-- universal-form-discovery/ is the self-contained UFD research skill bundle. Copy the entire directory when installing it.
-- skills/noncanonical-optimization/ is a standalone cross-domain skill. It challenges conventional representations, explores irregular and idealized candidates, and chooses mathematics/simulators proportionally. It can be installed alongside UFD or used independently.
+```json
+{
+  "cases": [{
+    "id": "robust-control",
+    "tool": "auto",
+    "input": {
+      "variables": ["u"],
+      "parameters": {"k": [1, 2]},
+      "constraints": ["abs(k*u - 1) <= 1/3", "abs(u) <= 1"]
+    }
+  }]
+}
+```
 
-## Quick start (Python 3.10+)
+Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 
-~~~bash
-python -m unittest discover -s tests -v
+**The answer is $u=2/3$.** The two endpoint errors have opposite signs and equal magnitude. The error between them cannot be larger because the residual is affine in the gain. Change the bound to `0.333333333333333333` and the constraints become incompatible. Exact fractions preserve this distinction.
+
+> [!NOTE]
+> A certificate applies to the equations you supplied. The solver and verifier share the translation from equations to inequalities. Inspect the generated rows and assumptions before interpreting a result physically.
+
+## Explore the toolkit
+
+| Goal | Start here | Evidence produced |
+|---|---|---|
+| Solve a system exactly | [Linear certificates](references/CERTIFICATES.md) · [Reformulation](references/REFORMULATION.md) | Rational witness or contradiction |
+| Check mathematical assumptions | [Regularity, spectral bounds, recoil and stability](references/INQUIRY.md) | Conditional results and counterexamples |
+| Fit a model to observations | [Symbolic discovery](references/SYMBOLIC_DISCOVERY.md) · [NIST fit](benchmarks/README.md) | Candidate equations and fit errors |
+| Search a design space | [Scalar](references/COMPUTATIONAL_SEARCH.md) · [Pareto](references/PARETO_SEARCH.md) · [MAP-Elites](references/QUALITY_DIVERSITY_SEARCH.md) | Candidates under a fixed budget |
+| Compare strategies | [Adaptive search](references/AUTONOMOUS_INTEGRATION.md) · [Representations](references/REPRESENTATION_TOURNAMENT.md) | Replayable comparisons |
+| Document an experiment | [Protocols](references/EXPERIMENT_PROTOCOLS.md) · [Evidence canvas](references/EVIDENCE_CANVAS.md) | Run records, sources and claims |
+
+## Results
+
+| Experiment | Outcome | Interpretation |
+|---|---|---|
+| [Case 955](references/REFORMULATION.md) | 13 rows reduced to 5 · 16 pairs after preprocessing | [Full and reduced checks](benchmarks/case955.json) agree on feasibility |
+| [Fresh feasibility panel](benchmarks/projection-42679.json) | 460 feasible · 540 infeasible | All 1,000 decisions agreed with SciPy HiGHS on these small systems |
+| [Search continuity](benchmarks/README.md) | 44 wins in 50 held-out instances against restarts | SciPy differential evolution still beat the continuous scheduler in 48 |
+| [NIST Misra1a](benchmarks/results/misra1a.csv) | 62 profile evaluations · 87 least-squares residual calls | Both reached the RSS target. The calls have different costs |
+
+The [experiment log](benchmarks/PROGRESS.md) records the failures that motivated the changes. SciPy is optional and only needed for the comparison scripts.
+
+## Development
+
+```sh
+python -m unittest discover -s tests
 python tools/ufd_check.py
-python tools/ufd_engine.py validate templates/research-plan.example.json
-python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
-python tools/ufd_search.py compare templates/optimization.example.json --out ./research/scalar-comparison.json
-python tools/ufd_search.py verify ./research/scalar-comparison.json
-python tools/ufd_pareto.py compare templates/pareto-search.example.json --out ./research/pareto-comparison.json
-python tools/ufd_pareto.py verify ./research/pareto-comparison.json
-python tools/ufd_pareto.py run templates/pareto-zdt1.example.json --out ./research/zdt1.json
-python tools/ufd_pareto.py verify ./research/zdt1.json
-python tools/ufd_qd.py compare templates/quality-diversity-search.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/qd-comparison.json
-python tools/ufd_qd.py verify ./research/qd-comparison.json
-python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json --seeds 0 1 2 3 4 5 6 7 8 9 --out ./research/symbolic-comparison.json
-python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
-python tools/ufd_representations.py run templates/representation-tournament.example.json --out ./research/representations.json
-python tools/ufd_representations.py verify ./research/representations.json
-python tools/ufd_evidence.py validate ./research/demo
-python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
-python tools/ufd_sources.py providers
-~~~
-
-## Capability boundaries
-
-Grammar-guided symbolic discovery (tools/ufd_symbolic.py) searches expression trees from observed numeric data using genetic programming and a random-grammar baseline. It separates training from holdout evaluation, keeps both an error/complexity Pareto archive and representatives of structurally distinct equation families, injects fresh grammar-generated candidates to reduce premature convergence, and compares predictive error and search diversity separately. It enforces dimensional consistency when units are declared. It remains bounded symbolic regression: a formula fitted to finite observations is not automatically causal, novel, generalizable or physically valid. See references/SYMBOLIC_DISCOVERY.md.
-
-Quality-diversity search reports archive coverage and an oriented QD-score (the sum of elite objective values, sign-adjusted so higher is better). Its comparison command evaluates MAP-Elites and random search under the same specification, budget and predeclared seed labels, then reports paired descriptive differences and a bootstrap interval for the median difference. The QD-score depends on the objective's scale and zero point; compare it only for the same objective definition. Paired seed labels do not imply common-random-number coupling, and the interval is not confirmatory evidence.
-
-Scalar search supports random search and Differential Evolution. Pareto search supports NSGA-II and random baseline for exactly two objectives. Both optimize declared bounded mathematical expressions; neither runs physical models or experiments. Pareto hypervolume depends on a reference point selected before comparisons.
-
-## Representation tournament
-
-Use tools/ufd_representations.py to compare bounded coordinate reparameterizations (affine, quadratic, asymmetric, cosine, logarithmic and reciprocal) under common unit-cube samples and equal evaluation budgets. The supported transformations are bijections of the same declared box; they change sampling density, not the feasible set. Results are finite-budget candidate comparisons, not proof of superiority or global optimality. See references/REPRESENTATION_TOURNAMENT.md.
-
-## Quality-diversity exploration (MAP-Elites)
-
-Use tools/ufd_qd.py to retain the best candidate in each declared behavior-descriptor cell rather than collapsing a multimodal search to one solution. It supports bounded continuous vectors, a safe scalar expression, up to three deterministic descriptors, a random baseline, SHA-256 artifact sealing and deterministic replay. It is candidate generation, not scientific validation; see references/QUALITY_DIVERSITY_SEARCH.md.
-
-## Evidence appraisal (graph v2)
-
-New and imported evidence starts as recorded. Before linking a source to a claim as support, contradiction or qualification, add an appraisal note:
-
-~~~bash
-python tools/ufd_evidence.py review-evidence ./research/demo --id E-000001 --note "Inspected methods, sample, comparator, outcomes and limitations."
-~~~
-
-A review note records a declared appraisal, not verified reviewer identity or scientific validity. V1 graphs migrate conservatively; their previous claim statuses are preserved as legacy metadata and reopened for reassessment.
-
-## Statistical comparison outputs
-
-Scalar, Pareto and protocol comparisons report paired seed deltas, sample standard deviation and deterministic percentile-bootstrap 95% intervals for both median and mean deltas. These are descriptive summaries, not p-values or proof of algorithmic superiority; fewer than ten paired seeds are labelled exploratory, and ten or more remain non-confirmatory.
-
-Protocol locks and run records are created exclusively; existing output files are never silently replaced. Run verification checks metric fields and artifact metadata in addition to the record hash.
-
-Dossiers omit local absolute paths and include a SHA-256/size inventory of core project files. The check rejects core workspace symlinks that resolve outside the project root.
-
-Protocol JSON contracts are documented separately for run-manifest input and generated run-record output in schemas/experiment-run-manifest.schema.json and schemas/experiment-run-record.schema.json.
-
-Compare recorded experimental runs with ufd_protocol.py compare, then re-verify the report with verify-comparison. Each input run file and hash is bound into the report; failed and inconclusive outcomes remain counted separately from completed metric summaries.
-
-Comparisons require matching non-group environment fields (runtime, platform and other declared controls); only the selected grouping factor may vary.
-
-Run metrics now distinguish standard deviation, standard error, confidence-interval half-width, measurement uncertainty and other uncertainty types. A confidence interval half-width requires an explicit confidence level; comparison outputs retain rather than combine unlike uncertainty definitions.
-
-## Multi-metric experiment comparisons
-
-Run tools/ufd_protocol.py compare with repeated --metric arguments to compare outcomes such as quality and runtime independently from the same verified run records. Each metric retains its own units and uncertainty semantics; no weighted composite score or multiple-testing correction is implied. See references/EXPERIMENT_PROTOCOLS.md and schemas/experiment-multi-comparison.schema.json.
-
-## Paired sample-size planning
-
-tools/ufd_protocol.py plan-sample-size requires sampling.paired_design: true in the frozen protocol and creates a hash-bound, large-sample normal approximation for paired mean differences, with explicit alpha, target power and attrition assumptions. It is an initial planning aid only, not an exact noncentral-t calculation or a guarantee of achieved power. The artifact can be re-verified with verify-sample-size-plan.
-
-Paired comparisons report seed coverage explicitly, including missing seeds, unmatched seeds and completed metric values excluded from paired deltas. Unpaired observations are not silently treated as paired data.
-
-## Paired sample-size sensitivity
-
-Paired sample-size sensitivity grids evaluate combinations of predeclared effect and paired-difference SD assumptions. They are scenario comparisons, not probability distributions or statistical confidence bounds, and can be re-verified against the frozen protocol.
-
-Sample-size plans compare the attrition-adjusted estimate with the frozen protocol's declared sample-size field and report any shortfall without modifying the registered protocol.
-
-## Adaptive orchestration and integration foundations
-
-Use `tools/ufd_orchestrator.py` to pilot declared search algorithms equally and adaptively allocate a fixed evaluation budget:
-
-```bash
-python tools/ufd_orchestrator.py run templates/autonomous-integration.example.json --out research/portfolio.json
-python tools/ufd_orchestrator.py verify research/portfolio.json
 ```
 
-The current scheduler supports UFD random search and Differential Evolution. It does not yet jointly schedule MAP-Elites, symbolic search and representation transformations. The local simulator JSON adapter, numerical validation checks and append-only-by-convention discovery memory are documented in `references/AUTONOMOUS_INTEGRATION.md`. Numerical checks are not formal proofs; simulator subprocesses are not sandboxed; memory records are not tamper-proof.
+The second command checks that the installable package mirrors the repository. Keep changes to tools, templates, references and tests synchronized across both trees.
+
+**Agent packages** · [Universal Form Discovery](universal-form-discovery/SKILL.md) · [Noncanonical optimization](skills/noncanonical-optimization/SKILL.md)
+
+Copy the entire package directory when installing it. For the full set of commands, output conventions and statistical limitations, see the [command reference](GUIDE.md).

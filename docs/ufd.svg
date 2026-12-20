@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">UFD · Universal Form Discovery</title>
+  <desc id="desc">An exact feasible polygon in the positive quadrant. The active lines x+y=4 and 2x+y=6 meet at (2,2).</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.15">
+      <stop stop-color="#090e1b"/><stop offset="1" stop-color="#132345"/>
+    </linearGradient>
+    <linearGradient id="region" x2="0.65" y2="1">
+      <stop stop-color="#70ffe1" stop-opacity=".6"/><stop offset="1" stop-color="#44e6ca" stop-opacity=".10"/>
+    </linearGradient>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="32" height="32" x="795" y="280">
+      <path d="M0 32V0H32" fill="none" stroke="#98b6f0" opacity=".16"/>
+    </pattern>
+    <clipPath id="box"><rect width="1200" height="340" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#box)">
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <rect x="625" width="575" height="340" fill="url(#grid)"/>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <rect x="65" y="49" height="5" width="46" rx="2" fill="#68f0cc"/>
+      <text x="125" y="57" font-size="16" font-weight="bold" letter-spacing="3" fill="#9eb7dd">RESEARCH TOOLKIT</text>
+      <text x="58" y="190" fill="#f4f8ff" font-size="144" font-weight="bold" letter-spacing="-7">UFD</text>
+      <text x="65" y="244" fill="#c7dbff" font-size="40" letter-spacing="-.8">Universal Form Discovery</text>
+      <text x="66" y="290" fill="#6ceece" font-size="19" letter-spacing="1">Formulate   ·   Search   ·   Verify</text>
+    </g>
+    <g fill="none" stroke-width="1.6">
+      <path d="M625 280H1200M795 340V0" stroke="#91abd0"/>
+      <path d="M625 88H1200M771 0L1111 340M847 0L1017 340" stroke="#9bb5ff" opacity=".75"/>
+      <path d="M795 280V88H859L923 152L987 280Z" stroke="#67f5d1" stroke-width="3" fill="url(#region)"/>
+      <path d="M795 152H923V280" stroke="#dbe8ff" stroke-dasharray="4 6"/>
+      <path d="M923 152L968 111H1060" stroke="#67f5d1"/>
+    </g>
+    <g fill="#86fce3">
+      <circle cx="795" cy="88" r="4"/><circle cx="859" cy="88" r="4"/>
+      <circle cx="987" cy="280" r="4"/><circle cx="795" cy="280" r="4"/>
+      <circle cx="923" cy="152" r="18" opacity=".22"/><circle cx="923" cy="152" r="7"/>
+    </g>
+    <g font-family="monospace" font-size="18" fill="#c6dafe">
+      <text x="1155" y="267">x</text><text x="774" y="35">y</text>
+      <text x="760" y="158">2</text><text x="918" y="307">2</text>
+      <text x="987" y="139" fill="#86fce3" font-size="22">(2, 2)</text>
+    </g>
+  </g>
+</svg>

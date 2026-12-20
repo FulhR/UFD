@@ -1,4 +1,4 @@
-# UFD 4.23.0-dev — Instrucciones para Claude Code
+# UFD 4.24.0-dev — Instrucciones para Claude Code
 
 - Activa `universal-form-discovery` para investigaciones sustanciales, problemas abiertos, mecanismos nuevos, análisis matemático/científico, experimentos, diseño inverso, optimización o auditoría de descubrimientos.
 - Lee `universal-form-discovery/SKILL.md`; carga solo las referencias necesarias para el campo y método.

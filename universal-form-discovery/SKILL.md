@@ -11,7 +11,7 @@ description: >-
 
 # UFD — Universal Form Discovery
 
-**Version:** 4.23.0-dev (unreleased)  
+**Version:** 4.24.0-dev (unreleased)
 **Role:** protocolo de investigación y descubrimiento, no modelo científico, simulador ni garantía de descubrimientos.
 
 ## 1. Misión y criterio de éxito
@@ -544,3 +544,12 @@ specification and --out, then check the report against that same input
 using --verify. Inspect the modeling assumptions separately. Never infer
 an impossibility from a resource limit or extend the result to an
 undeclared physical or biological system.
+
+### Automatic reformulation
+
+Use references/REFORMULATION.md and templates/reformulate.example.json for
+affine decisions with independent interval parameters. Specify which variables
+must be shared across scenarios. Inspect the expanded rows, require a direct
+implication certificate for every removed row and verify against the original
+input using tools/ufd_certify.py. Never substitute corner checks for a nonlinear
+dependence that falls outside the supported grammar.

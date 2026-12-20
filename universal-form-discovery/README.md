@@ -1,9 +1,14 @@
 # UFD — Universal Form Discovery (Agent Skill)
 
-**Package version:** 4.23.0-dev (unreleased)  
+**Package version:** 4.24.0-dev (unreleased)
 **Runtime:** Python 3.10+; standard library only.
 
 This is the self-contained Agent Skill bundle. Copy the whole directory; do not install only SKILL.md.
+
+## Automatic reformulation
+
+Run `python tools/ufd_certify.py templates/reformulate.example.json`.
+See [equations, assumptions and example](references/REFORMULATION.md).
 
 ## Exact linear feasibility
 

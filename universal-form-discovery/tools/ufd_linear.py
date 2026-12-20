@@ -8,6 +8,7 @@ Otherwise back substitution recovers a rational point in the original system.
 from __future__ import annotations
 
 from fractions import Fraction
+from itertools import product
 from typing import NamedTuple
 
 
@@ -95,7 +96,38 @@ def _reconstruct(history, n):
     return {"status": "feasible", "witness": [str(v) for v in point]}
 
 
-def _eliminate(A, b):
+def _terminal_pairs(lower, upper, j, k, reduced, stats):
+    """Separate violated pairs lazily when only coordinate k will remain.
+
+    Each yielded pair adds a necessary bound on k through _retain. At the
+    next iteration the projection of zero onto this interval has changed,
+    or the interval is empty. Once j can be recovered at that projection,
+    no other pair is needed: _reconstruct will choose the very same k.
+    """
+    while True:
+        # _retain normalizes the sole nonzero coefficient to +1 or -1.
+        lo = next((-r.rhs for r in reduced.values() if r.a[k] < 0), None)
+        hi = next((r.rhs for r in reduced.values() if r.a[k] > 0), None)
+        if lo is not None and hi is not None and lo > hi:
+            return  # The remaining 1D elimination will certify the conflict.
+        t = _ZERO
+        if lo is not None and lo > t:
+            t = lo
+        if hi is not None and hi < t:
+            t = hi
+
+        def bound(r):
+            stats["bound_checks"] += 1
+            return _bounded(_bounded(r.rhs - r.a[k]*t) / r.a[j])
+
+        left = max(lower, key=bound)
+        right = min(upper, key=bound)
+        if bound(left) <= bound(right):
+            return
+        yield left, right
+
+
+def _eliminate(A, b, stats):
     def contradiction(weights):
         return {"status": "infeasible",
                 "multipliers": [str(weights.get(i, _ZERO)) for i in range(len(A))]}
@@ -110,7 +142,6 @@ def _eliminate(A, b):
     n = len(A[0])
     remaining = list(range(n))
     history = []
-    pairs_left = _MAX_PAIRS
     while remaining and rows:
         # Greedy ordering limits the cost of the next projection.
         def pair_count(j):
@@ -118,28 +149,35 @@ def _eliminate(A, b):
 
         j = min(remaining, key=pair_count)
         remaining.remove(j)
+        stats["order"].append(j)
         lower = [r for r in rows.values() if r.a[j] < 0]
         upper = [r for r in rows.values() if r.a[j] > 0]
         reduced = {a: r for a, r in rows.items() if not a[j]}
         history.append((j, [(r.a, r.rhs) for r in lower + upper]))
-        for lo in lower:
-            for hi in upper:
-                if not pairs_left:
-                    raise _Limit("elimination pair budget exhausted")
-                pairs_left -= 1
-                proof = _retain(reduced, _combine(lo, hi, j), detect_opposites=True)
-                if proof is not None:
-                    return contradiction(proof)
+        lazy = len(remaining) == 1 and len(lower)*len(upper) > len(lower) + len(upper)
+        pairs = (_terminal_pairs(lower, upper, j, remaining[0], reduced, stats)
+                 if lazy else product(lower, upper))
+        for lo, hi in pairs:
+            if stats["pairs"] >= _MAX_PAIRS:
+                raise _Limit("elimination pair budget exhausted")
+            stats["pairs"] += 1
+            if lazy:
+                stats["lazy_steps"] += 1
+            proof = _retain(reduced, _combine(lo, hi, j), detect_opposites=True)
+            if proof is not None:
+                return contradiction(proof)
         rows = reduced
     return _reconstruct(history, n)
 
 
-def solve(A: list[list[Fraction]], b: list[Fraction]) -> dict:
+def solve(A: list[list[Fraction]], b: list[Fraction], *, stats: dict | None = None) -> dict:
     """Solve non-strict rational inequalities with unrestricted real variables.
 
     Accept 1..128 rows and 1..10 variables as Fraction entries. Malformed
     inputs raise ValueError. A resource limit returns inconclusive, with no
     inferred feasibility. Output vectors are rational strings in input order.
+    An optional stats dict records actual pair combinations, zero-based
+    elimination order, lazy combinations and separate scalar bound evaluations.
     """
     if not isinstance(A, list) or not 1 <= len(A) <= 128:
         raise ValueError("A must contain 1 to 128 rows")
@@ -151,7 +189,12 @@ def solve(A: list[list[Fraction]], b: list[Fraction]) -> dict:
         raise ValueError("A must contain equal-length lists")
     if any(type(x) is not Fraction for row in [*A, b] for x in row):
         raise ValueError("all entries must be fractions.Fraction")
+    if stats is None:
+        stats = {}
+    elif not isinstance(stats, dict):
+        raise ValueError("stats must be a dictionary")
+    stats.update(pairs=0, order=[], lazy_steps=0, bound_checks=0)
     try:
-        return _eliminate(A, b)
+        return _eliminate(A, b, stats)
     except _Limit as exc:
         return {"status": "inconclusive", "reason": str(exc)}

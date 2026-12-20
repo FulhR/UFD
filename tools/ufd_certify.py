@@ -7,13 +7,14 @@ from fractions import Fraction
 from pathlib import Path
 
 if __package__:
-    from . import ufd_certificate, ufd_models
+    from . import ufd_certificate, ufd_models, ufd_reformulate, ufd_reduce
 else:
-    import ufd_certificate, ufd_models
+    import ufd_certificate, ufd_models, ufd_reformulate, ufd_reduce
 
 EXAMPLE = Path(__file__).resolve().parents[1]/"templates"/"certify.example.json"
 SCHEMA = "ufd.feasibility.v1"
 SCOPES = {
+    "auto": "A single decision vector must satisfy every constraint throughout the declared parameter box.",
     "shared_control": "One bounded control for the listed linear scenarios only.",
     "gain_interval": "One linear selector for all signed targets and gains in the declared static intervals.",
     "beam_balance": "Planar outgoing ideal beams only. No torque, stability, source or gravity model.",
@@ -43,7 +44,7 @@ def _gain_problem(spec):
                      "tolerance_sufficient": eps >= optimum}
 
 
-def _evaluate(case, proof=None, *, checking=False):
+def _evaluate(case, proof=None, *, checking=False, reduction=None):
     tool, spec = case["tool"], case["input"]
     if not isinstance(tool, str) or tool not in SCOPES:
         raise ValueError("unsupported tool")
@@ -51,18 +52,38 @@ def _evaluate(case, proof=None, *, checking=False):
     if tool == "gain_interval":
         spec, analytic = _gain_problem(spec)
         model = "shared_control"
-    A, b, names, labels = ufd_models.build(model, spec)
+    if model == "auto":
+        A, b, names, labels = ufd_reformulate.build(spec)
+    else:
+        A, b, names, labels = ufd_models.build(model, spec)
+    kept = list(range(len(A)))
+    if model == "auto":
+        if checking:
+            ufd_reduce.verify_reduction(A, b, reduction)
+        else:
+            reduction = ufd_reduce.reduce_rows(A, b)
+        kept = reduction["kept"]
     if not checking:
         if __package__:
             from .ufd_linear import solve
         else:
             from ufd_linear import solve
-        proof = solve(A, b)
+        proof = solve([A[i] for i in kept], [b[i] for i in kept])
+        if proof["status"] == "infeasible" and len(kept) != len(A):
+            # Lift the contradiction into the full, original row order.
+            weights = ["0"] * len(A)
+            for index, value in zip(kept, proof["multipliers"]):
+                weights[index] = value
+            proof["multipliers"] = weights
     audit = ufd_certificate.check(A, b, proof)
     result = {
         "scope": SCOPES[tool], "variables": names, "row_labels": labels,
         "certificate": proof, "audit": audit,
     }
+    if model == "auto":
+        result["reduction"] = reduction
+        result["linear_form"] = {"A": [list(map(str, row)) for row in A],
+                                 "b": list(map(str, b)), "relation": "<="}
     if analytic is not None:
         if audit["checked"] and (proof["status"] == "feasible") != analytic["tolerance_sufficient"]:
             raise ValueError("analytic and algebraic decisions differ")
@@ -89,7 +110,9 @@ def _batch(spec, previous=None):
             raise ValueError("supply unique printable case identifiers")
         try:
             proof = None if previous is None else previous["results"][name]["certificate"]
-            results[name] = _evaluate(case, proof, checking=previous is not None)
+            reduction = (previous["results"][name]["reduction"]
+                         if previous is not None and case["tool"] == "auto" else None)
+            results[name] = _evaluate(case, proof, checking=previous is not None, reduction=reduction)
         except (KeyError, TypeError, ValueError, ArithmeticError) as exc:
             raise ValueError(f"{name}: {exc}") from exc
     return {"schema": SCHEMA, "spec": spec, "results": results}
@@ -144,6 +167,8 @@ def summary(report):
             detail = "incompatible | contradicción 0 <= " + audit["combined_right"]
         else:
             detail = "inconcluso | " + proof["reason"]
+        if "reduction" in row:
+            detail += f" | filas {len(row['row_labels'])} -> {len(row['reduction']['kept'])}"
         if "interval" in row:
             detail += " | error mínimo " + row["interval"]["minimum_error"]
         print(name, "-", detail)
