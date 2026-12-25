@@ -5,7 +5,7 @@
 estimating areas, and of numerical integration, by counting points.
 
 **Answer.** The table gives the exact minimum for $n\le10$, with a computer-assisted proof, and one single optimal set up to
-reflection in the diagonal. Two programs confirm $n\le8$. The case $n=8$ is one of 25 in the
+reflection in the diagonal. Two programs confirm $n\le9$. The case $n=8$ is one of 25 in the
 [MinMax Arena](https://minmaxarena.com/en/problems/l2-star-discrepancy) table, which listed no optimality proof on 2026-12-25. Its record,
 0.045764700207 after rounding up, is optimal: its $D^2$ exceeds the minimum by less than $10^{-19}$, the effect of its nine decimals.
 
@@ -19,7 +19,7 @@ reflection in the diagonal. Two programs confirm $n\le8$. The case $n=8$ is one 
 | 6 | 0.00353800364223 | 0.0594811200485 | 398 | 53,708 | 436,426 |
 | 7 | 0.00267498579475 | 0.0517202648364 | 2,636 | 621,118 | 6,209,328 |
 | 8 | 0.00209440778498 | 0.0457647002064 | 20,542 | 8,232,138 | 99,538,410 |
-| 9 | 0.00169238679289 | 0.0411386289622 | 182,750 | 125,445,306 | not run |
+| 9 | 0.00169238679289 | 0.0411386289622 | 182,750 | 125,445,306 | 1,781,494,164 |
 | 10 | 0.00141078474654 | 0.0375604146216 | 1,819,148 | 2,178,645,948 | not run |
 
 Digits are truncated, not rounded. The points, with 40 decimals, and what each program left are in [proofs.json](l2disc/proofs.json).
