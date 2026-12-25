@@ -26,7 +26,7 @@ import sys
 import time
 from fractions import Fraction
 from heapq import nlargest
-from itertools import combinations, product
+from itertools import combinations, product, zip_longest
 from operator import mul
 from pathlib import Path
 from typing import Any
@@ -304,7 +304,7 @@ class LawProblem:
     def _seen(self, link: str, term: Any) -> list[float] | None:
         """The column of a term in the linear problem: below the line it carries the transformed target."""
         column = self._column(term[:4] + (False,))
-        return column if column is None or not term[4] else list(map(mul, column, self._targets[link]))
+        return column if column is None or not term[4] else list(map(mul, column, self._transformed(link)))
 
     def _transformed(self, link: str) -> list[float] | None:
         if link not in self._targets:
@@ -348,13 +348,13 @@ class LawProblem:
         return total / self.variance * len(self.train) / len(rows)
 
     # --- description length, in bits
-    @staticmethod
-    def structure_bits(genome: Any) -> float:
+    def structure_bits(self, genome: Any) -> float:
         link, terms = genome
         bits = 0.0 if link == "identity" else 2.0
         for wrapper, scale, powers, outside, below in terms:
             bits += 2.0 + (4.0 if wrapper else 0.0) + (0.0 if abs(scale) == 1 else 2.0 if scale in SCALES else 12.0)
             bits += sum(1.0 + abs(p.numerator) + 2.0 * (p.denominator - 1) for p in powers + outside if p) + below
+            bits += sum(1.0 for p in powers[self.width:] + outside[self.width:] if p)  # a sum or difference is one more step
         return bits
 
     def score(self, genome: Any) -> float:
@@ -401,11 +401,14 @@ class LawProblem:
 
     def founders(self) -> list[Any]:
         """Simplest first: under every change of variable, the best short laws of the grammar, then their extensions."""
-        out = [(g, "founder: the straight line of the logarithms, with rounded powers") for g in self._power_laws()]
+        lines = [(g, "founder: the straight line of the logarithms, with rounded powers") for g in self._power_laws()]
+        views = []
         for link in self.links:
             rest = self._remaining(link, [])
             if rest is None:
                 continue
+            out: list[Any] = []
+            views.append(out)
             simple = self._directions(link)
             follow = [sum(map(mul, column, rest)) for _, column in simple]
             view = self._link_text(link)
@@ -414,7 +417,8 @@ class LawProblem:
                 for chosen in sets:
                     out.append((self._make(link, [simple[i][0] for i in chosen]),
                                 f"founder: among the best sets of {len(chosen)} terms for {view}, {compared} compared"))
-            starts = [([simple[i][0]], f"founder: simple term that best follows {view}") for i in nlargest(STARTS, range(len(simple)), key=lambda i: abs(follow[i]))]
+            starts = [([simple[i][0]], f"founder: simple term that best follows {view}")
+                      for i in nlargest(STARTS, range(len(simple)), key=lambda i: abs(follow[i]))]
             pairs, compared = self._best_pairs(follow) if self.max_terms > 1 and not self.nested else ([], 0)
             if pairs:
                 starts += [([simple[i][0], simple[j][0]], f"founder: best pair for {view} among {compared} pairs")
@@ -429,7 +433,9 @@ class LawProblem:
                 while len(terms) < min(3, self.max_terms):
                     terms = terms + [self._guided_term(None, link, terms, 1)]
                     out.append((self._make(link, terms), label + ", extended with what follows the remaining error"))
-        return out
+        if self.nested:  # take turns, so that a small budget still tries every change of variable
+            return lines + [item for turn in zip_longest(*views) for item in turn if item]
+        return lines + [item for out in views for item in out]
 
     def _products(self, link: str) -> list[list[float]]:
         """Inner products between all the terms offered for a link. Those above the line are shared by all links."""

@@ -2,6 +2,10 @@
 
 Written and committed before the runs it describes. Results are added in a later commit without changing this text.
 
+A first version was committed a few minutes earlier. Its run was stopped before any result was written, because the unit
+tests found that small budgets skipped some changes of variable and that equal forms were not told apart. Both were
+corrected, and the runs start again from this version. The laws, seeds, criterion and predictions did not change.
+
 - **Change under test.** Quotients of sums, sums and differences of two variables in place of a variable, two more changes
   of variable (sine and exponential of the target), a larger ordered search and five terms instead of four.
 - **Development.** Only the 12 development laws of the first study and its panel of 30, which is now spent. On two new

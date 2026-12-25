@@ -106,7 +106,7 @@ class LawTests(unittest.TestCase):
         self.recover(lambda u, v: (u + v) / (1 + u * v), [(0.1, 0.9)] * 2, ["u", "v"],
                      "y = (1*(u+v)) / (1 + 1*u*v)")
         self.recover(lambda n, t: math.asin(n * math.sin(t)), [(0.1, 0.9), (0.1, 1.5)], ["n", "t"], "sin(y) = 1*n*sin(t)")
-        self.recover(lambda a, b, c: math.hypot(a - b, c), [(1, 5)] * 3, ["a", "b", "c"], "y^2 = 1*c^2 + 1*(a-b)^2")
+        self.recover(lambda a, b, c: math.hypot(a - b, c), [(1, 5)] * 3, ["a", "b", "c"], "y^2 = 1*(a-b)^2 + 1*c^2")
 
     def test_grown_sets_report_the_true_error(self):
         """The closed form that ranks sets must agree with an explicit least-squares fit."""
