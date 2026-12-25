@@ -88,6 +88,7 @@ search got 9,000 candidates to spend about the same time.
 | | gplearn 0.4.3, 20,000 | 9/265 | 1/53 | 13.3 |
 | 40 other laws | **Narrow first, then nested**, 4,000 (the tool today) | 44/200 | 8/40 | 6.9 |
 | | Released search, 9,000 | 26/200 | 5/40 | 6.4 |
+| | gplearn 0.4.3, 20,000 | 1/200 | 0/40 | 7.3 |
 
 - [First protocol](https://github.com/FulhR/UFD/blob/main/benchmarks/NESTED_PROTOCOL.md). By law, the nested search won
   14 and lost 10 (sign test p = 0.54). It gained quotients such as `y = p·v/(g − 1)` and lost simple laws such as a torque,
