@@ -1,7 +1,7 @@
 {
   "cases": [
     {
-      "id": "control-exacto",
+      "id": "exact-control",
       "tool": "shared_control",
       "input": {
         "bounds": [
@@ -53,7 +53,7 @@
       }
     },
     {
-      "id": "control-estrecho",
+      "id": "tight-control",
       "tool": "shared_control",
       "input": {
         "bounds": [
@@ -105,7 +105,7 @@
       }
     },
     {
-      "id": "ganancia-continua",
+      "id": "continuous-gain",
       "tool": "gain_interval",
       "input": {
         "gain_min": 1,
@@ -116,7 +116,7 @@
       }
     },
     {
-      "id": "ganancia-estrecha",
+      "id": "tight-gain",
       "tool": "gain_interval",
       "input": {
         "gain_min": 1,
@@ -127,7 +127,7 @@
       }
     },
     {
-      "id": "haces-en-equilibrio",
+      "id": "balanced-beams",
       "tool": "beam_balance",
       "input": {
         "mass_kg": 1,
@@ -146,7 +146,7 @@
       }
     },
     {
-      "id": "haces-deficit",
+      "id": "beam-deficit",
       "tool": "beam_balance",
       "input": {
         "mass_kg": 1,
@@ -165,7 +165,7 @@
       }
     },
     {
-      "id": "haz-oblicuo",
+      "id": "oblique-beam",
       "tool": "beam_balance",
       "input": {
         "mass_kg": 1,

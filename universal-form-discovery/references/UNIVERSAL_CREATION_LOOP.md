@@ -1,31 +1,31 @@
-# UFD: ciclo de creación universal (UCL-1)
+# UFD: universal creation loop (UCL-1)
 
-Estado: método propuesto para una persona o IA que use UFD. No es un cerebro humano ni una inteligencia universal demostrada. Busca caminos eficientes y estables hacia objetivos diversos; la simulación es opcional.
+Status: proposed method for a person or AI that uses UFD. It is not a human brain or a demonstrated universal intelligence. It looks for efficient and stable paths toward diverse objectives. Simulation is optional.
 
-## 1. Puente entre objetivo y realidad
+## 1. Bridge between objective and reality
 
-Fijar objetivo, estado inicial, criterio de éxito con unidades, restricciones, recursos, presupuesto y condiciones de estabilidad. Separar hechos, supuestos e incógnitas. Definir qué observación distinguiría éxito, fallo e incertidumbre.
+Fix the objective, initial state, success criterion with units, constraints, resources, budget and stability conditions. Separate facts, assumptions and unknowns. Define which observation would distinguish success, failure and uncertainty.
 
-## 2. Generar caminos
+## 2. Generate paths
 
-Proponer una referencia convencional y rutas distintas: directa, inversa desde el resultado y transformada mediante otra representación o analogía. Para cada ruta registrar entrada, acciones, recursos, salida, supuestos, riesgos y prueba. Conservar las restricciones al volver a las variables originales.
+Propose a conventional reference and distinct routes: direct, inverse from the result, and transformed through another representation or analogy. For each route record input, actions, resources, output, assumptions, risks and test. Keep the constraints when returning to the original variables.
 
-## 3. Atención y presupuesto
+## 3. Attention and budget
 
-Reservar el 20% del presupuesto para validación final independiente; no usarlo para elegir rutas. Comparar primero pasos viables de cada ruta. Para cada duda puntuar impacto e incertidumbre de 0 a 2 y dividir su producto entre el costo estimado positivo; probar primero el mayor valor y desempatar por menor costo. Es una heurística, no una garantía.
+Reserve 20% of the budget for independent final validation and do not use it to choose routes. First compare viable steps of each route. For each doubt, score impact and uncertainty from 0 to 2 and divide their product by the positive estimated cost. Test the highest value first and break ties by lower cost. This is a heuristic, not a guarantee.
 
-Escala sugerida: impacto 0 menor, 1 afecta calidad o costo, 2 puede impedir el objetivo; incertidumbre 0 conocida, 1 parcial, 2 desconocida. Explicar cada puntaje y expresar costos en la misma unidad. Registrar también tiempo, consultas y pruebas fallidas.
+Suggested scale: impact 0 minor, 1 affects quality or cost, 2 can prevent the objective; uncertainty 0 known, 1 partial, 2 unknown. Explain each score and express costs in the same unit. Also record time, queries and failed tests.
 
-## 4. Realización, estabilidad y aprendizaje
+## 4. Execution, stability and learning
 
-Ejecutar solo pasos autorizados y medibles; contrastar predicción con observación real o prueba adecuada al dominio. Rechazar violaciones de límites. Para estabilidad, fijar antes variaciones y umbrales, repetir bajo esas condiciones y reportar el peor resultado observado y los fallos. Si no hay evidencia suficiente, marcar desconocido, no estable.
+Run only authorized, measurable steps. Compare the prediction with a real observation or a test suited to the domain. Reject violations of limits. For stability, fix variations and thresholds beforehand, repeat under those conditions and report the worst observed result and the failures. If the evidence is insufficient, mark it unknown, not stable.
 
-Entre opciones que cumplen los límites, conservar las no dominadas en calidad, costo, tiempo y estabilidad; elegir según prioridades fijadas por la persona. Guardar problema, ruta, evidencia, costos, fallos y alcance en la memoria de UFD; recuperar casos similares como pistas, nunca como pruebas. Actualizar hipótesis tras cada resultado; parar al cumplir el objetivo o agotar el presupuesto.
+Among options that meet the limits, keep those not dominated in quality, cost, time and stability. Choose according to priorities set by the person. Store the problem, route, evidence, costs, failures and scope in UFD's memory. Retrieve similar cases as hints, never as proof. Update hypotheses after each result. Stop when the objective is met or the budget is exhausted.
 
-## 5. Piloto y prueba de aceleración
+## 5. Pilot and acceleration test
 
-Primer piloto propuesto: aplicar el ciclo a objetivos numéricos acotados y compararlo con búsqueda aleatoria y evolución diferencial de UFD, con el mismo presupuesto de evaluaciones y costos adicionales registrados. Separar casos de ajuste y casos nuevos; repetir y reportar calidad, tiempo, costo y fallos. Un empate o resultado negativo también cuenta.
+First proposed pilot: apply the loop to bounded numerical objectives and compare it with UFD's random search and differential evolution, with the same evaluation budget and additional costs recorded. Separate tuning cases from new cases. Repeat and report quality, time, cost and failures. A tie or a negative result also counts.
 
-Ejemplo posterior en energía: reducir consumo por tarea sin incumplir rendimiento. Comparar la configuración de referencia con alternativas, medir energía y resultado en distintas cargas y reservar condiciones nuevas para contraste. Sin mediciones reales no hay conclusión sobre ahorro ni estabilidad.
+Later example in energy: reduce consumption per task without missing performance. Compare the reference configuration with alternatives, measure energy and result under different loads, and reserve new conditions for contrast. Without real measurements there is no conclusion about savings or stability.
 
-Integración: UFD ya tiene roles de exploración, verificación e integración y herramientas de búsqueda acotada. Este archivo añade un protocolo de coordinación, no modifica esas herramientas ni automatiza el ciclo. No se ha entrenado una red ni ejecutado el piloto; la eficiencia máxima universal no está demostrada.
+Integration: UFD already has exploration, verification and integration roles and bounded search tools. This file adds a coordination protocol. It does not modify those tools or automate the loop. No network has been trained and the pilot has not been run. Universal maximum efficiency is not demonstrated.

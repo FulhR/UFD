@@ -25,7 +25,7 @@ class ReformulationTests(unittest.TestCase):
         audit = check(A, b, {"status": "feasible", "witness": ["3/2", "1/4", "23/4", "5/4"]})
         self.assertEqual(min(map(Q, audit["slacks"])), Q(3, 40))
         report = cli.analyze(spec)
-        row = report["results"]["caso-955"]
+        row = report["results"]["case-955"]
         self.assertEqual(len(row["reduction"]["kept"]), 5)
         self.assertEqual(len(row["audit"]["slacks"]), 13)
         with patch.object(ufd_linear, "solve", side_effect=AssertionError), \

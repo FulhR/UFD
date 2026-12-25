@@ -17,7 +17,7 @@ Then use `python tools/ufd_certify.py --verify checks.json` to check witnesses
 and contradictions without running the solver. For custom cases, pass the
 same original input file before either option. The command covers bounded
 shared controls, uncertain scalar gains and ideal planar beam balance.
-[Guía, demostraciones y límites](references/CERTIFICATES.md).
+[Guide, proofs and limits](references/CERTIFICATES.md).
 
 ## Mathematical checks
 
@@ -25,7 +25,7 @@ Run `python tools/ufd_inquiry.py` to try eight paired examples. Supply a JSON
 batch for conditional regularity, Gaussian capacity, photon recoil and exact
 Hessian checks. Use `--out result.json` followed by
 `python tools/ufd_inquiry.py --verify result.json` for deterministic replay.
-[Guía y argumentos matemáticos en español](references/INQUIRY.md).
+[Guide and mathematical arguments](references/INQUIRY.md).
 
 ## Continuous search and exponential fitting
 

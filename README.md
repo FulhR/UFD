@@ -13,7 +13,7 @@
   <a href="#one-decision-for-every-gain">Worked example</a> ·
   <a href="#results">Results</a> ·
   <a href="GUIDE.md">CLI guide</a> ·
-  <a href="references/REFORMULATION.md">Guía en español</a>
+  <a href="references/DECISION_ENGINE.md">Decision engine</a>
 </p>
 
 **Universal Form Discovery** turns mathematical questions into reproducible experiments. Write constraints as equations, search for candidates, and check the evidence behind a result. For supported linear models, UFD returns a point you can substitute or a weighted sum of constraints that proves a contradiction.
@@ -62,10 +62,12 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 
 | Goal | Start here | Evidence produced |
 |---|---|---|
+| Decide a bounded problem | [Decision engine](references/DECISION_ENGINE.md) | Exact solution, optimum bounds or proof that none exists |
 | Solve a system exactly | [Linear certificates](references/CERTIFICATES.md) · [Reformulation](references/REFORMULATION.md) | Rational witness or contradiction |
 | Check mathematical assumptions | [Regularity, spectral bounds, recoil and stability](references/INQUIRY.md) | Conditional results and counterexamples |
 | Fit a model to observations | [Symbolic discovery](references/SYMBOLIC_DISCOVERY.md) · [NIST fit](benchmarks/README.md) | Candidate equations and fit errors |
 | Search a design space | [Scalar](references/COMPUTATIONAL_SEARCH.md) · [Pareto](references/PARETO_SEARCH.md) · [MAP-Elites](references/QUALITY_DIVERSITY_SEARCH.md) | Candidates under a fixed budget |
+| Recall earlier results | [Discovery memory](references/DISCOVERY_MEMORY.md) | Ranked records and conflicting outcomes |
 | Compare strategies | [Adaptive search](references/AUTONOMOUS_INTEGRATION.md) · [Representations](references/REPRESENTATION_TOURNAMENT.md) · [Transformation discovery](references/TRANSFORM_DISCOVERY.md) | Replayable comparisons |
 | Document an experiment | [Protocols](references/EXPERIMENT_PROTOCOLS.md) · [Evidence canvas](references/EVIDENCE_CANVAS.md) | Run records, sources and claims |
 

@@ -2,6 +2,17 @@
 
 Run the examples from the repository root. Create an output directory with `mkdir research` before writing reports. Use fresh filenames for each run.
 
+## Decision engine
+
+Decide whether a bounded problem has a solution, or enclose its optimum:
+
+```bash
+python tools/ufd_solve.py run templates/solve.example.json --memory research/memory --out research/decision.json
+python tools/ufd_solve.py verify research/decision.json
+```
+
+`run` exits with 0 when decided, 1 when undecided and 2 on invalid input. See `references/DECISION_ENGINE.md`.
+
 ## Exact linear feasibility
 
 Run `python tools/ufd_certify.py --out checks.json` to solve seven examples.
@@ -9,7 +20,7 @@ Then use `python tools/ufd_certify.py --verify checks.json` to check witnesses
 and contradictions without running the solver. For custom cases, pass the
 same original input file before either option. The command covers bounded
 shared controls, uncertain scalar gains and ideal planar beam balance.
-[Guía, demostraciones y límites](references/CERTIFICATES.md).
+[Guide, proofs and limits](references/CERTIFICATES.md).
 
 ## Mathematical checks
 
@@ -17,7 +28,7 @@ Run `python tools/ufd_inquiry.py` to try eight paired examples. Supply a JSON
 batch for conditional regularity, Gaussian capacity, photon recoil and exact
 Hessian checks. Use `--out result.json` followed by
 `python tools/ufd_inquiry.py --verify result.json` for deterministic replay.
-[Guía y argumentos matemáticos en español](references/INQUIRY.md).
+[Guide and mathematical arguments](references/INQUIRY.md).
 
 ## Continuous search and exponential fitting
 
@@ -144,3 +155,16 @@ python tools/ufd_orchestrator.py verify research/portfolio.json
 ```
 
 The current scheduler supports UFD random search and Differential Evolution. It does not yet jointly schedule MAP-Elites, symbolic search and representation transformations. The local simulator JSON adapter, numerical validation checks and append-only-by-convention discovery memory are documented in `references/AUTONOMOUS_INTEGRATION.md`. Numerical checks are not formal proofs; simulator subprocesses are not sandboxed; memory records are not tamper-proof.
+
+## Discovery memory
+
+Before repeating an investigation, search earlier outcomes. After a run, store its result and read any conflicts returned:
+
+```bash
+python tools/ufd_memory.py add research/memory templates/discovery-memory.example.json
+python tools/ufd_memory.py search research/memory "continuous scheduler"
+python tools/ufd_memory.py conflicts research/memory
+python tools/ufd_memory.py verify research/memory
+```
+
+Output is JSON. `conflicts` exits with 1 when a direct conflict exists and `verify` exits with 1 when a record fails its checks. See `references/DISCOVERY_MEMORY.md`.
