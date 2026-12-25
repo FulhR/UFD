@@ -2,6 +2,7 @@ import contextlib
 import copy
 import io
 import json
+import random
 import tempfile
 import unittest
 from fractions import Fraction as Q
@@ -110,6 +111,12 @@ class SolveTests(unittest.TestCase):
             bad = copy.deepcopy(refuted)
             bad["certificate"]["tree"] = tree
             forged.append(bad)
+        weighted = self.solve(SQUARE, [DISK, "x + y >= 1.415"])
+        leaves = weighted["certificate"]["weights"]
+        for change in ({k: {"1": "-1"} for k in leaves}, {k: {"5": "1"} for k in leaves}, {"999": {"0": "1"}}):
+            bad = copy.deepcopy(weighted)
+            bad["certificate"]["weights"] = change
+            forged.append(bad)
         forged.append(dict(refuted, status="feasible", outcome="supported"))
         bad = copy.deepcopy(refuted)
         bad["spec"]["constraints"][1] = "x + y >= 1.4"
@@ -119,6 +126,39 @@ class SolveTests(unittest.TestCase):
                 engine.verify(reseal(artifact))
         with self.assertRaises(ValueError):
             engine.verify(dict(refuted, status="undecided"))
+
+    def test_weights_never_exclude_a_solution_or_exceed_the_objective(self):
+        rng = random.Random(3)
+        used = excluded = 0
+        for _ in range(150):
+            names = ["x", "y", "z"][:rng.choice((2, 3))]
+            terms = [f"({rng.randint(-9, 9)}/4)*{v}**{rng.randint(1, 2)}" for v in names * 2]
+            problem = engine.Problem(spec(
+                {v: [-2, 2] for v in names},
+                [" + ".join(terms[:3]) + " <= 0.5", f"x*y - {names[-1]} == {rng.randint(-2, 2)}"],
+                minimize=" + ".join(terms[2:]), tolerance=0.1))
+            box = [tuple(sorted(Q(rng.randint(-16, 16), 8) for _ in "ab")) for _ in names]
+            gone, low, weights = problem.weigh(box)
+            if weights is None:
+                continue
+            used += 1
+            excluded += gone
+            again = problem.weighted(box, weights)
+            self.assertEqual(again, (gone, low))
+            # Any point has goal + weights*residuals above the bound, solution or not.
+            for _ in range(20):
+                point = [lo + (hi - lo) * Q(rng.randint(0, 8), 8) for lo, hi in box]
+                total = sum(Q(w) * engine.value(problem.residuals[int(i)][0], point) for i, w in weights.items())
+                if gone:
+                    self.assertGreater(total, 0)
+                else:
+                    self.assertGreaterEqual(total + engine.value(problem.objective, point), low)
+        self.assertGreater(min(used - excluded, excluded), 10)
+
+    def test_artifacts_without_weights_still_verify(self):
+        old = self.solve(SQUARE, [DISK, "x + y >= 1.4"])
+        del old["certificate"]["weights"]
+        engine.verify(reseal(old))
 
     def test_invalid_problems_are_rejected(self):
         for bad in (
@@ -150,7 +190,7 @@ class SolveMemoryTests(unittest.TestCase):
         self.assertEqual(other["source"], "computed")
 
     def test_unfinished_proof_is_resumed(self):
-        problem = spec(SQUARE, [DISK, "x + y >= 1.42"], budget=64)
+        problem = spec(SQUARE, [DISK, "x + y >= 1.4143"], budget=2)
         spent, sources = 0, []
         for _ in range(60):
             report = engine.run(problem, self.store)

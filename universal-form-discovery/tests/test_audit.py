@@ -28,7 +28,8 @@ CASES = {
     "affine": spec(SQUARE, ["abs(x - y) <= 1", "x >= 1.5", "y < 0.25", "x*y <= 9"]),
     "linear optimum": spec(SQUARE, ["x + 2*y <= 2", "x == y"], maximize="3*x + y/2 - 1", tolerance="1/1000"),
     "optimum": spec(SQUARE, [DISK], minimize="x*y - x/(3 + y)", tolerance=0.05),
-    "undecided": spec(SQUARE, [DISK, "x + y >= 1.4143"], budget=8),
+    "weights": spec(SQUARE, [DISK, "x + y >= 1.415"], budget=200),
+    "undecided": spec(SQUARE, [DISK, "x + y >= 1.4143", "x*y <= 3"], budget=1),
 }
 
 
@@ -52,7 +53,7 @@ class AuditTests(unittest.TestCase):
         statuses = {name: audit.audit(engine.solve(raw), raw)["status"] for name, raw in CASES.items()}
         self.assertEqual(statuses, {
             "witness": "feasible", "tree": "infeasible", "segment": "feasible", "affine": "infeasible",
-            "linear optimum": "optimal", "optimum": "optimal", "undecided": "undecided"})
+            "weights": "infeasible", "linear optimum": "optimal", "optimum": "optimal", "undecided": "undecided"})
 
     def test_rejects_false_claims_even_with_a_valid_hash(self):
         solved = {name: engine.solve(raw) for name, raw in CASES.items()}
@@ -72,6 +73,11 @@ class AuditTests(unittest.TestCase):
         rejected("tree", lambda a, c: c.update(tree=c["tree"][:-1]))
         rejected("tree", status("feasible"))
         rejected("tree", lambda a, c: a["spec"].update(constraints=[DISK]))
+        used = solved["weights"]["certificate"]["weights"]
+        self.assertTrue(used)
+        rejected("weights", lambda a, c: c.update(weights={k: {"0": "-1"} for k in used}))
+        rejected("weights", lambda a, c: c.update(weights={k: {"7": "1"} for k in used}))
+        rejected("weights", lambda a, c: a["spec"].update(constraints=[DISK, "x + y >= 1.41"]))
         rejected("segment", lambda a, c: c.update(segment=["0", "1"]))
         rejected("segment", lambda a, c: c.update(segment=[["0"], ["1"]]))
         rejected("affine", lambda a, c: c["affine"].update(multipliers=["0"] * len(c["affine"]["multipliers"])))

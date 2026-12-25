@@ -193,18 +193,68 @@ def slopes(node: tuple, box: list[tuple[Q, Q]]) -> list[tuple[Q, Q]] | None:
     return [times(inverse, (p[0] - q[1], p[1] - q[0])) for p, q in pairs]
 
 
+def expand(node: tuple, box: list[tuple[Q, Q]]) -> tuple[Q, list[tuple[Q, Q]]] | None:
+    """Return the value at the center and enclosures of the slopes, None if undefined."""
+    partial = slopes(node, box)
+    if partial is None or enclose(node, box) is None:
+        return None
+    return value(node, [(lo + hi) / 2 for lo, hi in box]), partial
+
+
+def _spread(partial, box) -> Q:
+    """Largest change between the center and any point of the box."""
+    return sum((max(abs(d[0]), abs(d[1])) * (hi - lo) / 2 for d, (lo, hi) in zip(partial, box)), Q(0))
+
+
 def tight(node: tuple, box: list[tuple[Q, Q]]) -> tuple[Q, Q] | None:
     """Intersect the direct enclosure with the mean value form around the center."""
-    direct = enclose(node, box)
-    if direct is None:
-        return None
-    partial = slopes(node, box)
-    if partial is None:
+    direct, form = enclose(node, box), expand(node, box)
+    if direct is None or form is None:
         return direct
-    center = value(node, [(lo + hi) / 2 for lo, hi in box])
-    spread = sum((max(abs(d[0]), abs(d[1])) * (hi - lo) / 2 for d, (lo, hi) in zip(partial, box)), Q(0))
-    low, high = _outward(center - spread, center + spread)
+    spread = _spread(form[1], box)
+    low, high = _outward(form[0] - spread, form[0] + spread)
     return max(direct[0], low), min(direct[1], high)
+
+
+def _combine(forms: list, weights: list[Q], box) -> Q:
+    """Lower bound of a weighted sum of expansions. Slopes are added before taking sizes."""
+    center = sum((w * form[0] for w, form in zip(weights, forms)), Q(0))
+    partial = []
+    for j in range(len(box)):
+        ends = [sorted((w * form[1][j][0], w * form[1][j][1])) for w, form in zip(weights, forms)]
+        partial.append((sum((e[0] for e in ends), Q(0)), sum((e[1] for e in ends), Q(0))))
+    return _outward(center - _spread(partial, box), center)[0]
+
+
+def _ascend(forms: list, free: list[bool], start: list[float], fixed: int, box) -> list[float]:
+    """Raise the combined lower bound one weight at a time. Floats only suggest weights.
+
+    In each weight the bound is concave and piecewise linear, so its best value
+    is at a breakpoint: zero, or where one combined slope vanishes.
+    """
+    half = [float(hi - lo) / 2 for lo, hi in box]
+    middle = [[float(d[0] + d[1]) / 2 * h for d, h in zip(form[1], half)] for form in forms]
+    loss = [sum(float(d[1] - d[0]) / 2 * h for d, h in zip(form[1], half)) for form in forms]
+    center, weights = [float(form[0]) for form in forms], list(start)
+    total = [sum(w * row[j] for w, row in zip(weights, middle)) for j in range(len(box))]
+    for _ in range(6):
+        moved = False
+        for k, row in enumerate(middle):
+            if k == fixed:
+                continue
+            rest = [t - weights[k] * m for t, m in zip(total, row)]
+
+            def gain(w):
+                return w * center[k] - abs(w) * loss[k] - sum(abs(r + w * m) for r, m in zip(rest, row))
+
+            points = [0.0] + [-r / m for r, m in zip(rest, row) if m and abs(r / m) < 1e9]
+            best = max((w for w in points if w >= 0 or free[k]), key=gain)
+            if gain(best) > gain(weights[k]) + 1e-12 * (1 + abs(gain(best))):
+                weights[k], moved = best, True
+                total = [r + best * m for r, m in zip(rest, row)]
+        if not moved:
+            break
+    return weights
 
 
 class Problem:
@@ -332,6 +382,70 @@ class Problem:
         # An undefined expression has no enclosure. A single point can be decided exactly.
         return all(lo == hi for lo, hi in box) and not self.holds([lo for lo, _ in box])
 
+    def _forms(self, box):
+        """Expansions of the constraints that are defined on the box, with their positions."""
+        found = [(i, expand(node, box)) for i, (node, _) in enumerate(self.residuals)]
+        return [(i, form) for i, form in found if form is not None]
+
+    def weigh(self, box) -> tuple[bool, Q | None, dict[str, str] | None]:
+        """Look for weights whose combination excludes the box or raises its bound.
+
+        At a solution every weighted constraint is at most zero, so a positive
+        combination excludes the box, and adding one to the objective keeps a lower bound.
+        """
+        plain = None if self.objective is None else self.lower(box)
+        found = self._forms(box)
+        if not found:
+            return False, plain, None
+        places, forms = [i for i, _ in found], [form for _, form in found]
+        free = [self.residuals[i][1] == "==" for i in places]
+
+        def exact(weights):
+            return [Q(f"{w:.4g}") for w in weights]
+
+        def named(weights):
+            return {str(i): str(w) for i, w in zip(places, weights) if w}
+
+        # Start from the constraints that are closest to failing on the whole box.
+        margin = [abs(form[0]) - _spread(form[1], box) if eq else form[0] - _spread(form[1], box)
+                  for form, eq in zip(forms, free)]
+        for k in sorted(range(len(forms)), key=lambda i: -margin[i])[:3] if len(forms) > 1 else []:
+            start = [0.0] * len(forms)
+            start[k] = -1.0 if free[k] and forms[k][0] < 0 else 1.0
+            weights = exact(_ascend(forms, free, start, k, box))
+            if _combine(forms, weights, box) > 0:
+                return True, None, named(weights)
+        if self.objective is None or plain is None:
+            return False, plain, None
+        goal = expand(self.objective, box)
+        if goal is None:
+            return False, plain, None
+        weights = exact(_ascend([goal] + forms, [False] + free, [1.0] + [0.0] * len(forms), 0, box))
+        low = _combine([goal] + forms, weights, box)
+        return (False, low, named(weights[1:])) if low > plain else (False, plain, None)
+
+    def weighted(self, box, raw: Any) -> tuple[bool, Q | None]:
+        """Recompute what the stored weights prove: exclusion, or an objective bound."""
+        if not isinstance(raw, dict) or not raw:
+            raise ValueError("weights must map constraint positions to numbers")
+        weights, forms = [], []
+        for place, token in raw.items():
+            if not (isinstance(place, str) and place.isascii() and place.isdigit()
+                    and int(place) < len(self.residuals) and str(int(place)) == place):
+                raise ValueError("unknown constraint position")
+            weight, (node, relation) = ufd_certificate._vector([token], 1)[0], self.residuals[int(place)]
+            if weight < 0 and relation != "==":
+                raise ValueError("an inequality needs a nonnegative weight")
+            form = expand(node, box)
+            if form is None:
+                raise ValueError("weighted constraint may be undefined")
+            weights.append(weight)
+            forms.append(form)
+        if _combine(forms, weights, box) > 0:
+            return True, None
+        goal = None if self.objective is None else expand(self.objective, box)
+        return False, None if goal is None else _combine([goal] + forms, [Q(1)] + weights, box)
+
     def lower(self, box) -> Q | None:
         """Lower bound of the minimized objective on a box, None if unknown."""
         bounds = tight(self.objective, box)
@@ -385,7 +499,7 @@ class _Proof:
     """Best-first subdivision whose leaves always cover the whole domain."""
 
     def __init__(self, problem: Problem, tree: list[int]):
-        self.p, self.heap, self.children, self.boxes = problem, [], {}, []
+        self.p, self.heap, self.children, self.boxes, self.weights = problem, [], {}, [], {}
         self.unknown, self.stuck = 0, False
         stack = [self._node(list(problem.box))]
         for axis in tree:
@@ -410,6 +524,11 @@ class _Proof:
         box = self.boxes[node]
         if self.p.exclude(box):
             return
+        excluded, low, weights = self.p.weigh(box)
+        if weights:
+            self.weights[node] = weights
+        if excluded:
+            return
         if self.p.objective is None:
             # Visit first the box where the worst constraint can come closest to holding.
             worst = Q(0)
@@ -420,7 +539,6 @@ class _Proof:
                     worst = max(worst, abs(middle) if relation == "==" else middle)
             key = (1, float(min(worst, Q(10)**300)))
         else:
-            low = self.p.lower(box)
             self.unknown += low is None
             key = (0, 0) if low is None else (1, low)
         heapq.heappush(self.heap, (key, node))
@@ -447,8 +565,9 @@ class _Proof:
             self._open(child)
         return [(lo + hi) / 2 for lo, hi in box]
 
-    def tree(self) -> list[int]:
-        out, stack = [], [0]
+    def tree(self) -> tuple[list[int], dict[str, dict[str, str]]]:
+        """Return the tree in preorder and the weights of its leaves by leaf number."""
+        out, stack, weights, leaves = [], [0], {}, 0
         while stack:
             node = stack.pop()
             if node in self.children:
@@ -457,7 +576,10 @@ class _Proof:
                 stack += [right, left]
             else:
                 out.append(-1)
-        return out
+                if node in self.weights:
+                    weights[str(leaves)] = self.weights[node]
+                leaves += 1
+        return out, weights
 
 
 class _Search:
@@ -521,8 +643,11 @@ def _linear(problem: Problem, bound: Q | None = None) -> tuple[dict, list[str]] 
 
 def _check_certificate(problem: Problem, certificate: Any) -> tuple[str, str | None, str | None]:
     """Derive status and objective bounds from the certificate alone."""
-    if not isinstance(certificate, dict) or set(certificate) != {"witness", "segment", "tree", "affine"}:
+    if not isinstance(certificate, dict) or set(certificate) - {"weights"} != {"witness", "segment", "tree", "affine"}:
         raise ValueError("expected witness, segment, tree and affine")
+    weights = certificate.get("weights", {})  # Absent in earlier artifacts.
+    if not isinstance(weights, dict) or (weights and certificate["tree"] is None):
+        raise ValueError("weights belong to the leaves of a tree")
     witness, upper = certificate["witness"], None
     if witness is not None:
         point = ufd_certificate._vector(witness, len(problem.names))
@@ -555,11 +680,21 @@ def _check_certificate(problem: Problem, certificate: Any) -> tuple[str, str | N
         ufd_certificate.check(A, b, {"status": "infeasible", "multipliers": proof["multipliers"]})
         impossible = proof["bound"] is None
     if certificate["tree"] is not None:
-        remaining = [box for box in _leaves(problem, certificate["tree"]) if not problem.exclude(box)]
-        if not remaining:
+        bounds, used = [], 0
+        for number, box in enumerate(_leaves(problem, certificate["tree"])):
+            excluded, low = False, None
+            if str(number) in weights:
+                used += 1
+                excluded, low = problem.weighted(box, weights[str(number)])
+            if excluded or problem.exclude(box):
+                continue
+            plain = None if problem.objective is None else problem.lower(box)
+            bounds.append(plain if low is None else low if plain is None else max(low, plain))
+        if used != len(weights):
+            raise ValueError("weights for a leaf that does not exist")
+        if not bounds:
             impossible = True
         elif problem.objective is not None:
-            bounds = [problem.lower(box) for box in remaining]
             if None not in bounds:
                 lower = min(bounds) if lower is None else max(lower, min(bounds))
     if impossible and solved:
@@ -678,11 +813,16 @@ def solve(raw: Any, *, start: dict | None = None, policy: str = "adaptive") -> d
                         break
                     used["proof"] += 1
                     offer(proof.step())
+    weights = {}
+    if proof is not None:
+        tree, weights = proof.tree()
+    elif start is not None:
+        weights = start.get("weights", {})
     points = [[str(v) for v in p] for p in best or []]
     certificate = {"witness": points[0] if len(points) == 1 else None,
                    "segment": points if len(points) == 2 else None,
-                   "tree": proof.tree() if proof is not None else tree if tree != [-1] else None,
-                   "affine": affine}
+                   "tree": tree if proof is not None or tree != [-1] else None,
+                   "weights": weights, "affine": affine}
     # The status comes from the checker, never from the solver's own bookkeeping.
     status, low, high = _check_certificate(problem, certificate)
     body = {"schema": SCHEMA, "spec": problem.spec, "problem_sha256": problem.identity,
