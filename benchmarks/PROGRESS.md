@@ -119,5 +119,6 @@ cheap that library overhead dominates. The gap would shrink with expensive objec
 points were matched to 8 decimals and none was improved. The prediction that breaking a symmetric optimum is best in
 most sizes from 13 on failed: it won 3 of 8.
 
-**Next priority.** A computer proof for a case without a known one, such as 9 points, would be a new result. It needs
-much stronger bounds than the decision engine has today, and success is not assured.
+**Next priority.** An independent verifier for the decision engine. Nine points already have a published formal proof, so
+that is not a target. Ten points are solved only within solver tolerances, and an exact certificate would be new as far as
+we found on 2026-12-25. It needs much stronger bounds than the engine has today, and success is not assured.

@@ -1,6 +1,14 @@
 # Heilbronn challenge
 
-Place $n$ points in a unit square so that the smallest triangle formed by any three of them is as large as possible. The best arrangement is proved only for $n\le8$ [[1]](https://arxiv.org/html/2603.11107). From $n=9$ on the problem is open, and the known values are records found by computer.
+Place $n$ points in a unit square so that the smallest triangle formed by any three of them is as large as possible. The published records found by computer are the comparison here.
+
+**What is already proved** (literature checked on 2026-12-25):
+
+- Up to 8 points, optimality is proved [[1]](https://arxiv.org/html/2603.11107v3).
+- For 9 points, a proof in Lean 4 from November 2026 is recorded as settling the value $(9\sqrt{65}-55)/320$ [[2]](https://math.tejstead.com/heilbronn/square/9/) [[3]](https://github.com/vltanh/lean4-heilbronn). We read the record page, not the Lean code, and did not replay the proof. Two earlier papers solve this size only within solver tolerances [[1]](https://arxiv.org/html/2603.11107v3) [[4]](https://arxiv.org/html/2512.14505v1).
+- For 10 points, optimality is established only within solver tolerances: the relative gap is about 1.2e-4 and the calculation uses floating point [[1]](https://arxiv.org/html/2603.11107v3) [[5]](https://math.tejstead.com/heilbronn/square/10/). We found no exact or formal proof, which is not evidence that none exists.
+
+An earlier version of this page wrongly said that the problem is open from 9 points on.
 
 The challenge asks two questions. Does UFD's search reach the published records? Do irregular arrangements beat regular ones?
 
