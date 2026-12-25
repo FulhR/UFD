@@ -135,6 +135,10 @@ jobs:
           python tools/ufd_representations.py verify "$RUNNER_TEMP/representations.json"
           python tools/ufd_transform.py run templates/transform-discovery.example.json --out "$RUNNER_TEMP/transform.json"
           python tools/ufd_transform.py verify "$RUNNER_TEMP/transform.json"
+          python tools/ufd_evolve.py run templates/evolve-law.example.json --out "$RUNNER_TEMP/evolve-law.json"
+          python tools/ufd_evolve.py verify "$RUNNER_TEMP/evolve-law.json"
+          python tools/ufd_loading.py run templates/vehicle-loading.example.json --out "$RUNNER_TEMP/vehicle-loading.json"
+          python tools/ufd_loading.py verify "$RUNNER_TEMP/vehicle-loading.json"
           python tools/ufd_transform.py solve templates/transform-solve.example.json
       - name: Benchmarks use the same tools
         working-directory: .

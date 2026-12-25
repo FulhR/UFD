@@ -30,6 +30,8 @@ Expressions accept +, −, *, /, abs and integer powers from 0 to 16. Decimals i
 
 The bounds on a box use exact rational intervals, intersected with the mean value form $f(c)\pm\sum_i \max|\partial_i f|\,w_i/2$. Long fractions are rounded outward.
 
+Constraints are also combined. For weights $w_i\ge0$ (any sign for equalities), every solution satisfies $\sum_i w_i g_i\le0$. If that sum is positive on the whole box, the box has no solution. Otherwise $f+\sum_i w_i g_i$ gives a lower bound of the objective at the solutions. Slopes are added before taking absolute values, so opposite slopes cancel. Floating point only suggests the weights, and the bound is then computed exactly. This is a standard Lagrangian bound, not a new method.
+
 ## Results and evidence
 
 | Status | Certificate | Stored outcome |
@@ -41,7 +43,7 @@ The bounds on a box use exact rational intervals, intersected with the mean valu
 
 A segment proves solutions with irrational coordinates, such as $x^2=2$. The residual of the only equality is continuous on the box spanned by the two endpoints and does not have the same sign at both, so it vanishes between them. Every other constraint holds on the whole box.
 
-The tree lists its nodes in preorder. A number is the axis that is halved, in alphabetical order of the variables, and −1 is a leaf. The leaves cover the domain by construction, so a verifier only evaluates each one.
+The tree lists its nodes in preorder. A number is the axis that is halved, in alphabetical order of the variables, and −1 is a leaf. `weights` lists, by leaf number and constraint position, the weights that a leaf used. Both numbers start at 0. The leaves cover the domain by construction, so a verifier only evaluates each one.
 
 `verify` recomputes the status and bounds from the certificate and never repeats the search. It shares the parser and the interval arithmetic with the solver, so a mistake there would confirm itself.
 
