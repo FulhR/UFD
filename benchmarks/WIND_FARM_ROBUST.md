@@ -28,3 +28,17 @@ mixed with one or two, and lost with none.
 
 The reserved models are scored once, after the three final layouts are committed. Before that, only the example layout
 `iea37-ex16` is run in them, to test the code.
+
+## Choice, written before scoring the reserved models
+
+24 candidates came from the new search, with weights of 0.5 to 0.97 for the first approximation. The ones with the largest
+smallest margin in the two selection models are `multi-16`, `multi-36` and `multi-64`:
+
+| Turbines | Niayifar | TurbOPark |
+|---:|---:|---:|
+| 16 | +0.449% | +0.178% |
+| 36 | +0.258% | +0.226% |
+| 64 | +0.445% | +0.470% |
+
+With 16 turbines, the earlier `all-winds-16` layout has a slightly larger smallest margin (+0.19%). We keep the one from the new search,
+because that is what this test is about, and report both.

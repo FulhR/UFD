@@ -41,7 +41,7 @@ static inline double wake(int b, double x, double y, double ct, double *dx, doub
 
 /* Relative annual energy of model b. Turbines are solved from upwind to downwind, gradients backwards. */
 static double farm(int b, const double *x, const double *y, int n, double *gx, double *gy) {
-    static double d[MAXN][MAXN], ex[MAXN][MAXN], ey[MAXN][MAXN], hi[MAXN][MAXN];
+    static double d[MAXN][MAXN], ex[MAXN][MAXN], ey[MAXN][MAXN];
     double total = 0;
     for (int w = 0; w < M; w++) {
         double u[MAXN], v[MAXN]; int id[MAXN];
@@ -66,21 +66,18 @@ static double farm(int b, const double *x, const double *y, int n, double *gx, d
             }
             if (!gx) continue;
             double lam[MAXN], fu[MAXN] = {0}, fv[MAXN] = {0};
-            for (int j = 0; j < n; j++) if (fabs(dc[j]) > 1e-3) {
-                double z1, z2;
+            for (int i = 0; i < n; i++) lam[i] = W0 * dp[i];
+            for (int i = n - 1; i > 0; i--) {
+                double li = lam[i], si = b ? (loss[i] > 1e-12 ? -U0 / loss[i] : 0) : -1, su = 0, sv = 0;
                 #pragma GCC ivdep
-                for (int i = j + 1; i < n; i++) hi[j][i] = (wake(b, u[i] - u[j] + 1e-6, v[i] - v[j], ct[j] + 1e-5, &z1, &z2) - d[i][j]) * 1e5;
-            }
-            for (int j = n - 1; j >= 0; j--) {
-                double a = W0 * dp[j];
-                for (int i = j + 1; i < n; i++) {
-                    double de = b ? (loss[i] > 1e-12 ? -U0 * d[i][j] / loss[i] : 0) : -U[j];
-                    if (!b) a -= lam[i] * d[i][j];
-                    if (fabs(dc[j]) > 1e-3) a += lam[i] * de * hi[j][i] * dc[j];
-                    double pu = lam[i] * de * ex[i][j], pv = lam[i] * de * ey[i][j];
-                    fu[i] += pu; fu[j] -= pu; fv[i] += pv; fv[j] -= pv;
+                for (int j = 0; j < i; j++) {
+                    double z1, z2, e = d[i][j], de = li * si * (b ? e : U[j]);
+                    double up = (wake(b, u[i] - u[j] + 1e-6, v[i] - v[j], ct[j] + 1e-5, &z1, &z2) - e) * 1e5;
+                    lam[j] += de * up * dc[j] - (b ? 0 : li * e);
+                    double pu = de * ex[i][j], pv = de * ey[i][j];
+                    fu[j] -= pu; fv[j] -= pv; su += pu; sv += pv;
                 }
-                lam[j] = a;
+                fu[i] += su; fv[i] += sv;
             }
             for (int i = 0; i < n; i++) { gx[id[i]] += fu[i] * C[w] - fv[i] * S[w]; gy[id[i]] += fu[i] * S[w] + fv[i] * C[w]; }
         }
@@ -120,6 +117,7 @@ int main(int argc, char **argv) {
     for (int k = 0; k < SPEEDS; k++) PROB[k] = CDF(SPEED[k] + 1) - CDF(SPEED[k] - 1);
     REST = CDF(25.5) - CDF(13.0);
     unit = 8760 * 3.35; norm[0] = norm[1] = 1; objective = both;
+    GAP = 2 * D + 0.05;   /* the penalty is soft, so aim slightly wide to stay legal */
     double x[MAXN], y[MAXN], cx[MAXN], cy[MAXN], bx[MAXN], by[MAXN], gx[MAXN], gy[MAXN], best = 0, start = now();
     if (limit <= 0) {
         load(argv[7], x, y);
@@ -146,10 +144,11 @@ int main(int argc, char **argv) {
             while (n < N) insert(x, y, &n, 300, 0.05 * rnd());
             double e = polish(x, y, 25, 2e-5), T = (1 - (now() - epoch) / round_time) * cur * 5e-5;
             if (e > cur + T * log(rnd() + 1e-300)) { memcpy(cx, x, sizeof x); memcpy(cy, y, sizeof y); cur = e; }
-            if (e > best) { e = finish(x, y); if (e > best && legal(x, y)) { best = e; memcpy(bx, x, sizeof x); memcpy(by, y, sizeof y); save(argv[5], bx, by); } }
+            if (e > best && legal(x, y)) { best = e; memcpy(bx, x, sizeof x); memcpy(by, y, sizeof y); save(argv[5], bx, by); }
             it++;
         }
     }
+    if (best) { memcpy(x, bx, sizeof x); memcpy(y, by, sizeof y); double e = finish(x, y); if (e > best && legal(x, y)) { best = e; memcpy(bx, x, sizeof x); memcpy(by, y, sizeof y); save(argv[5], bx, by); } }
     if (!best) return 5;
     printf("%d %d %.4f %.4f %ld\n", N, seed, farm(0, bx, by, N, 0, 0) * unit / 1000, farm(1, bx, by, N, 0, 0) * unit / 1000, it);
     return 0;
