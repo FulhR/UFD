@@ -175,3 +175,9 @@ with up to 100 variables. Ipopt with random restarts solved 90.7%, L-BFGS-B with
 Ipopt is better (15 families against 3). There is a tie with L-BFGS-B, and a confirmed lead over the two global solvers, which also
 work on a proof. Exact derivatives raised **solve** from 38.5% to 54.8% above 20 variables and changed nothing below. For a
 smooth formula, prefer Ipopt if it is available.
+
+## Does the reformulation help another solver?
+
+[Protocol and result](https://github.com/FulhR/UFD/blob/main/benchmarks/REFORMULATED_PROTOCOL.md) · [Data](https://github.com/FulhR/UFD/blob/main/benchmarks/curves.json). No. On 341 fits to 159 real datasets, Ipopt was slower
+with split and project in 147 datasets and solved 94.4% of runs instead of 98.2%. Both ideas were known before UFD: variable projection dates
+from 1973 and SCIP separates independent parts. They help UFD's own search, not a solver with exact second derivatives.

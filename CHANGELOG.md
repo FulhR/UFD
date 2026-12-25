@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added a test of UFD's reformulation in front of Ipopt on 341 fits to real data. It does not help.
 - Added a comparison with tools that read the formula on 158 new CUTEst problems. Ipopt is better than UFD.
 - ufd_transform solve now searches with exact derivatives of the formula, and accepts up to 100 variables. Use method hybrid for the earlier behavior.
 - Added a comparison on 134 CUTEst problems, where the hybrid search ties with restarted L-BFGS-B.
