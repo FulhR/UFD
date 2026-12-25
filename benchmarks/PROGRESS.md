@@ -4,7 +4,7 @@
 
 **Baseline.** Private version 725c9f9 already contained the analysis of regularity, information, momentum and stability. We kept the eight earlier examples and the verifier of their report.
 
-**Improvement.** We added rational Fourier–Motzkin elimination, an arithmetic check independent of the solver, three models and seven examples. The [Certificates](../references/CERTIFICATES.md) guide proves why two endpoints are enough for an interval of static gains. The general problems of delayed fields and curved geometry remain open.
+**Improvement.** We added rational Fourier–Motzkin elimination, an arithmetic check independent of the solver, three models and seven examples. The [Certificates](../universal-form-discovery/references/CERTIFICATES.md) guide proves why two endpoints are enough for an interval of static gains. The general problems of delayed fields and curved geometry remain open.
 
 **Measurement.** For each system we require either a witness that satisfies every row or a nonnegative sum that proves a contradiction. The external comparison uses scipy.optimize.linprog with HiGHS, zero objective and variables without sign restrictions. Inconclusive cases are counted separately and differences are kept. To repeat with Python 3.11.9 and SciPy 1.17.1, run from UFD
 
@@ -32,7 +32,7 @@ The initial record is in feasibility-results.json. Indices 164, 310 and 684 reac
 Solved with 234 combinations and 1010 bound evaluations on the complete system.
 The certified reduction from 13 to 5 rows left 16 combinations after preprocessing.
 Each route was verified on the original rows. See [the report](case955.json) and
-[the proof](../references/REFORMULATION.md). The limit of 8192 pairs is unchanged.
+[the proof](../universal-form-discovery/references/REFORMULATION.md). The limit of 8192 pairs is unchanged.
 
 | Seed | Use | Feasible | Infeasible | Inconclusive | Differences with HiGHS |
 |---|---|---:|---:|---:|---:|
@@ -65,7 +65,7 @@ the test set with external examples of higher dimension.
 
 ## 2026-12-25 · Automatic selection of transformations
 
-Added [ufd_transform](../references/TRANSFORM_DISCOVERY.md). It proposes reformulations from the expression, measures
+Added [ufd_transform](../universal-form-discovery/references/TRANSFORM_DISCOVERY.md). It proposes reformulations from the expression, measures
 their advantage and drops the ones that add nothing.
 
 **Negative result in development.** The first variable elimination only accepted variables with no products between
@@ -86,3 +86,59 @@ audit they did so in 8 and 10 of 10. Five improvements in partly_linear were lef
 
 **Next priority.** External problems whose structure was not designed here, and an internal optimizer that matches
 SciPy DE when no transformation is useful.
+
+## 2026-12-25 · External problems and compiled expressions
+
+**Question.** Does the reformulation help on problems that were not designed here, against current tools?
+
+**Setup.** [Protocol fixed beforehand](EXTERNAL_PROTOCOL.md) · [Data](external-heldout.json). Functions of SciPy's own
+benchmark suite, 80 cases for development and 132 held out.
+
+| Prediction | Held-out result |
+|---|---|
+| Beats SciPy differential evolution and CMA-ES | Yes, after correction |
+| Ahead of dual annealing and L-BFGS-B on the mean, without passing the test | Yes. 0.833 against 0.784 and 0.767 |
+| Box quadratics add nothing visible over splitting | Yes, 0.833 against 0.825. Meyer is the exception |
+
+**Negative results.** The hybrid search alone only ties with dual annealing and restarted L-BFGS-B. In development,
+changes to the population, the crossover and the refinement frequency gave no clear gain. Rosenbrock in eight
+dimensions is still solved in a minority of runs.
+
+**Speed.** Expressions are now compiled to Python with the same results bit for bit. `python -m benchmarks.speed`
+measured the whole differential evolution loop on the 80 development cases: 2.5 times faster in the median, from 1.4 to
+8.9. After compiling, the objective takes about 20% of the time, so a faster evaluator alone, in Rust for example,
+could gain at most about 1.25 times there. Moving the whole loop to Rust was not measured. In the external panel
+UFD took 57 seconds and the other tools between 167 and 2,626. Other work shared the machine, and these functions are so
+cheap that library overhead dominates. The gap would shrink with expensive objectives.
+
+**Next priority.** Curved valleys in eight dimensions, and structure that split and project cannot see.
+
+## 2026-12-25 · Heilbronn challenge
+
+[Protocol and result](../universal-form-discovery/references/HEILBRONN_CHALLENGE.md) · [Data](heilbronn.json). The published records for 7 to 14
+points were matched to 8 decimals and none was improved. The prediction that breaking a symmetric optimum is best in
+most sizes from 13 on failed: it won 3 of 8.
+
+## 2026-12-25 · Independent audit
+
+The separate checker accepted the 400 artifacts of generated problems (seeds 1 and 2) without dividing any leaf. Three
+deliberate mistakes in the solver's mathematics produced false decisions that the solver's own check accepted. The audit
+rejected all three.
+
+**Next priority.** Stronger bounds for the engine. Nine points already have a published formal proof, so that is not a
+target. Ten points are solved only within solver tolerances, and an exact certificate would be new as far as we found on
+2026-12-25. Success is not assured.
+
+## 2026-12-25 · Explainable evolution
+
+**Improvement.** We added a breeding core that keeps the parents and the edit behind every candidate, a tool that recovers short laws from data and a vehicle loader with bred rules. The [guide](../universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md) has the method, the results and the failed ideas.
+
+**Measurement.** The [protocol](EVOLVE_PROTOCOL.md) was committed before the runs. Three of its six predictions failed. While the runs were in progress we limited the number of terms by the number of rows, for tables with fewer than 27 rows. Afterwards we removed an option that did not help. Twelve stored results, repeated with the final code, gave identical laws. To repeat, run from the repository root
+
+~~~sh
+python -m benchmarks.laws laws.json
+python -m benchmarks.laws noise.json --noise 0.01 --methods evolve,ufd_gp
+python -m benchmarks.laws gplearn.json --methods gplearn --budget 20000
+python -m benchmarks.loading breed --seed 14
+python -m benchmarks.loading judge DATA_DIR loading.json
+~~~

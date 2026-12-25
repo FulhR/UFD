@@ -123,7 +123,7 @@ When the goal is to discover the form of an equation from numerical observations
 
 When the task is bounded scalar optimization and several parameterizations are plausible, run tools/ufd_representations.py to compare bijective transformations of the same domain with common samples and an identical budget. The available transformations only change the sampling density. They do not change the objective or the feasible set. Verify the artifact and repeat with preregistered seeds and problems before concluding superiority. Consult references/REPRESENTATION_TOURNAMENT.md. This first version does not learn arbitrary representations or run physical simulators.
 
-When the objective is an explicit expression, use tools/ufd_transform.py first. It derives separable blocks and quadratic variables from the expression itself, compares the reformulations, drops the ones that add nothing with a recorded reason and confirms the chosen one on fresh seeds. Respect a recommendation to keep the original form, and do not present advantage_not_confirmed as a refutation. If worth_selection_cost is false, apply the form only when it will be reused. See references/TRANSFORM_DISCOVERY.md.
+When the objective is an explicit expression, use tools/ufd_transform.py first. It derives separable blocks and quadratic variables from the expression itself, compares the reformulations, drops the ones that add nothing with a recorded reason and confirms the chosen one on fresh seeds. Respect a recommendation to keep the original form, and do not present advantage_not_confirmed as a refutation. If worth_selection_cost is false, apply the form only when it will be reused. To get an answer without the race, use its solve command. See references/TRANSFORM_DISCOVERY.md.
 
 When the user needs to know how a result was reached and not only the result, use tools/ufd_evolve.py. It recovers short laws from data by changing the variable of the target, solving the coefficients and breeding what the ordered search does not settle. Use tools/ufd_loading.py for loading boxes into a vehicle. Report the genealogy, the loss without each part and the error on unused rows, and say when the ordered search alone found the answer. A recovered law is not a demonstration of causality or novelty. To add another kind of problem, implement founder, mutate, crossover, score, ablate, describe and encode for the evolve function. See references/EXPLAINABLE_EVOLUTION.md.
 
@@ -212,6 +212,8 @@ Connect each conclusion to identified claims (`C-01`), hypotheses (`H-01`), test
 Do not turn agent consensus into evidence. State the review level: `I0` self-review; `I1` blind restatement; `I2` alternative method or implementation; `I3` qualified external review; `I4` independent formal or experimental verification. Two LLM answers are not automatically independent.
 
 ### 5.5 Using the included local tools
+
+Start with `python tools/ufd.py list`. It returns when to use each reproducible tool, what evidence it gives and which template to copy. `ufd.py run` and `ufd.py verify` work the same way for all of them and answer in JSON. Add `--memory DIR` to a run to store and reuse its result. For `solve`, report a decision as checked only if `independently_verified` is true.
 
 The package includes `tools/ufd_workspace.py` to create a workspace, record events, verify the SHA-256 chain and export a report. Example:
 

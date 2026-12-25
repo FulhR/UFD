@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Check skill resource paths, JSON resources and repository/package mirror parity."""
-import hashlib
+"""Check skill resource paths, JSON resources and that no second copy exists."""
 import json
 import re
 import sys
@@ -8,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PATH_PATTERN = re.compile(r"(?<![A-Za-z0-9_.-])((?:references|integrations|tools|templates|schemas|skills)/[A-Za-z0-9_./-]+)")
-MIRROR_DIRS = ("tools", "tests", "schemas", "templates", "references", "integrations", "skills")
+PACKAGE_DIRS = ("tools", "tests", "schemas", "templates", "references", "integrations", "skills")
 JSON_DIRS = ("schemas", "templates", "integrations")
 
 
@@ -27,41 +26,15 @@ def referenced_paths(skill_text):
     return sorted(paths)
 
 
-def _relative_files(folder):
-    if not folder.is_dir():
-        return set()
-    return {
-        item.relative_to(folder).as_posix()
-        for item in folder.rglob("*")
-        if item.is_file() and "__pycache__" not in item.parts and item.suffix != ".pyc"
-    }
-
-
-def mirror_issues(package_root):
-    """Compare the development tree with the distributable skill when both exist."""
-    package_root = Path(package_root)
-    if package_root.name != "universal-form-discovery":
+def duplicate_issues(package_root):
+    """The skill folder is the only copy. Report development folders left beside it."""
+    repository_root = Path(package_root).parent
+    if Path(package_root).name != "universal-form-discovery" or not (repository_root / "benchmarks").is_dir():
         return []
-    repository_root = package_root.parent
-    # A copied/installed skill is allowed to stand alone without its development repository.
-    if not (repository_root / "tools" / "ufd_check.py").is_file():
-        return []
-    issues = []
-    for dirname in MIRROR_DIRS:
-        source = repository_root / dirname
-        packaged = package_root / dirname
-        source_files = _relative_files(source)
-        package_files = _relative_files(packaged)
-        for relative in sorted(source_files - package_files):
-            issues.append(f"package is missing mirrored file: {dirname}/{relative}")
-        for relative in sorted(package_files - source_files):
-            issues.append(f"package has an unmirrored file: {dirname}/{relative}")
-        for relative in sorted(source_files & package_files):
-            source_path = source / relative
-            package_path = packaged / relative
-            if hashlib.sha256(source_path.read_bytes()).digest() != hashlib.sha256(package_path.read_bytes()).digest():
-                issues.append(f"repository/package mismatch: {dirname}/{relative}")
-    return issues
+    return [f"duplicate folder beside the package: {name}. Move its changes into universal-form-discovery/{name}"
+            for name in PACKAGE_DIRS
+            # An updated clone can keep an empty folder with old bytecode.
+            if any(p.is_file() and p.suffix != ".pyc" for p in (repository_root / name).rglob("*"))]
 
 
 def check(root=ROOT):
@@ -87,7 +60,7 @@ def check(root=ROOT):
                     + json_path.relative_to(package_root).as_posix()
                     + ": " + str(exc)
                 )
-    issues.extend(mirror_issues(package_root))
+    issues.extend(duplicate_issues(package_root))
     return issues
 
 

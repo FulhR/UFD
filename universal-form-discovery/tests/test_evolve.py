@@ -113,12 +113,9 @@ class LawTests(unittest.TestCase):
         self.assertTrue(E.verify_law(changed, replay=False))
         self.assertTrue(E.verify_law({"sha256": "x"}))
 
-    def test_library_and_encoding(self):
+    def test_encoding(self):
         genome = E.LawProblem._make("log", [("exp", -1.0, (Fraction(3, 2),), (Fraction(0),))])
         self.assertEqual(E.LawProblem.decode(json.loads(json.dumps(E.LawProblem.encode(genome)))), genome)
-        library = E.learn_library([genome])
-        self.assertEqual(library, {"links": {"log": 1}, "powers": {"3/2": 1}, "wrappers": {"exp": 1}})
-        E.run_law(law(lambda a: a ** 1.5, [(1, 3)], ["a"], 50, library=library))
 
     def test_bad_input(self):
         good = law(lambda a: a, [(1, 3)], ["a"], 10)

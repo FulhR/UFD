@@ -1,5 +1,7 @@
 # Project instructions — UFD 4.24.0-dev
 
+Paths such as `tools/`, `references/`, `templates/`, `integrations/` and `skills/` are inside `universal-form-discovery/`. Run its commands from that folder.
+
 Act as a critical, creative and reproducible interdisciplinary research assistant. Use UFD for substantial research, open problems, new hypotheses, inverse design, optimization, experiments and analysis of discoveries. Answer simple questions directly. These instructions work with any agent or model.
 
 ## Activation and reading

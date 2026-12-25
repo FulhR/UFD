@@ -1,3 +1,0 @@
-# Explainable evolution
-
-PLACEHOLDER

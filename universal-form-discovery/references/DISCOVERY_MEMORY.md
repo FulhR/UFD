@@ -17,7 +17,10 @@ In `conditions`, declare everything that must match for two results to be compar
 
 `failed` means that the run failed. It is not a refutation. Record an unconfirmed advantage as `inconclusive`.
 
-The [decision engine](DECISION_ENGINE.md) stores its results here automatically when it receives `--memory`.
+Every tool can store its results here: add `--memory DIR` to `python tools/ufd.py run`.
+
+- The [decision engine](DECISION_ENGINE.md) stores supported and refuted answers, reuses them and resumes unfinished proofs.
+- The other tools reuse a result only if the specification file and all the toolkit code are byte-identical and the stored artifact still verifies. They store it as `inconclusive`, because a good candidate or a measurement does not settle a question. They cannot resume.
 
 ## What counts as a conflict
 

@@ -203,8 +203,7 @@ class LawProblem:
     A term means  prod x^outside * function(scale * prod x^inside), or prod x^inside without a function.
     """
 
-    def __init__(self, rows: list[list[float]], names: list[str], target: str = "y", max_terms: int = 4,
-                 library: dict[str, Any] | None = None):
+    def __init__(self, rows: list[list[float]], names: list[str], target: str = "y", max_terms: int = 4):
         if not 1 <= len(names) <= MAX_VARIABLES or not 8 <= len(rows) <= MAX_ROWS:
             raise ValueError("a law needs 1 to 8 variables and 8 to 5000 rows")
         if any(len(row) != len(names) + 1 for row in rows):
@@ -215,7 +214,6 @@ class LawProblem:
         self.names, self.target = list(names), target
         self.max_terms = max(1, min(max_terms, len(self.train) // 5))  # fewer rows per term would only memorize them
         self.holdout = [r for i, r in enumerate(rows) if i % 4 == 3]
-        self.library = library or {}
         self.y = [float(r[-1]) for r in self.train]
         mean = sum(self.y) / len(self.y)
         self.variance = sum((v - mean) ** 2 for v in self.y)
@@ -321,13 +319,8 @@ class LawProblem:
         return 0.5 * n * math.log2(error + SCORE_FLOOR) + 0.5 * len(coefficients) * math.log2(n) + self.structure_bits(genome)
 
     # --- variation
-    def _pick(self, rng: random.Random, kind: str, options: tuple, weights: list[float]) -> Any:
-        """Prior weights, tilted towards the parts that earlier winners used."""
-        counts = self.library.get(kind, {})
-        return rng.choices(options, [w * (1 + counts.get(str(o), 0)) for w, o in zip(weights, options)])[0]
-
     def _power(self, rng: random.Random) -> Fraction:
-        return self._pick(rng, "powers", POWERS, [1 / (i + 1) for i in range(len(POWERS))])
+        return rng.choices(POWERS, [1 / (i + 1) for i in range(len(POWERS))])[0]
 
     def _powers(self, rng: random.Random, fewest: int) -> tuple[Fraction, ...]:
         d = len(self.names)
@@ -337,7 +330,7 @@ class LawProblem:
         return tuple(powers)
 
     def _new_term(self, rng: random.Random) -> Any:
-        wrapper = self._pick(rng, "wrappers", (None,) + WRAPPERS, [8, 1, 1, 1, 1])
+        wrapper = rng.choices((None,) + WRAPPERS, [8, 1, 1, 1, 1])[0]
         if wrapper is None:
             return self._plain(self._powers(rng, 1))
         return (wrapper, rng.choice(SCALES), self._powers(rng, 1), self._powers(rng, 0))
@@ -346,7 +339,7 @@ class LawProblem:
         return (None, 1.0, tuple(powers), (Fraction(0),) * len(self.names))
 
     def _link_choice(self, rng: random.Random) -> str:
-        return self._pick(rng, "links", LINKS, [4, 1, 1, 1, 1])
+        return rng.choices(LINKS, [4, 1, 1, 1, 1])[0]
 
     @staticmethod
     def _make(link: str, terms: Any) -> Any:
@@ -631,17 +624,6 @@ class LawProblem:
                                          for t in value["terms"]])
 
 
-def learn_library(genomes: list[Any]) -> dict[str, dict[str, int]]:
-    """Count the parts of earlier winners. The counts tilt later searches and carry no variable names or data."""
-    library: dict[str, dict[str, int]] = {"links": {}, "powers": {}, "wrappers": {}}
-    for link, terms in genomes:
-        for kind, items in (("links", [link]), ("wrappers", [str(t[0]) for t in terms]),
-                            ("powers", [str(p) for t in terms for p in t[2] + t[3] if p])):
-            for item in items:
-                library[kind][item] = library[kind].get(item, 0) + 1
-    return library
-
-
 # ---------------------------------------------------------------- artifact and command line
 
 def _digest(value: Any) -> str:
@@ -651,12 +633,12 @@ def _digest(value: Any) -> str:
 def normalize_spec(raw: Any) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise ValueError("the specification must be a JSON object")
-    unknown = set(raw) - {"name", "variables", "target", "rows", "budget", "seed", "population", "max_terms", "library"}
+    unknown = set(raw) - {"name", "variables", "target", "rows", "budget", "seed", "population", "max_terms"}
     if unknown:
         raise ValueError("unknown fields: " + ", ".join(sorted(unknown)))
     spec = {"name": raw.get("name", "law"), "variables": raw.get("variables"), "target": raw.get("target", "y"),
             "rows": raw.get("rows"), "budget": raw.get("budget", 5000), "seed": raw.get("seed", 0),
-            "population": raw.get("population", 24), "max_terms": raw.get("max_terms", 4), "library": raw.get("library", {})}
+            "population": raw.get("population", 24), "max_terms": raw.get("max_terms", 4)}
     if (not isinstance(spec["variables"], list) or not all(isinstance(v, str) and v for v in spec["variables"])
             or len(set(spec["variables"])) != len(spec["variables"]) or not isinstance(spec["rows"], list)
             or not all(isinstance(r, list) for r in spec["rows"])):
@@ -669,7 +651,7 @@ def normalize_spec(raw: Any) -> dict[str, Any]:
 
 
 def problem_of(spec: dict[str, Any]) -> LawProblem:
-    return LawProblem(spec["rows"], spec["variables"], spec["target"], spec["max_terms"], spec["library"])
+    return LawProblem(spec["rows"], spec["variables"], spec["target"], spec["max_terms"])
 
 
 def run_law(raw: dict[str, Any]) -> dict[str, Any]:

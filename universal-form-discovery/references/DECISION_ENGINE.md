@@ -5,6 +5,7 @@
 ~~~sh
 python tools/ufd_solve.py run templates/solve.example.json --memory research/memory --out research/decision.json
 python tools/ufd_solve.py verify research/decision.json
+python tools/ufd_audit.py research/decision.json --spec templates/solve.example.json
 ~~~
 
 ## Write the problem
@@ -42,9 +43,15 @@ A segment proves solutions with irrational coordinates, such as $x^2=2$. The res
 
 The tree lists its nodes in preorder. A number is the axis that is halved, in alphabetical order of the variables, and −1 is a leaf. The leaves cover the domain by construction, so a verifier only evaluates each one.
 
-`verify` recomputes the status and bounds from the certificate and never repeats the search. It shares the parser and the interval arithmetic with the solver, so it is not an independent implementation.
+`verify` recomputes the status and bounds from the certificate and never repeats the search. It shares the parser and the interval arithmetic with the solver, so a mistake there would confirm itself.
 
-`run` exits with 0 when decided, 1 when undecided and 2 on invalid input. `verify` exits with 0 or 2.
+`ufd_audit.py` is a second checker that imports nothing from UFD. It has its own parser, unrounded interval arithmetic and certificate rules, and checks that the reported status and bounds follow from the certificate. With `--spec` it also checks that the artifact answers the problem you asked. It can divide a leaf into up to 256 smaller boxes if its own bounds need it. `ufd.py verify` runs both checkers.
+
+- On the 400 generated problems of seeds 1 and 2, both checkers accepted every artifact, including the undecided ones.
+- With a deliberate mistake in the solver's intervals, derivatives or point evaluation, the solver's own `verify` accepted the false decision and the audit rejected it. The tests repeat this.
+- The same author wrote both programs, and both use Python's `Fraction` type and the mean value form. This is separate code, not a review by another person or a formal proof.
+
+`run` exits with 0 when decided, 1 when undecided and 2 on invalid input. `verify` and the audit exit with 0 or 2.
 
 ## Limits
 
@@ -55,4 +62,4 @@ The tree lists its nodes in preorder. A number is the axis that is halved, in al
 - Trigonometric, exponential and logarithmic functions are not accepted. Replacing them with an approximation changes the problem.
 - A decision applies to the equations supplied, not to the physical system they describe.
 
-The [measurements](../benchmarks/PROGRESS.md) compare search, proof and their combination.
+The [measurements](https://github.com/FulhR/UFD/blob/main/benchmarks/PROGRESS.md) compare search, proof and their combination.

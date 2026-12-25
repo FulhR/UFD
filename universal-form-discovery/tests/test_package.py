@@ -3,11 +3,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.ufd_check import check, referenced_paths, mirror_issues
+from tools.ufd_check import check, duplicate_issues, referenced_paths
 
 
 class PackageTests(unittest.TestCase):
-    def test_skill_resources_exist_and_mirrors_match(self):
+    def test_skill_resources_exist_without_a_second_copy(self):
         self.assertEqual(check(), [])
 
 
@@ -46,29 +46,20 @@ class PackageTests(unittest.TestCase):
         self.assertIn("schemas/evidence-graph.schema.json",
                       referenced_paths("Validate using schemas/evidence-graph.schema.json."))
 
-    def test_mirror_parity_detects_content_drift(self):
+    def test_second_copy_beside_the_package_is_reported(self):
         with tempfile.TemporaryDirectory() as temp:
             repository = Path(temp)
             package = repository / "universal-form-discovery"
+            package.mkdir()
             (repository / "tools").mkdir()
-            (repository / "tools" / "ufd_check.py").write_text("root copy", encoding="utf-8")
-            (package / "tools").mkdir(parents=True)
-            (package / "tools" / "ufd_check.py").write_text("package copy", encoding="utf-8")
-            issues = mirror_issues(package)
-            self.assertTrue(any("repository/package mismatch: tools/ufd_check.py" in issue for issue in issues))
-
-    def test_mirror_parity_detects_missing_and_extra_files(self):
-        with tempfile.TemporaryDirectory() as temp:
-            repository = Path(temp)
-            package = repository / "universal-form-discovery"
-            (repository / "tools").mkdir()
-            (repository / "tools" / "ufd_check.py").write_text("checker sentinel", encoding="utf-8")
-            (repository / "tools" / "root_only.py").write_text("x", encoding="utf-8")
-            (package / "tools").mkdir(parents=True)
-            (package / "tools" / "package_only.py").write_text("y", encoding="utf-8")
-            issues = mirror_issues(package)
-            self.assertTrue(any("missing mirrored file: tools/root_only.py" in issue for issue in issues))
-            self.assertTrue(any("unmirrored file: tools/package_only.py" in issue for issue in issues))
+            (repository / "tools" / "tool.py").write_text("x", encoding="utf-8")
+            self.assertEqual(duplicate_issues(package), [])  # An installed skill can have any neighbors.
+            (repository / "benchmarks").mkdir()
+            (repository / "tools" / "tool.py").unlink()
+            (repository / "tools" / "old.pyc").write_bytes(b"")
+            self.assertEqual(duplicate_issues(package), [])
+            (repository / "tools" / "tool.py").write_text("x", encoding="utf-8")
+            self.assertEqual(len(duplicate_issues(package)), 1)
 
     def test_json_resources_are_parsed(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -85,7 +76,7 @@ class PackageTests(unittest.TestCase):
             (package / "tools").mkdir(parents=True)
             (package / "SKILL.md").write_text("Self-contained.", encoding="utf-8")
             (package / "tools" / "tool.py").write_text("pass", encoding="utf-8")
-            self.assertEqual(mirror_issues(package), [])
+            self.assertEqual(duplicate_issues(package), [])
 
 
 if __name__ == "__main__":
