@@ -279,3 +279,15 @@ square, with one optimal set up to reflection. The case of 8 points is in a publ
 We found no earlier proof for 3 points or more. The points themselves are not new, and no person has reviewed the argument.
 
 **What made it possible.** In the optimum each point satisfies two short equations, so the search runs over orders of the points and not over all positions.
+
+## 2026-12-25 · Wind-farm layouts
+
+**Question.** Can UFD find unconventional layouts that beat the best published ones under the same rules, and is the usual
+objective the right one?
+
+**Result.** [Write-up](WIND_FARM.md). Yes for 36 and 64 turbines of IEA Wind Task 37 case study 1 (+0.32% and +1.06% over the best
+values found), and a tie for 16. Starting from a skewed lattice made the difference. Those layouts exploit the 16 wind
+directions of the case and lose 11% to 15% with 240. Optimizing for all directions gives a ring with an inner line and 1.8% to
+2.3% more than the best participant there, at 6.5% to 7.2% less official energy.
+
+**Limits.** A simplified model with one wind speed, no frozen protocol and no proof of optimality.
