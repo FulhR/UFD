@@ -1,48 +1,88 @@
-# Bitácora de UFD
+# UFD log
 
-## 2026-12-20 · Ciclo de certificados
+## 2026-12-20 · Certificate cycle
 
-**Base.** La versión privada 725c9f9 ya contenía el análisis de regularidad, información, momento y estabilidad. Conservamos los ocho ejemplos anteriores y el verificador de su informe.
+**Baseline.** Private version 725c9f9 already contained the analysis of regularity, information, momentum and stability. We kept the eight earlier examples and the verifier of their report.
 
-**Mejora.** Se añadieron eliminación racional de Fourier–Motzkin, comprobación aritmética independiente del solucionador, tres modelos y siete ejemplos. La guía [Certificados](../references/CERTIFICATES.md) demuestra por qué dos extremos bastan para un intervalo de ganancias estáticas. Los problemas generales de campos retardados y geometría curva permanecen abiertos.
+**Improvement.** We added rational Fourier–Motzkin elimination, an arithmetic check independent of the solver, three models and seven examples. The [Certificates](../references/CERTIFICATES.md) guide proves why two endpoints are enough for an interval of static gains. The general problems of delayed fields and curved geometry remain open.
 
-**Medición.** En cada sistema exigimos o bien un testigo que cumpla todas las filas o una suma no negativa que pruebe contradicción. La comparación externa usa scipy.optimize.linprog con HiGHS, objetivo cero y variables sin restricciones de signo. Se cuentan aparte los casos inconclusos y se conservan diferencias. Para repetir con Python 3.11.9 y SciPy 1.17.1, desde UFD ejecuta
+**Measurement.** For each system we require either a witness that satisfies every row or a nonnegative sum that proves a contradiction. The external comparison uses scipy.optimize.linprog with HiGHS, zero objective and variables without sign restrictions. Inconclusive cases are counted separately and differences are kept. To repeat with Python 3.11.9 and SciPy 1.17.1, run from UFD
 
 ~~~sh
 python -m benchmarks.feasibility 123
 python -m benchmarks.feasibility 9876
 ~~~
 
-Las matrices y los términos independientes contienen fracciones aleatorias, con una a cuatro variables y una a trece filas. Los índices empiezan en cero.
+The matrices and right-hand sides contain random fractions, with one to four variables and one to thirteen rows. Indices start at zero.
 
-| Panel | Factibles | Incompatibles | Inconclusos | Diferencias en decisiones |
+| Panel | Feasible | Infeasible | Inconclusive | Different decisions |
 |---|---:|---:|---:|---:|
-| Desarrollo, semilla 123, inicial | 454 | 543 | 3 | 0 |
-| Desarrollo, semilla 123, final | 454 | 546 | 0 | 0 |
-| Validación, semilla 9876, final | 444 | 555 | 1 | 0 |
+| Development, seed 123, initial | 454 | 543 | 3 | 0 |
+| Development, seed 123, final | 454 | 546 | 0 | 0 |
+| Validation, seed 9876, final | 444 | 555 | 1 | 0 |
 
-El registro inicial está en feasibility-results.json. Los índices 164, 310 y 684 alcanzaron el límite de 8192 pares. Al detectar filas opuestas durante la proyección se pudieron certificar sin aumentarlo. Los archivos feasibility-123.json y feasibility-9876.json registran la versión final. La coincidencia con un solucionador numérico sirve de contraste. La comprobación racional de cada certificado es la evidencia decisiva para el sistema declarado. El panel de desarrollo se usó para mejorar el algoritmo y no es una validación independiente.
+The initial record is in feasibility-results.json. Indices 164, 310 and 684 reached the limit of 8192 pairs. Detecting opposite rows during the projection allowed them to be certified without raising it. The files feasibility-123.json and feasibility-9876.json record the final version. Agreement with a numerical solver serves as a contrast. The rational check of each certificate is the decisive evidence for the declared system. The development panel was used to improve the algorithm and is not an independent validation.
 
-**Pruebas.** En ambas copias se ejecutaron 260 pruebas, con 258 aprobadas y dos omisiones por la creación de enlaces simbólicos en Windows. Las copias contienen las mismas pruebas.
+**Tests.** 260 tests ran in both copies, with 258 passed and two skipped because of symbolic link creation on Windows. The copies contain the same tests.
 
-**Siguiente prioridad.** Estudiar el índice 955 de la semilla 9876 (4 variables, 13 filas, presupuesto de pares agotado). Medir orden de eliminación o reducción de restricciones redundantes en otro lote reservado, sin forzar conclusiones al agotar recursos. Mantener la independencia del verificador. Conservar los certificados anteriores y comprobar su validez.
+**Next priority.** Study index 955 of seed 9876 (4 variables, 13 rows, pair budget exhausted). Measure elimination order or reduction of redundant constraints on another reserved batch, without forcing conclusions when resources run out. Keep the verifier independent. Keep the earlier certificates and check their validity.
 
-## 2026-12-20 · Reformulación automática y caso 955
+## 2026-12-20 · Automatic reformulation and case 955
 
-Resuelto con 234 combinaciones y 1010 evaluaciones de cotas en el sistema completo.
-La reducción certificada de 13 a 5 filas dejó 16 combinaciones tras el preprocesamiento.
-Cada ruta se verificó sobre las filas originales. Véanse [el informe](case955.json) y
-[la demostración](../references/REFORMULATION.md). Se mantiene el límite de 8192 pares.
+Solved with 234 combinations and 1010 bound evaluations on the complete system.
+The certified reduction from 13 to 5 rows left 16 combinations after preprocessing.
+Each route was verified on the original rows. See [the report](case955.json) and
+[the proof](../references/REFORMULATION.md). The limit of 8192 pairs is unchanged.
 
-| Semilla | Uso | Factibles | Incompatibles | Inconclusos | Diferencias con HiGHS |
+| Seed | Use | Feasible | Infeasible | Inconclusive | Differences with HiGHS |
 |---|---|---:|---:|---:|---:|
-| [123](projection-123.json) | Regresión | 454 | 546 | 0 | 0 |
-| [9876](projection-9876.json) | Regresión, incluye 955 | 445 | 555 | 0 | 0 |
-| [42679](projection-42679.json) | Validación nueva | 460 | 540 | 0 | 0 |
+| [123](projection-123.json) | Regression | 454 | 546 | 0 | 0 |
+| [9876](projection-9876.json) | Regression, includes 955 | 445 | 555 | 0 | 0 |
+| [42679](projection-42679.json) | New validation | 460 | 540 | 0 | 0 |
 
-Estos tres paneles evalúan el solucionador con matrices racionales. El traductor y
-la reducción se prueban por separado. Los resultados anteriores se conservan.
-La coincidencia se limita a estos sistemas pequeños. Para repetir, ejecuta
-`python -m benchmarks.feasibility 42679` y cambia la semilla cuando corresponda.
-El siguiente objetivo es contrastar el coste total de las reformulaciones y ampliar
-el conjunto de problemas de prueba con ejemplos externos de mayor dimensión.
+These three panels evaluate the solver with rational matrices. The translator and
+the reduction are tested separately. The earlier results are kept.
+The agreement is limited to these small systems. To repeat, run
+`python -m benchmarks.feasibility 42679` and change the seed as needed.
+The next objective is to contrast the total cost of the reformulations and extend
+the test set with external examples of higher dimension.
+
+## 2026-12-25 · Decision engine
+
+**Question.** Does one engine that proves and searches decide more than either activity alone, at the same budget?
+
+**Setup.** `python -m benchmarks.solve SEED` generates 50 problems in each of four families with 2 to 4 variables and gives every method 1024 evaluations. An evaluation is one point or one box, and a box costs more time. Seed 1 guided development. Seed 2 was reserved for the table. The problems were generated here, so they do not represent an external benchmark.
+
+| Method, seed 2 | Decided of 200 |
+|---|---:|
+| First version, direct bounds and no sign-change proof | 152 |
+| Search only | 52 |
+| Proof only | 160 |
+| Even split | 163 |
+| Default | 178 |
+
+**Negative results.** Allocating by the last observed gain of each activity decided no more than proof alone on seed 1 (157 each), so it was removed. On the two families with an objective, proof only decided 87 of 100 and the default 81. The default wins because search supplies the points that the sign-change proof needs. No row was checked against an external global solver. The first version is not in the repository, so its row cannot be repeated. The other data are in [solve-2.json](solve-2.json).
+
+## 2026-12-25 · Automatic selection of transformations
+
+Added [ufd_transform](../references/TRANSFORM_DISCOVERY.md). It proposes reformulations from the expression, measures
+their advantage and drops the ones that add nothing.
+
+**Negative result in development.** The first variable elimination only accepted variables with no products between
+them. In the partly linear regressions it left two dimensions to search and passed confirmation in none of four cases.
+Minimizing the coupled variables together leaves one dimension, and all four were confirmed. Waiting for two losses
+before abandoning a form was also discarded, because it cost more without deciding better.
+
+**Measurement.** [Protocol fixed beforehand](TRANSFORM_PROTOCOL.md) · [Data](transforms-730219.json). Seed 730219, 70 cases.
+
+| Criterion fixed beforehand | Threshold | Result |
+|---|---:|---:|
+| Controls changed | ≤ 1 of 30 | 0 |
+| Changes that improve the audit | ≥ 95% | 34 of 34 |
+| Cases with structure that improve | ≥ 32 of 40 | 34 |
+
+The prediction that separable and composite would always win after paying for selection did not fully hold. In the
+audit they did so in 8 and 10 of 10. Five improvements in partly_linear were left unconfirmed.
+
+**Next priority.** External problems whose structure was not designed here, and an internal optimizer that matches
+SciPy DE when no transformation is useful.

@@ -17,7 +17,7 @@ Then use `python tools/ufd_certify.py --verify checks.json` to check witnesses
 and contradictions without running the solver. For custom cases, pass the
 same original input file before either option. The command covers bounded
 shared controls, uncertain scalar gains and ideal planar beam balance.
-[Guía, demostraciones y límites](references/CERTIFICATES.md).
+[Guide, proofs and limits](references/CERTIFICATES.md).
 
 ## Mathematical checks
 
@@ -25,7 +25,7 @@ Run `python tools/ufd_inquiry.py` to try eight paired examples. Supply a JSON
 batch for conditional regularity, Gaussian capacity, photon recoil and exact
 Hessian checks. Use `--out result.json` followed by
 `python tools/ufd_inquiry.py --verify result.json` for deterministic replay.
-[Guía y argumentos matemáticos en español](references/INQUIRY.md).
+[Guide and mathematical arguments](references/INQUIRY.md).
 
 ## Continuous search and exponential fitting
 
@@ -83,6 +83,8 @@ python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json -
 python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
 python tools/ufd_representations.py run templates/representation-tournament.example.json --out ./research/representations.json
 python tools/ufd_representations.py verify ./research/representations.json
+python tools/ufd_transform.py run templates/transform-discovery.example.json --out ./research/transform.json
+python tools/ufd_transform.py verify ./research/transform.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
@@ -104,6 +106,10 @@ Symbolic discovery evolves expression trees from numerical observations using a 
 ## Representation tournament
 
 The representation tournament compares several bounded coordinate maps without changing the objective or feasible box. It is a finite random-sampling experiment with common random numbers, not an adaptive universal representation learner or proof of algorithmic superiority. See references/REPRESENTATION_TOURNAMENT.md.
+
+## Transformation discovery
+
+Use tools/ufd_transform.py when the objective is an explicit expression. It derives separable blocks and box-constrained quadratic variables from the expression, combines them with positive-domain warps, races the forms, drops losers with a recorded reason and confirms the survivor on fresh seeds. It keeps the original form unless the advantage is confirmed, and reports whether the gain also covers the cost of selecting. See references/TRANSFORM_DISCOVERY.md.
 
 ## Evidence appraisal
 

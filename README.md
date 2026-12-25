@@ -13,7 +13,7 @@
   <a href="#one-decision-for-every-gain">Worked example</a> ·
   <a href="#results">Results</a> ·
   <a href="GUIDE.md">CLI guide</a> ·
-  <a href="references/REFORMULATION.md">Guía en español</a>
+  <a href="references/DECISION_ENGINE.md">Decision engine</a>
 </p>
 
 **Universal Form Discovery** turns mathematical questions into reproducible experiments. Write constraints as equations, search for candidates, and check the evidence behind a result. For supported linear models, UFD returns a point you can substitute or a weighted sum of constraints that proves a contradiction.
@@ -62,12 +62,13 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 
 | Goal | Start here | Evidence produced |
 |---|---|---|
+| Decide a bounded problem | [Decision engine](references/DECISION_ENGINE.md) | Exact solution, optimum bounds or proof that none exists |
 | Solve a system exactly | [Linear certificates](references/CERTIFICATES.md) · [Reformulation](references/REFORMULATION.md) | Rational witness or contradiction |
 | Check mathematical assumptions | [Regularity, spectral bounds, recoil and stability](references/INQUIRY.md) | Conditional results and counterexamples |
 | Fit a model to observations | [Symbolic discovery](references/SYMBOLIC_DISCOVERY.md) · [NIST fit](benchmarks/README.md) | Candidate equations and fit errors |
 | Search a design space | [Scalar](references/COMPUTATIONAL_SEARCH.md) · [Pareto](references/PARETO_SEARCH.md) · [MAP-Elites](references/QUALITY_DIVERSITY_SEARCH.md) | Candidates under a fixed budget |
-| Compare strategies | [Adaptive search](references/AUTONOMOUS_INTEGRATION.md) · [Representations](references/REPRESENTATION_TOURNAMENT.md) | Replayable comparisons |
 | Recall earlier results | [Discovery memory](references/DISCOVERY_MEMORY.md) | Ranked records and conflicting outcomes |
+| Compare strategies | [Adaptive search](references/AUTONOMOUS_INTEGRATION.md) · [Representations](references/REPRESENTATION_TOURNAMENT.md) · [Transformation discovery](references/TRANSFORM_DISCOVERY.md) | Replayable comparisons |
 | Document an experiment | [Protocols](references/EXPERIMENT_PROTOCOLS.md) · [Evidence canvas](references/EVIDENCE_CANVAS.md) | Run records, sources and claims |
 
 ## Results
@@ -77,6 +78,7 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 | [Case 955](references/REFORMULATION.md) | 13 rows reduced to 5 · 16 pairs after preprocessing | [Full and reduced checks](benchmarks/case955.json) agree on feasibility |
 | [Fresh feasibility panel](benchmarks/projection-42679.json) | 460 feasible · 540 infeasible | All 1,000 decisions agreed with SciPy HiGHS on these small systems |
 | [Search continuity](benchmarks/README.md) | 44 wins in 50 held-out instances against restarts | SciPy differential evolution still beat the continuous scheduler in 48 |
+| [Transformation selector](references/TRANSFORM_DISCOVERY.md) | 34 of 40 structured problems improved · 0 of 30 controls changed | Generated families with structure the selector can recognize |
 | [NIST Misra1a](benchmarks/results/misra1a.csv) | 62 profile evaluations · 87 least-squares residual calls | Both reached the RSS target. The calls have different costs |
 
 The [experiment log](benchmarks/PROGRESS.md) records the failures that motivated the changes. SciPy is optional and only needed for the comparison scripts.

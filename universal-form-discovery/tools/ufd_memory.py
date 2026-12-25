@@ -123,6 +123,10 @@ def _check_record(path: Path) -> dict[str, Any]:
     return item
 
 
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def audit(memory_dir: str | Path) -> tuple[list[dict[str, Any]], list[str]]:
     """Return the valid records and one message per invalid file."""
     records, errors = [], []
@@ -271,7 +275,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "add":
             raw = _load_json(args.record)
             if args.artifact:
-                digest = hashlib.sha256(args.artifact.read_bytes()).hexdigest()
+                digest = file_sha256(args.artifact)
                 if not isinstance(raw, dict) or raw.get("source_artifact_sha256", digest) != digest:
                     raise ValueError("declared source hash differs from --artifact")
                 raw["source_artifact_sha256"] = digest

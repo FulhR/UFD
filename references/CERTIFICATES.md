@@ -1,64 +1,64 @@
-# Resolución exacta y verificación de restricciones
+# Exact solution and verification of constraints
 
-Desde la raíz de UFD, con Python 3.10 o posterior, ejecuta
-
-~~~sh
-python tools/ufd_certify.py --out resultados.json
-python tools/ufd_certify.py --verify resultados.json
-~~~
-
-Para otro modelo copia la plantilla y pasa su ruta como primer argumento en ambos comandos. Usa un archivo nuevo para cada salida. El verificador toma el problema original como referencia, compila de nuevo sus filas y comprueba la evidencia sin ejecutar la eliminación. Comparte con el solucionador la traducción del modelo a desigualdades. Hay que revisar por separado que esas ecuaciones describan la situación deseada.
+From the UFD root, with Python 3.10 or later, run
 
 ~~~sh
-python tools/ufd_certify.py mi-modelo.json --out mi-informe.json
-python tools/ufd_certify.py mi-modelo.json --verify mi-informe.json
+python tools/ufd_certify.py --out results.json
+python tools/ufd_certify.py --verify results.json
 ~~~
 
-Los campos aceptan enteros, decimales o fracciones como "1/3". El lector preserva los decimales JSON como texto. En la API de Python usa cadenas para conservar todos los dígitos. Los números de entrada deben caber en 80 caracteres, con numerador y denominador reducidos de hasta 64 dígitos. Los exponentes decimales admiten dos dígitos. La plantilla permite hasta 100 casos. Cada sistema admite hasta 128 desigualdades y 10 incógnitas.
+For another model, copy the template and pass its path as the first argument in both commands. Use a new file for each output. The verifier takes the original problem as its reference, compiles its rows again and checks the evidence without running the elimination. It shares the translation from model to inequalities with the solver. Review separately that those equations describe the intended situation.
 
-## Cómo comprobar un resultado
+~~~sh
+python tools/ufd_certify.py my-model.json --out my-report.json
+python tools/ufd_certify.py my-model.json --verify my-report.json
+~~~
 
-Para $Ax\le b$ se usan fracciones exactas.
+Fields accept integers, decimals or fractions such as "1/3". The reader preserves JSON decimals as text. In the Python API use strings to keep every digit. Input numbers must fit in 80 characters, with a reduced numerator and denominator of up to 64 digits. Decimal exponents allow two digits. The template allows up to 100 cases. Each system allows up to 128 inequalities and 10 unknowns.
 
-- **Factible.** El informe incluye un vector $x$ y las holguras $b-Ax$. Todas deben ser no negativas.
-- **Incompatible.** Los multiplicadores $y\ge0$ satisfacen $y^TA=0$ y $y^Tb<0$. Si existiera un punto admisible, la suma ponderada implicaría $0\le y^Tb<0$. Los índices de las filas se cuentan desde cero.
-- **Inconcluso.** La eliminación se detuvo por sus límites de 512 filas conservadas, 8192 pares o 1536 bits por componente racional. El programa devuelve código 1 ante un lote incompleto. Un error de entrada o verificación devuelve 2. Solo un lote completamente certificado devuelve 0.
+## How to check a result
 
-El método de Fourier–Motzkin elimina cada variable combinando sus cotas superiores e inferiores. El coste puede crecer rápidamente. Las pruebas cubren desigualdades no estrictas sobre variables reales con coeficientes racionales.
+Exact fractions are used for $Ax\le b$.
 
-## 1. Una entrada común para varios modelos
+- **Feasible.** The report includes a vector $x$ and the slacks $b-Ax$. All must be nonnegative.
+- **Infeasible.** The multipliers $y\ge0$ satisfy $y^TA=0$ and $y^Tb<0$. If an admissible point existed, the weighted sum would imply $0\le y^Tb<0$. Row indices start at zero.
+- **Inconclusive.** Elimination stopped at its limits of 512 retained rows, 8192 pairs or 1536 bits per rational component. The program returns code 1 for an incomplete batch. An input or verification error returns 2. Only a fully certified batch returns 0.
 
-En shared_control, cada matriz $B_i$ y objetivo $t_i$ representan un escenario. Buscamos un solo vector $u$ dentro de los límites declarados con $|B_i u-t_i|\le\epsilon$ componente a componente para todos los escenarios.
+The Fourier–Motzkin method eliminates each variable by combining its upper and lower bounds. The cost can grow quickly. The proofs cover nonstrict inequalities over real variables with rational coefficients.
 
-Para $x,y\in[-1,1]$, exige $|x|,|y|,|x+y-1|\le\epsilon$. Cada par de requisitos admite error cero por separado. Juntos, al sumar $x\le\epsilon$, $y\le\epsilon$ y $-x-y\le\epsilon-1$, resulta $0\le3\epsilon-1$. El mínimo exacto es $1/3$ y se alcanza con $x=y=1/3$. Redondear hacia abajo puede cambiar la decisión.
+## 1. A common input for several models
 
-## 2. Un intervalo completo de ganancias
+In shared_control, each matrix $B_i$ and target $t_i$ represent a scenario. We look for a single vector $u$ within the declared bounds with $|B_i u-t_i|\le\epsilon$ componentwise for all scenarios.
 
-En gain_interval se permite $0<a\le k\le b$, $|t|\le T$, $T>0$, $|u(t)|\le U$. El control puede depender del objetivo $t$, pero debe servir para todo $k$ desconocido. Se minimiza el peor error absoluto de $ku(t)-t$.
+For $x,y\in[-1,1]$, require $|x|,|y|,|x+y-1|\le\epsilon$. Each pair of requirements admits zero error separately. Together, adding $x\le\epsilon$, $y\le\epsilon$ and $-x-y\le\epsilon-1$ gives $0\le3\epsilon-1$. The exact minimum is $1/3$, attained at $x=y=1/3$. Rounding down can change the decision.
 
-**Resultado.** Incluso si se admiten controles arbitrarios, hay un óptimo lineal y diferenciable
+## 2. A complete interval of gains
+
+gain_interval allows $0<a\le k\le b$, $|t|\le T$, $T>0$, $|u(t)|\le U$. The control may depend on the target $t$ but must work for every unknown $k$. The worst absolute error of $ku(t)-t$ is minimized.
+
+**Result.** Even if arbitrary controls are allowed, there is a linear, differentiable optimum
 
 $$
 u(t)=s t,\qquad s=\min\{U/T,2/(a+b)\},\qquad
 E_*=\max\{T-aU,T(b-a)/(a+b)\}.
 $$
 
-**Necesidad.** En $t=T$, $T-a u(T)\le E$ implica $E\ge T-aU$. Además, al multiplicar esa desigualdad por $b$ y $b u(T)-T\le E$ por $a$, la suma elimina $u(T)$ y da $(b-a)T\le(a+b)E$.
+**Necessity.** At $t=T$, $T-a u(T)\le E$ implies $E\ge T-aU$. Moreover, multiplying that inequality by $b$ and $b u(T)-T\le E$ by $a$, the sum eliminates $u(T)$ and gives $(b-a)T\le(a+b)E$.
 
-**Suficiencia.** El control propuesto respeta la cota. El error es $|ks-1||t|$, máximo en $|t|=T$ y, por convexidad en $k$, en un extremo del intervalo. Como $s\le 2/(a+b)$, $1-as\ge bs-1$. El error máximo es $T(1-as)=E_*$. Por eso bastan dos escenarios en $T$ para decidir la existencia sobre todo el continuo. El informe comprueba la fórmula y devuelve también la pendiente inducida por el testigo del solucionador.
+**Sufficiency.** The proposed control respects the bound. The error is $|ks-1||t|$, largest at $|t|=T$ and, by convexity in $k$, at an endpoint of the interval. Since $s\le 2/(a+b)$, $1-as\ge bs-1$. The maximum error is $T(1-as)=E_*$. Two scenarios at $T$ are therefore enough to decide existence over the whole continuum. The report checks the formula and also returns the slope induced by the solver's witness.
 
-Con $a=1,b=3,T=2,U=1/2$ resulta $u(t)=t/4$ y $E_*=3/2$. Un óptimo puntual con saturación puede tener una esquina. Eso, por sí solo, no excluye un selector diferenciable con tolerancia uniforme.
+With $a=1,b=3,T=2,U=1/2$ the result is $u(t)=t/4$ and $E_*=3/2$. A pointwise optimum with saturation can have a corner. That alone does not exclude a differentiable selector with uniform tolerance.
 
-Este resultado es para una ganancia escalar estática. No incorpora campos retardados, aprendizaje, distribución de estímulos ni condiciones de energía sobre trayectorias.
+This result is for a static scalar gain. It does not include delayed fields, learning, stimulus distributions or energy conditions along trajectories.
 
-## 3. Equilibrio de haces salientes ideales
+## 3. Balance of ideal outgoing beams
 
-En beam_balance, cada haz de potencia $p_i\ge0$ tiene dirección saliente unitaria $(x_i,z_i)$ en el plano, con eje vertical positivo hacia arriba. En vacío plano, en ausencia de otras fuentes de impulso y con momento almacenado estacionario en promedio, se exige
+In beam_balance, each beam of power $p_i\ge0$ has a unit outgoing direction $(x_i,z_i)$ in the plane, with the vertical axis positive upward. In flat vacuum, without other momentum sources and with stored momentum stationary on average, the model requires
 
 $$
 \sum x_i p_i=0,\qquad -\sum z_i p_i=Mgc,\qquad \sum p_i\le P_{\max}.
 $$
 
-Sea $L=Mgc$. Con direcciones $(3/5,-4/5)$ y $(-4/5,-3/5)$, las ecuaciones dan $p_1=4L/5$ y $p_2=3L/5$. Se necesita $7L/5$, un 40 % más que el mínimo de un haz vertical ideal. Para $M=1$ kg y $g=1$ m/s² el umbral es 419 709 441.2 W. Un solo haz oblicuo no compensa su reacción lateral. La comparación no garantiza estabilidad, ausencia de torque, realizabilidad de la fuente ni validez en geometrías curvas.
+Let $L=Mgc$. With directions $(3/5,-4/5)$ and $(-4/5,-3/5)$, the equations give $p_1=4L/5$ and $p_2=3L/5$. This needs $7L/5$, 40% more than the minimum of an ideal vertical beam. For $M=1$ kg and $g=1$ m/s² the threshold is 419,709,441.2 W. A single oblique beam does not compensate its lateral reaction. The comparison does not guarantee stability, absence of torque, realizability of the source or validity in curved geometries.
 
-[Fundamento del momento de la radiación](https://openstax.org/books/university-physics-volume-2/pages/16-4-momentum-and-radiation-pressure) · [Valor SI de c](https://physics.nist.gov/cuu/Constants/Value/c.html)
+[Basis of radiation momentum](https://openstax.org/books/university-physics-volume-2/pages/16-4-momentum-and-radiation-pressure) · [SI value of c](https://physics.nist.gov/cuu/Constants/Value/c.html)

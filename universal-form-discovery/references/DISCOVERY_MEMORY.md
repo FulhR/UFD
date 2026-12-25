@@ -1,6 +1,6 @@
-# Memoria de resultados y conflictos
+# Memory of results and conflicts
 
-`tools/ufd_memory.py` guarda resultados, los busca y señala los que se contradicen. Lo puede usar cualquier agente que ejecute un comando y lea JSON.
+`tools/ufd_memory.py` stores results, searches them and points out the ones that contradict each other. Any agent that can run a command and read JSON can use it.
 
 ~~~sh
 python tools/ufd_memory.py add research/memory templates/discovery-memory.example.json
@@ -9,44 +9,46 @@ python tools/ufd_memory.py conflicts research/memory
 python tools/ufd_memory.py verify research/memory
 ~~~
 
-## Qué se guarda
+## What is stored
 
-Los campos están en `schemas/discovery-memory.schema.json`. Con `--artifact archivo`, `add` calcula el SHA-256 de los bytes de la fuente. Un campo desconocido o demasiado largo se rechaza.
+The fields are in `schemas/discovery-memory.schema.json`. With `--artifact file`, `add` computes the SHA-256 of the source bytes. An unknown or oversized field is rejected.
 
-En `conditions` declara todo lo que debe coincidir para que dos resultados sean comparables, como el presupuesto, el dominio o la versión de los datos. Un objeto vacío afirma que no hay condiciones relevantes. Si omites el campo, consta como no declarado.
+In `conditions`, declare everything that must match for two results to be comparable, such as the budget, the domain or the data version. An empty object states that there are no relevant conditions. If you omit the field, it is recorded as not declared.
 
-`failed` indica que la ejecución falló. No es una refutación. Una ventaja no confirmada debe registrarse como `inconclusive`.
+`failed` means that the run failed. It is not a refutation. Record an unconfirmed advantage as `inconclusive`.
 
-## Qué cuenta como conflicto
+The [decision engine](DECISION_ENGINE.md) stores its results here automatically when it receives `--memory`.
 
-Se compara cada registro `supported` con cada registro `refuted` de la misma pregunta. La pregunta se empareja por su texto, sin distinguir mayúsculas ni espacios repetidos.
+## What counts as a conflict
 
-| Categoría | Significado |
+Each `supported` record is compared with each `refuted` record of the same question. Questions are matched by their text, ignoring letter case and repeated spaces.
+
+| Category | Meaning |
 |---|---|
-| `direct` | Coinciden la pregunta, el dominio y todas las condiciones declaradas |
-| `underspecified` | Falta información para saber si son comparables, o solo coinciden al ignorar las mayúsculas |
-| `different_conditions` | Al menos una condición compartida tiene otro valor |
+| `direct` | The question, the domain and every declared condition match |
+| `underspecified` | Information is missing to tell whether they are comparable, or they only match when letter case is ignored |
+| `different_conditions` | At least one shared condition has another value |
 
-Cada par incluye los motivos de la clasificación. `same_source` indica que ambos registros citan el mismo artefacto con conclusiones opuestas.
+Each pair includes the reasons for its category. `same_source` means that both records cite the same artifact with opposite conclusions.
 
-`add` guarda el resultado aunque contradiga a otros y devuelve sus conflictos. `search` muestra en `opposed_by` los registros contrarios a cada resultado. La herramienta no elige un ganador.
+`add` stores the result even if it contradicts others and returns its conflicts. `search` lists in `opposed_by` the records that oppose each result. The tool does not choose a winner.
 
-## Códigos de salida
+## Exit codes
 
-| Código | Significado |
+| Code | Meaning |
 |---:|---|
-| 0 | Operación completada. `add` devuelve 0 aunque haya conflictos |
-| 1 | `conflicts` encontró un conflicto directo, o `verify` encontró un registro inválido |
-| 2 | Entrada o memoria inválida |
+| 0 | Operation completed. `add` returns 0 even when there are conflicts |
+| 1 | `conflicts` found a direct conflict, or `verify` found an invalid record |
+| 2 | Invalid input or memory |
 
-`search`, `conflicts` y `add` se detienen si algún registro no supera la comprobación.
+`search`, `conflicts` and `add` stop if any record fails its checks.
 
-## Límites
+## Limits
 
-- No interpreta el significado. Dos preguntas redactadas de otra forma no se emparejan, así que una lista vacía no demuestra que no haya contradicciones.
-- No convierte unidades ni evalúa expresiones. `25 C` y `298.15 K` cuentan como valores distintos.
-- La búsqueda ordena por palabras compartidas, no por calidad de la evidencia.
-- Los hashes detectan cambios en un registro. No detectan su borrado ni autentican la fuente.
-- Todos los pares se comparan, por lo que muchos resultados opuestos de una misma pregunta aumentan el coste de forma cuadrática.
-- Lee los registros v1 de `add_memory_record`. Como no declaran condiciones, nunca producen un conflicto `direct`.
-- No actualiza el [grafo de evidencia](EVIDENCE_CANVAS.md). Allí una persona o un agente debe revisar las fuentes y marcar la afirmación como disputada si corresponde.
+- It does not interpret meaning. Two differently worded questions are not matched, so an empty list does not show that there are no contradictions.
+- It does not convert units or evaluate expressions. `25 C` and `298.15 K` count as different values.
+- The search ranks by shared words, not by quality of evidence.
+- Hashes detect changes to a record. They do not detect its deletion or authenticate the source.
+- All pairs are compared, so many opposite results for one question increase the cost quadratically.
+- It reads the v1 records of `add_memory_record`. They declare no conditions, so they never produce a `direct` conflict.
+- It does not update the [evidence graph](EVIDENCE_CANVAS.md). A person or agent must review the sources there and mark the claim as contested if appropriate.

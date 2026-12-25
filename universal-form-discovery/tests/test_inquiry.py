@@ -18,7 +18,7 @@ class InquiryTests(unittest.TestCase):
                     "excluded_under_assumptions", "inconclusive", "inconclusive",
                     "locally_asymptotically_stable"]
         self.assertEqual([row["status"] for row in report["results"].values()], expected)
-        self.assertIn("bits/uso", inquiry.summary(report))
+        self.assertIn("bits/use", inquiry.summary(report))
         self.assertIn("2.93995971e+12 W", inquiry.summary(report))
         inquiry.verify(json.loads(json.dumps(report, sort_keys=True)))
 
