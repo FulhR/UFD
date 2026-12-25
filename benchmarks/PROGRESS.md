@@ -125,15 +125,11 @@ The separate checker accepted the 400 artifacts of generated problems (seeds 1 a
 deliberate mistakes in the solver's mathematics produced false decisions that the solver's own check accepted. The audit
 rejected all three.
 
-**Next priority.** Stronger bounds for the engine. Nine points already have a published formal proof, so that is not a
-target. Ten points are solved only within solver tolerances, and an exact certificate would be new as far as we found on
-2026-12-25. Success is not assured.
-
 ## 2026-12-25 · Explainable evolution
 
 **Improvement.** We added a breeding core that keeps the parents and the edit behind every candidate, a tool that recovers short laws from data and a vehicle loader with bred rules. The [guide](../universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md) has the method, the results and the failed ideas.
 
-**Measurement.** The [protocol](EVOLVE_PROTOCOL.md) was committed before the runs. Three of its six predictions failed. While the runs were in progress we limited the number of terms by the number of rows, for tables with fewer than 27 rows. Afterwards we removed an option that did not help. Twelve stored results, repeated with the final code, gave identical laws. To repeat, run from the repository root
+**Measurement.** The [protocol](EVOLVE_PROTOCOL.md) was committed before the runs. Three of its six predictions failed. While the runs were in progress we limited the number of terms by the number of rows, for tables with fewer than 26 rows. Afterwards we removed an option that did not help. Twelve stored results, repeated with the final code, gave identical laws. To repeat, run from the repository root
 
 ~~~sh
 python -m benchmarks.laws laws.json
