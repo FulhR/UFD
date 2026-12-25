@@ -65,6 +65,8 @@ python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json -
 python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
 python tools/ufd_representations.py run templates/representation-tournament.example.json --out ./research/representations.json
 python tools/ufd_representations.py verify ./research/representations.json
+python tools/ufd_transform.py run templates/transform-discovery.example.json --out ./research/transform.json
+python tools/ufd_transform.py verify ./research/transform.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 python tools/ufd_sources.py providers
@@ -81,6 +83,10 @@ Scalar search supports random search and Differential Evolution. Pareto search s
 ## Representation tournament
 
 Use tools/ufd_representations.py to compare bounded coordinate reparameterizations (affine, quadratic, asymmetric, cosine, logarithmic and reciprocal) under common unit-cube samples and equal evaluation budgets. The supported transformations are bijections of the same declared box; they change sampling density, not the feasible set. Results are finite-budget candidate comparisons, not proof of superiority or global optimality. See references/REPRESENTATION_TOURNAMENT.md.
+
+## Transformation discovery
+
+Use tools/ufd_transform.py when the objective is an explicit expression. It derives separable blocks and box-constrained quadratic variables from the expression, combines them with positive-domain warps, races the forms, drops losers with a recorded reason and confirms the survivor on fresh seeds. It keeps the original form unless the advantage is confirmed, and reports whether the gain also covers the cost of selecting. See references/TRANSFORM_DISCOVERY.md.
 
 ## Quality-diversity exploration (MAP-Elites)
 
