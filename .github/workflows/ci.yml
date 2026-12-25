@@ -142,4 +142,6 @@ jobs:
           python tools/ufd_transform.py solve templates/transform-solve.example.json
       - name: Benchmarks use the same tools
         working-directory: .
-        run: python -m benchmarks.case955
+        run: |
+          python -m benchmarks.case955
+          python -m benchmarks.engineering check benchmarks/engineering-certificates spring vessel-discrete-200 himmelblau-0.0006262
