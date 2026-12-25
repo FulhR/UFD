@@ -523,6 +523,8 @@ Use `validate_candidate` to independently check finite coordinates, declared bou
 
 Use `add_memory_record` and `query_memory` to preserve outcome records linked to source artifact hashes. Keep failed and inconclusive results; do not promote any record to established knowledge automatically. The local store is not tamper-proof and a hash link does not authenticate its source.
 
+Prefer `tools/ufd_memory.py` for new records. Run its `search` command before repeating a study and `add` after it, starting from templates/discovery-memory.example.json. Declare every condition that must match for two results to be comparable. A direct conflict means two records disagree under the same declared conditions: investigate both sources and never discard one by vote or date. An empty search or conflict list does not show that no contradiction exists, because differently worded questions are not matched. See references/DISCOVERY_MEMORY.md.
+
 Read `references/AUTONOMOUS_INTEGRATION.md` before using these components. Report the exact supported scope and limitations; never imply an external simulator, theorem prover, or autonomous scientific discovery has been integrated when it has not.
 
 

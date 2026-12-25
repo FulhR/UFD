@@ -67,6 +67,7 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 | Fit a model to observations | [Symbolic discovery](references/SYMBOLIC_DISCOVERY.md) · [NIST fit](benchmarks/README.md) | Candidate equations and fit errors |
 | Search a design space | [Scalar](references/COMPUTATIONAL_SEARCH.md) · [Pareto](references/PARETO_SEARCH.md) · [MAP-Elites](references/QUALITY_DIVERSITY_SEARCH.md) | Candidates under a fixed budget |
 | Compare strategies | [Adaptive search](references/AUTONOMOUS_INTEGRATION.md) · [Representations](references/REPRESENTATION_TOURNAMENT.md) | Replayable comparisons |
+| Recall earlier results | [Discovery memory](references/DISCOVERY_MEMORY.md) | Ranked records and conflicting outcomes |
 | Document an experiment | [Protocols](references/EXPERIMENT_PROTOCOLS.md) · [Evidence canvas](references/EVIDENCE_CANVAS.md) | Run records, sources and claims |
 
 ## Results

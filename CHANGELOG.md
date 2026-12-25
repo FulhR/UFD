@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added a discovery-memory command that searches recorded outcomes and reports supported/refuted pairs, separating direct conflicts from results with different or undeclared conditions. Existing v1 records remain readable.
 - Compile affine equations, absolute error bounds and box uncertainty into checkable rational inequalities.
 - Avoid materializing every remaining pair in dense two-dimensional projections. This resolved case 955 at the existing pair limit.
 - Added rational witness and infeasibility certificates, an independent arithmetic checker and an interval gain reduction.

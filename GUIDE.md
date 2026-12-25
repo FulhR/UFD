@@ -138,3 +138,16 @@ python tools/ufd_orchestrator.py verify research/portfolio.json
 ```
 
 The current scheduler supports UFD random search and Differential Evolution. It does not yet jointly schedule MAP-Elites, symbolic search and representation transformations. The local simulator JSON adapter, numerical validation checks and append-only-by-convention discovery memory are documented in `references/AUTONOMOUS_INTEGRATION.md`. Numerical checks are not formal proofs; simulator subprocesses are not sandboxed; memory records are not tamper-proof.
+
+## Discovery memory
+
+Before repeating an investigation, search earlier outcomes. After a run, store its result and read any conflicts returned:
+
+```bash
+python tools/ufd_memory.py add research/memory templates/discovery-memory.example.json
+python tools/ufd_memory.py search research/memory "continuous scheduler"
+python tools/ufd_memory.py conflicts research/memory
+python tools/ufd_memory.py verify research/memory
+```
+
+Output is JSON. `conflicts` exits with 1 when a direct conflict exists and `verify` exits with 1 when a record fails its checks. See `references/DISCOVERY_MEMORY.md`.
