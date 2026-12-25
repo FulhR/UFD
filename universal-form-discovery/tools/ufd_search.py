@@ -20,6 +20,7 @@ SCHEMA_RUN = "ufd.search.run.v1"
 SCHEMA_COMPARE = "ufd.search.compare.v1"
 ALGORITHMS = ("random", "differential_evolution")
 MAX_COMPARISON_EVALUATIONS = 2_000_000
+COMPILE_FROM = 200  # evaluations that repay compiling an expression
 DEFAULT_BOUNDS = {
     "sphere": (-5.12, 5.12),
     "rastrigin": (-5.12, 5.12),
@@ -113,6 +114,75 @@ def evaluate_expression(node: dict[str, Any], x: list[float]) -> float:
     if not math.isfinite(result):
         raise ValueError("expression returned a non-finite value")
     return float(result)
+
+
+def compile_expression(node: dict[str, Any], dimension: int) -> Callable[[list[float]], float]:
+    """Return a function with the same results as evaluate_expression, bit for bit.
+
+    The source is generated only from a validated tree: whitelisted operator names, integer
+    indices and float literals. Repeated subtrees are computed once. A non-finite intermediate
+    is checked where a later operator could hide it; elsewhere it reaches the final check.
+    Points must contain finite numbers. Failures raise ValueError or ArithmeticError for the
+    same points, though the message may differ.
+    """
+    validate_expression(node, dimension)
+    counts: dict[str, int] = {}
+    keys: dict[int, str] = {}
+
+    def scan(n):
+        key = ("v%d" % n["var"] if "var" in n else "c" + repr(float(n["const"])) if "const" in n
+               else n["op"] + "(" + ",".join(scan(a) for a in n["args"]) + ")")
+        keys[id(n)] = key
+        counts[key] = counts.get(key, 0) + 1
+        return key
+
+    scan(node)
+    lines, names, used = [], {}, set()
+
+    def emit(n):
+        if "var" in n:
+            used.add(n["var"])
+            return "x%d" % n["var"]
+        if "const" in n:
+            return "(" + repr(float(n["const"])) + ")"
+        key = keys[id(n)]
+        if key in names:
+            return names[key]
+        op, args = n["op"], [emit(a) for a in n["args"]]
+        if op in ("div", "pow", "exp", "min", "max"):
+            args = [a if "op" not in child else "finite(" + a + ")" for a, child in zip(args, n["args"])]
+        if op in ("add", "sum"):
+            code = "sum((" + ",".join(args) + ",))"
+        elif op == "mul":
+            code = "(" + "*".join(args) + ")"
+        elif op in ("sub", "div"):
+            code = "(" + ("-" if op == "sub" else "/").join(args) + ")"
+        elif op == "neg":
+            code = "(-" + args[0] + ")"
+        elif op in ("min", "max"):
+            code = op + "((" + ",".join(args) + ",))"
+        else:
+            code = op + "(" + ",".join(args) + ")"
+        if counts[key] > 1:
+            names[key] = "t%d" % len(names)
+            lines.append(names[key] + "=" + code)
+            return names[key]
+        return code
+
+    def finite(value):
+        if not math.isfinite(value):
+            raise ValueError("expression returned a non-finite value")
+        return value
+
+    result = emit(node)
+    lines = ["x%d=float(x[%d])" % (i, i) for i in sorted(used)] + lines
+    if "op" in node:
+        result = "finite(" + result + ")"
+    source = "def f(x):\n" + "".join(" " + line + "\n" for line in lines) + " return " + result + "\n"
+    scope = {"__builtins__": {}, "finite": finite, "float": float, "sum": sum, "min": min, "max": max,
+             "abs": abs, **{k: getattr(math, k) for k in ("pow", "sin", "cos", "tan", "exp", "log", "sqrt")}}
+    exec(compile(source, "<ufd expression>", "exec"), scope)
+    return scope["f"]
 
 
 def objective_value(name: str, x: list[float], expression: dict[str, Any] | None = None) -> float:
@@ -229,6 +299,8 @@ class SearchState:
         self.evaluations = self.invalid = 0
         self.best_score = math.inf
         self.best_vector: list[float] | None = None
+        if evaluator is None and self.spec["objective"] == "custom" and self.spec["budget"] >= COMPILE_FROM:
+            evaluator = compile_expression(self.spec["expression"], self.spec["dimension"])
         self._evaluator = evaluator
 
     def _candidate(self) -> tuple[list[float], int | None]:
