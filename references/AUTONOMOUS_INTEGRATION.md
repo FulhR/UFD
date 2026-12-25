@@ -22,7 +22,7 @@ The budget is objective evaluations. Unspendable remainder is reported. This is 
 `validate_candidate` independently checks finite coordinates, bounds and optional objective recomputation. It is not a theorem prover, proof assistant, physical validation or proof of scientific truth. Trusted proof-object verification needs a separate adapter and trusted verifier.
 
 ## Discovery Memory
-`add_memory_record` stores content-addressed JSON records, including failed and inconclusive outcomes. Records link to a source artifact SHA-256 and are never promoted automatically to facts. The local store is append-only by convention, not tamper-proof: a user with filesystem access can alter or delete records. Trusted timestamps, signatures, multi-user concurrency, provenance graphs and retrieval ranking are not implemented.
+`add_memory_record` stores content-addressed JSON records, including failed and inconclusive outcomes. Records link to a source artifact SHA-256 and are never promoted automatically to facts. The local store is append-only by convention, not tamper-proof: a user with filesystem access can alter or delete records. Trusted timestamps, signatures, multi-user concurrency and provenance graphs are not implemented. [Discovery memory](DISCOVERY_MEMORY.md) describes the command that searches these records and reports opposite outcomes.
 
 ## Representation Engine
 The adaptive scheduler and representation tournament remain separate. Combining different encodings in one portfolio requires explicit per-variable mappings, domain equivalence and budget accounting; v2 deliberately avoids conflating these experiments.

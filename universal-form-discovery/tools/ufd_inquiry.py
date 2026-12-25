@@ -16,17 +16,17 @@ TOOLS = {"regularity": ufd_regularity, "momentum": ufd_momentum,
          "spectral": ufd_spectral, "stability": ufd_stability}
 EXAMPLE = Path(__file__).resolve().parents[1] / "templates" / "inquiry.example.json"
 LABELS = {
-    "inconclusive": "inconcluso",
-    "conditional_obstruction": "obstrucción bajo los supuestos declarados",
-    "below_target": "el canal supuesto queda por debajo del objetivo",
-    "target_met": "el canal supuesto alcanza el objetivo",
-    "bounds_only": "cotas calculadas sin objetivo",
-    "excluded_under_assumptions": "potencia insuficiente en el régimen declarado",
-    "not_equilibrium": "el gradiente descarta el equilibrio",
-    "negative_curvature": "curvatura negativa",
-    "strict_local_minimum": "mínimo local estricto",
-    "equilibrium_unknown": "falta comprobar el equilibrio",
-    "locally_asymptotically_stable": "estabilidad local en el modelo mecánico supuesto",
+    "inconclusive": "inconclusive",
+    "conditional_obstruction": "obstruction under the declared assumptions",
+    "below_target": "the assumed channel stays below the target",
+    "target_met": "the assumed channel reaches the target",
+    "bounds_only": "bounds computed without a target",
+    "excluded_under_assumptions": "insufficient power in the declared regime",
+    "not_equilibrium": "the gradient rules out equilibrium",
+    "negative_curvature": "negative curvature",
+    "strict_local_minimum": "strict local minimum",
+    "equilibrium_unknown": "equilibrium still to be checked",
+    "locally_asymptotically_stable": "local stability in the assumed mechanical model",
 }
 
 
@@ -76,14 +76,14 @@ def summary(report):
     for name, result in report["results"].items():
         line = f"{name} — {LABELS[result['status']]}"
         if "lower_bits_per_use" in result:
-            line += f" [{result['lower_bits_per_use']}, {result['upper_bits_per_use']}] bits/uso"
+            line += f" [{result['lower_bits_per_use']}, {result['upper_bits_per_use']}] bits/use"
         if result.get("bound_applies"):
             floor = result["photon_power_floor_w"]
-            line += f" (mínimo {floor:.9g} W)" if floor is not None else " (sin empuje axial)"
+            line += f" (minimum {floor:.9g} W)" if floor is not None else " (no axial thrust)"
         if result.get("unmet_or_unconfirmed"):
             line += " — " + ", ".join(result["unmet_or_unconfirmed"])
         lines.append(line)
-    lines.append("Cada conclusión se limita a su modelo. El problema general requiere revisión.")
+    lines.append("Each conclusion is limited to its model. The general problem requires review.")
     return "\n".join(lines)
 
 

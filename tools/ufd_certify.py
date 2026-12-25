@@ -162,15 +162,15 @@ def summary(report):
     for name, row in report["results"].items():
         proof, audit = row["certificate"], row["audit"]
         if proof["status"] == "feasible":
-            detail = "factible | " + ", ".join(f"{k}={v}" for k, v in zip(row["variables"], proof["witness"]))
+            detail = "feasible | " + ", ".join(f"{k}={v}" for k, v in zip(row["variables"], proof["witness"]))
         elif proof["status"] == "infeasible":
-            detail = "incompatible | contradicción 0 <= " + audit["combined_right"]
+            detail = "infeasible | contradiction 0 <= " + audit["combined_right"]
         else:
-            detail = "inconcluso | " + proof["reason"]
+            detail = "inconclusive | " + proof["reason"]
         if "reduction" in row:
-            detail += f" | filas {len(row['row_labels'])} -> {len(row['reduction']['kept'])}"
+            detail += f" | rows {len(row['row_labels'])} -> {len(row['reduction']['kept'])}"
         if "interval" in row:
-            detail += " | error mínimo " + row["interval"]["minimum_error"]
+            detail += " | minimum error " + row["interval"]["minimum_error"]
         print(name, "-", detail)
 
 

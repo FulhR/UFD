@@ -1,7 +1,7 @@
 {
   "cases": [
     {
-      "id": "caso-955",
+      "id": "case-955",
       "tool": "auto",
       "input": {
         "variables": [
@@ -28,7 +28,7 @@
       }
     },
     {
-      "id": "control-robusto",
+      "id": "robust-control",
       "tool": "auto",
       "input": {
         "variables": [
@@ -47,7 +47,7 @@
       }
     },
     {
-      "id": "control-imposible",
+      "id": "impossible-control",
       "tool": "auto",
       "input": {
         "variables": [
@@ -82,7 +82,7 @@
       }
     },
     {
-      "id": "incertidumbre-doble",
+      "id": "double-uncertainty",
       "tool": "auto",
       "input": {
         "variables": [
