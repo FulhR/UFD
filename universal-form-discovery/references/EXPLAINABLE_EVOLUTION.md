@@ -32,7 +32,7 @@ optionally multiplied by the sine, cosine, exponential or logarithm of another p
    `y^2 = a^2 + b^2` and the thin lens `1/y = 1/p + 1/q`.
 2. **Solve, do not guess.** Coefficients come from least squares. The constant inside a function is tuned by a line search.
 3. **Simplest first.** All pairs among up to 180 short terms are compared with a closed formula. Building the table costs
-   about 1.6 µs per pair, and reusing it for another change of variable 0.1 µs (one laptop-class core).
+   about 1.6 µs per pair, and reusing it for another change of variable 0.1 µs (one core of the test machine).
 4. **Breed the rest.** Children change a power, a function, a term or the view. Some add the term that best follows the
    remaining error. Views do not compete for survival. A complete candidate costs about 0.7 ms.
 5. **Prefer short.** The score is a description length: error, coefficients and structure, all in bits.
