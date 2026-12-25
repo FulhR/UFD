@@ -109,7 +109,7 @@ class HybridTests(unittest.TestCase):
             return sum(math.floor(20*abs(t-.31))**2 for t in x)
 
         def sector(x):
-            y = [x[0]+x[1]-.9, x[1]-x[2]+.2, x[2]+x[0]-.7]
+            y = [x[0]+x[1]-.5, x[1]-x[2]+.2, x[2]+x[0]-.7]
             return sum((100*t if t > 0 else t)**2 for t in y)**.9
         for f, limit in ((steps, 1e-9), (sector, 1e-6)):
             state = H.HybridState(3, 4, f)
