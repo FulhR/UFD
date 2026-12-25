@@ -123,6 +123,8 @@ Cuando el objetivo sea descubrir la forma de una ecuación a partir de observaci
 
 Cuando la tarea sea optimización escalar acotada y existan varias parametrizaciones plausibles, ejecuta tools/ufd_representations.py para comparar transformaciones biyectivas del mismo dominio con muestras comunes y presupuesto idéntico. Las transformaciones disponibles solo cambian la densidad de muestreo; no cambian la función objetivo ni el conjunto factible. Verifica el artefacto y repite con semillas y problemas preregistrados antes de concluir superioridad. Consulta references/REPRESENTATION_TOURNAMENT.md. Esta primera versión no aprende representaciones arbitrarias ni ejecuta simuladores físicos.
 
+When the objective is an explicit expression, use tools/ufd_transform.py first. It derives separable blocks and quadratic variables from the expression itself, compares the reformulations, drops the ones that add nothing with a recorded reason and confirms the chosen one on fresh seeds. Respect a recommendation to keep the original form, and do not present advantage_not_confirmed as a refutation. If worth_selection_cost is false, apply the form only when it will be reused. See references/TRANSFORM_DISCOVERY.md.
+
 No relajes G0, coherencia formal esencial ni G6 para experimentos de riesgo o despliegues reales. La separación de fases reduce fricción exploratoria; no autoriza ejecutar hipótesis inseguras ni presentar scores como evidencia.
 
 ### Paso 4 — Modelar antes de optimizar

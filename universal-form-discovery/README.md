@@ -83,6 +83,8 @@ python tools/ufd_symbolic.py compare templates/symbolic-discovery.example.json -
 python tools/ufd_symbolic.py verify ./research/symbolic-comparison.json
 python tools/ufd_representations.py run templates/representation-tournament.example.json --out ./research/representations.json
 python tools/ufd_representations.py verify ./research/representations.json
+python tools/ufd_transform.py run templates/transform-discovery.example.json --out ./research/transform.json
+python tools/ufd_transform.py verify ./research/transform.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
@@ -104,6 +106,10 @@ Symbolic discovery evolves expression trees from numerical observations using a 
 ## Representation tournament
 
 The representation tournament compares several bounded coordinate maps without changing the objective or feasible box. It is a finite random-sampling experiment with common random numbers, not an adaptive universal representation learner or proof of algorithmic superiority. See references/REPRESENTATION_TOURNAMENT.md.
+
+## Transformation discovery
+
+Use tools/ufd_transform.py when the objective is an explicit expression. It derives separable blocks and box-constrained quadratic variables from the expression, combines them with positive-domain warps, races the forms, drops losers with a recorded reason and confirms the survivor on fresh seeds. It keeps the original form unless the advantage is confirmed, and reports whether the gain also covers the cost of selecting. See references/TRANSFORM_DISCOVERY.md.
 
 ## Evidence appraisal
 

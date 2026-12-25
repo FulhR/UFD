@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added a transformation selector that derives exact reformulations from an expression, races them, records why each is abandoned and confirms the survivor on fresh seeds, with a protocol frozen before measurement.
 - Compile affine equations, absolute error bounds and box uncertainty into checkable rational inequalities.
 - Avoid materializing every remaining pair in dense two-dimensional projections. This resolved case 955 at the existing pair limit.
 - Added rational witness and infeasibility certificates, an independent arithmetic checker and an interval gain reduction.

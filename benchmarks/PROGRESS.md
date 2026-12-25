@@ -46,3 +46,27 @@ La coincidencia se limita a estos sistemas pequeños. Para repetir, ejecuta
 `python -m benchmarks.feasibility 42679` y cambia la semilla cuando corresponda.
 El siguiente objetivo es contrastar el coste total de las reformulaciones y ampliar
 el conjunto de problemas de prueba con ejemplos externos de mayor dimensión.
+
+## 2026-12-25 · Automatic selection of transformations
+
+Added [ufd_transform](../references/TRANSFORM_DISCOVERY.md). It proposes reformulations from the expression, measures
+their advantage and drops the ones that add nothing.
+
+**Negative result in development.** The first variable elimination only accepted variables with no products between
+them. In the partly linear regressions it left two dimensions to search and passed confirmation in none of four cases.
+Minimizing the coupled variables together leaves one dimension, and all four were confirmed. Waiting for two losses
+before abandoning a form was also discarded, because it cost more without deciding better.
+
+**Measurement.** [Protocol fixed beforehand](TRANSFORM_PROTOCOL.md) · [Data](transforms-730219.json). Seed 730219, 70 cases.
+
+| Criterion fixed beforehand | Threshold | Result |
+|---|---:|---:|
+| Controls changed | ≤ 1 of 30 | 0 |
+| Changes that improve the audit | ≥ 95% | 34 of 34 |
+| Cases with structure that improve | ≥ 32 of 40 | 34 |
+
+The prediction that separable and composite would always win after paying for selection did not fully hold. In the
+audit they did so in 8 and 10 of 10. Five improvements in partly_linear were left unconfirmed.
+
+**Next priority.** External problems whose structure was not designed here, and an internal optimizer that matches
+SciPy DE when no transformation is useful.
