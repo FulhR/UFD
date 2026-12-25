@@ -125,6 +125,20 @@ The separate checker accepted the 400 artifacts of generated problems (seeds 1 a
 deliberate mistakes in the solver's mathematics produced false decisions that the solver's own check accepted. The audit
 rejected all three.
 
+## 2026-12-25 · Explainable evolution
+
+**Improvement.** We added a breeding core that keeps the parents and the edit behind every candidate, a tool that recovers short laws from data and a vehicle loader with bred rules. The [guide](../universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md) has the method, the results and the failed ideas.
+
+**Measurement.** The [protocol](EVOLVE_PROTOCOL.md) was committed before the runs. Three of its six predictions failed. While the runs were in progress we limited the number of terms by the number of rows, for tables with fewer than 26 rows. Afterwards we removed an option that did not help. Twelve stored results, repeated with the final code, gave identical laws. To repeat, run from the repository root
+
+~~~sh
+python -m benchmarks.laws laws.json
+python -m benchmarks.laws noise.json --noise 0.01 --methods evolve,ufd_gp
+python -m benchmarks.laws gplearn.json --methods gplearn --budget 20000
+python -m benchmarks.loading breed --seed 14
+python -m benchmarks.loading judge DATA_DIR loading.json
+~~~
+
 ## 2026-12-25 · Combined constraints
 
 `python -m benchmarks.bounds 3 4 --out new.json` compares the engine with its earlier version on 400 unseen problems.
