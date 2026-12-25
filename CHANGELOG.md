@@ -3,6 +3,7 @@
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
 - Added tools/ufd_audit.py, a separately written checker for decisions of the engine. ufd.py verify now runs it as well.
+- The decision engine combines constraints for stronger bounds. Artifacts have a new optional `weights` field, and earlier artifacts still verify.
 - Added --memory for every tool of ufd.py.
 - Removed the second copy of the code. universal-form-discovery/ is now both the source and the installable skill, so run the commands from that folder.
 - Fixed the check of the stored benchmark results, which had failed since the search code was compiled. It now requires intact data and names the source files that changed later.

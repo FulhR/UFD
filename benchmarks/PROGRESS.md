@@ -142,3 +142,25 @@ python -m benchmarks.laws gplearn.json --methods gplearn --budget 20000
 python -m benchmarks.loading breed --seed 14
 python -m benchmarks.loading judge DATA_DIR loading.json
 ~~~
+
+## 2026-12-25 · Combined constraints
+
+`python -m benchmarks.bounds 3 4 --out new.json` compares the engine with its earlier version on 400 unseen problems.
+The protocol is in the script and was committed (422bce3) before the run. [Data](bounds-3-4.json).
+
+| Engine | Budget | Decided | Constrained optimum family | CPU seconds |
+|---|---:|---:|---:|---:|
+| Combined constraints | 1024 | 374 of 400 | 96 of 100 | 256 |
+| Earlier | 1024 | 342 of 400 | 65 of 100 | 200 |
+| Earlier | 4096 | 393 of 400 | 95 of 100 | 306 |
+
+- **First prediction held.** With the same budget the new engine decided 32 more problems and lost none.
+- **Second prediction failed.** Four times the budget helped the earlier engine more: it decided 22 problems that the new
+  one did not, against 3 the other way. Of those 22, 20 are in the quartic
+  family, which has no constraints to combine.
+- For constrained optima, the new engine at 1024 matched the earlier one at 4096 with 30% less CPU time. On the ratio
+  family it cost 76% more time than before and decided no more problems.
+- The audit accepted all 400 new artifacts. No two engines contradicted each other.
+
+**Next priority.** Second-order bounds for objectives without constraints, where combining cannot help. An exact
+certificate for 10 Heilbronn points stays far away: it needs 20 variables and the engine accepts 10.
