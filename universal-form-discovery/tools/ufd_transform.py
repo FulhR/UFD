@@ -17,11 +17,13 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from . import ufd_search
+    from . import ufd_hybrid, ufd_search
 except ImportError:
+    import ufd_hybrid
     import ufd_search
 
 SCHEMA = "ufd.transform-discovery.v1"
+METHODS = ("differential_evolution", "hybrid")
 WARPS = ("none", "log", "reciprocal")
 RUNGS = (8, 4, 2, 1)          # each rung ends at budget // divisor
 ALPHA = 0.05
@@ -61,6 +63,13 @@ def additive_terms(node: dict[str, Any], factor: float = 1.0) -> list[tuple[floa
         return additive_terms(args[0], factor) + additive_terms(args[1], -factor)
     if op == "neg":
         return additive_terms(args[0], -factor)
+    if op == "div" and not variables(args[1]):
+        try:
+            scale = factor / ufd_search.evaluate_expression(args[1], [])
+        except (ArithmeticError, ValueError):
+            return [(factor, node)]
+        if math.isfinite(scale) and (scale or not factor):
+            return additive_terms(args[0], scale)
     if op == "mul":
         live = [a for a in args if variables(a)]
         if len(live) == 1:
@@ -236,7 +245,11 @@ class ArmRun:
             calls = 2 + 2 * len(block["solved"]) + pairs if block["solved"] else 1
             per_call = size(block["expression"]) * calls
             part = {"block": block, "cost": per_call, "best": math.inf, "point": {}, "state": None}
-            if block["search"]:
+            part["f"] = ufd_search.compile_expression(block["expression"], spec["dimension"])
+            if block["search"] and spec["method"] == "hybrid":
+                part["state"] = ufd_hybrid.HybridState(
+                    len(block["search"]), seed + 7919 * i, lambda z, p=part: self._evaluate(p, z))
+            elif block["search"]:
                 # One rule for every form, so small blocks do not waste a large population.
                 dims = len(block["search"])
                 population = min(spec["population_size"], max(6, 8 * dims))
@@ -257,7 +270,7 @@ class ArmRun:
             x[v] = from_unit(u, bounds[v], self.arm["warp"] if v in self.arm["warped"] else "none")
 
         def f(point):
-            return self.sign * ufd_search.evaluate_expression(block["expression"], point)
+            return self.sign * part["f"](point)
 
         if block["solved"]:
             def at(*ends):
@@ -426,7 +439,7 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("spec must be a JSON object")
     known = {"objective_name", "expression", "dimension", "bounds", "direction", "budget",
              "population_size", "mutation", "crossover_probability", "seed",
-             "race_runs", "confirm_runs", "tolerance"}
+             "race_runs", "confirm_runs", "tolerance", "method"}
     if set(raw) - known:
         raise ValueError("unknown fields: " + ", ".join(sorted(set(raw) - known)))
 
@@ -452,6 +465,8 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("bounds must be one finite [lower, upper] pair per dimension")
     if raw.get("direction", "minimize") not in ("minimize", "maximize"):
         raise ValueError("direction must be minimize or maximize")
+    if raw.get("method", METHODS[0]) not in METHODS:
+        raise ValueError("method must be one of: " + ", ".join(METHODS))
     name = raw.get("objective_name", "custom expression")
     if not isinstance(name, str) or not 0 < len(name) <= 100:
         raise ValueError("objective_name must have 1 to 100 characters")
@@ -469,6 +484,7 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
             "direction": raw.get("direction", "minimize"), "budget": budget,
             "population_size": population, "mutation": number("mutation", 0.5, 0.0, 2.0),
             "crossover_probability": number("crossover_probability", 0.9, 0.0, 1.0),
+            "method": raw.get("method", METHODS[0]),
             "tolerance": number("tolerance", 1e-9, 0.0, 1e-2), "seed": seed,
             "race_seeds": seeds[:race_runs], "confirm_seeds": seeds[race_runs:],
             "race_runs": race_runs, "confirm_runs": confirm_runs}
@@ -502,7 +518,8 @@ def discover(raw: dict[str, Any]) -> dict[str, Any]:
                   selection_evaluations=raced["evaluations"])
     artifact = {
         "schema": SCHEMA, "engine_sha256": engine_sha256(),
-        "search_sha256": ufd_search.engine_sha256(), "spec": spec,
+        "search_sha256": ufd_search.engine_sha256(),
+        "hybrid_sha256": hashlib.sha256(Path(ufd_hybrid.__file__).read_bytes()).hexdigest(), "spec": spec,
         "forms": [{k: a[k] for k in ("name", "warp", "warped", "fixed", "complexity")}
                   | {"blocks": [{"search": b["search"], "solved": b["groups"]} for b in a["blocks"]]}
                   for a in arms],
@@ -512,6 +529,21 @@ def discover(raw: dict[str, Any]) -> dict[str, Any]:
     }
     artifact["artifact_sha256"] = digest(artifact)
     return artifact
+
+
+def solve(raw: dict[str, Any]) -> dict[str, Any]:
+    """Apply split and project directly, without a race, and search the rest with the hybrid method."""
+    if not isinstance(raw, dict) or {"race_runs", "confirm_runs"} & set(raw):
+        raise ValueError("solve does not race, so race_runs and confirm_runs do not apply")
+    spec = normalize_spec(dict({"method": "hybrid"}, **raw))
+    arm = build_arm(spec, True, True, "none")
+    run = ArmRun(spec, arm, spec["seed"])
+    run.advance_to(spec["budget"])
+    sign = 1.0 if spec["direction"] == "minimize" else -1.0
+    return {"form": arm["name"], "blocks": [{"search": b["search"], "solved": b["groups"]} for b in arm["blocks"]],
+            "best_value": None if run.vector is None else sign * run.value, "best_vector": run.vector,
+            "evaluations": run.evaluations, "method": spec["method"], "seed": spec["seed"],
+            "scope": "best point found by a finite search; no global-optimum claim"}
 
 
 def verify(artifact: dict[str, Any]) -> list[str]:
@@ -538,9 +570,20 @@ def main() -> int:
     run = sub.add_parser("run")
     run.add_argument("spec")
     run.add_argument("--out", required=True)
+    direct = sub.add_parser("solve", help="apply the exact reformulations and search once")
+    direct.add_argument("spec")
+    direct.add_argument("--out")
     sub.add_parser("verify").add_argument("artifact")
     args = parser.parse_args()
     try:
+        if args.command == "solve":
+            text = json.dumps(solve(ufd_search.load_json(args.spec)), indent=2, allow_nan=False) + "\n"
+            if args.out:
+                with Path(args.out).open("x", encoding="utf-8", newline="\n") as stream:
+                    stream.write(text)
+            else:
+                print(text, end="")
+            return 0
         if args.command == "run":
             artifact = discover(ufd_search.load_json(args.spec))
             with Path(args.out).open("x", encoding="utf-8", newline="\n") as stream:

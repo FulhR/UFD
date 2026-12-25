@@ -13,8 +13,21 @@ python tools/ufd_transform.py verify transform.json
 
 An expression in the [scalar search](COMPUTATIONAL_SEARCH.md) format, with one interval per variable in **bounds**.
 Optional fields are **direction**, **budget** (equivalent evaluations per run, 512), **seed**, **race_runs** (5),
-**confirm_runs** (10), **tolerance** (1e-9), **population_size** (16), **mutation** (0.5) and
-**crossover_probability** (0.9). Unknown fields are rejected.
+**confirm_runs** (10), **tolerance** (1e-9), **population_size** (16), **mutation** (0.5),
+**crossover_probability** (0.9) and **method**, either differential_evolution (default) or hybrid. Unknown fields are rejected.
+
+## Solve directly
+
+When only the answer matters, skip the race. **solve** applies split and project, then searches what is left with the
+hybrid method. It accepts the same fields except race_runs and confirm_runs.
+
+~~~sh
+python tools/ufd_transform.py solve templates/transform-solve.example.json
+~~~
+
+The hybrid method (`tools/ufd_hybrid.py`) combines evolution, local refinement with finite-difference gradients, a
+fallback for corners and restarts. Every difference counts against the budget. Its result is the best point found, not
+a proven optimum.
 
 ## What it proposes
 
@@ -73,5 +86,36 @@ internal optimizer is still weaker than SciPy's.
 
 **Main limit.** The families were generated with structure that the selector can recognize. The result measures
 whether it decides well when that structure exists, not how often it appears in real problems. It does not invent
-transformations outside the table and it is not a proof of global optimality. Exact replay needs the same Python
+transformations outside the table and it is not a proof of global optimality. The next section uses problems written
+by others. Exact replay needs the same Python
 version.
+
+A rerun with the current engine reproduced every decision and UFD audit value of this panel. SciPy was not rerun.
+
+## External problems
+
+[Protocol](https://github.com/FulhR/UFD/blob/main/benchmarks/EXTERNAL_PROTOCOL.md), committed before measuring ·
+[Data](https://github.com/FulhR/UFD/blob/main/benchmarks/external-heldout.json). 132 held-out cases from 100 functions
+of SciPy's own benchmark suite, 500 evaluations per dimension and ten seeds. Library defaults for the external tools.
+
+| Method | Mean success | Functions where **solve** is better / equal / worse | One-sided p |
+|---|---:|---:|---:|
+| **solve** (split, project, hybrid) | 0.833 | | |
+| SciPy dual annealing | 0.784 | 24 / 64 / 12 | 0.033 |
+| SciPy L-BFGS-B, random restarts | 0.767 | 20 / 64 / 16 | 0.31 |
+| Hybrid without reformulation | 0.766 | 18 / 77 / 5 | 0.005 |
+| CMA-ES, BIPOP restarts | 0.710 | 34 / 58 / 8 | 0.00003 |
+| Earlier UFD differential evolution | 0.561 | 55 / 35 / 10 | < 0.00001 |
+| SciPy differential evolution | 0.537 | 51 / 39 / 10 | < 0.00001 |
+
+**Verdict.** With the correction fixed beforehand, **solve** beats SciPy differential evolution and CMA-ES. Its lead over
+dual annealing (corrected p 0.065) and restarted L-BFGS-B is not confirmed.
+
+**What the advantage is.** **solve** reads the formula and the other tools only see values. Without reformulation the
+hybrid search ties with dual annealing (18 / 64 / 18) and L-BFGS-B (17 / 63 / 20). The lead comes from the
+reformulation, which changed the success rate in 27 of the 132 cases. Solving box quadratics added little over
+splitting (3 / 94 / 3). It did decide Meyer's regression, solved in 10 of 10 runs and by no external tool.
+
+**Where it fails.** **solve** never reached the reference in ten cases. L-BFGS-B solved two of them, DixonPrice and
+DeflectedCorrugatedSpring in eight dimensions, and dual annealing solved Shubert01 in eight. The panel has cheap
+functions of low dimension. It says nothing about expensive, noisy or high-dimensional problems.

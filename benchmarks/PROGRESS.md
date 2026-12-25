@@ -86,3 +86,29 @@ audit they did so in 8 and 10 of 10. Five improvements in partly_linear were lef
 
 **Next priority.** External problems whose structure was not designed here, and an internal optimizer that matches
 SciPy DE when no transformation is useful.
+
+## 2026-12-25 · External problems and compiled expressions
+
+**Question.** Does the reformulation help on problems that were not designed here, against current tools?
+
+**Setup.** [Protocol fixed beforehand](EXTERNAL_PROTOCOL.md) · [Data](external-heldout.json). Functions of SciPy's own
+benchmark suite, 80 cases for development and 132 held out.
+
+| Prediction | Held-out result |
+|---|---|
+| Beats SciPy differential evolution and CMA-ES | Yes, after correction |
+| Ahead of dual annealing and L-BFGS-B on the mean, without passing the test | Yes. 0.833 against 0.784 and 0.767 |
+| Box quadratics add nothing visible over splitting | Yes, 0.833 against 0.825. Meyer is the exception |
+
+**Negative results.** The hybrid search alone only ties with dual annealing and restarted L-BFGS-B. In development,
+changes to the population, the crossover and the refinement frequency gave no clear gain. Rosenbrock in eight
+dimensions is still solved in a minority of runs.
+
+**Speed.** Expressions are now compiled to Python with the same results bit for bit. `python -m benchmarks.speed`
+measured the whole differential evolution loop on the 80 development cases: 2.5 times faster in the median, from 1.4 to
+8.9. After compiling, the objective takes about 20% of the time, so a faster evaluator alone, in Rust for example,
+could gain at most about 1.25 times there. Moving the whole loop to Rust was not measured. In the external panel
+UFD took 57 seconds and the other tools between 167 and 2,626. Other work shared the machine, and these functions are so
+cheap that library overhead dominates. The gap would shrink with expensive objectives.
+
+**Next priority.** Curved valleys in eight dimensions, and structure that split and project cannot see.

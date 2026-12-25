@@ -132,6 +132,7 @@ jobs:
           python tools/ufd_representations.py verify "$RUNNER_TEMP/representations.json"
           python tools/ufd_transform.py run templates/transform-discovery.example.json --out "$RUNNER_TEMP/transform.json"
           python tools/ufd_transform.py verify "$RUNNER_TEMP/transform.json"
+          python tools/ufd_transform.py solve templates/transform-solve.example.json
       - name: Skill-bundle quality-diversity MAP-Elites and paired random comparison
         working-directory: universal-form-discovery
         run: |
@@ -185,6 +186,7 @@ jobs:
           python tools/ufd_representations.py verify "$RUNNER_TEMP/representations-skill.json"
           python tools/ufd_transform.py run templates/transform-discovery.example.json --out "$RUNNER_TEMP/transform-skill.json"
           python tools/ufd_transform.py verify "$RUNNER_TEMP/transform-skill.json"
+          python tools/ufd_transform.py solve templates/transform-solve.example.json
       - name: Skill-bundle unit tests
         working-directory: universal-form-discovery
         run: python -m unittest discover -s tests -v

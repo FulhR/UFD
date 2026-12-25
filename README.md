@@ -79,6 +79,7 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 | [Fresh feasibility panel](benchmarks/projection-42679.json) | 460 feasible · 540 infeasible | All 1,000 decisions agreed with SciPy HiGHS on these small systems |
 | [Search continuity](benchmarks/README.md) | 44 wins in 50 held-out instances against restarts | SciPy differential evolution still beat the continuous scheduler in 48 |
 | [Transformation selector](references/TRANSFORM_DISCOVERY.md) | 34 of 40 structured problems improved · 0 of 30 controls changed | Generated families with structure the selector can recognize |
+| [External problems](references/TRANSFORM_DISCOVERY.md#external-problems) | 0.833 mean success on 132 held-out SciPy benchmark cases, against 0.784 for the best external tool | Confirmed against differential evolution and CMA-ES, not against dual annealing or L-BFGS-B. UFD reads the formula and they do not |
 | [NIST Misra1a](benchmarks/results/misra1a.csv) | 62 profile evaluations · 87 least-squares residual calls | Both reached the RSS target. The calls have different costs |
 
 The [experiment log](benchmarks/PROGRESS.md) records the failures that motivated the changes. SciPy is optional and only needed for the comparison scripts.
