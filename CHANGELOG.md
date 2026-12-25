@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added wind-farm layouts that beat the best published energy we found for 36 and 64 turbines of IEA Wind Task 37 case study 1, with a separate checker.
 - Added a test of UFD's reformulation in front of Ipopt on 341 fits to real data. It does not help.
 - Added a comparison with tools that read the formula on 158 new CUTEst problems. Ipopt is better than UFD.
 - ufd_transform solve now searches with exact derivatives of the formula, and accepts up to 100 variables. Use method hybrid for the earlier behavior.

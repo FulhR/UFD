@@ -144,4 +144,5 @@ jobs:
         working-directory: .
         run: |
           python -m benchmarks.case955
+          python -m benchmarks.windfarm
           python -m benchmarks.engineering check benchmarks/engineering-certificates spring vessel-discrete-200 himmelblau-0.0006262
