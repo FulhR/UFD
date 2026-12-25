@@ -281,3 +281,13 @@ directions of the case and lose 11% to 15% with 240. Optimizing for all directio
 2.3% more than the best participant there, at 6.5% to 7.2% less official energy.
 
 **Limits.** A simplified model with one wind speed, no frozen protocol and no proof of optimality.
+
+## 2026-12-25 · Wind-farm layouts under more realistic models
+
+**Question.** Without changes, do the layouts still beat the best published ones with better wake models and varying wind speed?
+
+**Result.** [Protocol and table](WIND_FARM_TRANSFER.md) · [Data](windfarm/transfer.json). Mostly no. In three PyWake models only the
+16-turbine all-direction layout wins every time (+0.19% to +0.72%). With 36 and 64 turbines those layouts win in one and two
+models of three. The official-objective layouts of 36 and 64 turbines lose in all three.
+
+**Next priority.** Optimize directly for several wake models at once, since the winner depends on the model.

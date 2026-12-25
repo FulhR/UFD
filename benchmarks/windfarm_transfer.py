@@ -1,6 +1,8 @@
 """Score stored wind-farm layouts, unchanged, under more realistic wake models from PyWake.
 
-python -m benchmarks.windfarm_transfer OUT.json FILE ...
+python -m benchmarks.windfarm_transfer OUT.json MODEL[,MODEL...] FILE ...
+
+Models: niayifar_2016, zong_2020, nygaard_2022, nygaard_2022_blockage (about 40 times slower).
 
 Needs py_wake (tested with 2.6.20). Protocol and reading: WIND_FARM_TRANSFER.md.
 """
@@ -62,7 +64,7 @@ def score(hubs, model, directions):
     share = rose(directions)
     angle = np.arange(directions) * 360 / directions
     total = np.zeros(len(speeds))
-    for part in np.array_split(np.arange(directions), max(1, directions // 30)):
+    for part in np.array_split(np.arange(directions), max(1, directions // 5)):
         order = np.argsort(speeds)
         power = model(x, y, wd=angle[part], ws=speeds[order]).Power.values.sum(0)
         back = np.empty_like(power)
@@ -73,12 +75,13 @@ def score(hubs, model, directions):
 
 
 def main(args):
-    if len(args) < 2:
+    if len(args) < 3:
         print(__doc__)
         return 2
     _, table = models()
+    table = {key: table[key] for key in args[1].split(",")}
     rows = {}
-    for name in args[1:]:
+    for name in args[2:]:
         hubs = read(name)
         rows[Path(name).stem] = {"turbines": len(hubs), **{
             f"{key}/{directions}": score(hubs, model, directions)

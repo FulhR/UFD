@@ -8,7 +8,8 @@ reaches the best published value and does not pass it. To the second, no: under 
 11% to 15% of their energy when the wind can blow from any direction. Optimizing for all directions gives a very
 different shape and more energy there.
 
-These are results of a simple wake model. They are not designs for a real farm.
+These are results of a simple wake model. They are not designs for a real farm. In a later
+[test with more realistic models](WIND_FARM_TRANSFER.md), only the 16-turbine all-direction layout kept its advantage in every model.
 
 ## Problem
 

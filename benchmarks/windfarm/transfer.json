@@ -1,0 +1,1507 @@
+{
+ "all-winds-16": {
+  "niayifar_2016/16": {
+   "fixed": 402.195835,
+   "weibull": 227.789896
+  },
+  "niayifar_2016/360": {
+   "fixed": 400.540515,
+   "weibull": 227.201163
+  },
+  "nygaard_2022/16": {
+   "fixed": 390.551768,
+   "weibull": 224.24376
+  },
+  "nygaard_2022/360": {
+   "fixed": 386.617071,
+   "weibull": 222.967324
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 389.810335,
+   "weibull": 223.883726
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 385.809543,
+   "weibull": 222.578596
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 403.904343,
+   "weibull": 228.385439
+  },
+  "zong_2020/360": {
+   "fixed": 402.381006,
+   "weibull": 227.852988
+  }
+ },
+ "all-winds-36": {
+  "niayifar_2016/16": {
+   "fixed": 853.570139,
+   "weibull": 493.631059
+  },
+  "niayifar_2016/360": {
+   "fixed": 851.272096,
+   "weibull": 492.760595
+  },
+  "nygaard_2022/16": {
+   "fixed": 814.546921,
+   "weibull": 482.041654
+  },
+  "nygaard_2022/360": {
+   "fixed": 799.081725,
+   "weibull": 476.896092
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 812.592285,
+   "weibull": 481.066363
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 797.03178,
+   "weibull": 475.865345
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 855.974862,
+   "weibull": 494.262823
+  },
+  "zong_2020/360": {
+   "fixed": 853.489575,
+   "weibull": 493.287887
+  }
+ },
+ "all-winds-64": {
+  "niayifar_2016/16": {
+   "fixed": 1516.329126,
+   "weibull": 875.492744
+  },
+  "niayifar_2016/360": {
+   "fixed": 1512.187108,
+   "weibull": 873.930658
+  },
+  "nygaard_2022/16": {
+   "fixed": 1394.22514,
+   "weibull": 836.845455
+  },
+  "nygaard_2022/360": {
+   "fixed": 1372.995537,
+   "weibull": 829.701479
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1391.10791,
+   "weibull": 835.138216
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1369.647279,
+   "weibull": 827.924358
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1524.155761,
+   "weibull": 878.204206
+  },
+  "zong_2020/360": {
+   "fixed": 1520.522101,
+   "weibull": 876.784642
+  }
+ },
+ "iea37-par1-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 415.766193,
+   "weibull": 232.710341
+  },
+  "niayifar_2016/360": {
+   "fixed": 396.042092,
+   "weibull": 226.10898
+  },
+  "nygaard_2022/16": {
+   "fixed": 415.204736,
+   "weibull": 232.913807
+  },
+  "nygaard_2022/360": {
+   "fixed": 379.479233,
+   "weibull": 220.971561
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 415.110626,
+   "weibull": 232.855097
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 379.117138,
+   "weibull": 220.804419
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 417.305226,
+   "weibull": 233.508133
+  },
+  "zong_2020/360": {
+   "fixed": 394.274219,
+   "weibull": 225.303582
+  }
+ },
+ "iea37-par1-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 880.130684,
+   "weibull": 503.362423
+  },
+  "niayifar_2016/360": {
+   "fixed": 846.710261,
+   "weibull": 492.6281
+  },
+  "nygaard_2022/16": {
+   "fixed": 840.888087,
+   "weibull": 492.07321
+  },
+  "nygaard_2022/360": {
+   "fixed": 782.682137,
+   "weibull": 472.224438
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 840.105501,
+   "weibull": 491.686968
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 781.23327,
+   "weibull": 471.610265
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 883.493732,
+   "weibull": 504.356802
+  },
+  "zong_2020/360": {
+   "fixed": 844.790899,
+   "weibull": 491.410846
+  }
+ },
+ "iea37-par1-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1539.322945,
+   "weibull": 885.601272
+  },
+  "niayifar_2016/360": {
+   "fixed": 1480.686041,
+   "weibull": 866.867603
+  },
+  "nygaard_2022/16": {
+   "fixed": 1449.524036,
+   "weibull": 858.442967
+  },
+  "nygaard_2022/360": {
+   "fixed": 1328.184025,
+   "weibull": 816.822939
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1447.862415,
+   "weibull": 857.674361
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1325.297362,
+   "weibull": 815.63197
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1548.248595,
+   "weibull": 888.357268
+  },
+  "zong_2020/360": {
+   "fixed": 1480.460453,
+   "weibull": 865.918744
+  }
+ },
+ "iea37-par10-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 414.100745,
+   "weibull": 232.201391
+  },
+  "niayifar_2016/360": {
+   "fixed": 391.992546,
+   "weibull": 224.78288
+  },
+  "nygaard_2022/16": {
+   "fixed": 411.348907,
+   "weibull": 231.71189
+  },
+  "nygaard_2022/360": {
+   "fixed": 375.345157,
+   "weibull": 219.501851
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 411.110127,
+   "weibull": 231.61584
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 374.879929,
+   "weibull": 219.300197
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 415.953798,
+   "weibull": 233.051331
+  },
+  "zong_2020/360": {
+   "fixed": 390.287646,
+   "weibull": 224.010938
+  }
+ },
+ "iea37-par10-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 889.132121,
+   "weibull": 506.000255
+  },
+  "niayifar_2016/360": {
+   "fixed": 844.94027,
+   "weibull": 491.913094
+  },
+  "nygaard_2022/16": {
+   "fixed": 854.07836,
+   "weibull": 496.25118
+  },
+  "nygaard_2022/360": {
+   "fixed": 779.255932,
+   "weibull": 470.254915
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 853.424897,
+   "weibull": 495.888798
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 777.716783,
+   "weibull": 469.577528
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 894.560992,
+   "weibull": 508.020842
+  },
+  "zong_2020/360": {
+   "fixed": 843.908467,
+   "weibull": 491.080234
+  }
+ },
+ "iea37-par10-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1546.580663,
+   "weibull": 888.465907
+  },
+  "niayifar_2016/360": {
+   "fixed": 1478.939337,
+   "weibull": 866.502125
+  },
+  "nygaard_2022/16": {
+   "fixed": 1446.701172,
+   "weibull": 858.081334
+  },
+  "nygaard_2022/360": {
+   "fixed": 1317.248359,
+   "weibull": 812.307615
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1445.418571,
+   "weibull": 857.487022
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1314.737708,
+   "weibull": 811.253889
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1557.998606,
+   "weibull": 891.954431
+  },
+  "zong_2020/360": {
+   "fixed": 1478.27217,
+   "weibull": 865.466398
+  }
+ },
+ "iea37-par11-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 416.267072,
+   "weibull": 232.772502
+  },
+  "niayifar_2016/360": {
+   "fixed": 393.740127,
+   "weibull": 225.416955
+  },
+  "nygaard_2022/16": {
+   "fixed": 412.200263,
+   "weibull": 231.94005
+  },
+  "nygaard_2022/360": {
+   "fixed": 377.015439,
+   "weibull": 220.113978
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 412.104393,
+   "weibull": 231.877268
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 376.588633,
+   "weibull": 219.926358
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 418.098209,
+   "weibull": 233.732466
+  },
+  "zong_2020/360": {
+   "fixed": 391.932263,
+   "weibull": 224.641824
+  }
+ },
+ "iea37-par11-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 880.379391,
+   "weibull": 503.624383
+  },
+  "niayifar_2016/360": {
+   "fixed": 845.233179,
+   "weibull": 492.220482
+  },
+  "nygaard_2022/16": {
+   "fixed": 850.064341,
+   "weibull": 495.062094
+  },
+  "nygaard_2022/360": {
+   "fixed": 781.773383,
+   "weibull": 471.826623
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 849.288489,
+   "weibull": 494.681247
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 780.305056,
+   "weibull": 471.204408
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 884.444134,
+   "weibull": 504.961644
+  },
+  "zong_2020/360": {
+   "fixed": 843.250986,
+   "weibull": 490.970861
+  }
+ },
+ "iea37-par11-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1539.586798,
+   "weibull": 886.23836
+  },
+  "niayifar_2016/360": {
+   "fixed": 1494.65236,
+   "weibull": 871.520348
+  },
+  "nygaard_2022/16": {
+   "fixed": 1442.692923,
+   "weibull": 856.32335
+  },
+  "nygaard_2022/360": {
+   "fixed": 1341.019217,
+   "weibull": 821.491983
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1441.215699,
+   "weibull": 855.621477
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1338.657382,
+   "weibull": 820.475613
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1546.951275,
+   "weibull": 888.255361
+  },
+  "zong_2020/360": {
+   "fixed": 1493.150255,
+   "weibull": 870.141353
+  }
+ },
+ "iea37-par12-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 422.858584,
+   "weibull": 235.167604
+  },
+  "niayifar_2016/360": {
+   "fixed": 397.877949,
+   "weibull": 226.762661
+  },
+  "nygaard_2022/16": {
+   "fixed": 419.237306,
+   "weibull": 234.610143
+  },
+  "nygaard_2022/360": {
+   "fixed": 379.122807,
+   "weibull": 220.685325
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 419.199202,
+   "weibull": 234.575649
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 378.751941,
+   "weibull": 220.517541
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 424.950842,
+   "weibull": 236.295425
+  },
+  "zong_2020/360": {
+   "fixed": 396.616487,
+   "weibull": 226.213225
+  }
+ },
+ "iea37-par12-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 910.983375,
+   "weibull": 513.163993
+  },
+  "niayifar_2016/360": {
+   "fixed": 848.424894,
+   "weibull": 492.845224
+  },
+  "nygaard_2022/16": {
+   "fixed": 869.975113,
+   "weibull": 501.75048
+  },
+  "nygaard_2022/360": {
+   "fixed": 773.652929,
+   "weibull": 467.345012
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 869.708793,
+   "weibull": 501.537127
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 772.329825,
+   "weibull": 466.715689
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 918.829833,
+   "weibull": 516.452792
+  },
+  "zong_2020/360": {
+   "fixed": 847.053094,
+   "weibull": 492.051656
+  }
+ },
+ "iea37-par12-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1571.262645,
+   "weibull": 896.178015
+  },
+  "niayifar_2016/360": {
+   "fixed": 1483.089988,
+   "weibull": 867.313521
+  },
+  "nygaard_2022/16": {
+   "fixed": 1448.376686,
+   "weibull": 859.310194
+  },
+  "nygaard_2022/360": {
+   "fixed": 1310.720518,
+   "weibull": 808.180029
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1447.623102,
+   "weibull": 858.862307
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1308.24428,
+   "weibull": 807.080851
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1587.657662,
+   "weibull": 901.548167
+  },
+  "zong_2020/360": {
+   "fixed": 1483.871441,
+   "weibull": 866.848648
+  }
+ },
+ "iea37-par2-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 414.791459,
+   "weibull": 232.339055
+  },
+  "niayifar_2016/360": {
+   "fixed": 393.665217,
+   "weibull": 225.426728
+  },
+  "nygaard_2022/16": {
+   "fixed": 413.455244,
+   "weibull": 232.314785
+  },
+  "nygaard_2022/360": {
+   "fixed": 377.512167,
+   "weibull": 220.351344
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 413.316794,
+   "weibull": 232.250572
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 377.127263,
+   "weibull": 220.180123
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 416.190925,
+   "weibull": 233.107953
+  },
+  "zong_2020/360": {
+   "fixed": 391.691887,
+   "weibull": 224.549486
+  }
+ },
+ "iea37-par2-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 885.400384,
+   "weibull": 505.281566
+  },
+  "niayifar_2016/360": {
+   "fixed": 844.016217,
+   "weibull": 491.87627
+  },
+  "nygaard_2022/16": {
+   "fixed": 854.07603,
+   "weibull": 496.291128
+  },
+  "nygaard_2022/360": {
+   "fixed": 779.226789,
+   "weibull": 470.760561
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 853.459908,
+   "weibull": 495.96305
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 777.849071,
+   "weibull": 470.165627
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 890.081799,
+   "weibull": 506.823904
+  },
+  "zong_2020/360": {
+   "fixed": 841.277389,
+   "weibull": 490.344023
+  }
+ },
+ "iea37-par2-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1558.781492,
+   "weibull": 892.487744
+  },
+  "niayifar_2016/360": {
+   "fixed": 1496.229569,
+   "weibull": 872.194643
+  },
+  "nygaard_2022/16": {
+   "fixed": 1458.343259,
+   "weibull": 862.176973
+  },
+  "nygaard_2022/360": {
+   "fixed": 1331.695085,
+   "weibull": 817.860246
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1457.425393,
+   "weibull": 861.669472
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1329.55447,
+   "weibull": 816.948411
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1568.628803,
+   "weibull": 895.307144
+  },
+  "zong_2020/360": {
+   "fixed": 1494.970071,
+   "weibull": 870.902737
+  }
+ },
+ "iea37-par3-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 410.264914,
+   "weibull": 230.94326
+  },
+  "niayifar_2016/360": {
+   "fixed": 394.65887,
+   "weibull": 225.695395
+  },
+  "nygaard_2022/16": {
+   "fixed": 407.341444,
+   "weibull": 230.521117
+  },
+  "nygaard_2022/360": {
+   "fixed": 378.795358,
+   "weibull": 220.869759
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 407.063914,
+   "weibull": 230.407016
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 378.414813,
+   "weibull": 220.702441
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 411.187915,
+   "weibull": 231.27886
+  },
+  "zong_2020/360": {
+   "fixed": 392.977981,
+   "weibull": 224.848446
+  }
+ },
+ "iea37-par3-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 870.267606,
+   "weibull": 500.09017
+  },
+  "niayifar_2016/360": {
+   "fixed": 852.157076,
+   "weibull": 494.246336
+  },
+  "nygaard_2022/16": {
+   "fixed": 845.269533,
+   "weibull": 492.791189
+  },
+  "nygaard_2022/360": {
+   "fixed": 791.749806,
+   "weibull": 475.378921
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 844.173825,
+   "weibull": 492.273305
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 790.346231,
+   "weibull": 474.744628
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 871.640894,
+   "weibull": 500.227159
+  },
+  "zong_2020/360": {
+   "fixed": 850.174406,
+   "weibull": 492.972357
+  }
+ },
+ "iea37-par3-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1534.243596,
+   "weibull": 884.484367
+  },
+  "niayifar_2016/360": {
+   "fixed": 1492.43589,
+   "weibull": 871.066136
+  },
+  "nygaard_2022/16": {
+   "fixed": 1454.668812,
+   "weibull": 859.993637
+  },
+  "nygaard_2022/360": {
+   "fixed": 1338.639201,
+   "weibull": 821.001594
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1452.715151,
+   "weibull": 859.159986
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1336.13779,
+   "weibull": 819.967419
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1542.302399,
+   "weibull": 886.508489
+  },
+  "zong_2020/360": {
+   "fixed": 1490.718335,
+   "weibull": 869.504847
+  }
+ },
+ "iea37-par4-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 418.556799,
+   "weibull": 233.791901
+  },
+  "niayifar_2016/360": {
+   "fixed": 396.840549,
+   "weibull": 226.336717
+  },
+  "nygaard_2022/16": {
+   "fixed": 418.510249,
+   "weibull": 234.201497
+  },
+  "nygaard_2022/360": {
+   "fixed": 379.00701,
+   "weibull": 220.7415
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 418.404817,
+   "weibull": 234.143185
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 378.644889,
+   "weibull": 220.576523
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 419.690705,
+   "weibull": 234.489259
+  },
+  "zong_2020/360": {
+   "fixed": 395.292294,
+   "weibull": 225.62736
+  }
+ },
+ "iea37-par4-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 893.017665,
+   "weibull": 507.769497
+  },
+  "niayifar_2016/360": {
+   "fixed": 854.888871,
+   "weibull": 495.339025
+  },
+  "nygaard_2022/16": {
+   "fixed": 853.083943,
+   "weibull": 496.17057
+  },
+  "nygaard_2022/360": {
+   "fixed": 787.382574,
+   "weibull": 473.425613
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 852.467019,
+   "weibull": 495.839567
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 786.177326,
+   "weibull": 472.890802
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 896.100188,
+   "weibull": 508.694344
+  },
+  "zong_2020/360": {
+   "fixed": 852.653967,
+   "weibull": 494.029048
+  }
+ },
+ "iea37-par4-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1563.280388,
+   "weibull": 893.526204
+  },
+  "niayifar_2016/360": {
+   "fixed": 1504.491479,
+   "weibull": 874.536247
+  },
+  "nygaard_2022/16": {
+   "fixed": 1450.95332,
+   "weibull": 859.518292
+  },
+  "nygaard_2022/360": {
+   "fixed": 1341.597836,
+   "weibull": 821.336969
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1449.823475,
+   "weibull": 858.92013
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1339.416312,
+   "weibull": 820.390694
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1570.756772,
+   "weibull": 895.72788
+  },
+  "zong_2020/360": {
+   "fixed": 1504.177832,
+   "weibull": 873.601379
+  }
+ },
+ "iea37-par5-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 417.334374,
+   "weibull": 233.242346
+  },
+  "niayifar_2016/360": {
+   "fixed": 395.173255,
+   "weibull": 225.811019
+  },
+  "nygaard_2022/16": {
+   "fixed": 417.308482,
+   "weibull": 233.673322
+  },
+  "nygaard_2022/360": {
+   "fixed": 377.869915,
+   "weibull": 220.400932
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 417.189862,
+   "weibull": 233.608907
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 377.48718,
+   "weibull": 220.231262
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 418.805801,
+   "weibull": 234.046045
+  },
+  "zong_2020/360": {
+   "fixed": 393.399392,
+   "weibull": 225.013883
+  }
+ },
+ "iea37-par5-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 866.272516,
+   "weibull": 498.670096
+  },
+  "niayifar_2016/360": {
+   "fixed": 829.512372,
+   "weibull": 486.933459
+  },
+  "nygaard_2022/16": {
+   "fixed": 833.551497,
+   "weibull": 489.233113
+  },
+  "nygaard_2022/360": {
+   "fixed": 771.696106,
+   "weibull": 468.177517
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 832.208794,
+   "weibull": 488.627642
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 769.571853,
+   "weibull": 467.292229
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 871.098306,
+   "weibull": 500.385284
+  },
+  "zong_2020/360": {
+   "fixed": 828.201868,
+   "weibull": 485.910313
+  }
+ },
+ "iea37-par5-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1432.873935,
+   "weibull": 851.365097
+  },
+  "niayifar_2016/360": {
+   "fixed": 1386.190455,
+   "weibull": 835.375658
+  },
+  "nygaard_2022/16": {
+   "fixed": 1352.548647,
+   "weibull": 826.160848
+  },
+  "nygaard_2022/360": {
+   "fixed": 1260.801457,
+   "weibull": 792.92493
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1348.268056,
+   "weibull": 824.450348
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1255.551599,
+   "weibull": 790.796419
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1442.021589,
+   "weibull": 853.789004
+  },
+  "zong_2020/360": {
+   "fixed": 1387.139121,
+   "weibull": 834.884604
+  }
+ },
+ "iea37-par6-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 402.252273,
+   "weibull": 228.290749
+  },
+  "niayifar_2016/360": {
+   "fixed": 397.214254,
+   "weibull": 226.492023
+  },
+  "nygaard_2022/16": {
+   "fixed": 390.889303,
+   "weibull": 225.130416
+  },
+  "nygaard_2022/360": {
+   "fixed": 380.871087,
+   "weibull": 221.551865
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 390.608455,
+   "weibull": 225.001737
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 380.533909,
+   "weibull": 221.39848
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 401.4227,
+   "weibull": 227.839286
+  },
+  "zong_2020/360": {
+   "fixed": 395.624278,
+   "weibull": 225.687054
+  }
+ },
+ "iea37-par6-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 843.953818,
+   "weibull": 491.884543
+  },
+  "niayifar_2016/360": {
+   "fixed": 839.749472,
+   "weibull": 490.529931
+  },
+  "nygaard_2022/16": {
+   "fixed": 780.00541,
+   "weibull": 471.547196
+  },
+  "nygaard_2022/360": {
+   "fixed": 782.042295,
+   "weibull": 472.233446
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 778.146798,
+   "weibull": 470.810592
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 780.279487,
+   "weibull": 471.507642
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 843.503809,
+   "weibull": 491.103236
+  },
+  "zong_2020/360": {
+   "fixed": 838.112923,
+   "weibull": 489.294159
+  }
+ },
+ "iea37-par6-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1486.718037,
+   "weibull": 869.067906
+  },
+  "niayifar_2016/360": {
+   "fixed": 1479.432521,
+   "weibull": 866.570923
+  },
+  "nygaard_2022/16": {
+   "fixed": 1348.477079,
+   "weibull": 824.57853
+  },
+  "nygaard_2022/360": {
+   "fixed": 1332.709509,
+   "weibull": 818.8633
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1345.621748,
+   "weibull": 823.368596
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1329.741647,
+   "weibull": 817.608382
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1487.972476,
+   "weibull": 868.565822
+  },
+  "zong_2020/360": {
+   "fixed": 1479.429066,
+   "weibull": 865.683783
+  }
+ },
+ "iea37-par7-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 403.341568,
+   "weibull": 228.693553
+  },
+  "niayifar_2016/360": {
+   "fixed": 392.841997,
+   "weibull": 225.140107
+  },
+  "nygaard_2022/16": {
+   "fixed": 396.628774,
+   "weibull": 226.999434
+  },
+  "nygaard_2022/360": {
+   "fixed": 377.733265,
+   "weibull": 220.481701
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 396.280501,
+   "weibull": 226.852208
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 377.259375,
+   "weibull": 220.280708
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 403.488064,
+   "weibull": 228.70606
+  },
+  "zong_2020/360": {
+   "fixed": 391.438355,
+   "weibull": 224.43223
+  }
+ },
+ "iea37-par7-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 840.669637,
+   "weibull": 490.529336
+  },
+  "niayifar_2016/360": {
+   "fixed": 825.05342,
+   "weibull": 485.634414
+  },
+  "nygaard_2022/16": {
+   "fixed": 798.909584,
+   "weibull": 477.404749
+  },
+  "nygaard_2022/360": {
+   "fixed": 768.226799,
+   "weibull": 467.231266
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 797.138889,
+   "weibull": 476.647105
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 766.153825,
+   "weibull": 466.383036
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 842.028093,
+   "weibull": 490.530298
+  },
+  "zong_2020/360": {
+   "fixed": 823.494979,
+   "weibull": 484.464163
+  }
+ },
+ "iea37-par7-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1460.343339,
+   "weibull": 860.398109
+  },
+  "niayifar_2016/360": {
+   "fixed": 1446.860938,
+   "weibull": 855.887104
+  },
+  "nygaard_2022/16": {
+   "fixed": 1345.694437,
+   "weibull": 823.7208
+  },
+  "nygaard_2022/360": {
+   "fixed": 1308.986444,
+   "weibull": 810.494436
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1341.863104,
+   "weibull": 822.158316
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1304.735351,
+   "weibull": 808.800581
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1464.278907,
+   "weibull": 860.814226
+  },
+  "zong_2020/360": {
+   "fixed": 1448.822486,
+   "weibull": 855.59511
+  }
+ },
+ "iea37-par8-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 413.396997,
+   "weibull": 232.109462
+  },
+  "niayifar_2016/360": {
+   "fixed": 392.63715,
+   "weibull": 225.073512
+  },
+  "nygaard_2022/16": {
+   "fixed": 413.956895,
+   "weibull": 232.775028
+  },
+  "nygaard_2022/360": {
+   "fixed": 376.791055,
+   "weibull": 220.054785
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 413.646278,
+   "weibull": 232.640875
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 376.246962,
+   "weibull": 219.82393
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 414.422733,
+   "weibull": 232.796566
+  },
+  "zong_2020/360": {
+   "fixed": 391.423921,
+   "weibull": 224.517163
+  }
+ },
+ "iea37-par8-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 885.48893,
+   "weibull": 505.167592
+  },
+  "niayifar_2016/360": {
+   "fixed": 843.933406,
+   "weibull": 491.903138
+  },
+  "nygaard_2022/16": {
+   "fixed": 847.013179,
+   "weibull": 494.069008
+  },
+  "nygaard_2022/360": {
+   "fixed": 777.783649,
+   "weibull": 470.280628
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 846.484354,
+   "weibull": 493.76396
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 776.486947,
+   "weibull": 469.720709
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 890.088631,
+   "weibull": 506.62412
+  },
+  "zong_2020/360": {
+   "fixed": 840.855986,
+   "weibull": 490.292314
+  }
+ },
+ "iea37-par8-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1520.247302,
+   "weibull": 880.051033
+  },
+  "niayifar_2016/360": {
+   "fixed": 1465.361591,
+   "weibull": 862.055626
+  },
+  "nygaard_2022/16": {
+   "fixed": 1435.607803,
+   "weibull": 854.000763
+  },
+  "nygaard_2022/360": {
+   "fixed": 1314.739904,
+   "weibull": 811.914542
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1433.752548,
+   "weibull": 853.174951
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1311.678037,
+   "weibull": 810.650229
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1531.370668,
+   "weibull": 883.260853
+  },
+  "zong_2020/360": {
+   "fixed": 1465.243383,
+   "weibull": 861.155403
+  }
+ },
+ "iea37-par9-opt16": {
+  "niayifar_2016/16": {
+   "fixed": 397.495682,
+   "weibull": 226.560205
+  },
+  "niayifar_2016/360": {
+   "fixed": 396.068406,
+   "weibull": 226.033472
+  },
+  "nygaard_2022/16": {
+   "fixed": 388.49793,
+   "weibull": 223.979621
+  },
+  "nygaard_2022/360": {
+   "fixed": 382.822161,
+   "weibull": 222.198345
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 387.898381,
+   "weibull": 223.730329
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 382.197073,
+   "weibull": 221.935807
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 397.039693,
+   "weibull": 226.214352
+  },
+  "zong_2020/360": {
+   "fixed": 395.731326,
+   "weibull": 225.704761
+  }
+ },
+ "iea37-par9-opt36": {
+  "niayifar_2016/16": {
+   "fixed": 853.79506,
+   "weibull": 493.934614
+  },
+  "niayifar_2016/360": {
+   "fixed": 847.982903,
+   "weibull": 492.029779
+  },
+  "nygaard_2022/16": {
+   "fixed": 805.074399,
+   "weibull": 479.244397
+  },
+  "nygaard_2022/360": {
+   "fixed": 793.757352,
+   "weibull": 475.519284
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 803.097621,
+   "weibull": 478.31511
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 791.713597,
+   "weibull": 474.547261
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 856.453651,
+   "weibull": 494.49197
+  },
+  "zong_2020/360": {
+   "fixed": 849.629309,
+   "weibull": 492.24764
+  }
+ },
+ "iea37-par9-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1494.037475,
+   "weibull": 867.589769
+  },
+  "niayifar_2016/360": {
+   "fixed": 1490.379248,
+   "weibull": 866.205544
+  },
+  "nygaard_2022/16": {
+   "fixed": 1359.700273,
+   "weibull": 825.237719
+  },
+  "nygaard_2022/360": {
+   "fixed": 1357.078747,
+   "weibull": 824.187818
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1355.536995,
+   "weibull": 823.079753
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1352.707472,
+   "weibull": 821.954399
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1505.421245,
+   "weibull": 871.513659
+  },
+  "zong_2020/360": {
+   "fixed": 1502.191418,
+   "weibull": 870.353302
+  }
+ },
+ "official-16": {
+  "niayifar_2016/16": {
+   "fixed": 423.71084,
+   "weibull": 235.457258
+  },
+  "niayifar_2016/360": {
+   "fixed": 399.431093,
+   "weibull": 227.197438
+  },
+  "nygaard_2022/16": {
+   "fixed": 417.663747,
+   "weibull": 234.158582
+  },
+  "nygaard_2022/360": {
+   "fixed": 380.513694,
+   "weibull": 221.185699
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 417.635969,
+   "weibull": 234.126782
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 380.208711,
+   "weibull": 221.037743
+  },
+  "turbines": 16,
+  "zong_2020/16": {
+   "fixed": 425.433372,
+   "weibull": 236.47314
+  },
+  "zong_2020/360": {
+   "fixed": 398.068819,
+   "weibull": 226.58651
+  }
+ },
+ "official-36": {
+  "niayifar_2016/16": {
+   "fixed": 911.12686,
+   "weibull": 513.34112
+  },
+  "niayifar_2016/360": {
+   "fixed": 853.135274,
+   "weibull": 494.466063
+  },
+  "nygaard_2022/16": {
+   "fixed": 856.076619,
+   "weibull": 497.939195
+  },
+  "nygaard_2022/360": {
+   "fixed": 777.700434,
+   "weibull": 469.021397
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 855.788269,
+   "weibull": 497.704791
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 776.478169,
+   "weibull": 468.435374
+  },
+  "turbines": 36,
+  "zong_2020/16": {
+   "fixed": 918.03195,
+   "weibull": 516.169846
+  },
+  "zong_2020/360": {
+   "fixed": 851.651245,
+   "weibull": 493.610929
+  }
+ },
+ "official-64": {
+  "niayifar_2016/16": {
+   "fixed": 1589.874848,
+   "weibull": 902.151561
+  },
+  "niayifar_2016/360": {
+   "fixed": 1503.257209,
+   "weibull": 873.770747
+  },
+  "nygaard_2022/16": {
+   "fixed": 1496.523243,
+   "weibull": 874.677915
+  },
+  "nygaard_2022/360": {
+   "fixed": 1322.907562,
+   "weibull": 812.051974
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1495.935485,
+   "weibull": 874.277812
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1320.81654,
+   "weibull": 811.082629
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1602.578458,
+   "weibull": 906.478351
+  },
+  "zong_2020/360": {
+   "fixed": 1504.490754,
+   "weibull": 873.546569
+  }
+ },
+ "v3r1t4s-953-opt64": {
+  "niayifar_2016/16": {
+   "fixed": 1585.234834,
+   "weibull": 900.465994
+  },
+  "niayifar_2016/360": {
+   "fixed": 1506.261615,
+   "weibull": 874.972914
+  },
+  "nygaard_2022/16": {
+   "fixed": 1476.546961,
+   "weibull": 868.096907
+  },
+  "nygaard_2022/360": {
+   "fixed": 1337.58104,
+   "weibull": 818.670128
+  },
+  "nygaard_2022_blockage/16": {
+   "fixed": 1475.800245,
+   "weibull": 867.646373
+  },
+  "nygaard_2022_blockage/360": {
+   "fixed": 1335.503147,
+   "weibull": 817.759992
+  },
+  "turbines": 64,
+  "zong_2020/16": {
+   "fixed": 1596.463116,
+   "weibull": 904.169525
+  },
+  "zong_2020/360": {
+   "fixed": 1505.796889,
+   "weibull": 874.035326
+  }
+ }
+}
