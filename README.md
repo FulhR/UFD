@@ -60,6 +60,8 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 
 ## Explore the toolkit
 
+Agents can start with `python tools/ufd.py list`, which describes ten tools in JSON and runs or verifies any of them.
+
 | Goal | Start here | Evidence produced |
 |---|---|---|
 | Decide a bounded problem | [Decision engine](references/DECISION_ENGINE.md) | Exact solution, optimum bounds or proof that none exists |
@@ -72,6 +74,8 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 | Document an experiment | [Protocols](references/EXPERIMENT_PROTOCOLS.md) · [Evidence canvas](references/EVIDENCE_CANVAS.md) | Run records, sources and claims |
 
 ## Results
+
+**[Heilbronn challenge](references/HEILBRONN_CHALLENGE.md):** the published records for 7 to 14 points were matched to 8 decimals, with exact lower bounds. From 15 to 20 points the results are 89% to 99.5% of the records. None was improved.
 
 | Experiment | Outcome | Interpretation |
 |---|---|---|

@@ -2,6 +2,18 @@
 
 Run the examples from the repository root. Create an output directory with `mkdir research` before writing reports. Use fresh filenames for each run.
 
+## One entry point
+
+An agent only needs these three commands. Every answer is JSON.
+
+```bash
+python tools/ufd.py list
+python tools/ufd.py run solve templates/solve.example.json --out research/result.json
+python tools/ufd.py verify research/result.json
+```
+
+`list` says when to use each tool and which example to copy. `run` exits with 1 when the answer is undecided. `verify` recognizes the artifact, and exits with 1 when it is not verified. For `certify`, add `--spec` with the original problem.
+
 ## Decision engine
 
 Decide whether a bounded problem has a solution, or enclose its optimum:
