@@ -85,6 +85,10 @@ python tools/ufd_representations.py run templates/representation-tournament.exam
 python tools/ufd_representations.py verify ./research/representations.json
 python tools/ufd_transform.py run templates/transform-discovery.example.json --out ./research/transform.json
 python tools/ufd_transform.py verify ./research/transform.json
+python tools/ufd_evolve.py run templates/evolve-law.example.json --out ./research/law.json
+python tools/ufd_evolve.py verify ./research/law.json
+python tools/ufd_loading.py run templates/vehicle-loading.example.json --out ./research/loading.json
+python tools/ufd_loading.py verify ./research/loading.json
 python tools/ufd_evidence.py validate ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
@@ -110,6 +114,10 @@ The representation tournament compares several bounded coordinate maps without c
 ## Transformation discovery
 
 Use tools/ufd_transform.py when the objective is an explicit expression. It derives separable blocks and box-constrained quadratic variables from the expression, combines them with positive-domain warps, races the forms, drops losers with a recorded reason and confirms the survivor on fresh seeds. It keeps the original form unless the advantage is confirmed, and reports whether the gain also covers the cost of selecting. See references/TRANSFORM_DISCOVERY.md.
+
+## Explainable evolution
+
+Use tools/ufd_evolve.py to recover a short law from a table of numbers, and tools/ufd_loading.py to fill a vehicle with boxes. Both breed candidates, record the parents and the edit behind each one, and return the genealogy of the winner, what is lost without each of its parts and a replayable artifact. A law describes the supplied rows. A loading plan is proved optimal only when everything fits or no space is left. See references/EXPLAINABLE_EVOLUTION.md.
 
 ## Evidence appraisal
 

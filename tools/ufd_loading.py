@@ -149,7 +149,7 @@ class Load:
         room, out = sx * sy * sz, []
         for t, count in enumerate(left):
             box = self.boxes[t]
-            if box[5] > 0:
+            if box[5] > 0 and weight_left < math.inf:
                 count = min(count, int(weight_left / box[5] + 1e-9))
             if count <= 0:
                 continue

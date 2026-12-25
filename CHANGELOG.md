@@ -3,6 +3,7 @@
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
 - Added a decision engine that proves or refutes bounded problems with rational constraints, returns exact certificates, resumes unfinished proofs from memory and reuses earlier decisions.
+- Added explainable evolution: a breeding core that records the parents and the edit behind every candidate, a recovery tool for short laws, and a vehicle-loading tool with bred placement rules and an independent plan checker.
 - Translated the whole repository to English. The example identifiers and the text summaries of ufd_certify and ufd_inquiry changed. Report formats did not.
 - Added a discovery-memory command that searches recorded outcomes and reports supported/refuted pairs, separating direct conflicts from results with different or undeclared conditions. Existing v1 records remain readable.
 - Added a transformation selector that derives exact reformulations from an expression, races them, records why each is abandoned and confirms the survivor on fresh seeds, with a protocol frozen before measurement.

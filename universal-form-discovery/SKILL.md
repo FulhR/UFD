@@ -125,6 +125,8 @@ When the task is bounded scalar optimization and several parameterizations are p
 
 When the objective is an explicit expression, use tools/ufd_transform.py first. It derives separable blocks and quadratic variables from the expression itself, compares the reformulations, drops the ones that add nothing with a recorded reason and confirms the chosen one on fresh seeds. Respect a recommendation to keep the original form, and do not present advantage_not_confirmed as a refutation. If worth_selection_cost is false, apply the form only when it will be reused. See references/TRANSFORM_DISCOVERY.md.
 
+When the user needs to know how a result was reached and not only the result, use tools/ufd_evolve.py. It recovers short laws from data by changing the variable of the target, solving the coefficients and breeding what the ordered search does not settle. Use tools/ufd_loading.py for loading boxes into a vehicle. Report the genealogy, the loss without each part and the error on unused rows, and say when the ordered search alone found the answer. A recovered law is not a demonstration of causality or novelty. To add another kind of problem, implement founder, mutate, crossover, score, ablate, describe and encode for the evolve function. See references/EXPLAINABLE_EVOLUTION.md.
+
 Do not relax G0, essential formal coherence or G6 for risky experiments or real deployments. Separating the phases reduces exploratory friction. It does not authorize running unsafe hypotheses or presenting scores as evidence.
 
 ### Step 4 — Model before optimizing

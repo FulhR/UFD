@@ -53,7 +53,8 @@ def evolve(problem: Any, budget: int, seed: int = 0, population: int = 24, injec
 
     problem supplies founder(rng), mutate(rng, genome), crossover(rng, a, b), score(genome) and optionally
     founders() and niche(genome). founders yields (genome, description, parent genomes...) and may look at the
-    scores already returned, which lets a problem run its own systematic search first. mutate and crossover return (genome, description). score may return math.inf.
+    scores already returned, which lets a problem run its own systematic search first. mutate and crossover
+    return (genome, description). score may return math.inf.
     Genomes of different niches never compete for survival, so a slow but better view is not wiped out early.
     patience > 0 starts a fresh population after that many evaluations without progress in the current one.
     """
@@ -210,8 +211,9 @@ class LawProblem:
             raise ValueError("every row must hold one value per variable followed by the target")
         if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for row in rows for v in row):
             raise ValueError("rows must contain finite numbers")
-        self.names, self.target, self.max_terms = list(names), target, max_terms
         self.train = [r for i, r in enumerate(rows) if i % 4 != 3]
+        self.names, self.target = list(names), target
+        self.max_terms = max(1, min(max_terms, len(self.train) // 5))  # fewer rows per term would only memorize them
         self.holdout = [r for i, r in enumerate(rows) if i % 4 == 3]
         self.library = library or {}
         self.y = [float(r[-1]) for r in self.train]
@@ -501,7 +503,7 @@ class LawProblem:
     def founder(self, rng: random.Random) -> Any:
         link = self._link_choice(rng)
         if rng.random() < 0.5:
-            return self._make(link, [self._new_term(rng) for _ in range(rng.randint(1, 2))])
+            return self._make(link, [self._new_term(rng) for _ in range(rng.randint(1, min(2, self.max_terms)))])
         terms: list[Any] = []
         for size in range(rng.randint(1, min(3, self.max_terms))):
             terms.append(self._guided_term(rng, link, terms, 3 if size else 12))
