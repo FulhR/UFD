@@ -11,10 +11,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any, NamedTuple
+
+try:
+    from . import ufd_memory
+except ImportError:
+    import ufd_memory
 
 HERE = Path(__file__).resolve().parent
 
@@ -28,13 +34,14 @@ class Tool(NamedTuple):
     run: tuple[str, ...] = ("run", "{spec}", "--out", "{out}")
     verify: tuple[str, ...] = ("verify", "{artifact}")
     word: str = "VERIFIED"
+    audit: str | None = None  # A checker that shares no code with the tool.
 
 
 _PLAIN = ("{spec}", "--out", "{out}")
 TOOLS = {
     "solve": Tool("ufd_solve.py", ("ufd.solve.v1",), "solve.example.json",
                   "Decide whether bounded variables can satisfy rational constraints, or enclose an optimum",
-                  "exact certificate, or undecided"),
+                  "exact certificate, or undecided", audit="ufd_audit.py"),
     "certify": Tool("ufd_certify.py", ("ufd.feasibility.v1",), "reformulate.example.json",
                     "Solve affine constraints that must hold over a whole box of parameters",
                     "exact certificate, or inconclusive", _PLAIN, ("{spec}", "--verify", "{artifact}")),
@@ -62,16 +69,16 @@ TOOLS = {
 
 
 def catalog() -> dict[str, Any]:
-    return {"tools": {name: {"use_when": t.use, "evidence": t.evidence, "script": "tools/" + t.script,
+    return {"tools": {name: {"use_when": t.use, "evidence": t.evidence, "independent_check": t.audit and "tools/" + t.audit,
+                             "script": "tools/" + t.script,
                              "example": "templates/" + t.example} for name, t in TOOLS.items()},
             "related": {"memory": "tools/ufd_memory.py stores, searches and compares outcomes",
                         "protocol": "tools/ufd_protocol.py freezes a plan before an experiment",
                         "evidence": "tools/ufd_evidence.py links claims to reviewed sources"}}
 
 
-def _call(name: str, pattern: tuple[str, ...], **paths: Path) -> tuple[int, str, str]:
-    tool = TOOLS[name]
-    command = [sys.executable, str(HERE / tool.script)]
+def _call(script: str, pattern: tuple[str, ...], **paths: Path) -> tuple[int, str, str]:
+    command = [sys.executable, str(HERE / script)]
     command += [part.format(**{k: str(v) for k, v in paths.items()}) if part.startswith("{") else part
                 for part in pattern]
     done = subprocess.run(command, capture_output=True, text=True, check=False, encoding="utf-8",
@@ -95,19 +102,68 @@ def recognize(path: Path) -> str:
     raise ValueError("no registered tool produces " + schema[:80])
 
 
+def _toolkit() -> str:
+    """Identify the code, because a changed tool can give a different result."""
+    return ufd_memory.sha256({p.name: ufd_memory.file_sha256(p) for p in sorted(HERE.glob("*.py"))})
+
+
+def _recall(memory: Path, name: str, conditions: dict[str, Any], spec: Path) -> Path | None:
+    """Return a stored artifact of the same tool, code and specification that still verifies."""
+    for record in ufd_memory.load_records(memory):
+        if record["record_type"] != name or record.get("conditions") != conditions:
+            continue
+        stored = memory / "artifacts" / (record["source_artifact_sha256"] + ".json")
+        if stored.is_file():
+            if ufd_memory.file_sha256(stored) != record["source_artifact_sha256"]:
+                raise ValueError("stored artifact differs from its record: " + stored.name)
+            if verify(stored, spec)["verified"]:
+                return stored
+    return None
+
+
+def _store(memory: Path, name: str, conditions: dict[str, Any], spec: Any, out: Path) -> list[dict[str, Any]]:
+    payload = out.read_bytes()
+    digest = ufd_memory.file_sha256(out)
+    folder = memory / "artifacts"
+    folder.mkdir(parents=True, exist_ok=True)
+    partial = folder / f".{digest}.{os.getpid()}.tmp"
+    partial.write_bytes(payload)
+    os.replace(partial, folder / (digest + ".json"))
+
+    def text(field, limit, default):
+        value = spec.get(field) if isinstance(spec, dict) else None
+        return value if isinstance(value, str) and value.strip() and len(value) <= limit else default
+
+    # A candidate or a measurement neither supports nor refutes the question.
+    return ufd_memory.add_record(memory, {
+        "record_type": name, "domain": text("domain", 120, name),
+        "question": text("question", 2000, f"{name} {conditions['spec_sha256']}"),
+        "conditions": conditions, "outcome": "inconclusive", "source_artifact_sha256": digest,
+        "notes": "evidence: " + TOOLS[name].evidence})["conflicts"]
+
+
 def run(name: str, spec: Path, out: Path, memory: Path | None = None) -> dict[str, Any]:
     if out.exists():
         raise ValueError("output already exists: " + str(out))
-    pattern, paths = TOOLS[name].run, {}
-    if memory is not None:
-        if name != "solve":
-            raise ValueError("only solve stores its results in memory so far")
+    pattern, paths, conditions, conflicts = TOOLS[name].run, {}, None, []
+    if memory is not None and name == "solve":
+        # The engine keeps its own records: it also resumes unfinished proofs.
         pattern, paths = pattern + ("--memory", "{memory}"), {"memory": memory.resolve()}
-    code, printed, error = _call(name, pattern, **paths, spec=spec.resolve(), out=out.resolve())
+    elif memory is not None:
+        conditions = {"spec_sha256": ufd_memory.file_sha256(spec), "toolkit_sha256": _toolkit()}
+        stored = _recall(memory, name, conditions, spec)
+        if stored is not None:
+            with out.open("xb") as stream:
+                stream.write(stored.read_bytes())
+            return {"tool": name, "status": "done", "source": "memory", "artifact": str(out),
+                    "evidence": TOOLS[name].evidence, "conflicts": [], "summary": "", "error": ""}
+    code, printed, error = _call(TOOLS[name].script, pattern, **paths, spec=spec.resolve(), out=out.resolve())
     saved = out.is_file()
     status = "failed" if not saved or code not in (0, 1) else "done" if code == 0 else "undecided"
-    return {"tool": name, "status": status, "artifact": str(out) if saved else None,
-            "evidence": TOOLS[name].evidence, "summary": printed.strip()[-4000:],
+    if conditions is not None and status == "done":
+        conflicts = _store(memory, name, conditions, ufd_memory._load_json(spec), out)
+    return {"tool": name, "status": status, "source": "computed", "artifact": str(out) if saved else None,
+            "evidence": TOOLS[name].evidence, "conflicts": conflicts, "summary": printed.strip()[-4000:],
             "error": error.strip()[-2000:]}
 
 
@@ -119,12 +175,20 @@ def verify(artifact: Path, spec: Path | None = None) -> dict[str, Any]:
     paths = {"artifact": artifact.resolve()}
     if spec is not None:
         paths["spec"] = spec.resolve()
-    code, printed, error = _call(name, pattern, **paths)
+    code, printed, error = _call(TOOLS[name].script, pattern, **paths)
     # The exact word is required, so a changed tool cannot pass by exiting quietly.
     words = printed.split()
     verified = code == 0 and TOOLS[name].word in words and "NOT" not in words
-    return {"tool": name, "verified": verified, "summary": printed.strip()[-4000:],
-            "error": error.strip()[-2000:]}
+    result = {"tool": name, "verified": verified, "independently_verified": None,
+              "summary": printed.strip()[-4000:], "error": error.strip()[-2000:]}
+    if TOOLS[name].audit:
+        audit = ("{artifact}",) if spec is None else ("{artifact}", "--spec", "{spec}")
+        code, printed, error = _call(TOOLS[name].audit, audit, **paths)
+        agreed = code == 0 and printed.startswith("VERIFIED")
+        result.update(independently_verified=agreed, verified=verified and agreed)
+        if not agreed:
+            result["error"] = (result["error"] + " Independent check: " + error.strip()[-2000:]).strip()
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -135,7 +199,7 @@ def main(argv: list[str] | None = None) -> int:
     go.add_argument("tool", choices=TOOLS)
     go.add_argument("spec", type=Path)
     go.add_argument("--out", type=Path, required=True)
-    go.add_argument("--memory", type=Path, help="reuse and store decisions of solve")
+    go.add_argument("--memory", type=Path, help="reuse and store results in this directory")
     check = sub.add_parser("verify")
     check.add_argument("artifact", type=Path)
     check.add_argument("--spec", type=Path)

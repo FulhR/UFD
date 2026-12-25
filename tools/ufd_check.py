@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check skill resource paths, JSON resources and repository/package mirror parity."""
+import argparse
 import hashlib
 import json
 import re
@@ -64,6 +65,22 @@ def mirror_issues(package_root):
     return issues
 
 
+def sync(repository_root):
+    """Copy the changed development files into the skill. Extra packaged files are left for check()."""
+    repository_root, copied = Path(repository_root), []
+    package_root = repository_root / "universal-form-discovery"
+    if not (package_root / "SKILL.md").is_file():
+        raise ValueError("run --sync from the development repository")
+    for dirname in MIRROR_DIRS:
+        for relative in sorted(_relative_files(repository_root / dirname)):
+            source, target = repository_root / dirname / relative, package_root / dirname / relative
+            if not target.is_file() or source.read_bytes() != target.read_bytes():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source.read_bytes())
+                copied.append(f"{dirname}/{relative}")
+    return copied
+
+
 def check(root=ROOT):
     package_root = resolve_skill_root(root)
     skill = package_root / "SKILL.md"
@@ -91,7 +108,12 @@ def check(root=ROOT):
     return issues
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Check the skill package and its copy of the development files")
+    parser.add_argument("--sync", action="store_true", help="first copy the development files into the skill")
+    if parser.parse_args(argv).sync:
+        for name in sync(ROOT):
+            print("copied " + name)
     issues = check()
     if issues:
         print("UFD package check: FAIL")

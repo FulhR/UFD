@@ -2,6 +2,8 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added tools/ufd_audit.py, a separately written checker for decisions of the engine. ufd.py verify now runs it as well.
+- Added --memory for every tool of ufd.py, and ufd_check.py --sync to update the packaged copy.
 - Added a hybrid search and a direct solve command, compiled expressions with identical results, and a held-out comparison on SciPy's benchmark functions.
 - Added one entry point, tools/ufd.py, that lists, runs and verifies ten tools with JSON answers for any agent.
 - Added the Heilbronn challenge with exact lower bounds for 7 to 20 points and a protocol fixed before the run.
