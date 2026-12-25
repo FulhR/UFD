@@ -1,4 +1,4 @@
-# Curved valleys on new problems, two protocols fixed before measuring
+# Search without a formula on new problems, protocols fixed before measuring
 
 ## First measurement
 
@@ -69,3 +69,37 @@ python -m benchmarks.bbob new.json 201 210 5,10,20
 solved 27 runs against 13 with 100 evaluations per dimension (14 better, none worse) and 60 against 44 at the full budget.
 Over the 24 functions it was better in 10 and worse in 1 (p 0.006). The third passed only against SciPy differential
 evolution. After correction dual annealing and L-BFGS-B are at 0.053 and CMA-ES at 0.387.
+
+## Third measurement: uneven slopes
+
+Fixed before running any of its instances. CMA-ES solved 44 of 60 runs of functions 6 and 7 in the second measurement and
+the hybrid 11. Gradients mislead there, because the slope jumps (6) or is zero on steps (7).
+
+**Change.** The local refinement now reports whether gradients settled. If they are zero, or if fewer than 35% of the
+recent steps were the ones its quadratic model predicts, the hybrid moves to an evolution strategy that adapts its
+covariance matrix (the CMA-ES method, written here from Hansen's 2016 description, without its negative weights).
+
+**Development.** The 212 SciPy cases and BBOB instances 1 to 15 and 201 to 210. On 16 functions and instances 1 to 5, runs
+solved went from 118 to 137 of 240. On the SciPy cases mean success went from 0.811 to 0.804, a small loss.
+
+**Problems.** Instances 301 to 310 of the 24 functions, in dimensions 5, 10 and 20. None had been run. The previous version
+is commit 1ac92a7. Budget, success, external methods and restarts do not change.
+
+**Criteria.**
+
+1. Functions 6 and 7, 60 paired runs at the full budget: more solved than the previous version, one-sided sign test at 5%.
+2. No loss elsewhere: no fewer curved valley runs solved, and over the 24 functions not worse than the previous version
+   with the opposite one-sided sign test at 5%.
+3. Each external tool is beaten only if the sign test per function passes at the full budget, with Holm correction at 5%.
+
+**Predictions.** The first two hold. The third passes against SciPy differential evolution, dual annealing and L-BFGS-B,
+and fails against CMA-ES, which stays ahead on function 7.
+
+```sh
+python -m benchmarks.bbob new.json 301 310 5,10,20
+```
+
+**Result** ([data](bbob-301-310.json), code in commit 019ebf6). The first two criteria passed. On functions 6 and 7 the new
+version solved 40 runs, the previous one 12 and CMA-ES 45. In the valleys both versions solved all 60, and over the 24
+functions the new one was better in 4 and worse in none. The third passed against SciPy differential evolution and dual
+annealing (corrected p 0.019). It failed against L-BFGS-B (0.070), which was predicted to pass, and against CMA-ES.
