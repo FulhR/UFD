@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added wind-farm layouts optimized for two wake models at once. They keep a small lead over the published ones in three reserved models.
 - Tested the wind-farm layouts below, unchanged, with three more realistic wake models. Most of the advantage does not hold.
 - Added a computer-assisted proof of the minimum L2 star discrepancy of up to 10 points in the square, checked by a second program up to 9.
 - Added wind-farm layouts that beat the best published energy we found for 36 and 64 turbines of IEA Wind Task 37 case study 1, with a separate checker.

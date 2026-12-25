@@ -31,7 +31,7 @@ The reserved models are scored once, after the three final layouts are committed
 
 ## Choice, written before scoring the reserved models
 
-24 candidates came from the new search, with weights of 0.5 to 0.97 for the first approximation. The ones with the largest
+28 candidates came from the new search, with weights of 0.5 to 0.97 for the first approximation. The ones with the largest
 smallest margin in the two selection models are `multi-16`, `multi-36` and `multi-64`:
 
 | Turbines | Niayifar | TurbOPark |
@@ -42,3 +42,44 @@ smallest margin in the two selection models are `multi-16`, `multi-36` and `mult
 
 With 16 turbines, the earlier `all-winds-16` layout has a slightly larger smallest margin (+0.19%). We keep the one from the new search,
 because that is what this test is about, and report both.
+
+## Result
+
+**The advantage holds for all three sizes**, in every reserved model. Margins are small, from 0.07% to 0.47%. Annual energy with Weibull
+speeds and 360 directions, against the best published layout under each model:
+
+| Turbines | Zong (reserved) | Blondel (reserved) | Cumulative (reserved) | Niayifar (selection) | TurbOPark (selection) |
+|---:|---:|---:|---:|---:|---:|
+| 16 | +0.40% | +0.30% | +0.07% | +0.45% | +0.18% |
+| 36 | +0.25% | +0.29% | +0.23% | +0.26% | +0.23% |
+| 64 | +0.45% | +0.47% | +0.40% | +0.45% | +0.47% |
+
+**Against the predictions.** Right for 16 and 64 turbines, with margins below 1%. For 36 we predicted mixed, and it held.
+
+**What optimizing for two models gained.** Consistency, not a higher peak. The earlier all-direction layouts, tuned to the simplified model, have
+larger margins than these in the three reserved models with 16 and 64 turbines (up to +1.05%), but fall behind the published
+ones in Niayifar with 36 and 64 turbines and in Zong with 36. With 16 turbines the earlier layout also leads in all five models.
+
+**Limits.**
+
+- **The rivals were not optimized for this wind.** The participants worked with 16 directions and one speed. We found no published layout for the
+  same turbines, boundary and wind as ours. A specialist using the same objective might match or beat these.
+- **The margin depends on the wind.** With a fixed 9.8 m/s wind, the 36 and 64-turbine layouts fall behind in Blondel's model (-0.14%
+  and -0.55%) and stay ahead in the other four. With only the 16 official directions they lose 2.5% to 6.6% everywhere.
+- The reserved models are not independent evidence of reality. All five are engineering models with Gaussian-like wakes, and some share parts.
+  None is a measurement or a flow simulation, and differences below 0.5% are smaller than their known errors.
+- The speed distribution, the turbulence and the turbine curve are our choice.
+- Zong's model is solved iteratively in PyWake, so its energies change by up to 0.011 GWh with the number of directions per batch.
+
+## Reproduce
+
+[Data](windfarm/robust.json) · [Layouts](windfarm/) (`multi-*.txt`) · [Search](windfarm/search_multi.c)
+
+~~~sh
+gcc -Ofast -march=native -o search_multi benchmarks/windfarm/search_multi.c -lm
+./search_multi 64 3000 500 3 first.txt .75 benchmarks/windfarm/official-64.txt
+./search_multi 64 3000 420 11 multi-64.txt .85 first.txt
+python -m benchmarks.windfarm_transfer out.json zong_2020,blondel_2020,cumulative_2021 benchmarks/windfarm/multi-*.txt
+~~~
+
+Run limits are in seconds, so a new search gives similar layouts, not identical ones.
