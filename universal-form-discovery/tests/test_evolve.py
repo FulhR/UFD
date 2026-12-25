@@ -80,7 +80,8 @@ class LawTests(unittest.TestCase):
 
     def test_planets_give_kepler(self):
         artifact = E.run_law(json.loads((ROOT / "templates/evolve-law.example.json").read_text()))
-        self.assertEqual(artifact["genome"]["terms"], [{"function": None, "scale": 1.0, "powers": ["3/2"], "outside": ["0"]}])
+        self.assertEqual(artifact["genome"]["terms"], [{"function": None, "scale": 1.0, "powers": ["3/2"], "outside": ["0"],
+                                                        "below": False}])
 
     def test_noise_does_not_buy_terms(self):
         rng = random.Random(1)
@@ -91,15 +92,38 @@ class LawTests(unittest.TestCase):
 
     def test_best_pair_matches_brute_force(self):
         rows = table(lambda a, b: a + 1 / b + 0.1 * a * b, [(1, 3)] * 2, 24)
-        problem = E.LawProblem(rows, ["a", "b"])
-        simple = problem._simple_directions()
+        problem = E.LawProblem(rows, ["a", "b"], nested=False)
+        simple = problem._directions("identity")
         rest = problem._remaining("identity", [])
-        i, j = problem._best_pairs([sum(x * y for x, y in zip(c, rest)) for _, c in simple])[0]
+        (i, j), *_ = problem._best_pairs([sum(x * y for x, y in zip(c, rest)) for _, c in simple])[0]
         def error(a, b):
             genome = ("identity", (simple[a][0], simple[b][0]))
             coefficients = problem.fit(genome)
             return math.inf if coefficients is None else problem.nmse(genome, coefficients)
         self.assertAlmostEqual(error(i, j), min(error(a, b) for a in range(len(simple)) for b in range(a)), places=9)
+
+    def test_nested_formulas(self):
+        self.recover(lambda u, v: (u + v) / (1 + u * v), [(0.1, 0.9)] * 2, ["u", "v"],
+                     "y = (1*(u+v)) / (1 + 1*u*v)")
+        self.recover(lambda n, t: math.asin(n * math.sin(t)), [(0.1, 0.9), (0.1, 1.5)], ["n", "t"], "sin(y) = 1*n*sin(t)")
+        self.recover(lambda a, b, c: math.hypot(a - b, c), [(1, 5)] * 3, ["a", "b", "c"], "y^2 = 1*c^2 + 1*(a-b)^2")
+
+    def test_grown_sets_report_the_true_error(self):
+        """The closed form that ranks sets must agree with an explicit least-squares fit."""
+        rows = table(lambda a, b: (a + b) / (1 + a * b) + 0.01 * math.sin(9 * a), [(1, 3)] * 2, 40)
+        problem = E.LawProblem(rows, ["a", "b"])
+        directions = problem._directions("identity")
+        rest = problem._remaining("identity", [])
+        sets, compared = problem._grow_sets("identity", [sum(x * y for x, y in zip(c, rest)) for _, c in directions])
+        def left(chosen):
+            rest = problem._remaining("identity", [directions[i][0] for i in chosen])
+            return math.inf if rest is None else sum(v * v for v in rest)
+        for size in (3, 4):
+            errors = [left(c) for c in sets if len(c) == size]
+            self.assertTrue(errors)
+            for earlier, later in zip(errors, errors[1:]):
+                self.assertLessEqual(earlier, later * (1 + 1e-3) + 1e-12)
+        self.assertGreater(compared, 10_000)
 
     def test_verify_detects_changes(self):
         artifact = E.run_law(law(lambda a: 2 * a * a, [(1, 3)], ["a"], 60))
@@ -114,7 +138,7 @@ class LawTests(unittest.TestCase):
         self.assertTrue(E.verify_law({"sha256": "x"}))
 
     def test_encoding(self):
-        genome = E.LawProblem._make("log", [("exp", -1.0, (Fraction(3, 2),), (Fraction(0),))])
+        genome = E.LawProblem._make("log", [("exp", -1.0, (Fraction(3, 2),), (Fraction(0),), False)])
         self.assertEqual(E.LawProblem.decode(json.loads(json.dumps(E.LawProblem.encode(genome)))), genome)
 
     def test_bad_input(self):
