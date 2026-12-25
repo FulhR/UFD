@@ -79,6 +79,7 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 
 | Experiment | Outcome | Interpretation |
 |---|---|---|
+| [Engineering optima](benchmarks/ENGINEERING.md) | Exact bounds for 5 classical design problems in 11 versions | Shows that small changes in the formulas move the optimum and that some published values are impossible. No better design is claimed |
 | [Case 955](universal-form-discovery/references/REFORMULATION.md) | 13 rows reduced to 5 · 16 pairs after preprocessing | [Full and reduced checks](benchmarks/case955.json) agree on feasibility |
 | [Fresh feasibility panel](benchmarks/projection-42679.json) | 460 feasible · 540 infeasible | All 1,000 decisions agreed with SciPy HiGHS on these small systems |
 | [Search continuity](benchmarks/README.md) | 44 wins in 50 held-out instances against restarts | SciPy differential evolution still beat the continuous scheduler in 48 |

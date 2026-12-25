@@ -1,6 +1,7 @@
 # Keep artifact source and benchmark hashes portable across Git checkouts.
 *.py text eol=lf
 benchmarks/*.md text eol=lf
+*.gz binary
 benchmarks/results/*.csv text eol=lf
 benchmarks/results/*.json text eol=lf
 universal-form-discovery/templates/misra1a.example.json text eol=lf

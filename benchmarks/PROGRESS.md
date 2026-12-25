@@ -176,3 +176,11 @@ functions its success went from 28.9% to 40.7%. The best external mean was 33.8%
 SciPy differential evolution is confirmed after correction.
 
 **Next priority for the search.** Steep asymmetric functions, where CMA-ES solves four times more runs.
+
+## 2026-12-25 · Certified engineering optima
+
+[Result and limits](ENGINEERING.md). The engine enclosed the optima of five problems that other authors use, in eleven
+versions and up to seven variables. The audit accepted every certificate. The spring needed a reformulation by hand.
+Small Heilbronn cases were discarded as a target because computer proofs for most of them appeared in recent weeks.
+
+**Next priority.** Find reductions like the one of the spring automatically, and let other people check the certificates.

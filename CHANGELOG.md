@@ -4,6 +4,7 @@
 
 - The hybrid search no longer gets stuck in narrow curved valleys. The same seed now gives different points.
 - Added tools/ufd_audit.py, a separately written checker for decisions of the engine. ufd.py verify now runs it as well.
+- Added exact certificates for the optima of five classical engineering problems in eleven versions.
 - The decision engine combines constraints for stronger bounds. Artifacts have a new optional `weights` field, and earlier artifacts still verify.
 - Added --memory for every tool of ufd.py.
 - Removed the second copy of the code. universal-form-discovery/ is now both the source and the installable skill, so run the commands from that folder.
