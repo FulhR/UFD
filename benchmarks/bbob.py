@@ -1,6 +1,6 @@
 """Black-box comparison on COCO's BBOB functions, which UFD's development never used.
 
-python -m benchmarks.bbob new.json 201 210 5,10,20     # needs coco-experiment, scipy, cma and the git history
+python -m benchmarks.bbob new.json 301 310 5,10,20     # needs coco-experiment, scipy, cma and the git history
 """
 from __future__ import annotations
 
@@ -19,13 +19,15 @@ from pathlib import Path
 from benchmarks.external import PER_DIMENSION, STAGES, TOLERANCE, Spent, external, sign_test
 from tools import ufd_hybrid
 
-BEFORE = "088015d"  # last commit with the previous hybrid search
+# Last commit and path with the previous hybrid search. Results up to instance 210 used 088015d:tools/ufd_hybrid.py.
+BEFORE = "1ac92a7:universal-form-discovery/tools/ufd_hybrid.py"
 VALLEYS = (8, 9)    # Rosenbrock, original and rotated
+UNEVEN = (6, 7)     # attractive sector and step ellipsoid
 METHODS = ("ufd", "ufd_before", "scipy_de", "scipy_dual_annealing", "scipy_multistart_lbfgsb", "cma_bipop")
 
 
 def previous():
-    source = subprocess.run(["git", "show", BEFORE + ":tools/ufd_hybrid.py"], capture_output=True,
+    source = subprocess.run(["git", "show", BEFORE], capture_output=True,
                             text=True, check=True, cwd=Path(__file__).resolve().parent.parent).stdout
     module = types.ModuleType("ufd_hybrid_before")
     exec(compile(source, BEFORE, "exec"), module.__dict__)
@@ -103,7 +105,8 @@ def main(target, instances, dimensions, functions=range(1, 25)):
     with Pool() as pool:
         results = dict(zip(jobs, pool.map(run, jobs, chunksize=4)))
     at = {s: {m: {c: results[(*c, m)][0] <= s for c in cases} for m in METHODS} for s in STAGES}
-    groups = {"all": list(functions), "curved_valleys": [f for f in functions if f in VALLEYS]}
+    groups = {"all": list(functions), "curved_valleys": [f for f in functions if f in VALLEYS],
+              "uneven_slopes": [f for f in functions if f in UNEVEN]}
     report = dict(
         versions={p: version(p) for p in ("coco-experiment", "scipy", "cma")}, before=BEFORE,
         engine=hashlib.sha256(Path(ufd_hybrid.__file__).read_bytes()).hexdigest(),

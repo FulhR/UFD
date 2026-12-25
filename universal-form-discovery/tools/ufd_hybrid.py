@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evolution plus local refinement plus restarts for bounded objectives. Standard library only.
+"""Evolution, local refinement, covariance adaptation and restarts for bounded objectives. Standard library only.
 
 A finite search. It returns the best point found, never a certificate of global optimality.
 """
@@ -14,6 +14,8 @@ WIDE = 1e-5          # central difference, used once forward differences stop he
 FIRST = 0.2          # largest move of the first refinement step
 NEAR, END = 1e-9, 1e-10  # gains that call for central differences, and that end the refinement
 KINK = 0.5
+NATURAL = 0.35       # share of model-predicted steps below which the function is not treated as smooth
+WIDTH = 0.1          # first deviation of the adaptive evolution
 SAME = 1e-3          # unit distance under which two refined points share a basin
 
 
@@ -22,9 +24,14 @@ def population_size(n: int) -> int:
 
 
 def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> Iterator:
-    """Projected BFGS on the unit box with forward differences. Yields points, receives values."""
+    """Projected BFGS on the unit box with forward differences. Yields points, receives values.
+
+    Returns the point, its value and whether the gradients settled there. They do not on a plateau
+    or where slopes jump, and then a search that only compares values does better.
+    """
     n = len(x)
     inverse, previous, central, rough, fresh = None, None, False, False, True
+    settled, natural = False, []
     for _ in range(limit):
         gradient = []
         for i in range(n):
@@ -46,6 +53,7 @@ def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> 
         free = [i for i in range(n) if not (x[i] <= 0 and gradient[i] > 0 or x[i] >= 1 and gradient[i] < 0)]
         if not free or max(abs(gradient[i]) for i in free) == 0:
             if central:
+                settled = not free
                 break
             central = True  # rounding may have hidden a real slope
             continue
@@ -96,18 +104,24 @@ def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> 
             t *= min(0.5, max(0.1, -slope * t / (2 * bend))) if math.isfinite(fy) and bend > 0 else 0.1
         if accepted is None:
             if central:
+                settled = True
                 break
             central, previous, inverse = True, None, None  # forward error may hide the descent
             continue
         gain = fx - accepted[1]
+        natural.append(0.5 < t < 2)  # on a smooth function the quadratic model predicts most steps
+        window = 30 + 4 * n
+        if len(natural) >= window and sum(natural[-window:]) < NATURAL * window:
+            break
         previous = x, gradient
         x, fx = accepted
         if gain <= (END if central else NEAR) * max(1.0, abs(fx)):
             if central or fx > record + 1e-6 * max(1.0, abs(record)):  # polishing cannot close this gap
+                settled = True
                 break
             central = True
     if rough and (yield from _corner(x, fx)):  # gradients mislead there: shrink a coordinate stencil instead
-        reach = 1e-5
+        reach, settled = 1e-5, True
         while reach > 1e-10:
             for _ in range(4):
                 moved = False
@@ -122,7 +136,7 @@ def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> 
                 if not moved:
                     break
             reach *= 0.25
-    return x, fx
+    return x, fx, settled
 
 
 def _corner(x: list[float], fx: float) -> Iterator:
@@ -140,10 +154,94 @@ def _corner(x: list[float], fx: float) -> Iterator:
     return False
 
 
+def _adapt(origin: list[float], sigma: float, size: int, rng: random.Random) -> Iterator:
+    """Evolution strategy with covariance matrix adaptation (Hansen, 2016), sampled by Cholesky factors."""
+    n = len(origin)
+    parents = size // 2
+    raw = [math.log((size + 1) / 2) - math.log(i + 1) for i in range(parents)]
+    weights = [w / sum(raw) for w in raw]
+    mass = 1 / sum(w * w for w in weights)
+    cs = (mass + 2) / (n + mass + 5)
+    damping = 1 + 2 * max(0.0, math.sqrt((mass - 1) / (n + 1)) - 1) + cs
+    cc = (4 + mass / n) / (n + 4 + 2 * mass / n)
+    c1 = 2 / ((n + 1.3) ** 2 + mass)
+    cm = min(1 - c1, 2 * (mass - 2 + 1 / mass) / ((n + 2) ** 2 + mass))
+    expected = math.sqrt(n) * (1 - 1 / (4 * n) + 1 / (21 * n * n))
+    mean = origin[:]
+    cov = [[float(i == j) for j in range(n)] for i in range(n)]
+    root = [row[:] for row in cov]
+    ps, pc = [0.0] * n, [0.0] * n
+    best, best_value, history = None, math.inf, []
+    lag = max(1, int(1 / ((c1 + cm) * n * 10)))
+    for generation in range(1, 100000):
+        batch = []
+        for _ in range(size):
+            z = [rng.gauss(0, 1) for _ in range(n)]
+            x = [m + sigma * sum(a * b for a, b in zip(root[i], z)) for i, m in enumerate(mean)]
+            x = [min(1.0, max(0.0, -t if t < 0 else 2 - t if t > 1 else t)) for t in x]
+            value = yield x
+            batch.append((value, x))
+            if value < best_value:
+                best, best_value = x, value
+        batch.sort(key=lambda b: b[0])
+        if not math.isfinite(batch[0][0]):
+            break
+        history.append(batch[0][0])
+        ys = [[(a - m) / sigma for a, m in zip(x, mean)] for _, x in batch[:parents]]
+        step = [sum(w * y[i] for w, y in zip(weights, ys)) for i in range(n)]
+        # Solve root * zs = step, so that folding at the walls also counts in the step length.
+        zs = []
+        for i in range(n):
+            zs.append((step[i] - sum(root[i][k] * zs[k] for k in range(i))) / root[i][i])
+        mean = [m + sigma * d for m, d in zip(mean, step)]
+        k = math.sqrt(cs * (2 - cs) * mass)
+        ps = [(1 - cs) * a + k * b for a, b in zip(ps, zs)]
+        length = math.sqrt(sum(a * a for a in ps))
+        steady = length / math.sqrt(1 - (1 - cs) ** (2 * generation)) < (1.4 + 2 / (n + 1)) * expected
+        k = math.sqrt(cc * (2 - cc) * mass) if steady else 0.0
+        pc = [(1 - cc) * a + k * b for a, b in zip(pc, step)]
+        keep = 1 - c1 - cm + (0 if steady else c1 * cc * (2 - cc))
+        for i in range(n):
+            for j in range(i + 1):
+                cov[i][j] = cov[j][i] = (keep * cov[i][j] + c1 * pc[i] * pc[j]
+                                         + cm * sum(w * y[i] * y[j] for w, y in zip(weights, ys)))
+        sigma *= math.exp(min(1.0, cs / damping * (length / expected - 1)))
+        if generation % lag == 0:
+            root = _cholesky(cov)
+            if root is None:
+                break
+        widest = sigma * math.sqrt(max(cov[i][i] for i in range(n)))
+        if widest < 1e-9 or widest > 1e3:
+            break
+        window = 10 + int(30 * n / size)
+        if len(history) > window and max(history[-window:]) - min(history[-window:]) <= 1e-12 * max(1.0, abs(best_value)):
+            break
+        recent = 4 * window
+        if len(history) > 2 * recent and min(history[-recent:]) >= min(history[:-recent]):
+            break
+    return best or origin, best_value
+
+
+def _cholesky(a: list[list[float]]) -> list[list[float]] | None:
+    n = len(a)
+    root = [[0.0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1):
+            rest = a[i][j] - sum(root[i][k] * root[j][k] for k in range(j))
+            if i == j:
+                if not rest > 0:
+                    return None
+                root[i][i] = math.sqrt(rest)
+            else:
+                root[i][j] = rest / root[j][j]
+    return root
+
+
 def _search(n: int, rng: random.Random) -> Iterator:
     size = population_size(n)
     refined: list[list[float]] = []
-    record = math.inf
+    record, doubling = math.inf, 0
+    base_size = 4 + int(3 * math.log(n)) if n > 1 else 4
     while True:
         # Latin hypercube, so every start covers each axis.
         columns = []
@@ -164,10 +262,20 @@ def _search(n: int, rng: random.Random) -> Iterator:
             if generation % 3 == 1 and math.isfinite(start) and population[best] != polished:
                 known = any(max(abs(a - b) for a, b in zip(population[best], r)) < SAME for r in refined)
                 if not known:
-                    x, fx = yield from _refine(population[best], start, 200, record)
+                    x, fx, settled = yield from _refine(population[best], start, 1000, record)
                     record = min(record, fx)
                     refined.append(x)
                     population[best], scores[best] = x, fx
+                    if not settled:
+                        # Gradients did not settle here, so learn the shape from ranks alone.
+                        y, fy = yield from _adapt(x, WIDTH, base_size << doubling, rng)
+                        doubling = min(doubling + 1, 5)
+                        if fy < fx:
+                            y, fy, _ = yield from _refine(y, fy, 1000, record)
+                            record = min(record, fy)
+                            refined.append(y)
+                            population[best], scores[best] = y, fy
+                        break
                 polished = population[best]
             for i in range(size):
                 a = int(rng.random() * size)

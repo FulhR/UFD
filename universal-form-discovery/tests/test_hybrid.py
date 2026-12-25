@@ -103,6 +103,30 @@ class HybridTests(unittest.TestCase):
             state.advance(4000)
             self.assertLess(state.best_score, 40+1e-9)
 
+    def test_steps_and_jumping_slopes(self):
+        # Gradients are zero on the first function and jump by a factor of 100 on the second.
+        def steps(x):
+            return sum(math.floor(20*abs(t-.31))**2 for t in x)
+
+        def sector(x):
+            y = [x[0]+x[1]-.9, x[1]-x[2]+.2, x[2]+x[0]-.7]
+            return sum((100*t if t > 0 else t)**2 for t in y)**.9
+        for f, limit in ((steps, 1e-9), (sector, 1e-6)):
+            state = H.HybridState(3, 4, f)
+            state.advance(3000)
+            self.assertLess(state.best_score, limit)
+
+    def test_adaptation_learns_a_rotated_narrow_ellipse(self):
+        def f(x): return 1e4*(x[0]+x[1]-.9)**2+(x[0]-x[1])**2
+        points = H._adapt([.8, .3], .1, 8, random.Random(1))
+        try:
+            y = next(points)
+            while True:
+                self.assertTrue(all(0 <= t <= 1 for t in y))
+                y = points.send(f(y))
+        except StopIteration as end:
+            self.assertLess(end.value[1], 1e-10)
+
     def test_rounded_objective(self):
         # Nine digits hide the forward difference, so central ones must take over.
         state = H.HybridState(3, 1, lambda x: float("%.9g" % (1+sum((t-.3)**2 for t in x))))
