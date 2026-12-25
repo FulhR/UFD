@@ -83,6 +83,32 @@ class HybridTests(unittest.TestCase):
             state.advance(1000)
             self.assertAlmostEqual(state.best_score, best, delta=1e-8)
 
+    def test_narrow_bowl_is_not_taken_for_a_corner(self):
+        def corner(f, x):
+            points = H._corner(x, f(x))
+            try:
+                y = next(points)
+                while True:
+                    y = points.send(f(y))
+            except StopIteration as end:
+                return end.value
+        self.assertFalse(corner(lambda x: 1e6*(x[0]+x[1]-.9)**2+(x[0]-x[1])**2, [.45, .45]))
+        self.assertTrue(corner(lambda x: abs(x[0]-.45)+x[1]**2, [.45, .45]))
+
+        def rosenbrock(x):
+            y = [4*t-2 for t in x]
+            return 40+sum(100*(b-a*a)**2+(1-a)**2 for a, b in zip(y, y[1:]))
+        for seed in range(5):
+            state = H.HybridState(8, seed, rosenbrock)
+            state.advance(4000)
+            self.assertLess(state.best_score, 40+1e-9)
+
+    def test_rounded_objective(self):
+        # Nine digits hide the forward difference, so central ones must take over.
+        state = H.HybridState(3, 1, lambda x: float("%.9g" % (1+sum((t-.3)**2 for t in x))))
+        state.advance(1500)
+        self.assertLess(state.best_score, 1+1e-7)
+
     def test_invalid_points_are_counted_and_never_returned(self):
         def f(x):
             if x[0] < .5:
