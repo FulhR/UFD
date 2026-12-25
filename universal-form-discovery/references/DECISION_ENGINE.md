@@ -62,4 +62,4 @@ The tree lists its nodes in preorder. A number is the axis that is halved, in al
 - Trigonometric, exponential and logarithmic functions are not accepted. Replacing them with an approximation changes the problem.
 - A decision applies to the equations supplied, not to the physical system they describe.
 
-The [measurements](../benchmarks/PROGRESS.md) compare search, proof and their combination.
+The [measurements](https://github.com/FulhR/UFD/blob/main/benchmarks/PROGRESS.md) compare search, proof and their combination.
