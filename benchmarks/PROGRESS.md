@@ -237,3 +237,16 @@ differential evolution (15.7%) is confirmed. The one over CMA-ES (62.1%) is not,
 problems a good local method with restarts is just as effective.
 
 These problems have now been seen and cannot serve as a new test for a later version of the search.
+
+## 2026-12-25 · Tools that read the formula
+
+**Question.** UFD reads the formula and its earlier rivals did not. Does it hold against tools that do, with equal time?
+
+**Change.** Exact derivatives by reverse accumulation in `solve`, tuned on problems already seen.
+
+**Result.** [Protocol and table](FORMULA_PROTOCOL.md) · [Data](formula-5.json). No. On 158 new CUTEst problems Ipopt solved 90.7%,
+L-BFGS-B with exact gradients 84.0%, UFD 83.8%, SCIP 73.4% and MAiNGO 46.8%. Only the leads over SCIP and MAiNGO are
+confirmed. The change raised UFD from 79.1%, all of it above 20 variables.
+
+**Next priority for the search.** Exact second derivatives, which may explain part of the distance to Ipopt. These problems have
+now been seen.

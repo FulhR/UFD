@@ -14,12 +14,12 @@ python tools/ufd_transform.py verify transform.json
 An expression in the [scalar search](COMPUTATIONAL_SEARCH.md) format, with one interval per variable in **bounds**.
 Optional fields are **direction**, **budget** (equivalent evaluations per run, 512), **seed**, **race_runs** (5),
 **confirm_runs** (10), **tolerance** (1e-9), **population_size** (16), **mutation** (0.5),
-**crossover_probability** (0.9) and **method**, either differential_evolution (default) or hybrid. Unknown fields are rejected.
+**crossover_probability** (0.9) and **method**, differential_evolution (default), hybrid or exact. Up to 100 variables. Unknown fields are rejected.
 
 ## Solve directly
 
-When only the answer matters, skip the race. **solve** applies split and project, then searches what is left with the
-hybrid method. It accepts the same fields except race_runs and confirm_runs.
+When only the answer matters, skip the race. **solve** applies split and project, then searches what is left with
+exact derivatives. It accepts the same fields except race_runs and confirm_runs.
 
 ~~~sh
 python tools/ufd_transform.py solve templates/transform-solve.example.json
@@ -27,8 +27,12 @@ python tools/ufd_transform.py solve templates/transform-solve.example.json
 
 The hybrid method (`tools/ufd_hybrid.py`) combines evolution, local refinement with finite-difference gradients, a
 fallback for corners and restarts. When gradients do not settle, on steps or where slopes jump, it moves to an
-evolution strategy with covariance adaptation, the CMA-ES method. Every difference counts against the budget. Its result is the best point found, not
-a proven optimum.
+evolution strategy with covariance adaptation, the CMA-ES method. Every difference counts against the budget.
+
+The exact method, the default of **solve**, is the same search with derivatives taken from the formula by reverse
+accumulation. All of them together cost about three evaluations whatever the number of variables, and that cost counts
+against the budget. Where the refinement does not settle, it adds damped Newton steps. The result of either method is the
+best point found, not a proven optimum.
 
 ## What it proposes
 
@@ -160,3 +164,14 @@ such as regressions with real data and engineering models. It solved 69.7%, rest
 The lead holds over differential evolution and dual annealing (corrected p 0.030). There is no lead over L-BFGS-B
 (25 better, 84 equal, 25 worse), and the one over CMA-ES is not confirmed. For smooth problems with values only, restarted
 L-BFGS-B is an equally good choice.
+
+## Against tools that read the formula
+
+[Protocol and result](https://github.com/FulhR/UFD/blob/main/benchmarks/FORMULA_PROTOCOL.md) · [Data](https://github.com/FulhR/UFD/blob/main/benchmarks/formula-5.json). In the external
+problems above only UFD read the formula. Here every tool received it, with five seconds per run, on 158 CUTEst problems never run before,
+with up to 100 variables. Ipopt with random restarts solved 90.7%, L-BFGS-B with exact gradients 84.0%, **solve** 83.8%, SCIP 73.4% and MAiNGO
+46.8%.
+
+Ipopt is better (15 families against 3). There is a tie with L-BFGS-B, and a confirmed lead over the two global solvers, which also
+work on a proof. Exact derivatives raised **solve** from 38.5% to 54.8% above 20 variables and changed nothing below. For a
+smooth formula, prefer Ipopt if it is available.

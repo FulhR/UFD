@@ -2,6 +2,8 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added a comparison with tools that read the formula on 158 new CUTEst problems. Ipopt is better than UFD.
+- ufd_transform solve now searches with exact derivatives of the formula, and accepts up to 100 variables. Use method hybrid for the earlier behavior.
 - Added a comparison on 134 CUTEst problems, where the hybrid search ties with restarted L-BFGS-B.
 - The law tool widens its search to nested formulas, such as quotients of sums, when no short exact law appears. Its artifacts have a new `nested` field, and artifacts written before this change no longer verify.
 - The hybrid search moves to covariance adaptation where gradients mislead. The same seed can give different points.

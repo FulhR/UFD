@@ -47,3 +47,33 @@ above 20 variables Ipopt is ahead because UFD runs in pure Python. Everything is
 pip install optiprofiler scipy casadi pyscipopt maingopy
 python -m benchmarks.formula run benchmarks/formula-problems.json.gz new.json 5 3
 ```
+
+## Result
+
+[Data](formula-5.json), code and problems in commit 832cc5c. Nothing was adjusted after the run.
+
+| Method | Solved, all 158 | Up to 20 variables (113) | 21 to 100 variables (45) | Families where UFD is better / equal / worse | One-sided p | Corrected |
+|---|---:|---:|---:|---:|---:|---:|
+| Ipopt through CasADi, random restarts | 90.7% | 98.5% | 71.1% | 3 / 45 / 15 | 0.999 | 0.999 |
+| L-BFGS-B with exact gradients, random restarts | 84.0% | 92.6% | 62.2% | 8 / 49 / 6 | 0.395 | 0.791 |
+| **UFD `solve`** | 83.8% | 95.3% | 54.8% | | | |
+| UFD before this change | 79.1% | 95.3% | 38.5% | 6 / 57 / 0 | 0.016 | not a criterion |
+| SCIP | 73.4% | 85.0% | 44.4% | 16 / 46 / 1 | 0.00014 | 0.00041 |
+| MAiNGO | 46.8% | 55.8% | 24.4% | 35 / 26 / 2 | < 0.00001 | < 0.00001 |
+
+**Verdict.** UFD does not beat the best tool. **Ipopt is better.** It wins in 15 families and loses in 3. That
+direction was not a planned test, but the same sign test gives p = 0.004. UFD ties with L-BFGS-B. Its lead over SCIP and MAiNGO
+holds for finding good points in five seconds. Both spend part of that time on a proof, which UFD does not offer. MAiNGO
+rejected 19 problems. The predictions were right.
+
+**What the exact derivatives bring.** From 38.5% to 54.8% above 20 variables, and nothing below. No family got worse.
+
+**Where it fails.** UFD never reached the reference in 22 problems, Ipopt in 10. The gap is in badly scaled regressions
+(NELSONLS, HAHN1LS, GAUSS2LS) and in large sparse systems (distillation models such as HYDC20LS). There Ipopt uses exact
+second derivatives in compiled code, and UFD estimates curvature in pure Python. This run does not separate the two causes.
+
+**Practical reading.** With a smooth formula and Ipopt available, use Ipopt with restarts. UFD needs no installation
+and is close up to 20 variables.
+
+**Limits.** One time limit, one machine. The reference is the best value found here, so the true optimum may be lower. These
+problems have now been seen.
