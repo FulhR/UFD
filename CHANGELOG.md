@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added a hybrid search and a direct solve command, compiled expressions with identical results, and a held-out comparison on SciPy's benchmark functions.
 - Added a decision engine that proves or refutes bounded problems with rational constraints, returns exact certificates, resumes unfinished proofs from memory and reuses earlier decisions.
 - Translated the whole repository to English. The example identifiers and the text summaries of ufd_certify and ufd_inquiry changed. Report formats did not.
 - Added a discovery-memory command that searches recorded outcomes and reports supported/refuted pairs, separating direct conflicts from results with different or undeclared conditions. Existing v1 records remain readable.
