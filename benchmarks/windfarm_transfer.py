@@ -2,9 +2,10 @@
 
 python -m benchmarks.windfarm_transfer OUT.json MODEL[,MODEL...] FILE ...
 
-Models: niayifar_2016, zong_2020, nygaard_2022, nygaard_2022_blockage (about 40 times slower).
+Models: niayifar_2016, zong_2020, nygaard_2022, nygaard_2022_blockage (about 40 times slower),
+blondel_2020, cumulative_2021.
 
-Needs py_wake (tested with 2.6.20). Protocol and reading: WIND_FARM_TRANSFER.md.
+Needs py_wake (tested with 2.6.20). Protocols: WIND_FARM_TRANSFER.md, WIND_FARM_ROBUST.md.
 """
 import json
 import sys
@@ -29,7 +30,9 @@ def rose(directions):
 
 def models():
     from py_wake.deficit_models import SelfSimilarityDeficit2020
-    from py_wake.literature.gaussian_models import Niayifar_PorteAgel_2016, Zong_PorteAgel_2020
+    from py_wake.literature.cumulative_sum import CumulativeWake
+    from py_wake.literature.gaussian_models import (
+        Blondel_Cathelain_2020, Niayifar_PorteAgel_2016, Zong_PorteAgel_2020)
     from py_wake.literature.turbopark import Nygaard_2022
     from py_wake.site import XRSite
     from py_wake.superposition_models import LinearSum
@@ -52,6 +55,8 @@ def models():
         "zong_2020": Zong_PorteAgel_2020(site, turbine, turbulenceModel=turbulence),
         "nygaard_2022": nygaard,
         "nygaard_2022_blockage": blockage,
+        "blondel_2020": Blondel_Cathelain_2020(site, turbine, turbulenceModel=turbulence),
+        "cumulative_2021": CumulativeWake(site, turbine),
     }
 
 

@@ -301,3 +301,12 @@ directions of the case and lose 11% to 15% with 240. Optimizing for all directio
 models of three. The official-objective layouts of 36 and 64 turbines lose in all three.
 
 **Next priority.** Optimize directly for several wake models at once, since the winner depends on the model.
+
+## 2026-12-25 · Wind-farm layouts for several models at once
+
+**Question.** Does optimizing for two wake models give layouts that also win in models kept out of the optimization?
+
+**Result.** [Protocol and table](WIND_FARM_ROBUST.md) · [Data](windfarm/robust.json). Yes for 16, 36 and 64 turbines, by 0.07% to 0.47% in the
+three reserved models. The published layouts were not tuned for this wind, and the margins are below the known errors of the models.
+
+**Next priority.** A rival optimized by an established tool for the same wind and turbines, or a flow simulation.

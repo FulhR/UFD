@@ -77,11 +77,14 @@ static double energy(const double *x, const double *y, int n, double *gx, double
     return total * unit;
 }
 
+/* The objective in use. search_multi.c replaces it. */
+static double (*objective)(const double *, const double *, int, double *, double *) = energy;
+
 /* Smooth penalty keeps the 2D separation; polar coordinates make the disc a simple bound. */
 static double cost(const double *p, double *g, double *x, double *y) {
     int n = N; double gx[MAXN], gy[MAXN], gap = GAP, pen = 0;
     for (int i = 0; i < n; i++) { x[i] = p[i] * cos(p[n + i] / R); y[i] = p[i] * sin(p[n + i] / R); }
-    double e = energy(x, y, n, gx, gy) / unit;
+    double e = objective(x, y, n, gx, gy) / unit;
     for (int i = 0; i < n; i++) { gx[i] = -gx[i]; gy[i] = -gy[i]; }
     for (int i = 0; i < n; i++) for (int j = 0; j < i; j++) {
         double a = x[i] - x[j], b = y[i] - y[j], r2 = a * a + b * b;
@@ -153,7 +156,7 @@ static double polish(double *x, double *y, int iters, double tol) {
         if (drop < tol) break;
     }
     cost(p, g, x, y);
-    return energy(x, y, N, 0, 0);
+    return objective(x, y, N, 0, 0);
 }
 
 /* Converge, widening the penalized gap until the true separation holds. */
