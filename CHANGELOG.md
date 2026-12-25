@@ -3,6 +3,7 @@
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
 - Tested the wind-farm layouts below, unchanged, with three more realistic wake models. Most of the advantage does not hold.
+- Added a computer-assisted proof of the minimum L2 star discrepancy of up to 10 points in the square, checked by a second program up to 9.
 - Added wind-farm layouts that beat the best published energy we found for 36 and 64 turbines of IEA Wind Task 37 case study 1, with a separate checker.
 - Added a test of UFD's reformulation in front of Ipopt on 341 fits to real data. It does not help.
 - Added a comparison with tools that read the formula on 158 new CUTEst problems. Ipopt is better than UFD.

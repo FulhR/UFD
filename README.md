@@ -79,6 +79,7 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 
 | Experiment | Outcome | Interpretation |
 |---|---|---|
+| [L2 discrepancy](benchmarks/L2_DISCREPANCY.md) | Proved minimum for up to 10 points in the square | Settles a case of a public table that had records and no proofs. The point sets were already known numerically. Not reviewed by a person |
 | [Wind-farm layouts](benchmarks/WIND_FARM.md) | 0.32% and 1.06% more energy than the best published layouts found for 36 and 64 turbines, and a tie for 16 | Same official rules and a simplified wake model. These layouts lose 11% to 15% when wind blows from any direction, so a second set is optimized for that. With [more realistic models](benchmarks/WIND_FARM_TRANSFER.md), one of the six layouts keeps its lead in every model, by at most 0.72% |
 | [Engineering optima](benchmarks/ENGINEERING.md) | Exact bounds for 5 classical design problems in 11 versions | Shows that small changes in the formulas move the optimum and that some published values are impossible. No better design is claimed |
 | [Case 955](universal-form-discovery/references/REFORMULATION.md) | 13 rows reduced to 5 · 16 pairs after preprocessing | [Full and reduced checks](benchmarks/case955.json) agree on feasibility |
