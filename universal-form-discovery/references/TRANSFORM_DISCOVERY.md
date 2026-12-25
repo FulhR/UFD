@@ -26,7 +26,8 @@ python tools/ufd_transform.py solve templates/transform-solve.example.json
 ~~~
 
 The hybrid method (`tools/ufd_hybrid.py`) combines evolution, local refinement with finite-difference gradients, a
-fallback for corners and restarts. Every difference counts against the budget. Its result is the best point found, not
+fallback for corners and restarts. When gradients do not settle, on steps or where slopes jump, it moves to an
+evolution strategy with covariance adaptation, the CMA-ES method. Every difference counts against the budget. Its result is the best point found, not
 a proven optimum.
 
 ## What it proposes
@@ -125,25 +126,26 @@ These figures belong to the hybrid search of commit 088015d. The next section me
 ## Search without a formula
 
 [Protocols](https://github.com/FulhR/UFD/blob/main/benchmarks/BBOB_PROTOCOL.md), each committed before its measurement ·
-[Data](https://github.com/FulhR/UFD/blob/main/benchmarks/bbob-201-210.json). The 24 noiseless BBOB functions of COCO in 5,
-10 and 20 dimensions, 10 new instances each. COCO gives values only, so every method has the same information.
+[Data](https://github.com/FulhR/UFD/blob/main/benchmarks/bbob-301-310.json). The 24 noiseless BBOB functions of COCO in 5,
+10 and 20 dimensions, 10 new instances each, 500 evaluations per dimension. COCO gives values only, so every method has
+the same information.
 
-| Method | Solved at 100 evaluations per dimension | Solved at 500 | Curved valleys at 500 | Functions where the hybrid is better / equal / worse | One-sided p |
+| Method | Solved | Curved valleys | Uneven slopes | Functions where the hybrid is better / equal / worse | One-sided p |
 |---|---:|---:|---:|---:|---:|
-| **Hybrid** | 23.9% | 40.7% | 60 of 60 | | |
-| Hybrid before the change | 15.8% | 28.9% | 44 of 60 | 10 / 13 / 1 | 0.006 |
-| SciPy L-BFGS-B, random restarts | 18.9% | 33.8% | 60 of 60 | 8 / 15 / 1 | 0.020 |
-| CMA-ES, BIPOP restarts | 5.0% | 32.6% | 29 of 60 | 7 / 12 / 5 | 0.387 |
-| SciPy dual annealing | 18.6% | 27.5% | 44 of 60 | 12 / 9 / 3 | 0.018 |
-| SciPy differential evolution | 0.3% | 10.0% | 6 of 60 | 14 / 10 / 0 | 0.00006 |
+| **Hybrid** | 46.4% | 60 of 60 | 40 of 60 | | |
+| Hybrid before covariance adaptation | 40.7% | 60 of 60 | 12 of 60 | 4 / 20 / 0 | 0.063 |
+| SciPy L-BFGS-B, random restarts | 36.0% | 60 of 60 | 15 of 60 | 7 / 16 / 1 | 0.035 |
+| CMA-ES, BIPOP restarts | 32.9% | 30 of 60 | 45 of 60 | 8 / 10 / 6 | 0.395 |
+| SciPy dual annealing | 26.8% | 48 of 60 | 8 of 60 | 12 / 10 / 2 | 0.006 |
+| SciPy differential evolution | 9.7% | 8 of 60 | 0 of 60 | 14 / 10 / 0 | 0.00006 |
 
-**Verdict.** The change is confirmed against the previous version. Among external tools, the correction fixed beforehand
-only confirms the lead over SciPy differential evolution. Dual annealing and L-BFGS-B stay just outside (corrected p
-0.053 for both). In the curved valleys the hybrid ties with L-BFGS-B, which is faster there: 60% against 45% solved at
-100 evaluations per dimension.
+**Verdict.** With the correction fixed beforehand, the hybrid beats SciPy differential evolution and dual annealing
+(corrected p 0.019). Its lead over L-BFGS-B (0.070) and CMA-ES is not confirmed. On uneven slopes the change is
+confirmed against the previous version: 29 paired runs better and 1 worse.
 
-**Where it fails.** CMA-ES is clearly better on the attractive sector and step ellipsoid functions (6 and 7), with 44 runs
-solved against 11. No method solved more than two runs of functions 15 to 20, 23 and 24, which are strongly multimodal.
+**Where it fails.** CMA-ES stays ahead on the step ellipsoid (function 7), 15 runs against 10, and on some functions that
+only it solves a few times. Nobody solves more than a few runs of the strongly multimodal functions 15 to 20, 23 and 24.
+On the 212 SciPy cases used for development, the change lowered mean success from 0.811 to 0.804.
 
-**Limit.** The first measurement failed its main criterion, and the correction used its instances. The second one has new
-instances and a new dimension of the same functions, not new kinds of function.
+**Limit.** Three measurements used the same 24 functions with new instances. They do not test new kinds of function. The
+adaptation is a known method. What is new here is only the rule that decides when to use it.

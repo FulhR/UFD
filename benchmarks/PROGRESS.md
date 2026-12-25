@@ -175,8 +175,6 @@ solved 53 of 60 valley runs, and the previous one all 60. It took narrow bowls f
 functions its success went from 28.9% to 40.7%. The best external mean was 33.8%, from L-BFGS-B, but only the lead over
 SciPy differential evolution is confirmed after correction.
 
-**Next priority for the search.** Steep asymmetric functions, where CMA-ES solves four times more runs.
-
 ## 2026-12-25 · Certified engineering optima
 
 [Result and limits](ENGINEERING.md). The engine enclosed the optima of five problems that other authors use, in eleven
@@ -184,3 +182,21 @@ versions and up to seven variables. The audit accepted every certificate. The sp
 Small Heilbronn cases were discarded as a target because computer proofs for most of them appeared in recent weeks.
 
 **Next priority.** Find reductions like the one of the spring automatically, and let other people check the certificates.
+
+## 2026-12-25 · Uneven slopes
+
+**Question.** Can the hybrid search recognize functions where gradients mislead, and lose nothing elsewhere?
+
+**Change.** When fewer than 35% of the recent steps are the ones the quadratic model predicts, or the gradient is zero, it
+switches to covariance adaptation.
+
+**Negative results in development.** Running the adaptation in every round lost multimodal and valley cases (118 to 105
+of 240). Limiting refinement by evaluations also lost valleys. Switching at corners lost SciPy cases.
+
+**Measurement.** [Protocol](BBOB_PROTOCOL.md#third-measurement-uneven-slopes) · [Data](bbob-301-310.json). On 60 new runs of
+the two functions it solved 40, against 12 before and 45 for CMA-ES. Over the 24 functions it solved 46.4%, and the best
+external tool 36.0%. The lead is confirmed against SciPy differential evolution and dual annealing, not against
+L-BFGS-B or CMA-ES.
+
+**Next priority for the search.** Strongly multimodal functions, which no compared method solves at this budget, and a
+panel with other kinds of function.
