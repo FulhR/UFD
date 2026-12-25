@@ -1,6 +1,6 @@
 """Black-box comparison on COCO's BBOB functions, which UFD's development never used.
 
-python -m benchmarks.bbob new.json     # needs coco-experiment, scipy, cma and the git history
+python -m benchmarks.bbob new.json 201 210 5,10,20     # needs coco-experiment, scipy, cma and the git history
 """
 from __future__ import annotations
 
@@ -21,7 +21,6 @@ from tools import ufd_hybrid
 
 BEFORE = "088015d"  # last commit with the previous hybrid search
 VALLEYS = (8, 9)    # Rosenbrock, original and rotated
-DIMENSIONS, INSTANCES = (5, 10), range(1, 16)
 METHODS = ("ufd", "ufd_before", "scipy_de", "scipy_dual_annealing", "scipy_multistart_lbfgsb", "cma_bipop")
 
 
@@ -97,9 +96,9 @@ def compare(solved, a, b, functions):
                 by_run=sign_test([solved[a][k] for k in keys], [solved[b][k] for k in keys]))
 
 
-def main(target, functions=range(1, 25), instances=INSTANCES):
+def main(target, instances, dimensions, functions=range(1, 25)):
     from importlib.metadata import version
-    cases = [(f, n, i) for f in functions for n in DIMENSIONS for i in instances]
+    cases = [(f, n, i) for f in functions for n in dimensions for i in instances]
     jobs = [(*c, m) for c in cases for m in METHODS]
     with Pool() as pool:
         results = dict(zip(jobs, pool.map(run, jobs, chunksize=4)))
@@ -108,18 +107,18 @@ def main(target, functions=range(1, 25), instances=INSTANCES):
     report = dict(
         versions={p: version(p) for p in ("coco-experiment", "scipy", "cma")}, before=BEFORE,
         engine=hashlib.sha256(Path(ufd_hybrid.__file__).read_bytes()).hexdigest(),
-        instances=len(instances), budget_per_dimension=PER_DIMENSION,
+        instances=[instances[0], instances[-1]], dimensions=list(dimensions), budget_per_dimension=PER_DIMENSION,
         success={g: {m: {s: sum(at[s][m][c] for c in cases if c[0] in fs)/max(1, sum(c[0] in fs for c in cases))
                          for s in STAGES} for m in METHODS} for g, fs in groups.items()},
-        ufd_against={g: {m: compare(at[STAGES[-1]], "ufd", m, fs) for m in METHODS[1:]}
+        ufd_against={g: {m: {s: compare(at[s], "ufd", m, fs) for s in STAGES} for m in METHODS[1:]}
                      for g, fs in groups.items()},
         seconds={m: sum(results[(*c, m)][1] for c in cases) for m in METHODS},
         solved=[dict(function=f, dimension=n, **{m: sum(at[STAGES[-1]][m][f, n, i] for i in instances)
-                                                 for m in METHODS}) for f in functions for n in DIMENSIONS])
+                                                 for m in METHODS}) for f in functions for n in dimensions])
     with open(target, "x", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(report, indent=1, allow_nan=False)+"\n")
     print(json.dumps({k: report[k] for k in ("success", "ufd_against", "seconds")}, indent=1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], range(int(sys.argv[2]), int(sys.argv[3])+1), [int(n) for n in sys.argv[4].split(",")])

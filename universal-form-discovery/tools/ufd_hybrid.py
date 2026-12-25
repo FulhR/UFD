@@ -9,7 +9,7 @@ import math
 import random
 from typing import Any, Callable, Iterator
 
-STEP = 1e-7          # forward difference in unit coordinates
+STEP = 1e-10         # forward difference in unit coordinates
 WIDE = 1e-5          # central difference, used once forward differences stop helping
 FIRST = 0.2          # largest move of the first refinement step
 NEAR, END = 1e-9, 1e-10  # gains that call for central differences, and that end the refinement
@@ -40,12 +40,15 @@ def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> 
                 y = x[:]
                 y[i] += h
                 fy = yield y
-                gradient.append((fy - fx) / h)
+                gradient.append((fy - fx) / (y[i] - x[i]))  # the step actually representable
         if not all(map(math.isfinite, gradient)):
             break
         free = [i for i in range(n) if not (x[i] <= 0 and gradient[i] > 0 or x[i] >= 1 and gradient[i] < 0)]
         if not free or max(abs(gradient[i]) for i in free) == 0:
-            break
+            if central:
+                break
+            central = True  # rounding may have hidden a real slope
+            continue
         if previous is not None and inverse is not None:
             s = [a - b for a, b in zip(x, previous[0])]
             q = [a - b for a, b in zip(gradient, previous[1])]
@@ -103,21 +106,38 @@ def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> 
             if central or fx > record + 1e-6 * max(1.0, abs(record)):  # polishing cannot close this gap
                 break
             central = True
-    if rough:  # a corner, where gradients mislead: shrink a coordinate stencil instead
+    if rough and (yield from _corner(x, fx)):  # gradients mislead there: shrink a coordinate stencil instead
         reach = 1e-5
         while reach > 1e-10:
-            moved = False
-            for i in range(n):
-                for side in (reach, -reach):
-                    y = x[:]
-                    y[i] = min(1.0, max(0.0, y[i] + side))
-                    fy = yield y
-                    if fy < fx:
-                        x, fx, moved = y, fy, True
-                        break
-            if not moved:
-                reach *= 0.25
+            for _ in range(4):
+                moved = False
+                for i in range(n):
+                    for side in (reach, -reach):
+                        y = x[:]
+                        y[i] = min(1.0, max(0.0, y[i] + side))
+                        fy = yield y
+                        if fy < fx:
+                            x, fx, moved = y, fy, True
+                            break
+                if not moved:
+                    break
+            reach *= 0.25
     return x, fx
+
+
+def _corner(x: list[float], fx: float) -> Iterator:
+    """Tell a corner from a steep smooth bowl: its rise shrinks like the step, not like its square."""
+    for i in range(len(x)):
+        rises = []
+        for h in (WIDE, WIDE / 8):
+            high, low = x[:], x[:]
+            high[i], low[i] = min(1.0, x[i] + h), max(0.0, x[i] - h)
+            up = yield high
+            down = yield low
+            rises.append(up + down - 2 * fx)
+        if rises[1] > 1e-12 * max(1.0, abs(fx)) and rises[1] > rises[0] / 25:
+            return True
+    return False
 
 
 def _search(n: int, rng: random.Random) -> Iterator:

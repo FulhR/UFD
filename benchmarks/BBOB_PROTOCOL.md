@@ -1,4 +1,6 @@
-# Curved valleys on new problems, protocol fixed before measuring
+# Curved valleys on new problems, two protocols fixed before measuring
+
+## First measurement
 
 This file, the engine and the runner are committed before any method is run on the measured instances. One smoke test used
 instances 101 and 102 of the sphere, which are not measured. Local exploratory design, without independent audit.
@@ -31,7 +33,34 @@ restarts, exactly as in the previous protocol.
 ahead in the valleys. CMA-ES is ahead on the strongly multimodal functions, which mostly nobody solves at this budget.
 Everything is reported, whether or not the criteria are met.
 
+**Result** ([data](bbob-1-15.json), code in commit d89de51). The first criterion failed. The new version was much faster in
+the valleys (0.783 against 0.350 solved with 100 evaluations per dimension) but finished with 53 of 60 runs solved, and
+the previous one with 60. The second held. The third passed only against SciPy differential evolution, as predicted.
+
+**Cause.** The test for corners also fired on narrow smooth bowls. The slow fallback for corners then spent the rest of
+the budget at one point. Forward differences also used too long a step for badly scaled functions.
+
+## Second measurement
+
+Fixed after the first one and before running any of its instances. The corner test now checks how the rise shrinks with
+the step. The forward step went from 1e-7 to 1e-10, with central differences when rounding hides the slope. These changes
+used the 212 SciPy cases and BBOB instances 1 to 15, all of them already seen.
+
+**Problems.** The same 24 functions with instances 201 to 210, in dimensions 5, 10 and 20. No instance above 200 and no
+problem in dimension 20 had been run. The functions are the same, so this does not test other kinds of function.
+Budget, success, methods and restarts do not change.
+
+**Criteria.**
+
+1. Curved valleys, 60 paired runs: more runs solved than the previous version with 100 evaluations per dimension
+   (one-sided sign test at 5%), and no fewer solved at the full budget.
+2. All 24 functions at the full budget: better than the previous version, one-sided sign test per function at 5%.
+3. Each external tool is beaten only if the sign test per function passes at the full budget, with Holm correction at 5%.
+
+**Predictions.** The first two hold. The third passes against SciPy differential evolution. Against dual annealing,
+L-BFGS-B and CMA-ES the mean is level or better, but the test does not pass, because most functions end in a tie.
+
 ```sh
 pip install coco-experiment scipy cma
-python -m benchmarks.bbob new.json
+python -m benchmarks.bbob new.json 201 210 5,10,20
 ```
