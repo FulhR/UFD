@@ -55,7 +55,7 @@ class CertificateTests(unittest.TestCase):
         altered["cases"][0]["input"]["tolerance"] = "2/3"
         with self.assertRaises(ValueError):
             cli.verify(altered, report)
-        report["results"]["ganancia-continua"]["interval"]["minimum_error"] = "0"
+        report["results"]["continuous-gain"]["interval"]["minimum_error"] = "0"
         with self.assertRaises(ValueError):
             cli.verify(self.spec, report)
 
