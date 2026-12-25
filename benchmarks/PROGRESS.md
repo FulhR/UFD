@@ -198,5 +198,17 @@ the two functions it solved 40, against 12 before and 45 for CMA-ES. Over the 24
 external tool 36.0%. The lead is confirmed against SciPy differential evolution and dual annealing, not against
 L-BFGS-B or CMA-ES.
 
-**Next priority for the search.** Strongly multimodal functions, which no compared method solves at this budget, and a
-panel with other kinds of function.
+**Next priority for the search.** Strongly multimodal functions, which no compared method solves at this budget.
+
+## 2026-12-25 · CUTEst
+
+**Question.** Does the lead on BBOB hold on another collection, without adjusting the search?
+
+**Result.** [Protocol and table](CUTEST_PROTOCOL.md) · [Data](cutest-5.json). Only in part. On 134 problems the hybrid solved
+69.7% and restarted L-BFGS-B 70.7%, with 25 problems better and 25 worse. The lead over dual annealing (64.0%) and SciPy
+differential evolution (15.7%) is confirmed. The one over CMA-ES (62.1%) is not, against the prediction.
+
+**Reading.** The advantage on BBOB came largely from functions with uneven slopes or bad scaling. On mostly smooth
+problems a good local method with restarts is just as effective.
+
+These problems have now been seen and cannot serve as a new test for a later version of the search.

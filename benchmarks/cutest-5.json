@@ -1,0 +1,1737 @@
+{
+ "versions": {
+  "optiprofiler": "2.1.0",
+  "scipy": "1.18.1",
+  "cma": "4.6.0"
+ },
+ "engine": "1ec0d20198dc55178ee8a7eebb3b8c545b46ceb70922427e219309e3a665dbe9",
+ "problems": 134,
+ "runs": 5,
+ "budget_per_dimension": 500,
+ "mean_success": {
+  "ufd": {
+   "100": 0.5194029850746268,
+   "200": 0.6044776119402985,
+   "500": 0.6970149253731344
+  },
+  "scipy_de": {
+   "100": 0.007462686567164179,
+   "200": 0.056716417910447764,
+   "500": 0.15671641791044777
+  },
+  "scipy_dual_annealing": {
+   "100": 0.508955223880597,
+   "200": 0.5925373134328359,
+   "500": 0.6402985074626866
+  },
+  "scipy_multistart_lbfgsb": {
+   "100": 0.5298507462686567,
+   "200": 0.608955223880597,
+   "500": 0.7074626865671642
+  },
+  "cma_bipop": {
+   "100": 0.07313432835820896,
+   "200": 0.3850746268656717,
+   "500": 0.6208955223880597
+  }
+ },
+ "ufd_against": {
+  "scipy_de": {
+   "100": {
+    "better": 88,
+    "equal": 46,
+    "worse": 0,
+    "p_one_sided": 3.2311742677852644e-27
+   },
+   "200": {
+    "better": 93,
+    "equal": 41,
+    "worse": 0,
+    "p_one_sided": 1.0097419586828951e-28
+   },
+   "500": {
+    "better": 96,
+    "equal": 38,
+    "worse": 0,
+    "p_one_sided": 1.262177448353619e-29
+   }
+  },
+  "scipy_dual_annealing": {
+   "100": {
+    "better": 21,
+    "equal": 94,
+    "worse": 19,
+    "p_one_sided": 0.43731465619021037
+   },
+   "200": {
+    "better": 25,
+    "equal": 88,
+    "worse": 21,
+    "p_one_sided": 0.3293690385118282
+   },
+   "500": {
+    "better": 36,
+    "equal": 80,
+    "worse": 18,
+    "p_one_sided": 0.009917163364034143
+   }
+  },
+  "scipy_multistart_lbfgsb": {
+   "100": {
+    "better": 20,
+    "equal": 89,
+    "worse": 25,
+    "p_one_sided": 0.8143509827644948
+   },
+   "200": {
+    "better": 21,
+    "equal": 90,
+    "worse": 23,
+    "p_one_sided": 0.674206086395543
+   },
+   "500": {
+    "better": 25,
+    "equal": 84,
+    "worse": 25,
+    "p_one_sided": 0.5561375863296085
+   }
+  },
+  "cma_bipop": {
+   "100": {
+    "better": 85,
+    "equal": 49,
+    "worse": 0,
+    "p_one_sided": 2.5849394142282115e-26
+   },
+   "200": {
+    "better": 57,
+    "equal": 71,
+    "worse": 6,
+    "p_one_sided": 8.197843554165474e-12
+   },
+   "500": {
+    "better": 33,
+    "equal": 78,
+    "worse": 23,
+    "p_one_sided": 0.11440277061717809
+   }
+  }
+ },
+ "seconds": {
+  "ufd": 3715.7321573349927,
+  "scipy_de": 3852.70875580999,
+  "scipy_dual_annealing": 3874.429687202013,
+  "scipy_multistart_lbfgsb": 3777.79982269201,
+  "cma_bipop": 4105.270094410989
+ },
+ "cases": [
+  {
+   "name": "AIRCRFTB",
+   "dimension": 5,
+   "reference": 7.29994065091813e-15,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.6
+   }
+  },
+  {
+   "name": "ALLINITU",
+   "dimension": 4,
+   "reference": 5.744384910320337,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "ARGTRIGLS",
+   "dimension": 10,
+   "reference": 4.78773498446065e-15,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 0.6,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "ARWHEAD",
+   "dimension": 10,
+   "reference": 3.4416913763379853e-15,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "BARD",
+   "dimension": 3,
+   "reference": 0.008214877306579004,
+   "success": {
+    "ufd": 0.8,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.6
+   }
+  },
+  {
+   "name": "BDQRTIC",
+   "dimension": 10,
+   "reference": 18.281161753593544,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "BIGGSB1",
+   "dimension": 10,
+   "reference": 0.014999999999999993,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "BRATU1D",
+   "dimension": 11,
+   "reference": -171049.82973750893,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "BRKMCC",
+   "dimension": 2,
+   "reference": -27285.985738213676,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.2,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "BROWNBS",
+   "dimension": 2,
+   "reference": 999978018596.5605,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "BROYDN3DLS",
+   "dimension": 5,
+   "reference": 4.1810040690056384e-15,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.6,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "BRYBND",
+   "dimension": 10,
+   "reference": 1.8647026929139823e-11,
+   "success": {
+    "ufd": 0.8,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.6
+   }
+  },
+  {
+   "name": "CHENHARK",
+   "dimension": 10,
+   "reference": -1.999999999999937,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "CHWIRUT2LS",
+   "dimension": 3,
+   "reference": 513.0480294068692,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.4,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.4
+   }
+  },
+  {
+   "name": "CLIFF",
+   "dimension": 2,
+   "reference": 0.1997866136776996,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.6,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "CLPLATEA",
+   "dimension": 12,
+   "reference": -0.00659550923260126,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "CLUSTERLS",
+   "dimension": 2,
+   "reference": 4.458280728954393e-18,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "COOLHANSLS",
+   "dimension": 9,
+   "reference": 6.975748768580677e-05,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "CRAGGLVY",
+   "dimension": 10,
+   "reference": 1.886565896663114,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "CURLY10",
+   "dimension": 15,
+   "reference": -1502.8469871720965,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "CYCLIC3LS",
+   "dimension": 12,
+   "reference": 378089.78551846906,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.2,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "CYCLOOCFLS",
+   "dimension": 20,
+   "reference": 1.1804184163419081e-14,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DANIWOODLS",
+   "dimension": 2,
+   "reference": 0.004317308408291125,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.8,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DANWOODLS",
+   "dimension": 2,
+   "reference": 0.004317308408290932,
+   "success": {
+    "ufd": 0.8,
+    "scipy_de": 0.2,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DEGDIAG",
+   "dimension": 11,
+   "reference": 1.5909090909090908,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DEGTRID",
+   "dimension": 11,
+   "reference": -9.499999999999858,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DENSCHNF",
+   "dimension": 2,
+   "reference": 2.173765464701084e-17,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DEVGLA1",
+   "dimension": 4,
+   "reference": 8134.158562644434,
+   "success": {
+    "ufd": 0.4,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.4,
+    "cma_bipop": 0.6
+   }
+  },
+  {
+   "name": "DGOSPEC",
+   "dimension": 3,
+   "reference": -996.9592109922237,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.6
+   }
+  },
+  {
+   "name": "DIAGIQT",
+   "dimension": 10,
+   "reference": -4599997000003.497,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DIAGPQT",
+   "dimension": 10,
+   "reference": -5.838719279147585,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DIXMAANA1",
+   "dimension": 15,
+   "reference": 1.0000000000000053,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DIXON3DQ",
+   "dimension": 10,
+   "reference": 2.2245877527232533e-27,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "DJTL",
+   "dimension": 2,
+   "reference": -8951.544723747433,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 0.2,
+    "cma_bipop": 0.6
+   }
+  },
+  {
+   "name": "ECKERLE4LS",
+   "dimension": 3,
+   "reference": 0.0014635887487275932,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.4,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "EDENSCH",
+   "dimension": 10,
+   "reference": 63.2846001052634,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "EG1",
+   "dimension": 3,
+   "reference": -1.4293067535754416,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "EG2",
+   "dimension": 10,
+   "reference": -9.499999999999993,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.6
+   }
+  },
+  {
+   "name": "EIGENALS",
+   "dimension": 6,
+   "reference": 1.7827865956552213e-15,
+   "success": {
+    "ufd": 0.8,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "ENGVAL2",
+   "dimension": 3,
+   "reference": 1.2627732531511696e-15,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "ERRINROS",
+   "dimension": 10,
+   "reference": 7.008507221194085,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "EXPFIT",
+   "dimension": 2,
+   "reference": 0.24051059399905814,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "EXPLIN",
+   "dimension": 12,
+   "reference": -6849.952835701772,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.8
+   }
+  },
+  {
+   "name": "EXPQUAD",
+   "dimension": 12,
+   "reference": -4136.040968239254,
+   "success": {
+    "ufd": 0.8,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.8
+   }
+  },
+  {
+   "name": "FLETBV3M",
+   "dimension": 10,
+   "reference": -0.0002184754063363715,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "FLETCBV2",
+   "dimension": 10,
+   "reference": -0.615441453268308,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "FMINSURF",
+   "dimension": 16,
+   "reference": 1.0000000000000004,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "GAUSSIAN",
+   "dimension": 3,
+   "reference": 1.1279327903041356e-08,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "GENHUMPS",
+   "dimension": 10,
+   "reference": 0.20818159825124494,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "GROWTHLS",
+   "dimension": 3,
+   "reference": 1.0040405845744504,
+   "success": {
+    "ufd": 0.8,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.6,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "HAIRY",
+   "dimension": 2,
+   "reference": 20.0,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "HARKERP2",
+   "dimension": 10,
+   "reference": -0.5,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "HEART8LS",
+   "dimension": 8,
+   "reference": 1.4784193115172e-14,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.6,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "HILBERTA",
+   "dimension": 10,
+   "reference": 2.1245206982545284e-10,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 0.4,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "HIMMELP1",
+   "dimension": 2,
+   "reference": -62.05386937542994,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "HS25",
+   "dimension": 3,
+   "reference": 2.5896777252337015e-16,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.2,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "HS3",
+   "dimension": 2,
+   "reference": 2.0194839173657904e-33,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.6,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "HS3MOD",
+   "dimension": 2,
+   "reference": 2.0194839173657902e-28,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "HS4",
+   "dimension": 2,
+   "reference": 2.6666666666666665,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "HS45",
+   "dimension": 5,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "HS5",
+   "dimension": 2,
+   "reference": -1.9132229549810367,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "HUMPS",
+   "dimension": 2,
+   "reference": 1.4575998100213408e-17,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.6,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.6
+   }
+  },
+  {
+   "name": "INDEF",
+   "dimension": 10,
+   "reference": -97.60297317026493,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "INTEQNELS",
+   "dimension": 12,
+   "reference": 6.863161711505282e-15,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "KIRBY2LS",
+   "dimension": 5,
+   "reference": 131.53618593335557,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "KOEBHELB",
+   "dimension": 3,
+   "reference": 77.51634735581223,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 0.6,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "KSSLS",
+   "dimension": 10,
+   "reference": 1.6478449362791427e-13,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "LANCZOS2LS",
+   "dimension": 6,
+   "reference": 1.7491861356543242e-06,
+   "success": {
+    "ufd": 0.8,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 0.4,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "LINVERSE",
+   "dimension": 19,
+   "reference": 6.0000000000001465,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "LMINSURF",
+   "dimension": 4,
+   "reference": 9.000000000000002,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "LOGHAIRY",
+   "dimension": 2,
+   "reference": 0.1823215567939548,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.2,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 0.8,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "LOGROS",
+   "dimension": 2,
+   "reference": 2.8343127840704374e-10,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.4,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "LSC1LS",
+   "dimension": 3,
+   "reference": 7.711852238819962,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 0.8,
+    "cma_bipop": 0.4
+   }
+  },
+  {
+   "name": "LSC2LS",
+   "dimension": 3,
+   "reference": 4.042521898318681,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.6,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "MANCINO",
+   "dimension": 10,
+   "reference": 7.17374072917611e-16,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "MARATOSB",
+   "dimension": 2,
+   "reference": -1.0000000624986378,
+   "success": {
+    "ufd": 0.4,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.2,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "MDHOLE",
+   "dimension": 2,
+   "reference": 6.686502064901751e-19,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.4,
+    "scipy_multistart_lbfgsb": 0.2,
+    "cma_bipop": 0.6
+   }
+  },
+  {
+   "name": "MEXHAT",
+   "dimension": 2,
+   "reference": -0.04000999999991432,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.6,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "MGH17SLS",
+   "dimension": 5,
+   "reference": 1.020956532265689,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "MISRA1ALS",
+   "dimension": 2,
+   "reference": 0.12455205614771037,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "MOREBV",
+   "dimension": 10,
+   "reference": 5.033420540728584e-16,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "NCVXBQP3",
+   "dimension": 10,
+   "reference": -11957.805,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "NONCVXUN",
+   "dimension": 10,
+   "reference": 23.16808419788214,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "NONDIA",
+   "dimension": 10,
+   "reference": 1.667208789286067e-14,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "NONDQUAR",
+   "dimension": 10,
+   "reference": 3.9597253346930555e-14,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "OSBORNEA",
+   "dimension": 5,
+   "reference": 0.024417194285163035,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "OSCIGRAD",
+   "dimension": 10,
+   "reference": 0.00046259051228987483,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "OSCIPATH",
+   "dimension": 10,
+   "reference": 8.843663231208823e-11,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.6,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "OSLBQP",
+   "dimension": 8,
+   "reference": 6.25,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "PALMER4E",
+   "dimension": 8,
+   "reference": 0.05819097798557635,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.4,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "PENALTY1",
+   "dimension": 10,
+   "reference": 7.087679252587501e-05,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.4
+   }
+  },
+  {
+   "name": "PENTDI",
+   "dimension": 10,
+   "reference": -0.7500000000000002,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "PFIT1LS",
+   "dimension": 3,
+   "reference": 1.3869540998073329e-05,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.2,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "PFIT2LS",
+   "dimension": 3,
+   "reference": 2.249033447905953e-06,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "PFIT3LS",
+   "dimension": 3,
+   "reference": 6.356998946119209e-11,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "PFIT4LS",
+   "dimension": 3,
+   "reference": 0.0001903099293481854,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "POWELLSQLS",
+   "dimension": 2,
+   "reference": 1.2373231548102624e-15,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "PSPDOC",
+   "dimension": 4,
+   "reference": 2.414213562373095,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "QUDLIN",
+   "dimension": 10,
+   "reference": -4900.000000000001,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "RAT42LS",
+   "dimension": 3,
+   "reference": 8.056522933811959,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 0.6,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "RAT43LS",
+   "dimension": 4,
+   "reference": 8786.404907963119,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 0.8,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "RAYBENDL",
+   "dimension": 6,
+   "reference": -4092813949720662.0,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "RECIPELS",
+   "dimension": 3,
+   "reference": 2.210501826862034e-15,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "ROSZMAN1LS",
+   "dimension": 4,
+   "reference": 0.0004948484733133398,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.4
+   }
+  },
+  {
+   "name": "S368",
+   "dimension": 10,
+   "reference": -1.562499999999997,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "SBRYBND",
+   "dimension": 10,
+   "reference": 8.533638366342595,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "SCHMVETT",
+   "dimension": 10,
+   "reference": -23.99999999999993,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "SCOND1LS",
+   "dimension": 10,
+   "reference": 1.013521206043959e-06,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "SCOSINE",
+   "dimension": 10,
+   "reference": -8.892364500510766,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "SCURLY10",
+   "dimension": 10,
+   "reference": -780.4629359075443,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "SENSORS",
+   "dimension": 5,
+   "reference": -5.062499999999998,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "SIMBQP",
+   "dimension": 2,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.2,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "SINEALI",
+   "dimension": 10,
+   "reference": -900.8326818691412,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.2,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "SINQUAD2",
+   "dimension": 10,
+   "reference": 2.896854603914936e-13,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "SISSER",
+   "dimension": 2,
+   "reference": 1.8196710949124613e-24,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "SNAIL",
+   "dimension": 2,
+   "reference": 3.123188083994627e-18,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 0.6,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "SPARSQUR",
+   "dimension": 10,
+   "reference": 2.209824234810087e-18,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "SPIN2LS",
+   "dimension": 12,
+   "reference": 6.726559223544775e-15,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 0.4,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "SSBRYBND",
+   "dimension": 10,
+   "reference": 3.1664121581687946e-08,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.4,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "SSCOSINE",
+   "dimension": 10,
+   "reference": -8.999999998383137,
+   "success": {
+    "ufd": 0.8,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.2,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "SSI",
+   "dimension": 3,
+   "reference": 0.00028843697411949236,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.8,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "STRTCHDV",
+   "dimension": 10,
+   "reference": 7.091675245671351e-17,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "THURBERLS",
+   "dimension": 7,
+   "reference": 5642.708239666934,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.8
+   }
+  },
+  {
+   "name": "TOINTGSS",
+   "dimension": 10,
+   "reference": 10.00000000000188,
+   "success": {
+    "ufd": 0.2,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.4,
+    "scipy_multistart_lbfgsb": 0.4,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "TORSIOND",
+   "dimension": 4,
+   "reference": -1.0370370370370368,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.4,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "TQUARTIC",
+   "dimension": 10,
+   "reference": 3.5047336927251778e-15,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "VARDIM",
+   "dimension": 10,
+   "reference": 1.595631707948545e-14,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "VAREIGVL",
+   "dimension": 20,
+   "reference": 3.912962310908937e-15,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "VIBRBEAM",
+   "dimension": 8,
+   "reference": 10.634644189901097,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "WATSON",
+   "dimension": 12,
+   "reference": 1.609253914932133e-07,
+   "success": {
+    "ufd": 0.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.0,
+    "scipy_multistart_lbfgsb": 0.0,
+    "cma_bipop": 0.2
+   }
+  },
+  {
+   "name": "WEEDS",
+   "dimension": 3,
+   "reference": 16266.290072952055,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 1.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  },
+  {
+   "name": "YFIT",
+   "dimension": 3,
+   "reference": 6.891156891161915e-12,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "YFITU",
+   "dimension": 3,
+   "reference": 6.410632929896426e-12,
+   "success": {
+    "ufd": 1.0,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 0.8,
+    "scipy_multistart_lbfgsb": 0.8,
+    "cma_bipop": 0.0
+   }
+  },
+  {
+   "name": "n10FOLDTRLS",
+   "dimension": 4,
+   "reference": -207.609326280484,
+   "success": {
+    "ufd": 0.6,
+    "scipy_de": 0.0,
+    "scipy_dual_annealing": 1.0,
+    "scipy_multistart_lbfgsb": 1.0,
+    "cma_bipop": 1.0
+   }
+  }
+ ]
+}

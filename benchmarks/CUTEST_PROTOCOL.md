@@ -36,3 +36,24 @@ smooth, so L-BFGS-B is the hardest rival and the test against it does not pass. 
 pip install optiprofiler scipy cma
 python -m benchmarks.cutest new.json 5
 ```
+
+## Result
+
+[Data](cutest-5.json), code in commit 9a598f6. The search was not changed.
+
+| Method | Solved at 100 evaluations per dimension | at 200 | at 500 | Problems where the hybrid is better / equal / worse | One-sided p | Corrected |
+|---|---:|---:|---:|---:|---:|---:|
+| SciPy L-BFGS-B, random restarts | 53.0% | 60.9% | 70.7% | 25 / 84 / 25 | 0.556 | 0.556 |
+| **Hybrid** | 51.9% | 60.4% | 69.7% | | | |
+| SciPy dual annealing | 50.9% | 59.3% | 64.0% | 36 / 80 / 18 | 0.010 | 0.030 |
+| CMA-ES, BIPOP restarts | 7.3% | 38.5% | 62.1% | 33 / 78 / 23 | 0.114 | 0.229 |
+| SciPy differential evolution | 0.7% | 5.7% | 15.7% | 96 / 38 / 0 | < 0.00001 | < 0.00001 |
+
+**Verdict.** The lead holds over SciPy differential evolution and dual annealing. It does not hold over L-BFGS-B, which
+ties problem by problem and is one point ahead on the mean. It is not confirmed over CMA-ES, which was predicted to pass.
+
+**Where it fails.** The hybrid never reached the reference in 21 problems. L-BFGS-B solved three of them in most runs
+(LSC1LS, LSC2LS and OSCIPATH), and is far better on HUMPS, PENALTY1 and ERRINROS.
+
+**Limits.** The reference is the best value found here, so a method that finds it once gets credit and the rest none. In nine
+problems only the hybrid reached it, each time in one run of five. In those cases the true optimum may be lower still.
