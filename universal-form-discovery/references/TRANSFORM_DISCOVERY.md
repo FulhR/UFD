@@ -1,75 +1,77 @@
-# Descubrir qué transformación merece explorarse
+# Finding which transformation is worth exploring
 
-`tools/ufd_transform.py` lee la expresión de un objetivo acotado, propone las reformulaciones que su estructura
-permite, mide si ayudan y abandona las que no aportan. La recomendación por defecto es dejar el problema como está.
+`tools/ufd_transform.py` reads the expression of a bounded objective, proposes the reformulations its structure
+allows, measures whether they help and drops the ones that add nothing. By default it recommends leaving the problem
+as it is.
 
 ~~~sh
 python tools/ufd_transform.py run templates/transform-discovery.example.json --out transform.json
 python tools/ufd_transform.py verify transform.json
 ~~~
 
-## Entrada
+## Input
 
-Expresión en el formato de [búsqueda escalar](COMPUTATIONAL_SEARCH.md), con un intervalo por variable en **bounds**.
-Son opcionales **direction**, **budget** (evaluaciones equivalentes por ejecución, 512), **seed**, **race_runs** (5),
-**confirm_runs** (10), **tolerance** (1e-9), **population_size** (16), **mutation** (0.5) y
-**crossover_probability** (0.9). Los campos desconocidos se rechazan.
+An expression in the [scalar search](COMPUTATIONAL_SEARCH.md) format, with one interval per variable in **bounds**.
+Optional fields are **direction**, **budget** (equivalent evaluations per run, 512), **seed**, **race_runs** (5),
+**confirm_runs** (10), **tolerance** (1e-9), **population_size** (16), **mutation** (0.5) and
+**crossover_probability** (0.9). Unknown fields are rejected.
 
-## Qué propone
+## What it proposes
 
-| Nombre | Condición comprobada en la expresión | Efecto |
+| Name | Condition checked in the expression | Effect |
 |---|---|---|
-| split | Los sumandos forman grupos sin variables en común | Minimiza cada grupo por separado. Fija las variables sin uso |
-| project | Un grupo de hasta cuatro variables aparece con grado conjunto menor o igual que dos | Calcula su óptimo en la caja y solo busca en las demás |
-| log, reciprocal | La variable buscada tiene cota inferior positiva | Cambia la densidad de muestreo, no el conjunto factible |
+| split | The terms form groups that share no variables | Minimizes each group separately. Fixes unused variables |
+| project | A group of up to four variables has joint degree two or less | Computes their optimum in the box and searches only the rest |
+| log, reciprocal | The searched variable has a positive lower bound | Changes the sampling density, not the feasible set |
 
-Se prueban todas las combinaciones distintas. **split** es exacta porque el mínimo de una suma de funciones con
-variables separadas es la suma de los mínimos. **project** es exacta porque, con el resto fijo, el objetivo es un
-polinomio cuadrático. Queda determinado por sus valores en el centro, los extremos y las esquinas de cada pareja. Su
-mínimo en la caja es un punto estacionario de alguna cara, y se recorren todas, también si no es convexo.
-La detección es conservadora. No desarrolla cancelaciones y puede pasar por alto estructura que existe.
+Every distinct combination is tried. **split** is exact because the minimum of a sum of functions of separate
+variables is the sum of their minima. **project** is exact because, with the rest fixed, the objective is a quadratic
+polynomial. Its values at the center, at both ends of each variable and at one corner per pair determine it. Its
+minimum over the box is a stationary point of some face, and all faces are tried, so convexity is not needed.
+Detection is conservative. It does not expand cancellations and can miss structure that exists.
 
-Estos argumentos valen en aritmética real. El programa usa coma flotante, por lo que todo valor informado se vuelve a
-calcular con el objetivo original. Un intervalo enorme respecto al mínimo puede perder precisión en **project**.
+These arguments hold in real arithmetic. The program uses floating point, so every reported value is recomputed with
+the original objective. An interval that is huge compared with the minimum can cost **project** some precision.
 
-## Cómo decide
+## How it decides
 
-1. **Carrera.** Todas las formas comparten semillas, método y presupuesto. Se comparan a 1/8, 1/4, 1/2 y al total.
-   Continúan su trayectoria sin reiniciarse.
-2. **Abandono.** Una forma sale si pierde contra la líder en todas las semillas (*dominated*), si coincide con ella en
-   todas (*redundant*) o si no mejoró desde la etapa anterior y pierde en la mayoría (*stalled*). La forma original
-   nunca se abandona. El informe conserva el motivo y el presupuesto de cada descarte.
-3. **Confirmación.** La elegida se enfrenta a la original con semillas nuevas. Se exige p ≤ 0.05 en una prueba de
-   signos unilateral. Si no se alcanza, se recomienda la original.
-4. **Coste.** La misma prueba se repite dando a la original todo lo gastado en la carrera.
-   **worth_selection_cost** indica si la transformación gana también así. Si es falso, la forma recomendada solo
-   compensa cuando se va a reutilizar en ejecuciones parecidas.
+1. **Race.** All forms share seeds, method and budget. They are compared at 1/8, 1/4, 1/2 and all of the budget, and
+   continue their trajectories without restarting.
+2. **Abandonment.** A form leaves if it loses to the leader on every seed (*dominated*), ties with it on every seed
+   (*redundant*), or has not improved since the previous stage and loses on most seeds (*stalled*). The original form
+   is never abandoned. The report keeps the reason and the budget of each decision.
+3. **Confirmation.** The chosen form meets the original on fresh seeds. A one-sided sign test must reach p ≤ 0.05.
+   Otherwise the original is recommended.
+4. **Cost.** The same test is repeated with everything spent in the race added to the budget of the original.
+   **worth_selection_cost** says whether the transformation still wins. If it is false, the recommended form only pays
+   off when it will be reused in similar runs.
 
-El coste se mide en nodos de la expresión visitados. Un bloque paga su parte y una eliminación paga todas las
-evaluaciones que necesita. No equivale a tiempo de reloj.
+Cost is measured in visited expression nodes. A block pays its share and an elimination pays for every evaluation it
+needs. This is not wall-clock time.
 
-## Resultado
+## Result
 
-[Protocolo previo](https://github.com/FulhR/UFD/blob/main/benchmarks/TRANSFORM_PROTOCOL.md) ·
-[Datos](https://github.com/FulhR/UFD/blob/main/benchmarks/transforms-730219.json). Setenta problemas nuevos, auditados
-con diez semillas que no intervienen en la decisión. Cada celda cuenta casos con mejor mediana.
+[Protocol](https://github.com/FulhR/UFD/blob/main/benchmarks/TRANSFORM_PROTOCOL.md) ·
+[Data](https://github.com/FulhR/UFD/blob/main/benchmarks/transforms-730219.json). Seventy new problems, audited with
+ten seeds that take no part in the decision. Each cell counts cases with a better median.
 
-| Familia | Cambia | Mejor que la original | Mejor que la original con el coste añadido | Mejor que SciPy DE |
+| Family | Changed | Better than the original | Better than the original with the added cost | Better than SciPy DE |
 |---|---:|---:|---:|---:|
 | Separable | 9/10 | 9 | 8 | 9 |
-| Parcialmente lineal | 5/10 | 5 | 3 | 5 |
-| Escala amplia | 10/10 | 10 | 9 | 10 |
-| Compuesta | 10/10 | 10 | 10 | 10 |
-| Tres controles sin ventaja esperada | 0/30 | 0 | 0 | 2 |
+| Partly linear | 5/10 | 5 | 3 | 5 |
+| Wide scale | 10/10 | 10 | 9 | 10 |
+| Composite | 10/10 | 10 | 10 | 10 |
+| Three controls with no expected advantage | 0/30 | 0 | 0 | 2 |
 
-Los 34 cambios mejoraron la mediana en la auditoría y ningún control cambió. Se abandonaron 82 de las 150 formas
-alternativas. En 22 de los 34 cambios la prueba de coste incluido también fue favorable.
+All 34 changes improved the audit median and no control changed. Of the 150 alternative forms, 82 were abandoned. The
+test that includes the selection cost was also favorable in 22 of the 34 changes.
 
-**Lo que falla.** En cinco de diez regresiones parcialmente lineales una forma mejor no superó la confirmación. Algunas
-ejecuciones de la original convergen por completo y otras se atascan, y la prueba de signos no lo distingue con diez
-semillas. Cuando no hay nada que aprovechar, la selección es coste perdido. SciPy DE ganó a la forma original en 28 de
-los 30 controles, así que el optimizador interno sigue siendo más débil que el de SciPy.
+**What fails.** In five of ten partly linear regressions a better form did not pass confirmation. Some runs of the
+original converge completely and others get stuck, and the sign test cannot separate them with ten seeds. When there
+is nothing to exploit, selection is a wasted cost. SciPy DE beat the original form in 28 of the 30 controls, so the
+internal optimizer is still weaker than SciPy's.
 
-**Límite principal.** Las familias se generaron con estructura que el selector sabe reconocer. El resultado mide si
-decide bien cuando existe, no con qué frecuencia aparece en problemas reales. No inventa transformaciones fuera de la
-tabla, no es una prueba de optimalidad global y la repetición exacta requiere la misma versión de Python.
+**Main limit.** The families were generated with structure that the selector can recognize. The result measures
+whether it decides well when that structure exists, not how often it appears in real problems. It does not invent
+transformations outside the table and it is not a proof of global optimality. Exact replay needs the same Python
+version.

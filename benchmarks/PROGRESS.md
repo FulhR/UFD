@@ -47,26 +47,26 @@ La coincidencia se limita a estos sistemas pequeños. Para repetir, ejecuta
 El siguiente objetivo es contrastar el coste total de las reformulaciones y ampliar
 el conjunto de problemas de prueba con ejemplos externos de mayor dimensión.
 
-## 2026-12-25 · Selección automática de transformaciones
+## 2026-12-25 · Automatic selection of transformations
 
-Se añade [ufd_transform](../references/TRANSFORM_DISCOVERY.md). Propone reformulaciones a partir de la expresión,
-mide su ventaja y abandona las que no aportan.
+Added [ufd_transform](../references/TRANSFORM_DISCOVERY.md). It proposes reformulations from the expression, measures
+their advantage and drops the ones that add nothing.
 
-**Hallazgo negativo en desarrollo.** La primera eliminación de variables solo admitía variables sin productos entre
-sí. En las regresiones parcialmente lineales dejaba dos dimensiones por buscar y no superó la confirmación en ningún
-caso de cuatro. Minimizar juntas las variables acopladas deja una dimensión y se confirmó en los cuatro.
-También se descartó esperar dos derrotas antes de abandonar, porque costaba más sin decidir mejor.
+**Negative result in development.** The first variable elimination only accepted variables with no products between
+them. In the partly linear regressions it left two dimensions to search and passed confirmation in none of four cases.
+Minimizing the coupled variables together leaves one dimension, and all four were confirmed. Waiting for two losses
+before abandoning a form was also discarded, because it cost more without deciding better.
 
-**Medición.** [Protocolo previo](TRANSFORM_PROTOCOL.md) · [Datos](transforms-730219.json). Semilla 730219, 70 casos.
+**Measurement.** [Protocol fixed beforehand](TRANSFORM_PROTOCOL.md) · [Data](transforms-730219.json). Seed 730219, 70 cases.
 
-| Criterio fijado antes | Umbral | Resultado |
+| Criterion fixed beforehand | Threshold | Result |
 |---|---:|---:|
-| Controles con cambio | ≤ 1 de 30 | 0 |
-| Cambios que mejoran la auditoría | ≥ 95 % | 34 de 34 |
-| Casos con estructura que mejoran | ≥ 32 de 40 | 34 |
+| Controls changed | ≤ 1 of 30 | 0 |
+| Changes that improve the audit | ≥ 95% | 34 of 34 |
+| Cases with structure that improve | ≥ 32 of 40 | 34 |
 
-La predicción de que separable y composite ganarían siempre pagando la selección no se cumplió del todo. En la
-auditoría lo hicieron 8 y 10 de 10. En partly_linear se dejaron sin confirmar cinco mejoras.
+The prediction that separable and composite would always win after paying for selection did not fully hold. In the
+audit they did so in 8 and 10 of 10. Five improvements in partly_linear were left unconfirmed.
 
-**Siguiente prioridad.** Problemas externos cuya estructura no se haya diseñado aquí, y un optimizador interno que
-iguale a SciPy DE cuando no hay transformación útil.
+**Next priority.** External problems whose structure was not designed here, and an internal optimizer that matches
+SciPy DE when no transformation is useful.
