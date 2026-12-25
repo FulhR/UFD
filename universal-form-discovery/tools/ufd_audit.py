@@ -305,8 +305,27 @@ class Claim:
         need(found, "the objective may be undefined on the segment")
         return found[1]
 
-    def settled(self, box, floor):
+    def weighted(self, raw):
+        """Return the sum of constraint residuals, each one at most zero at a solution."""
+        need(isinstance(raw, dict) and raw, "invalid weights")
+        total = Fraction(0)
+        for place, token in raw.items():
+            need(place in map(str, range(len(self.rules))), "unknown constraint in weights")
+            left, relation, right = self.rules[int(place)]
+            weight = rational(token)
+            need(weight >= 0 or relation == "==", "negative weight of an inequality")
+            total = ("+", total, ("*", weight, ("-", left, right)))
+        return total
+
+    def settled(self, box, floor, penalty=None):
         """No point of the box is a solution, or every one costs at least floor."""
+        if penalty is not None:
+            found = limits(penalty, box)
+            if found and found[0] > 0:
+                return True
+            found = None if floor is None else limits(("+", self.goal, penalty), box)
+            if found and found[0] >= floor:
+                return True
         if all(p == q for p, q in box):
             point = [p for p, _ in box]
             return not self.accepts(point) or (floor is not None and at(self.goal, point) >= floor)
@@ -369,9 +388,9 @@ def halves(box, axis):
         yield box[:axis] + [part] + box[axis+1:]
 
 
-def cover(claim, tree, floor):
+def cover(claim, tree, floor, weights):
     """Check that every leaf is settled. Return (leaves, leaves that needed smaller boxes)."""
-    need(isinstance(tree, list) and tree, "invalid tree")
+    need(isinstance(tree, list) and tree and isinstance(weights, dict), "invalid tree")
     pending, leaves, refined = [list(claim.box)], 0, 0
     for axis in tree:
         need(pending and type(axis) is int and -1 <= axis < len(claim.box), "invalid tree")
@@ -379,11 +398,12 @@ def cover(claim, tree, floor):
         if axis >= 0:
             pending += reversed(list(halves(box, axis)))
             continue
+        penalty = claim.weighted(weights[str(leaves)]) if str(leaves) in weights else None
         leaves += 1
         parts, extra = [box], 0
         while parts:
             part = parts.pop()
-            if claim.settled(part, floor):
+            if claim.settled(part, floor, penalty):
                 continue
             extra += 1
             need(extra <= EXTRA_BOXES, "a leaf of the tree is not settled")
@@ -406,7 +426,8 @@ def audit(artifact, spec=None):
     need(status in MEANING and artifact.get("outcome") == MEANING[status], "invalid status")
     need(artifact.get("variables") == claim.names, "invalid variable order")
     proof = artifact.get("certificate")
-    need(isinstance(proof, dict) and set(proof) == {"witness", "segment", "tree", "affine"}, "invalid certificate")
+    need(isinstance(proof, dict) and set(proof) - {"weights"} == {"witness", "segment", "tree", "affine"},
+         "invalid certificate")
 
     ceilings, solved = [], False
     if proof["witness"] is not None:
@@ -438,10 +459,10 @@ def audit(artifact, spec=None):
 
     leaves = refined = 0
     if status == "infeasible" and not impossible:
-        leaves, refined = cover(claim, proof["tree"], None)
+        leaves, refined = cover(claim, proof["tree"], None, proof.get("weights", {}))
         impossible = True
     elif low is not None and not impossible and (affine_floor is None or affine_floor < low):
-        leaves, refined = cover(claim, proof["tree"], low)
+        leaves, refined = cover(claim, proof["tree"], low, proof.get("weights", {}))
     need(not (impossible and solved), "a solution and an impossibility proof cannot both hold")
     if status == "feasible":
         need(claim.goal is None and solved, "no solution was proved")
