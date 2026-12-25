@@ -186,5 +186,71 @@ class SolveTests(unittest.TestCase):
         self.assertEqual(T.verify(artifact), [])
 
 
+class ExactDerivativeTests(unittest.TestCase):
+    def test_derivatives_match_central_differences(self):
+        rng, checked = random.Random(9), 0
+        for _ in range(1500):
+            # Next to 1e200 a central difference sees no change at all.
+            tree = json.loads(json.dumps(random_tree(rng, 4)).replace("1e+200", "3.0"))
+            f, (gradient, cost) = S.compile_expression(tree, 3), S.compile_gradient(tree, 3)
+            self.assertGreaterEqual(cost, 1)
+            x = [rng.uniform(-2, 2) for _ in range(3)]
+            try:
+                value, slopes = gradient(x)
+                estimates = []
+                for h in (1e-5, 1e-6):
+                    row = []
+                    for i in range(3):
+                        up, down = x[:], x[:]
+                        up[i] += h
+                        down[i] -= h
+                        row.append((f(up)-f(down))/(up[i]-down[i]))
+                    estimates.append(row)
+            except (ValueError, ArithmeticError):
+                continue
+            self.assertEqual(value, f(x))
+            for exact, a, b in zip(slopes, *estimates):
+                if abs(value) < 1e3 and abs(a-b) <= 1e-5*max(1, abs(a)):  # the differences agree with each other
+                    self.assertAlmostEqual(exact/max(1, abs(a)), a/max(1, abs(a)), delta=1e-3, msg=tree)
+                    checked += 1
+        self.assertGreater(checked, 1000)
+
+    def test_cost_does_not_grow_with_the_dimension(self):
+        ratios = []
+        for n in (5, 80):
+            tree = op("add", *[op("mul", sq(op("sub", v(i), v(i+1))), op("exp", v(i))) for i in range(n-1)])
+            ratios.append(S.compile_gradient(tree, n, 20_000)[1])
+        self.assertLess(ratios[1], 1.1*ratios[0])
+
+    def test_undefined_derivative_is_a_failure(self):
+        gradient, _ = S.compile_gradient(op("sqrt", v(0)), 1)
+        with self.assertRaises((ValueError, ArithmeticError)):
+            gradient([0.0])
+
+    def test_solves_a_valley_in_many_variables(self):
+        n = 40
+        spec = dict(dimension=n, bounds=[[-5, 5]]*n, budget=4000, seed=3, expression=op("add", *[
+            term for i in range(n-1) for term in (
+                op("mul", c(100), sq(op("sub", v(i+1), op("pow", v(i), c(4))))), sq(op("sub", c(1), v(i))))]))
+        exact, values = (T.solve(dict(spec, method=m)) for m in ("exact", "hybrid"))
+        self.assertLessEqual(exact["evaluations"], 4000)
+        self.assertLess(exact["best_value"], values["best_value"]/10)
+
+    def test_warped_and_solved_variables_keep_the_right_slopes(self):
+        spec = T.normalize_spec(dict(dimension=3, bounds=[[.1, 10], [.5, 4], [-3, 3]], method="exact", expression=op(
+            "add", sq(op("sub", op("mul", v(2), op("log", v(0))), v(1))), sq(op("sub", v(0), v(1))), sq(v(2)))))
+        for warp in ("none", "log", "reciprocal"):
+            run = T.ArmRun(spec, T.build_arm(spec, False, True, warp), 1)
+            for part in run.parts:
+                size = len(part["block"]["search"])
+                z = [.37, .61, .44][:size]
+                for i, slope in enumerate(run._gradient(part, z)):
+                    up, down = z[:], z[:]
+                    up[i] += 1e-6
+                    down[i] -= 1e-6
+                    estimate = (run._evaluate(part, up)-run._evaluate(part, down))/2e-6
+                    self.assertAlmostEqual(slope, estimate, delta=1e-4*max(1, abs(slope)))
+
+
 if __name__ == "__main__":
     unittest.main()

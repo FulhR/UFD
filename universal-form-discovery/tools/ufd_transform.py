@@ -23,12 +23,13 @@ except ImportError:
     import ufd_search
 
 SCHEMA = "ufd.transform-discovery.v1"
-METHODS = ("differential_evolution", "hybrid")
+METHODS = ("differential_evolution", "hybrid", "exact")
 WARPS = ("none", "log", "reciprocal")
 RUNGS = (8, 4, 2, 1)          # each rung ends at budget // divisor
 ALPHA = 0.05
 MAX_WORK = 5_000_000          # full-objective evaluations, all stages
 MAX_SUPPORT = 512
+NODES = 20_000  # larger than the search limit, because regressions repeat a formula per observation
 MAX_GROUP = 4                 # faces grow as 3^k
 MID = 0.5
 
@@ -245,8 +246,15 @@ class ArmRun:
             calls = 2 + 2 * len(block["solved"]) + pairs if block["solved"] else 1
             per_call = size(block["expression"]) * calls
             part = {"block": block, "cost": per_call, "best": math.inf, "point": {}, "state": None}
-            part["f"] = ufd_search.compile_expression(block["expression"], spec["dimension"])
-            if block["search"] and spec["method"] == "hybrid":
+            part["f"] = ufd_search.compile_expression(block["expression"], spec["dimension"], NODES)
+            if block["search"] and spec["method"] == "exact":
+                part["slopes"], ratio = ufd_search.compile_gradient(block["expression"], spec["dimension"], NODES)
+                extra = per_call if block["solved"] else 0
+                part["state"] = ufd_hybrid.HybridState(
+                    len(block["search"]), seed + 7919 * i, lambda z, p=part: self._evaluate(p, z),
+                    lambda z, p=part: self._gradient(p, z),
+                    math.ceil((ratio * size(block["expression"]) + extra) / per_call))
+            elif block["search"] and spec["method"] == "hybrid":
                 part["state"] = ufd_hybrid.HybridState(
                     len(block["search"]), seed + 7919 * i, lambda z, p=part: self._evaluate(p, z))
             elif block["search"]:
@@ -263,7 +271,21 @@ class ArmRun:
                 }, evaluator=lambda z, p=part: self._evaluate(p, z))
             self.parts.append(part)
 
-    def _evaluate(self, part: dict[str, Any], z: list[float]) -> float:
+    def _gradient(self, part: dict[str, Any], z: list[float]) -> list[float]:
+        """Derivatives in unit coordinates. The solved variables are at their optimum, so they add nothing."""
+        x = self._complete(part, z)
+        _, slopes = part["slopes"](x)
+        result = []
+        for v in part["block"]["search"]:
+            lo, hi = self.spec["bounds"][v]
+            warp = self.arm["warp"] if v in self.arm["warped"] else "none"
+            stretch = (x[v] * math.log(hi / lo) if warp == "log" else
+                       x[v] * x[v] * (1 / lo - 1 / hi) if warp == "reciprocal" else hi - lo)
+            result.append(self.sign * slopes[v] * stretch)
+        return result
+
+    def _complete(self, part: dict[str, Any], z: list[float]) -> list[float]:
+        """The full point for a searched one, with the solved variables at their optimum."""
         block, bounds = part["block"], self.spec["bounds"]
         x = [from_unit(MID, box, "none") for box in bounds]
         for v, u in zip(block["search"], z):
@@ -297,7 +319,11 @@ class ArmRun:
                     best[v] = min(hi, max(lo, (lo + hi) / 2 + t * (hi - lo) / 2))
             for v, value in best.items():
                 x[v] = value
-        value = f(x)
+        return x
+
+    def _evaluate(self, part: dict[str, Any], z: list[float]) -> float:
+        block, x = part["block"], self._complete(part, z)
+        value = self.sign * part["f"](x)
         if value < part["best"]:
             part["best"] = value
             part["point"] = {v: x[v] for v in block["search"] + block["solved"]}
@@ -455,8 +481,8 @@ def normalize_spec(raw: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"{name} must be a number from {lo} to {hi}")
         return float(value)
 
-    n = integer("dimension", None, 1, 50)
-    ufd_search.validate_expression(raw.get("expression"), n)
+    n = integer("dimension", None, 1, 100)
+    ufd_search.validate_expression(raw.get("expression"), n, limit=NODES)
     bounds = raw.get("bounds")
     if (not isinstance(bounds, list) or len(bounds) != n or any(
             not isinstance(b, list) or len(b) != 2
@@ -532,10 +558,10 @@ def discover(raw: dict[str, Any]) -> dict[str, Any]:
 
 
 def solve(raw: dict[str, Any]) -> dict[str, Any]:
-    """Apply split and project directly, without a race, and search the rest with the hybrid method."""
+    """Apply split and project directly, without a race, and search the rest with exact derivatives."""
     if not isinstance(raw, dict) or {"race_runs", "confirm_runs"} & set(raw):
         raise ValueError("solve does not race, so race_runs and confirm_runs do not apply")
-    spec = normalize_spec(dict({"method": "hybrid"}, **raw))
+    spec = normalize_spec(dict({"method": "exact"}, **raw))
     arm = build_arm(spec, True, True, "none")
     run = ArmRun(spec, arm, spec["seed"])
     run.advance_to(spec["budget"])

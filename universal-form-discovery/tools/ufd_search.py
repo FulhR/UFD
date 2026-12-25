@@ -47,12 +47,13 @@ def engine_sha256() -> str:
     return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
 
-def validate_expression(node: Any, dimension: int, depth: int = 0, count: list[int] | None = None) -> None:
+def validate_expression(node: Any, dimension: int, depth: int = 0, count: list[int] | None = None,
+                        limit: int = 512) -> None:
     """Validate a small arithmetic AST; never evaluate user-supplied source code."""
     if count is None:
         count = [0]
     count[0] += 1
-    if depth > 32 or count[0] > 512:
+    if depth > 32 or count[0] > limit:
         raise ValueError("expression exceeds the depth or node limit")
     if not isinstance(node, dict):
         raise ValueError("each expression node must be an object")
@@ -82,7 +83,7 @@ def validate_expression(node: Any, dimension: int, depth: int = 0, count: list[i
     if len(args) < minimum or (maximum is not None and len(args) > maximum):
         raise ValueError("wrong argument count for expression operator " + op)
     for child in args:
-        validate_expression(child, dimension, depth + 1, count)
+        validate_expression(child, dimension, depth + 1, count, limit)
 
 
 def evaluate_expression(node: dict[str, Any], x: list[float]) -> float:
@@ -116,7 +117,7 @@ def evaluate_expression(node: dict[str, Any], x: list[float]) -> float:
     return float(result)
 
 
-def compile_expression(node: dict[str, Any], dimension: int) -> Callable[[list[float]], float]:
+def compile_expression(node: dict[str, Any], dimension: int, limit: int = 512) -> Callable[[list[float]], float]:
     """Return a function with the same results as evaluate_expression, bit for bit.
 
     The source is generated only from a validated tree: whitelisted operator names, integer
@@ -125,7 +126,7 @@ def compile_expression(node: dict[str, Any], dimension: int) -> Callable[[list[f
     Points must contain finite numbers. Failures raise ValueError or ArithmeticError for the
     same points, though the message may differ.
     """
-    validate_expression(node, dimension)
+    validate_expression(node, dimension, limit=limit)
     counts: dict[str, int] = {}
     keys: dict[int, str] = {}
 
@@ -183,6 +184,89 @@ def compile_expression(node: dict[str, Any], dimension: int) -> Callable[[list[f
              "abs": abs, **{k: getattr(math, k) for k in ("pow", "sin", "cos", "tan", "exp", "log", "sqrt")}}
     exec(compile(source, "<ufd expression>", "exec"), scope)
     return scope["f"]
+
+
+def compile_gradient(node: dict[str, Any], dimension: int, limit: int = 512):
+    """Return a function giving the value and the exact partial derivatives, and its relative cost.
+
+    Reverse accumulation over the tree, with repeated subtrees computed once. The cost is the number of operations
+    in the generated code over the nodes of the tree. At a corner of abs, min or max it returns the slope of one
+    side. Points where a derivative is undefined raise ValueError or ArithmeticError.
+    """
+    validate_expression(node, dimension, limit=limit)
+    lines, back, names = [], [], {}
+    operations = 0
+
+    def visit(n):
+        """Name the subtree, emitting its value after those of its arguments."""
+        nonlocal operations
+        if "var" in n:
+            return "x%d" % n["var"]
+        if "const" in n:
+            return "(" + repr(float(n["const"])) + ")"
+        op, args = n["op"], [visit(a) for a in n["args"]]
+        key = (op, *args)
+        if key in names:
+            return names[key]
+        name = names[key] = "t%d" % len(names)
+        operations += 1 + len(args)
+        joined = ",".join(args)
+        code = {"add": "sum((" + joined + ",))", "sum": "sum((" + joined + ",))", "mul": "*".join(args),
+                "sub": "-".join(args), "div": "/".join(args), "neg": "-" + args[0],
+                "min": "min((" + joined + ",))", "max": "max((" + joined + ",))"}.get(op, op + "(" + joined + ")")
+        lines.append(name + "=" + code)
+        d, parts = "d" + name, []
+        for i, a in enumerate(args):
+            if a[0] == "(":  # a constant
+                continue
+            if op in ("add", "sum"): slope = d
+            elif op == "sub": slope = d if i == 0 else "-" + d
+            elif op == "neg": slope = "-" + d
+            elif op == "mul": slope = "*".join([d] + args[:i] + args[i + 1:])
+            elif op == "div": slope = d + "/" + args[1] if i == 0 else "-" + d + "*" + name + "/" + args[1]
+            elif op == "pow" and i == 0:
+                fixed = args[1][0] == "(" and float(args[1][1:-1])
+                slope = ("0.0" if fixed == 0 and args[1][0] == "(" else d + "*2.0*" + a if fixed == 2 else
+                         d + "*" + args[1] + "*pow(" + a + "," + args[1] + "-1.0)")
+            elif op == "pow": slope = d + "*(" + name + "*log(" + args[0] + ") if " + name + " else 0.0)"
+            elif op == "sin": slope = d + "*cos(" + a + ")"
+            elif op == "cos": slope = "-" + d + "*sin(" + a + ")"
+            elif op == "tan": slope = d + "*(1.0+" + name + "*" + name + ")"
+            elif op == "exp": slope = d + "*" + name
+            elif op == "log": slope = d + "/" + a
+            elif op == "sqrt": slope = d + "*0.5/" + name
+            elif op == "abs": slope = d + " if " + a + ">0 else -" + d + " if " + a + "<0 else 0.0"
+            else:  # min and max follow the first argument that attains the value
+                earlier = " and ".join([a + "==" + name] + [b + "!=" + name for b in args[:i]])
+                slope = d + " if " + earlier + " else 0.0"
+            parts.append("d" + a + "+=" + slope)
+            operations += slope.count("*") + slope.count("/") + slope.count("(") + 1
+        back.append(parts)
+        return name
+
+    result = visit(node)
+    source = ["x%d=float(x[%d])" % (i, i) for i in range(dimension)] + lines
+    slots = ["dx%d" % i for i in range(dimension)] + ["d" + t for t in names.values()]
+    source += [s + "=0.0" for s in slots]
+    if result[0] != "(":
+        source.append("d" + result + "=1.0")
+    for parts in reversed(back):
+        source += parts
+    source.append("return " + result + ",[" + ",".join("dx%d" % i for i in range(dimension)) + "]")
+    scope = {"__builtins__": {}, "float": float, "sum": sum, "min": min, "max": max, "abs": abs,
+             **{k: getattr(math, k) for k in ("pow", "sin", "cos", "tan", "exp", "log", "sqrt")}}
+    exec(compile("def f(x):\n" + "".join(" " + line + "\n" for line in source), "<ufd gradient>", "exec"), scope)
+
+    def nodes(n):
+        return 1 + sum(map(nodes, n.get("args", ())))
+    inner = scope["f"]
+
+    def gradient(x):
+        value, slopes = inner(x)
+        if not math.isfinite(value) or not all(map(math.isfinite, slopes)):
+            raise ValueError("expression returned a non-finite value")
+        return value, slopes
+    return gradient, max(1.0, operations / nodes(node))
 
 
 def objective_value(name: str, x: list[float], expression: dict[str, Any] | None = None) -> float:

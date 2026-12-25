@@ -1,0 +1,2327 @@
+{
+ "versions": {
+  "optiprofiler": "2.1.0",
+  "casadi": "3.8.2",
+  "pyscipopt": "6.3.0",
+  "maingopy": "0.10.3",
+  "scipy": "1.18.1"
+ },
+ "engines": {
+  "ufd_search": "8fb1370d113ca17b14551534a05746ed1945584a0a20227830d3aadbc48609bc",
+  "ufd_transform": "6f89c2484d60967b8f211610f87b9bfc1a2d036d255046c459bc10349c61e139",
+  "ufd_hybrid": "7a86b7dbad8570998f9095dc4f1478ba21eb48c5ced75f0c81a6b027f639e0c7"
+ },
+ "split": "heldout",
+ "problems": 158,
+ "families": 63,
+ "seconds": 5.0,
+ "seeds": 3,
+ "mean_success": {
+  "ufd": 0.8375527426160339,
+  "ufd_values": 0.7911392405063291,
+  "ipopt": 0.9071729957805907,
+  "lbfgsb": 0.8396624472573839,
+  "scip": 0.7341772151898734,
+  "maingo": 0.46835443037974683
+ },
+ "mean_success_large": {
+  "ufd": 0.5481481481481482,
+  "ufd_values": 0.3851851851851852,
+  "ipopt": 0.7111111111111111,
+  "lbfgsb": 0.6222222222222222,
+  "scip": 0.4444444444444444,
+  "maingo": 0.24444444444444444
+ },
+ "ufd_against": {
+  "ufd_values": {
+   "better": 6,
+   "equal": 57,
+   "worse": 0,
+   "p_one_sided": 0.015625
+  },
+  "ipopt": {
+   "better": 3,
+   "equal": 45,
+   "worse": 15,
+   "p_one_sided": 0.9993438720703125
+  },
+  "lbfgsb": {
+   "better": 8,
+   "equal": 49,
+   "worse": 6,
+   "p_one_sided": 0.395263671875
+  },
+  "scip": {
+   "better": 16,
+   "equal": 46,
+   "worse": 1,
+   "p_one_sided": 0.0001373291015625
+  },
+  "maingo": {
+   "better": 35,
+   "equal": 26,
+   "worse": 2,
+   "p_one_sided": 5.122274160385132e-09
+  }
+ },
+ "mean_time": {
+  "ufd": 5.077805499407173,
+  "ufd_values": 5.076345894124451,
+  "ipopt": 5.028649662848068,
+  "lbfgsb": 5.1090725023859935,
+  "scip": 3.380757765284849,
+  "maingo": 2.5669602525631605
+ },
+ "cases": [
+  {
+   "name": "ALLINIT",
+   "dimension": 3,
+   "reference": 16.7059684328799,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "BENNETT5LS",
+   "dimension": 3,
+   "reference": 0.0005240474407261841,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "BQPGABIM",
+   "dimension": 46,
+   "reference": -3.790343233300928e-05,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "BQPGASIM",
+   "dimension": 50,
+   "reference": -5.5198140197490325e-05,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "BROWNAL",
+   "dimension": 10,
+   "reference": 1.6470313760937746e-24,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "BROWNDEN",
+   "dimension": 4,
+   "reference": 85822.20162635625,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "BROYDNBDLS",
+   "dimension": 10,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "CHARDIS0",
+   "dimension": 40,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "CHARDIS02",
+   "dimension": 40,
+   "reference": 183.36908846707448,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "CHWIRUT1LS",
+   "dimension": 3,
+   "reference": 2384.4771393093492,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "CLPLATEB",
+   "dimension": 12,
+   "reference": -0.009370530884469574,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "CURLY20",
+   "dimension": 25,
+   "reference": -2507.9072560332766,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "CURLY30",
+   "dimension": 35,
+   "reference": -3511.0701584465874,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "CYCLOOCTLS",
+   "dimension": 20,
+   "reference": 1.4556182893825608e-21,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DECONVB",
+   "dimension": 51,
+   "reference": 2.8465072863636697e-12,
+   "success": {
+    "ufd": 0.6666666666666666,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DECONVU",
+   "dimension": 51,
+   "reference": 7.675802810940306e-20,
+   "success": {
+    "ufd": 0.6666666666666666,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.6666666666666666,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DEGTRID2",
+   "dimension": 11,
+   "reference": -9.5,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DENSCHNA",
+   "dimension": 2,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DENSCHNB",
+   "dimension": 2,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DENSCHNC",
+   "dimension": 2,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DENSCHND",
+   "dimension": 3,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DENSCHNE",
+   "dimension": 3,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIAGIQB",
+   "dimension": 10,
+   "reference": -10149994100000.588,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIAGIQE",
+   "dimension": 10,
+   "reference": -4999996100001.142,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIAGPQB",
+   "dimension": 10,
+   "reference": -7.748838655832704,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIAGPQE",
+   "dimension": 10,
+   "reference": -1.464484126984127,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANB",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANC",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAAND",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANE1",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANF",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANG",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANH",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANI1",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANJ",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANK",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANL",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANM1",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANN",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANO",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "DIXMAANP",
+   "dimension": 15,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "EIGENBLS",
+   "dimension": 6,
+   "reference": 1.8154715450264103e-26,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "ENGVAL1",
+   "dimension": 10,
+   "reference": 9.177469957181389,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "ENSOLS",
+   "dimension": 9,
+   "reference": 788.5397866829115,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "ERRINRSM",
+   "dimension": 10,
+   "reference": 6.796129513634209,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "EXPLIN2",
+   "dimension": 12,
+   "reference": -7092.472402671286,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "FLETCBV3",
+   "dimension": 10,
+   "reference": -0.00022805522334026546,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "FLETCHBV",
+   "dimension": 10,
+   "reference": -23297.771501804484,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "FMINSRF2",
+   "dimension": 16,
+   "reference": 1.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "GAUSS1LS",
+   "dimension": 8,
+   "reference": 1315.822243203377,
+   "success": {
+    "ufd": 0.6666666666666666,
+    "ufd_values": 0.6666666666666666,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "GAUSS2LS",
+   "dimension": 8,
+   "reference": 1247.5282092309985,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.6666666666666666,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "GAUSS3LS",
+   "dimension": 8,
+   "reference": 1244.4846360131564,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.6666666666666666,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "HADAMALS",
+   "dimension": 90,
+   "reference": 25.316415961305577,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "HAHN1LS",
+   "dimension": 7,
+   "reference": 1.5324382853605996,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "HATFLDC",
+   "dimension": 25,
+   "reference": 4.808515498200021e-22,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "HEART6LS",
+   "dimension": 6,
+   "reference": 0.056651838685572116,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 0.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "HILBERTB",
+   "dimension": 10,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "HYDC20LS",
+   "dimension": 99,
+   "reference": 18.81810038043614,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.3333333333333333,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "HYDCAR6LS",
+   "dimension": 29,
+   "reference": 0.7393383563389107,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.3333333333333333,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "INDEFM",
+   "dimension": 10,
+   "reference": -95.8125402078029,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "JNLBRNG1",
+   "dimension": 9,
+   "reference": -0.17348217334927984,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "JNLBRNG2",
+   "dimension": 9,
+   "reference": -2.842840656886046,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "JNLBRNGA",
+   "dimension": 9,
+   "reference": -0.40785053826530093,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "JNLBRNGB",
+   "dimension": 9,
+   "reference": -6.036597688822511,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "LANCZOS1LS",
+   "dimension": 6,
+   "reference": 3.087821559417429e-16,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.6666666666666666,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "LANCZOS3LS",
+   "dimension": 6,
+   "reference": 1.611719479478508e-08,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "LUKSAN11LS",
+   "dimension": 100,
+   "reference": 1.8990130388687856e-18,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "LUKSAN12LS",
+   "dimension": 98,
+   "reference": 2197.28229435463,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.0,
+    "lbfgsb": 0.3333333333333333,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "LUKSAN13LS",
+   "dimension": 98,
+   "reference": 25188.859589645166,
+   "success": {
+    "ufd": 0.6666666666666666,
+    "ufd_values": 0.3333333333333333,
+    "ipopt": 0.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "LUKSAN14LS",
+   "dimension": 98,
+   "reference": 123.968900397699,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.0,
+    "lbfgsb": 0.3333333333333333,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "LUKSAN17LS",
+   "dimension": 100,
+   "reference": 1.079768479238097,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "LUKSAN21LS",
+   "dimension": 100,
+   "reference": 87.33912934498888,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "LUKSAN22LS",
+   "dimension": 100,
+   "reference": 868.9145988958428,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "METHANB8LS",
+   "dimension": 31,
+   "reference": 2.2432101402518847,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.3333333333333333,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "METHANL8LS",
+   "dimension": 31,
+   "reference": 2.638785442512116,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.3333333333333333,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "MGH17LS",
+   "dimension": 5,
+   "reference": 5.464894697482728e-05,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "MINSURF",
+   "dimension": 36,
+   "reference": 0.9999999999999999,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "MINSURFO",
+   "dimension": 52,
+   "reference": 2.740278493935695,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "MISRA1BLS",
+   "dimension": 2,
+   "reference": 0.07546468153333633,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "MISRA1CLS",
+   "dimension": 2,
+   "reference": 0.04096683697062533,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Square-root"
+   }
+  },
+  {
+   "name": "MISRA1DLS",
+   "dimension": 2,
+   "reference": 0.0564192952826383,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "MSQRTALS",
+   "dimension": 25,
+   "reference": 3.289611714301743e-16,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "MSQRTBLS",
+   "dimension": 25,
+   "reference": 5.234226424344697e-16,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.6666666666666666,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "NCB20",
+   "dimension": 35,
+   "reference": 51.838406349684774,
+   "success": {
+    "ufd": 0.6666666666666666,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "NCB20B",
+   "dimension": 21,
+   "reference": 41.997000098572684,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "NCVXBQP1",
+   "dimension": 10,
+   "reference": -22050.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "NCVXBQP2",
+   "dimension": 10,
+   "reference": -14381.865,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "NELSONLS",
+   "dimension": 3,
+   "reference": 3.7976833176451477,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "NOBNDTOR",
+   "dimension": 16,
+   "reference": -0.5733333333333335,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "NONCVXU2",
+   "dimension": 10,
+   "reference": 23.16808419788213,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "NONSCOMP",
+   "dimension": 25,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 0.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "OBSTCLAE",
+   "dimension": 54,
+   "reference": 14.512933399915001,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "OBSTCLAL",
+   "dimension": 54,
+   "reference": 14.512933399915001,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "OBSTCLBL",
+   "dimension": 54,
+   "reference": 4.6726887688902,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 0.3333333333333333,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "OBSTCLBM",
+   "dimension": 54,
+   "reference": 4.6726887688902,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 0.3333333333333333,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "OBSTCLBU",
+   "dimension": 54,
+   "reference": 4.6726887688902,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER1",
+   "dimension": 4,
+   "reference": 11754.602545349451,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER1A",
+   "dimension": 6,
+   "reference": 1452.0990956983687,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER1B",
+   "dimension": 4,
+   "reference": 6995.317043898155,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER1C",
+   "dimension": 8,
+   "reference": 26063.817206178337,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER1D",
+   "dimension": 7,
+   "reference": 27739.469374805423,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER1E",
+   "dimension": 8,
+   "reference": 17352.529747699275,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER2",
+   "dimension": 4,
+   "reference": 4483.881538505003,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER2A",
+   "dimension": 6,
+   "reference": 4.424942270702222,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER2B",
+   "dimension": 4,
+   "reference": 356.91402810967384,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER2C",
+   "dimension": 8,
+   "reference": 147.84637691523182,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER2E",
+   "dimension": 8,
+   "reference": 10.831165764333306,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER3",
+   "dimension": 4,
+   "reference": 3093.7306220851274,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER3A",
+   "dimension": 6,
+   "reference": 1.2270625103564834,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER3B",
+   "dimension": 4,
+   "reference": 27.120079065139233,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER3C",
+   "dimension": 8,
+   "reference": 35.60421623949964,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER3E",
+   "dimension": 8,
+   "reference": 0.02770189501221638,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER4",
+   "dimension": 4,
+   "reference": 3825.012824341452,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER4A",
+   "dimension": 6,
+   "reference": 1.7774474509793967,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER4B",
+   "dimension": 4,
+   "reference": 9.187382802252577,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER4C",
+   "dimension": 8,
+   "reference": 35.12911594025101,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER5A",
+   "dimension": 8,
+   "reference": 909.6769716485767,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER5B",
+   "dimension": 9,
+   "reference": 316.2068845326411,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER5C",
+   "dimension": 6,
+   "reference": 11276.655101426079,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER5E",
+   "dimension": 8,
+   "reference": 0.36830798578809043,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER6A",
+   "dimension": 6,
+   "reference": 0.774930472429989,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER6C",
+   "dimension": 8,
+   "reference": 44.24745547707664,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER6E",
+   "dimension": 8,
+   "reference": 0.06386170130365405,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER7A",
+   "dimension": 6,
+   "reference": 14.60063820458718,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER7C",
+   "dimension": 8,
+   "reference": 18.49110402718388,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER7E",
+   "dimension": 8,
+   "reference": 11.156092929127485,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER8A",
+   "dimension": 6,
+   "reference": 0.288435818311862,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER8C",
+   "dimension": 8,
+   "reference": 8.569600115389793,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PALMER8E",
+   "dimension": 8,
+   "reference": 0.13150369382856186,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "PENALTY2",
+   "dimension": 10,
+   "reference": 0.000293660537456746,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "POWELLBC",
+   "dimension": 24,
+   "reference": 98.8916040708247,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "POWELLBSLS",
+   "dimension": 2,
+   "reference": 9.429280250713796e-22,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "QR3DLS",
+   "dimension": 40,
+   "reference": 6.139423540145836e-14,
+   "success": {
+    "ufd": 0.3333333333333333,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "SANTALS",
+   "dimension": 21,
+   "reference": 1.8759257693795663e-16,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "SCURLY20",
+   "dimension": 25,
+   "reference": -2507.9072560332665,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "SCURLY30",
+   "dimension": 35,
+   "reference": -3511.070158444987,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "SIM2BQP",
+   "dimension": 1,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "SINQUAD",
+   "dimension": 10,
+   "reference": -63.34502368214532,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "SISSER2",
+   "dimension": 2,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "SPARSINE",
+   "dimension": 10,
+   "reference": 0.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "SPINLS",
+   "dimension": 67,
+   "reference": 1.0585837506867001e-13,
+   "success": {
+    "ufd": 0.3333333333333333,
+    "ufd_values": 0.0,
+    "ipopt": 1.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "TOINTQOR",
+   "dimension": 50,
+   "reference": 1175.472222146169,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSION1",
+   "dimension": 4,
+   "reference": -0.5185185185185185,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSION2",
+   "dimension": 4,
+   "reference": -0.5185185185185185,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSION3",
+   "dimension": 4,
+   "reference": -1.259259259259259,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSION4",
+   "dimension": 4,
+   "reference": -1.259259259259259,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSION5",
+   "dimension": 4,
+   "reference": -2.7407407407407405,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSION6",
+   "dimension": 4,
+   "reference": -2.7407407407407405,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSIONA",
+   "dimension": 4,
+   "reference": -0.30864197530864207,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSIONB",
+   "dimension": 4,
+   "reference": -0.30864197530864207,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSIONC",
+   "dimension": 4,
+   "reference": -1.037037037037037,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSIONE",
+   "dimension": 4,
+   "reference": -2.518518518518518,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "TORSIONF",
+   "dimension": 4,
+   "reference": -2.518518518518518,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "YATP1CLS",
+   "dimension": 35,
+   "reference": 4.78554220678831,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.3333333333333333,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "YATP1LS",
+   "dimension": 35,
+   "reference": 4.676654064291516,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.0,
+    "ipopt": 0.3333333333333333,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {
+    "maingo": "MAiNGOException:   (Preprocessor) Error in evaluation of McCormick relaxations: mc::McCormick\t Relaxation of Inverse wit"
+   }
+  },
+  {
+   "name": "YATP2CLS",
+   "dimension": 35,
+   "reference": 6.1309323254225605,
+   "success": {
+    "ufd": 0.0,
+    "ufd_values": 0.3333333333333333,
+    "ipopt": 0.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "YATP2LS",
+   "dimension": 35,
+   "reference": 11.21034042538492,
+   "success": {
+    "ufd": 0.3333333333333333,
+    "ufd_values": 0.0,
+    "ipopt": 0.0,
+    "lbfgsb": 0.0,
+    "scip": 0.0,
+    "maingo": 0.0
+   },
+   "errors": {}
+  },
+  {
+   "name": "n3PK",
+   "dimension": 30,
+   "reference": -90018.0,
+   "success": {
+    "ufd": 1.0,
+    "ufd_values": 1.0,
+    "ipopt": 1.0,
+    "lbfgsb": 1.0,
+    "scip": 1.0,
+    "maingo": 1.0
+   },
+   "errors": {}
+  }
+ ]
+}

@@ -14,6 +14,7 @@ WIDE = 1e-5          # central difference, used once forward differences stop he
 FIRST = 0.2          # largest move of the first refinement step
 NEAR, END = 1e-9, 1e-10  # gains that call for central differences, and that end the refinement
 KINK = 0.5
+CURVE = 1e-6         # step between exact derivatives when measuring curvature
 NATURAL = 0.35       # share of model-predicted steps below which the function is not treated as smooth
 WIDTH = 0.1          # first deviation of the adaptive evolution
 SAME = 1e-3          # unit distance under which two refined points share a basin
@@ -23,18 +24,19 @@ def population_size(n: int) -> int:
     return max(10, min(40, 5 * n))
 
 
-def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> Iterator:
+def _refine(x: list[float], fx: float, limit: int, record: float = math.inf, exact: bool = False) -> Iterator:
     """Projected BFGS on the unit box with forward differences. Yields points, receives values.
 
     Returns the point, its value and whether the gradients settled there. They do not on a plateau
     or where slopes jump, and then a search that only compares values does better.
+    With exact set it yields (x,) to ask for the derivatives instead of estimating them.
     """
     n = len(x)
     inverse, previous, central, rough, fresh = None, None, False, False, True
     settled, natural = False, []
     for _ in range(limit):
-        gradient = []
-        for i in range(n):
+        gradient = (yield (x,)) if exact else []
+        for i in range(0 if exact else n):
             if central:
                 high, low = x[:], x[:]
                 high[i], low[i] = min(1.0, x[i] + WIDE), max(0.0, x[i] - WIDE)
@@ -104,7 +106,7 @@ def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> 
             t *= min(0.5, max(0.1, -slope * t / (2 * bend))) if math.isfinite(fy) and bend > 0 else 0.1
         if accepted is None:
             if central:
-                settled = True
+                settled, rough = True, rough or exact
                 break
             central, previous, inverse = True, None, None  # forward error may hide the descent
             continue
@@ -137,6 +139,54 @@ def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> 
                     break
             reach *= 0.25
     return x, fx, settled
+
+
+def _newton(x: list[float], fx: float, limit: int) -> Iterator:
+    """Damped Newton steps on the free coordinates, with curvature from differences of exact derivatives.
+
+    Damping by the size of each diagonal entry makes it indifferent to the scale of each variable.
+    """
+    n, damping, small = len(x), 1e-3, 0
+    for _ in range(limit):
+        gradient = yield (x,)
+        free = [i for i in range(n) if not (x[i] <= 0 and gradient[i] >= 0 or x[i] >= 1 and gradient[i] <= 0)]
+        if not free or not all(map(math.isfinite, gradient)):
+            break
+        rows = {}
+        for i in free:
+            y = x[:]
+            y[i] += CURVE if x[i] < 0.5 else -CURVE
+            other = yield (y,)
+            rows[i] = [(other[j] - gradient[j]) / (y[i] - x[i]) for j in free]
+        if not all(math.isfinite(v) for row in rows.values() for v in row):
+            break
+        hessian = [[(rows[i][b] + rows[j][a]) / 2 for b, j in enumerate(free)] for a, i in enumerate(free)]
+        size = [max(abs(hessian[k][k]), 1e-12 * max(abs(v) for v in hessian[k]), 1e-300) for k in range(len(free))]
+        gain = None
+        while damping < 1e12:
+            root = _cholesky([[v + damping * size[a] if a == b else v for b, v in enumerate(row)]
+                              for a, row in enumerate(hessian)])
+            if root is not None:
+                z = []
+                for a, i in enumerate(free):
+                    z.append((-gradient[i] - sum(root[a][k] * z[k] for k in range(a))) / root[a][a])
+                for a in reversed(range(len(free))):
+                    z[a] = (z[a] - sum(root[k][a] * z[k] for k in range(a + 1, len(free)))) / root[a][a]
+                y = x[:]
+                for a, i in enumerate(free):
+                    y[i] = min(1.0, max(0.0, x[i] + z[a]))
+                fy = yield y
+                if fy < fx:
+                    gain, x, fx = fx - fy, y, fy
+                    damping = max(1e-12, damping / 10)
+                    break
+            damping = max(damping * 4, 1e-6)
+        if gain is None:
+            break
+        small = small + 1 if gain <= 1e-12 * max(1.0, abs(fx)) else 0
+        if small == 2:
+            break
+    return x, fx
 
 
 def _corner(x: list[float], fx: float) -> Iterator:
@@ -237,7 +287,7 @@ def _cholesky(a: list[list[float]]) -> list[list[float]] | None:
     return root
 
 
-def _search(n: int, rng: random.Random) -> Iterator:
+def _search(n: int, rng: random.Random, exact: bool = False) -> Iterator:
     size = population_size(n)
     refined: list[list[float]] = []
     record, doubling = math.inf, 0
@@ -262,7 +312,9 @@ def _search(n: int, rng: random.Random) -> Iterator:
             if generation % 3 == 1 and math.isfinite(start) and population[best] != polished:
                 known = any(max(abs(a - b) for a, b in zip(population[best], r)) < SAME for r in refined)
                 if not known:
-                    x, fx, settled = yield from _refine(population[best], start, 1000, record)
+                    x, fx, settled = yield from _refine(population[best], start, 1000, record, exact)
+                    if exact and not settled:
+                        x, fx = yield from _newton(x, fx, 100)
                     record = min(record, fx)
                     refined.append(x)
                     population[best], scores[best] = x, fx
@@ -271,7 +323,7 @@ def _search(n: int, rng: random.Random) -> Iterator:
                         y, fy = yield from _adapt(x, WIDTH, base_size << doubling, rng)
                         doubling = min(doubling + 1, 5)
                         if fy < fx:
-                            y, fy, _ = yield from _refine(y, fy, 1000, record)
+                            y, fy, _ = yield from _refine(y, fy, 1000, record, exact)
                             record = min(record, fy)
                             refined.append(y)
                             population[best], scores[best] = y, fy
@@ -306,8 +358,11 @@ def _search(n: int, rng: random.Random) -> Iterator:
 class HybridState:
     """Pausable run on the unit box. advance() charges every call, differences included."""
 
-    def __init__(self, dimension: int, seed: int, evaluator: Callable[[list[float]], float]):
-        self._points = _search(dimension, random.Random(seed))
+    def __init__(self, dimension: int, seed: int, evaluator: Callable[[list[float]], float],
+                 gradient: Callable[[list[float]], list[float]] | None = None, cost: int = 1):
+        """gradient returns the derivatives on the unit box and is charged as cost evaluations."""
+        self._points = _search(dimension, random.Random(seed), gradient is not None)
+        self._gradient, self._cost = gradient, cost
         self._next = next(self._points)
         self._evaluator = evaluator
         self.evaluations = self.invalid = 0
@@ -315,8 +370,20 @@ class HybridState:
         self.best_vector: list[float] | None = None
 
     def advance(self, count: int) -> float:
-        for _ in range(count):
+        target = self.evaluations + count
+        while self.evaluations < target:
             point = self._next
+            if type(point) is tuple:
+                if self.evaluations + self._cost > target:
+                    self.evaluations = target  # not enough left for a whole gradient
+                    break
+                self.evaluations += self._cost
+                try:
+                    slopes = self._gradient(point[0])
+                except (ArithmeticError, ValueError):
+                    slopes = [math.nan] * len(point[0])
+                self._next = self._points.send(slopes)
+                continue
             self.evaluations += 1
             try:
                 value = float(self._evaluator(point))
