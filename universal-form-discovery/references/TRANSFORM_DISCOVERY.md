@@ -147,5 +147,16 @@ confirmed against the previous version: 29 paired runs better and 1 worse.
 only it solves a few times. Nobody solves more than a few runs of the strongly multimodal functions 15 to 20, 23 and 24.
 On the 212 SciPy cases used for development, the change lowered mean success from 0.811 to 0.804.
 
-**Limit.** Three measurements used the same 24 functions with new instances. They do not test new kinds of function. The
+**Limit.** Three measurements used the same 24 functions with new instances, so another collection was measured next. The
 adaptation is a known method. What is new here is only the rule that decides when to use it.
+
+### Another collection
+
+[Protocol and result](https://github.com/FulhR/UFD/blob/main/benchmarks/CUTEST_PROTOCOL.md) ·
+[Data](https://github.com/FulhR/UFD/blob/main/benchmarks/cutest-5.json). The same search, unchanged, on 134 CUTEst problems
+such as regressions with real data and engineering models. It solved 69.7%, restarted L-BFGS-B 70.7%, dual annealing
+64.0%, CMA-ES 62.1% and SciPy differential evolution 15.7%.
+
+The lead holds over differential evolution and dual annealing (corrected p 0.030). There is no lead over L-BFGS-B
+(25 better, 84 equal, 25 worse), and the one over CMA-ES is not confirmed. For smooth problems with values only, restarted
+L-BFGS-B is an equally good choice.
