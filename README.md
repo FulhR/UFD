@@ -79,11 +79,13 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 
 | Experiment | Outcome | Interpretation |
 |---|---|---|
+| [Engineering optima](benchmarks/ENGINEERING.md) | Exact bounds for 5 classical design problems in 11 versions | Shows that small changes in the formulas move the optimum and that some published values are impossible. No better design is claimed |
 | [Case 955](universal-form-discovery/references/REFORMULATION.md) | 13 rows reduced to 5 · 16 pairs after preprocessing | [Full and reduced checks](benchmarks/case955.json) agree on feasibility |
 | [Fresh feasibility panel](benchmarks/projection-42679.json) | 460 feasible · 540 infeasible | All 1,000 decisions agreed with SciPy HiGHS on these small systems |
 | [Search continuity](benchmarks/README.md) | 44 wins in 50 held-out instances against restarts | SciPy differential evolution still beat the continuous scheduler in 48 |
 | [Transformation selector](universal-form-discovery/references/TRANSFORM_DISCOVERY.md) | 34 of 40 structured problems improved · 0 of 30 controls changed | Generated families with structure the selector can recognize |
 | [External problems](universal-form-discovery/references/TRANSFORM_DISCOVERY.md#external-problems) | 0.833 mean success on 132 held-out SciPy benchmark cases, against 0.784 for the best external tool | Confirmed against differential evolution and CMA-ES, not against dual annealing or L-BFGS-B. UFD reads the formula and they do not |
+| [Search without a formula](universal-form-discovery/references/TRANSFORM_DISCOVERY.md#search-without-a-formula) | 40.7% of 720 new BBOB runs solved, against 33.8% for the best external tool | Confirmed against SciPy differential evolution only. CMA-ES is better on steep asymmetric functions |
 | [Explainable evolution, laws](universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md) | 11 of 30 known laws recovered exactly from data, against 0 for the earlier UFD search and 1 for gplearn | Known laws. It misses nested formulas |
 | [Explainable evolution, loading](universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md#loading) | 93.77% mean fill on 700 public container loads | The best published mean in a 2014 review is 94.74% |
 | [NIST Misra1a](benchmarks/results/misra1a.csv) | 62 profile evaluations · 87 least-squares residual calls | Both reached the RSS target. The calls have different costs |

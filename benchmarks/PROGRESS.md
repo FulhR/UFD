@@ -160,3 +160,27 @@ The protocol is in the script and was committed (422bce3) before the run. [Data]
 
 **Next priority.** Second-order bounds for objectives without constraints, where combining cannot help. An exact
 certificate for 10 Heilbronn points stays far away: it needs 20 variables and the engine accepts 10.
+
+## 2026-12-25 · Curved valleys
+
+**Question.** Can the hybrid search stop getting stuck in curved valleys, without losing elsewhere?
+
+**Cause.** The refinement had no scale for its first matrix, so it took three to five times more evaluations than
+L-BFGS-B to cross a valley.
+
+**First measurement, failed.** [Protocols](BBOB_PROTOCOL.md) · [Data](bbob-1-15.json). The new version was faster but
+solved 53 of 60 valley runs, and the previous one all 60. It took narrow bowls for corners and spent the budget there.
+
+**Second measurement, passed.** [Data](bbob-201-210.json). On new instances it solved 60 of 60, against 44. Over the 24
+functions its success went from 28.9% to 40.7%. The best external mean was 33.8%, from L-BFGS-B, but only the lead over
+SciPy differential evolution is confirmed after correction.
+
+**Next priority for the search.** Steep asymmetric functions, where CMA-ES solves four times more runs.
+
+## 2026-12-25 · Certified engineering optima
+
+[Result and limits](ENGINEERING.md). The engine enclosed the optima of five problems that other authors use, in eleven
+versions and up to seven variables. The audit accepted every certificate. The spring needed a reformulation by hand.
+Small Heilbronn cases were discarded as a target because computer proofs for most of them appeared in recent weeks.
+
+**Next priority.** Find reductions like the one of the spring automatically, and let other people check the certificates.
