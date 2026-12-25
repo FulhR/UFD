@@ -109,7 +109,7 @@ The representation tournament compares several bounded coordinate maps without c
 
 ## Transformation discovery
 
-Use tools/ufd_transform.py when the objective is an explicit expression. It derives separable blocks and box-constrained quadratic variables from the expression, combines them with positive-domain warps, races the forms, drops losers with a recorded reason and confirms the survivor on fresh seeds. It keeps the original form unless the advantage is confirmed, and reports whether the gain also covers the cost of selecting. See references/TRANSFORM_DISCOVERY.md.
+Use tools/ufd_transform.py when the objective is an explicit expression. It derives separable blocks and box-constrained quadratic variables from the expression, combines them with positive-domain warps, races the forms, drops losers with a recorded reason and confirms the survivor on fresh seeds. It keeps the original form unless the advantage is confirmed, and reports whether the gain also covers the cost of selecting. To get an answer without the race, use its solve command. See references/TRANSFORM_DISCOVERY.md.
 
 ## Evidence appraisal
 
