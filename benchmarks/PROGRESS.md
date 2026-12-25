@@ -269,3 +269,13 @@ favored UFD. Both are now loaded beforehand, and the trial was repeated.
 no code above the values in recent preprints. The construction reproduces three values that a 2026 preprint
 reported as new ($A(57,12,8)\ge 374$, $A(58,12,8)\ge 401$, $A(59,12,8)\ge 425$), so those follow from a classical
 design. Twenty minutes of tabu search per cell added no word. Discovery is not raised by this test.
+
+## 2026-12-25 · Optimal sets for the L2 star discrepancy
+
+**Question.** Can UFD prove an optimum that was only known numerically?
+
+**Result.** [Proof and table](L2_DISCREPANCY.md) · [Data](l2disc/proofs.json). Yes. The minimum for up to 10 points in the
+square, with one optimal set up to reflection. The case of 8 points is in a public table of records without proofs. Its record is optimal.
+We found no earlier proof for 3 points or more. The points themselves are not new, and no person has reviewed the argument.
+
+**What made it possible.** In the optimum each point satisfies two short equations, so the search runs over orders of the points and not over all positions.

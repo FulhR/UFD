@@ -145,3 +145,5 @@ jobs:
         run: |
           python -m benchmarks.case955
           python -m benchmarks.engineering check benchmarks/engineering-certificates spring vessel-discrete-200 himmelblau-0.0006262
+          python -m benchmarks.l2disc check benchmarks/l2disc/proofs.json
+          python -m benchmarks.l2disc prove 6 --starts 200
