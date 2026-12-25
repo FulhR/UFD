@@ -11,6 +11,8 @@ from typing import Any, Callable, Iterator
 
 STEP = 1e-7          # forward difference in unit coordinates
 WIDE = 1e-5          # central difference, used once forward differences stop helping
+FIRST = 0.2          # largest move of the first refinement step
+NEAR, END = 1e-9, 1e-10  # gains that call for central differences, and that end the refinement
 KINK = 0.5
 SAME = 1e-3          # unit distance under which two refined points share a basin
 
@@ -19,10 +21,10 @@ def population_size(n: int) -> int:
     return max(10, min(40, 5 * n))
 
 
-def _refine(x: list[float], fx: float, limit: int) -> Iterator:
+def _refine(x: list[float], fx: float, limit: int, record: float = math.inf) -> Iterator:
     """Projected BFGS on the unit box with forward differences. Yields points, receives values."""
     n = len(x)
-    inverse, previous, central, rough = None, None, False, False
+    inverse, previous, central, rough, fresh = None, None, False, False, True
     for _ in range(limit):
         gradient = []
         for i in range(n):
@@ -48,30 +50,45 @@ def _refine(x: list[float], fx: float, limit: int) -> Iterator:
             s = [a - b for a, b in zip(x, previous[0])]
             q = [a - b for a, b in zip(gradient, previous[1])]
             sq = sum(a * b for a, b in zip(s, q))
-            if sq > 1e-14 * math.sqrt(sum(a * a for a in s) * sum(b * b for b in q)):
+            qq = sum(b * b for b in q)
+            if qq > 0 and sq > 1e-14 * math.sqrt(sum(a * a for a in s) * qq):
+                if fresh:  # the first pair sets the scale of the whole matrix
+                    inverse, fresh = [[sq / qq if i == j else 0.0 for j in range(n)] for i in range(n)], False
                 hq = [sum(a * b for a, b in zip(row, q)) for row in inverse]
                 scale = (1 + sum(a * b for a, b in zip(q, hq)) / sq) / sq
                 inverse = [[inverse[i][j] + scale * s[i] * s[j] - (hq[i] * s[j] + s[i] * hq[j]) / sq
                             for j in range(n)] for i in range(n)]
-            else:
-                inverse = None
         for attempt in range(2):
             if inverse is None or attempt:
                 norm = max(abs(gradient[i]) for i in free)
-                size = 0.02 / norm
+                size, fresh = FIRST / norm, True
                 inverse = [[size if i == j else 0.0 for j in range(n)] for i in range(n)]
             step = [-sum(inverse[i][j] * gradient[j] for j in free) if i in free else 0.0 for i in range(n)]
             if sum(a * b for a, b in zip(step, gradient)) < 0:
                 break
+        slope = sum(a * b for a, b in zip(step, gradient))
         t, accepted = 1.0, None
         for _ in range(12):
             y = [min(1.0, max(0.0, a + t * b)) for a, b in zip(x, step)]
             fy = yield y
             if fy < fx + 1e-4 * sum(g * (b - a) for g, a, b in zip(gradient, x, y)):
+                # A gradient costs n calls, so one or two more along the line are cheap.
+                for _ in range(8 if fresh else 3):
+                    bend = fy - fx - slope * t
+                    best = -slope * t * t / (2 * bend) if bend > 0 else 4 * t
+                    if 0.6 * t < best < 1.6 * t:
+                        break
+                    other = min(4 * t, max(0.1 * t, best))
+                    z = [min(1.0, max(0.0, a + other * b)) for a, b in zip(x, step)]
+                    if z == y:
+                        break
+                    fz = yield z
+                    if not fz < fy:
+                        break
+                    t, y, fy = other, z, fz
                 accepted = y, fy
                 break
             # Minimizer of the parabola through both values and the initial slope, kept in range.
-            slope = sum(a * b for a, b in zip(step, gradient))
             bend = fy - fx - slope * t
             t *= min(0.5, max(0.1, -slope * t / (2 * bend))) if math.isfinite(fy) and bend > 0 else 0.1
         if accepted is None:
@@ -82,8 +99,8 @@ def _refine(x: list[float], fx: float, limit: int) -> Iterator:
         gain = fx - accepted[1]
         previous = x, gradient
         x, fx = accepted
-        if gain <= 1e-15 * max(1.0, abs(fx)):
-            if central:
+        if gain <= (END if central else NEAR) * max(1.0, abs(fx)):
+            if central or fx > record + 1e-6 * max(1.0, abs(record)):  # polishing cannot close this gap
                 break
             central = True
     if rough:  # a corner, where gradients mislead: shrink a coordinate stencil instead
@@ -106,6 +123,7 @@ def _refine(x: list[float], fx: float, limit: int) -> Iterator:
 def _search(n: int, rng: random.Random) -> Iterator:
     size = population_size(n)
     refined: list[list[float]] = []
+    record = math.inf
     while True:
         # Latin hypercube, so every start covers each axis.
         columns = []
@@ -126,7 +144,8 @@ def _search(n: int, rng: random.Random) -> Iterator:
             if generation % 3 == 1 and math.isfinite(start) and population[best] != polished:
                 known = any(max(abs(a - b) for a, b in zip(population[best], r)) < SAME for r in refined)
                 if not known:
-                    x, fx = yield from _refine(population[best], start, 200)
+                    x, fx = yield from _refine(population[best], start, 200, record)
+                    record = min(record, fx)
                     refined.append(x)
                     population[best], scores[best] = x, fx
                 polished = population[best]
