@@ -50,6 +50,8 @@ BEAM = 120  # sets of terms kept while they grow one term at a time
 BELOW_BEAM = 4  # the same for each term below the line
 GROWN = 8  # sets of each size that become founders
 STARTS = 12  # founders grown under each change of variable
+PLAIN_TERMS = 4  # terms of the grammar without nested formulas, which is searched first
+EXACT = 1e-18  # normalized squared error on rows never used at which the wider grammar is not needed
 SCORE_FLOOR = 1e-12  # normalized squared error below which a law counts as exact
 
 
@@ -860,14 +862,34 @@ def normalize_spec(raw: Any) -> dict[str, Any]:
     return spec
 
 
-def problem_of(spec: dict[str, Any]) -> LawProblem:
-    return LawProblem(spec["rows"], spec["variables"], spec["target"], spec["max_terms"])
+def search_law(rows: list[list[float]], names: list[str], budget: int, seed: int = 0, target: str = "y",
+               max_terms: int = 5, population: int = 24) -> tuple[LawProblem, dict[str, Any]]:
+    """Search the grammar without nested formulas first and widen it only if no exact law appears there.
+
+    Quotients imitate simple laws closely, for example 1/(1 - exp(u)) follows 1/u, and in a common search the
+    imitation crowds out the simple law. The narrow grammar gets three quarters of the budget. The better score wins.
+    """
+    wide = budget // 4
+    options, spent = [], 0
+    for nested, share in ((False, budget - wide), (True, wide)):
+        if not share:
+            continue
+        problem = LawProblem(rows, names, target, max_terms if nested else min(max_terms, PLAIN_TERMS), nested)
+        run = evolve(problem, share, seed, population, patience=max(200, budget // 5))
+        spent += run["evaluations"]
+        best = run["records"][run["best"]]
+        options.append((best["score"], len(options), problem, run))
+        if problem.nmse(best["genome"], problem.fit(best["genome"]), problem.holdout) < EXACT:
+            break
+    _, _, problem, run = min(options, key=lambda option: option[:2])
+    return problem, run | {"evaluations": spent, "seconds": sum(o[3]["seconds"] for o in options),
+                           "screened": sum(o[2].screened for o in options)}
 
 
 def run_law(raw: dict[str, Any]) -> dict[str, Any]:
     spec = normalize_spec(raw)
-    problem = problem_of(spec)
-    run = evolve(problem, spec["budget"], spec["seed"], spec["population"], patience=max(200, spec["budget"] // 5))
+    problem, run = search_law(spec["rows"], spec["variables"], spec["budget"], spec["seed"], spec["target"],
+                              spec["max_terms"], spec["population"])
     genome = run["records"][run["best"]]["genome"]
     coefficients = problem.fit(genome)
     holdout = problem.nmse(genome, coefficients, problem.holdout)
@@ -876,7 +898,8 @@ def run_law(raw: dict[str, Any]) -> dict[str, Any]:
         "schema": SCHEMA, "spec": spec,
         "law": problem.describe(genome), "genome": problem.encode(genome), "coefficients": coefficients,
         "train_nmse": problem.nmse(genome, coefficients), "holdout_nmse": holdout if math.isfinite(holdout) else None,
-        "score_bits": run["records"][run["best"]]["score"], "evaluations": run["evaluations"], "screened_pairs": problem.screened,
+        "score_bits": run["records"][run["best"]]["score"], "evaluations": run["evaluations"], "screened_pairs": run["screened"],
+        "nested": problem.nested,
         "duplicates_skipped": run["duplicates_skipped"], "restarts": run["restarts"], "explanation": explanation,
         "limits": "Describes the supplied rows. Not proof of cause, novelty or validity outside their range.",
     }
@@ -892,7 +915,9 @@ def verify_law(artifact: dict[str, Any], replay: bool = True) -> list[str]:
     try:
         if _digest(body) != artifact["sha256"]:
             issues.append("the content does not match its digest")
-        problem = problem_of(normalize_spec(artifact["spec"]))
+        spec = normalize_spec(artifact["spec"])
+        terms = spec["max_terms"] if artifact["nested"] else min(spec["max_terms"], PLAIN_TERMS)
+        problem = LawProblem(spec["rows"], spec["variables"], spec["target"], terms, artifact["nested"])
         previous = None
         for step in artifact["explanation"]["genealogy"]:
             score = problem.score(LawProblem.decode(step["genome"]))

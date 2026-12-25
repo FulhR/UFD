@@ -3,8 +3,10 @@
     python -m benchmarks.laws out.json [--panel first] [--noise 0.01] [--methods previous,screen,breed,ufd_gp]
     python -m benchmarks.laws out.json --panel feynman [--methods evolve,previous,previous_long]
     python -m benchmarks.laws out.json --panel other
+    python -m benchmarks.laws out.json --panel bonus [--methods staged,previous_long]
 
-The panel `first` follows EVOLVE_PROTOCOL.md, the others NESTED_PROTOCOL.md. The methods previous, screen and breed run
+The panel `first` follows EVOLVE_PROTOCOL.md, `feynman` and `other` NESTED_PROTOCOL.md and `bonus` STAGED_PROTOCOL.md.
+The method staged is the tool as shipped, and evolve its nested grammar alone. The methods previous, screen and breed run
 without nested formulas, as the tool did when the first panel was measured.
 
 The optional method gplearn needs `pip install gplearn`; every other method uses the standard library.
@@ -114,10 +116,53 @@ OTHER = {
     "Fin efficiency": (lambda m, l: math.tanh(m * l) / (m * l), [(0.3, 2)] * 2),
     "Beats": (lambda a, u, v, t: a * (cos(u * t) + cos(v * t)), [(1, 3)] * 4),
 }
-PANELS = {"first": dict(LAWS), "feynman": FEYNMAN, "other": OTHER}
-LAWS |= FEYNMAN | OTHER
+U = (1.0, 3.0)
+BONUS = {
+    "Rutherford scattering": (lambda z, a, e, t: (z * a / (4 * e * sin(t / 2) ** 2)) ** 2, [U] * 4),
+    "Friedmann equation": (lambda g, d, k, c, a: sqrt(8 * PI * g * d / 3 - k * c * c / a ** 2), [U, U, (0.1, 1), (1, 2), U]),
+    "Compton scattering": (lambda e, m, c, t: e / (1 + e / (m * c * c) * (1 - cos(t))), [U] * 4),
+    "Power in gravitational waves": (lambda g, c, m, n, r: -6.4 * g ** 4 / c ** 5 * (m * n) ** 2 * (m + n) / r ** 5, [(1, 2)] * 5),
+    "Relativistic aberration": (lambda t, v, c: math.acos((cos(t) - v / c) / (1 - v / c * cos(t))), [U, U, (4, 6)]),
+    "Grating with wide slits": (lambda i, a, d, n: i * (sin(a / 2) / (a / 2) * sin(n * d / 2) / sin(d / 2)) ** 2, [U] * 4),
+    "Radial speed in an orbit": (lambda m, e, u, l, r: sqrt(2 / m * (e - u - l * l / (2 * m * r * r))), [U, (8, 12), U, U, U]),
+    "Orbit from its energy": (lambda m, k, l, e, t: m * k / l ** 2 * (1 + sqrt(1 + 2 * e * l * l / (m * k * k)) * cos(t)), [U] * 5),
+    "Orbit with a rotated axis": (lambda d, a, s, t: d * (1 - a * a) / (1 + a * cos(s - t)), [U, (0.1, 0.9), R, R]),
+    "Period of two bodies": (lambda d, g, m, n: 2 * PI * d ** 1.5 / sqrt(g * (m + n)), [U] * 4),
+    "Eccentricity in a Coulomb field": (lambda e, l, m, z, q: sqrt(1 + 2 * e * l * l / (m * (z * q * q) ** 2)), [U] * 5),
+    "Energy of a charge in a field": (lambda m, c, p, q, a, v: sqrt((p - q * a) ** 2 * c * c + m * m * c ** 4) + q * v, [U] * 6),
+    "Slightly anharmonic oscillator": (lambda m, p, w, x, a, y: (p * p + (m * w * x) ** 2 * (1 + a * x / y)) / (2 * m), [U] * 6),
+    "Force near a charged sphere": (lambda q, y, v, d: q / y ** 2 * (v * d - q * d * y ** 3 / (y * y - d * d) ** 2), [U, (4, 6), U, U]),
+    "Potential off the axis": (lambda q, r, d, a: q / sqrt(r * r + d * d - 2 * r * d * cos(a)), [U, (4, 6), U, U]),
+    "Potential around a dielectric sphere": (lambda e, t, k, a, r: e * cos(t) * ((k - 1) / (k + 2) * a ** 3 / r ** 2 - r), [U, U, U, U, (4, 6)]),
+    "Doppler shift at an angle": (lambda w, v, c, t: w * sqrt(1 - v * v / c ** 2) / (1 + v / c * cos(t)), [U, U, (4, 6), (0, 6)]),
+    "Density of the universe": (lambda g, c, k, a, h: 3 / (8 * PI * g) * (c * c * k / a ** 2 + h * h), [U] * 5),
+    "Pressure of the universe": (lambda g, c, k, a, h, q: -1 / (8 * PI * g) * (c ** 4 * k / a ** 2 + c * c * h * h * (1 - 2 * q)), [U] * 6),
+    "Klein-Nishina formula": (lambda a, m, w, z, t: PI * (a * z / (m * w)) ** 2 * (z / w + w / z - sin(t) ** 2), [U] * 5),
+    "Cell voltage": (lambda e, t, n, a, b: e - t / n * log(a / b), [R] * 5),
+    "Settling speed": (lambda a, b, r, m: (a - b) * r * r / m, [(5, 9), (1, 4), R, R]),
+    "Refrigerator performance": (lambda c, h: c / (h - c), [(1, 4), (5, 9)]),
+    "Ideal engine work": (lambda q, c, h: q * (1 - c / h), [R, (1, 4), (5, 9)]),
+    "Mean temperature difference": (lambda a, b: (a - b) / log(a / b), [(5, 9), (1, 4)]),
+    "Resonance peak": (lambda e, r, g: g / ((e - r) ** 2 + g * g / 4), [R, R, U]),
+    "Fall from a height": (lambda m, a, b: sqrt(2 * m * (1 / a - 1 / b)), [R, (1, 3), (4, 9)]),
+    "Enzyme inhibited by its substrate": (lambda v, s, k, i: v * s / (k + s + s * s / i), [R] * 4),
+    "Pressure along a pipe": (lambda p, d, v, w: p + d * (v * v - w * w) / 2, [R] * 4),
+    "Hanging cable": (lambda a, x: a * math.cosh(x / a), [R, U]),
+    "Damped oscillation": (lambda a, g, w, t: a * exp(-g * t) * cos(w * t), [R, (0.1, 1), U, U]),
+    "Charging capacitor": (lambda v, t, r, c: v * (1 - exp(-t / (r * c))), [R, R, U, U]),
+    "Triangle area": (lambda a, b, c: a * b * sin(c) / 2, [R, R, (0.2, 2.9)]),
+    "Cone surface": (lambda r, h: PI * r * (r + sqrt(r * r + h * h)), [R] * 2),
+    "Load in a voltage divider": (lambda v, a, b: v * v * b / (a + b) ** 2, [R] * 3),
+    "Reaction rate with two temperatures": (lambda k, e, s, t: k * exp(e * (1 / s - 1 / t)), [R, U, U, U]),
+    "Heat through two layers": (lambda t, u, a, b, k, l: (t - u) / (a / k + b / l), [(5, 9), (1, 4), U, U, U, U]),
+    "Transverse shift in glass": (lambda d, t, n: d * sin(t) * (1 - cos(t) / sqrt(n * n - sin(t) ** 2)), [R, (0.1, 1.4), (1.2, 2.5)]),
+    "Predator with handling time": (lambda a, n, h: a * n / (1 + a * h * n), [R] * 3),
+    "Drag with terminal speed": (lambda v, g, t: v * math.tanh(g * t / v), [R, U, (0.1, 1)]),
+}
+PANELS = {"first": dict(LAWS), "feynman": FEYNMAN, "other": OTHER, "bonus": BONUS}
+LAWS |= FEYNMAN | OTHER | BONUS
 ROWS, FRESH, EXACT = 80, 300, 1e-6
-METHODS = ("evolve", "previous", "previous_long", "screen", "breed", "ufd_gp", "gplearn")
+METHODS = ("staged", "evolve", "previous", "previous_long", "screen", "breed", "ufd_gp", "gplearn")
 
 
 def table(name, rows, seed, stretch=1.0):
@@ -144,6 +189,11 @@ def fit(method, rows, budget, seed):
     """Return (predictor, text)."""
     d = len(rows[0]) - 1
     names = [f"x{i}" for i in range(d)]
+    if method == "staged":
+        problem, run = ufd_evolve.search_law([list(r) for r in rows], names, budget * 4 // 3, seed)
+        genome = run["records"][run["best"]]["genome"]
+        coefficients = problem.fit(genome)
+        return lambda x: problem.predict(genome, coefficients, x), problem.describe(genome)
     if method in ("evolve", "previous", "previous_long", "screen", "breed"):
         problem = (WithoutSweep if method == "breed" else ufd_evolve.LawProblem)(
             [list(r) for r in rows], names, max_terms=5 if method == "evolve" else 4, nested=method == "evolve")
