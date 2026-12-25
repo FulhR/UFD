@@ -64,3 +64,8 @@ L-BFGS-B and CMA-ES the mean is level or better, but the test does not pass, bec
 pip install coco-experiment scipy cma
 python -m benchmarks.bbob new.json 201 210 5,10,20
 ```
+
+**Result** ([data](bbob-201-210.json), code in commit f8ef366). The first two criteria passed. In the valleys the new version
+solved 27 runs against 13 with 100 evaluations per dimension (14 better, none worse) and 60 against 44 at the full budget.
+Over the 24 functions it was better in 10 and worse in 1 (p 0.006). The third passed only against SciPy differential
+evolution. After correction dual annealing and L-BFGS-B are at 0.053 and CMA-ES at 0.387.

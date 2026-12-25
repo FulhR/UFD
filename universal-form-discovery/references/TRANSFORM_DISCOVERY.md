@@ -119,3 +119,31 @@ splitting (3 / 94 / 3). It did decide Meyer's regression, solved in 10 of 10 run
 **Where it fails.** **solve** never reached the reference in ten cases. L-BFGS-B solved two of them, DixonPrice and
 DeflectedCorrugatedSpring in eight dimensions, and dual annealing solved Shubert01 in eight. The panel has cheap
 functions of low dimension. It says nothing about expensive, noisy or high-dimensional problems.
+
+These figures belong to the hybrid search of commit 088015d. The next section measures the current one.
+
+## Search without a formula
+
+[Protocols](https://github.com/FulhR/UFD/blob/main/benchmarks/BBOB_PROTOCOL.md), each committed before its measurement ·
+[Data](https://github.com/FulhR/UFD/blob/main/benchmarks/bbob-201-210.json). The 24 noiseless BBOB functions of COCO in 5,
+10 and 20 dimensions, 10 new instances each. COCO gives values only, so every method has the same information.
+
+| Method | Solved at 100 evaluations per dimension | Solved at 500 | Curved valleys at 500 | Functions where the hybrid is better / equal / worse | One-sided p |
+|---|---:|---:|---:|---:|---:|
+| **Hybrid** | 23.9% | 40.7% | 60 of 60 | | |
+| Hybrid before the change | 15.8% | 28.9% | 44 of 60 | 10 / 13 / 1 | 0.006 |
+| SciPy L-BFGS-B, random restarts | 18.9% | 33.8% | 60 of 60 | 8 / 15 / 1 | 0.020 |
+| CMA-ES, BIPOP restarts | 5.0% | 32.6% | 29 of 60 | 7 / 12 / 5 | 0.387 |
+| SciPy dual annealing | 18.6% | 27.5% | 44 of 60 | 12 / 9 / 3 | 0.018 |
+| SciPy differential evolution | 0.3% | 10.0% | 6 of 60 | 14 / 10 / 0 | 0.00006 |
+
+**Verdict.** The change is confirmed against the previous version. Among external tools, the correction fixed beforehand
+only confirms the lead over SciPy differential evolution. Dual annealing and L-BFGS-B stay just outside (corrected p
+0.053 for both). In the curved valleys the hybrid ties with L-BFGS-B, which is faster there: 60% against 45% solved at
+100 evaluations per dimension.
+
+**Where it fails.** CMA-ES is clearly better on the attractive sector and step ellipsoid functions (6 and 7), with 44 runs
+solved against 11. No method solved more than two runs of functions 15 to 20, 23 and 24, which are strongly multimodal.
+
+**Limit.** The first measurement failed its main criterion, and the correction used its instances. The second one has new
+instances and a new dimension of the same functions, not new kinds of function.
