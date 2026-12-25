@@ -211,6 +211,8 @@ Do not turn agent consensus into evidence. State the review level: `I0` self-rev
 
 ### 5.5 Using the included local tools
 
+Start with `python tools/ufd.py list`. It returns when to use each reproducible tool, what evidence it gives and which template to copy. `ufd.py run` and `ufd.py verify` work the same way for all of them and answer in JSON.
+
 The package includes `tools/ufd_workspace.py` to create a workspace, record events, verify the SHA-256 chain and export a report. Example:
 
 ```bash
