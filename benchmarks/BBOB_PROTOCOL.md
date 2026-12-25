@@ -98,3 +98,8 @@ and fails against CMA-ES, which stays ahead on function 7.
 ```sh
 python -m benchmarks.bbob new.json 301 310 5,10,20
 ```
+
+**Result** ([data](bbob-301-310.json), code in commit 019ebf6). The first two criteria passed. On functions 6 and 7 the new
+version solved 40 runs, the previous one 12 and CMA-ES 45. In the valleys both versions solved all 60, and over the 24
+functions the new one was better in 4 and worse in none. The third passed against SciPy differential evolution and dual
+annealing (corrected p 0.019). It failed against L-BFGS-B (0.070), which was predicted to pass, and against CMA-ES.
