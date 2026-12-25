@@ -60,7 +60,7 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 
 ## Explore the toolkit
 
-Agents can start with `python tools/ufd.py list`, which describes ten tools in JSON and runs or verifies any of them.
+Agents can start with `python tools/ufd.py list`, which describes ten tools in JSON and runs or verifies any of them. With `--memory DIR`, it also reuses earlier results. Decisions are checked twice, the second time by a [program that shares no code with the solver](references/DECISION_ENGINE.md#results-and-evidence).
 
 | Goal | Start here | Evidence produced |
 |---|---|---|

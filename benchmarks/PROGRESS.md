@@ -119,6 +119,12 @@ cheap that library overhead dominates. The gap would shrink with expensive objec
 points were matched to 8 decimals and none was improved. The prediction that breaking a symmetric optimum is best in
 most sizes from 13 on failed: it won 3 of 8.
 
-**Next priority.** An independent verifier for the decision engine. Nine points already have a published formal proof, so
-that is not a target. Ten points are solved only within solver tolerances, and an exact certificate would be new as far as
-we found on 2026-12-25. It needs much stronger bounds than the engine has today, and success is not assured.
+## 2026-12-25 · Independent audit
+
+The separate checker accepted the 400 artifacts of generated problems (seeds 1 and 2) without dividing any leaf. Three
+deliberate mistakes in the solver's mathematics produced false decisions that the solver's own check accepted. The audit
+rejected all three.
+
+**Next priority.** Stronger bounds for the engine. Nine points already have a published formal proof, so that is not a
+target. Ten points are solved only within solver tolerances, and an exact certificate would be new as far as we found on
+2026-12-25. Success is not assured.

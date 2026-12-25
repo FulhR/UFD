@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.ufd_check import check, referenced_paths, mirror_issues
+from tools.ufd_check import check, referenced_paths, mirror_issues, sync
 
 
 class PackageTests(unittest.TestCase):
@@ -69,6 +69,11 @@ class PackageTests(unittest.TestCase):
             issues = mirror_issues(package)
             self.assertTrue(any("missing mirrored file: tools/root_only.py" in issue for issue in issues))
             self.assertTrue(any("unmirrored file: tools/package_only.py" in issue for issue in issues))
+            with self.assertRaises(ValueError):
+                sync(repository)
+            (package / "SKILL.md").write_text("Test.", encoding="utf-8")
+            self.assertIn("tools/root_only.py", sync(repository))
+            self.assertEqual(mirror_issues(package), ["package has an unmirrored file: tools/package_only.py"])
 
     def test_json_resources_are_parsed(self):
         with tempfile.TemporaryDirectory() as temp:

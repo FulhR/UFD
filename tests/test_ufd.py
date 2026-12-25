@@ -32,6 +32,29 @@ class EntryPointTests(unittest.TestCase):
                 self.assertEqual((code, result["status"]), (0, "done"), result["error"])
                 code, result = self.cli("verify", saved, "--spec", spec)
                 self.assertEqual((code, result["tool"], result["verified"]), (0, name, True))
+                self.assertEqual(result["independently_verified"], True if name == "solve" else None)
+
+    def test_every_tool_reuses_only_the_same_verified_work(self):
+        memory = self.root / "memory"
+        for name in ("search", "certify", "solve"):
+            with self.subTest(tool=name):
+                spec = self.root / (name + "-spec.json")
+                spec.write_bytes((TEMPLATES / ufd.TOOLS[name].example).read_bytes())
+                saved = [self.root / f"{name}-{i}.json" for i in range(3)]
+                for path in saved[:2]:
+                    code, result = self.cli("run", name, spec, "--out", path, "--memory", memory)
+                    self.assertEqual(code, 0, result)
+                self.assertEqual(*(json.loads(path.read_text(encoding="utf-8")) for path in saved[:2]))
+                if name == "solve":
+                    continue
+                self.assertEqual(result["source"], "memory")
+                spec.write_bytes(spec.read_bytes() + b" ")
+                self.assertEqual(self.cli("run", name, spec, "--out", saved[2], "--memory", memory)[1]["source"],
+                                 "computed")
+                stored = memory / "artifacts" / (ufd.ufd_memory.file_sha256(saved[2]) + ".json")
+                stored.write_text("{}", encoding="utf-8")
+                self.assertEqual(self.cli("run", name, spec, "--out", self.root / "bad.json", "--memory", memory)[0], 2)
+                stored.write_bytes(saved[2].read_bytes())
 
     def test_undecided_failed_and_altered_are_distinct(self):
         hard = self.root / "hard.json"
