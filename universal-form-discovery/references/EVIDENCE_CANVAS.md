@@ -24,7 +24,7 @@ Record sections retain original fields, including review notes and uncertainty. 
 
 The static output contains complete records and may include sensitive information; review it before sharing. It does not retrieve sources, infer missing links, assess truth or update itself.
 
-`tests/test_canvas.py` and its package mirror cover escaping, validation, bounds, duplicate keys and refusal to overwrite. Tests do not establish scientific validity.
+`tests/test_canvas.py` covers escaping, validation, bounds, duplicate keys and refusal to overwrite. Tests do not establish scientific validity.
 
 ## Evaluate comprehension
 
