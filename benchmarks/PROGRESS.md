@@ -250,3 +250,13 @@ confirmed. The change raised UFD from 79.1%, all of it above 20 variables.
 
 **Next priority for the search.** Exact second derivatives, which may explain part of the distance to Ipopt. These problems have
 now been seen.
+
+## 2026-12-25 · Reformulating before Ipopt
+
+**Question.** Does UFD's reformulation help by itself, with the same solver on both sides?
+
+**Result.** [Protocol and table](REFORMULATED_PROTOCOL.md) · [Data](curves.json). No. On 341 new fits to real data it made Ipopt slower in
+147 of 159 datasets and solved fewer runs (94.4% against 98.2%). The prediction was right and the line stops here.
+
+**A mistake found before freezing.** In the first trial, some runs paid for loading CasADi and Ipopt, which
+favored UFD. Both are now loaded beforehand, and the trial was repeated.

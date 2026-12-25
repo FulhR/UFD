@@ -49,3 +49,37 @@ problems. 3 fails, close to a tie.
 pip install casadi scipy
 python -m benchmarks.reformulated run benchmarks/curves-problems.json.gz new.json 1 3
 ```
+
+## Result
+
+[Data](curves.json), code and problems in commit 7041e4d. Nothing was adjusted after the run.
+
+| Arm | Runs solved | Never solved, of 341 | Speed against the original (mean) | Datasets faster / equal / slower | One-sided p |
+|---|---:|---:|---:|---:|---:|
+| Ipopt, original | 98.2% | 3 | 1 | | |
+| Ipopt, split and project | 94.4% | 11 | 0.58 | 12 / 0 / 147 | > 0.99 |
+| Ipopt, only split | 99.1% | 1 | 0.94 | 40 / 0 / 119 | > 0.99 |
+| Ipopt, only project | 96.0% | | 0.59 | 13 / 0 / 146 | > 0.99 |
+| UFD `solve` | 99.6% | 0 | 0.96 | 71 / 0 / 88 | 0.92 |
+
+On curves with their own parameters:
+
+| Arm | Runs solved | Speed (mean) | Datasets faster / equal / slower | One-sided p |
+|---|---:|---:|---:|---:|
+| Ipopt, original | 95.2% | 1 | | |
+| Ipopt, only split | 98.5% | 0.80 | 17 / 0 / 74 | > 0.99 |
+| UFD `solve` | 99.6% | 1.27 | 52 / 0 / 39 | 0.104 |
+
+**Verdict.** The three criteria fail, as predicted. **UFD's reformulation does not help Ipopt.** It makes it slower in 147 of
+159 datasets and solves fewer runs. By the stop rule, no other variant is tried.
+
+**Reading.** Ipopt with exact second derivatives already handles variables that enter as least squares, and the reduced
+formula is more expensive to analyze and differentiate. Reformulating did help UFD's own search, which is weaker at that. So the gains
+reported for **solve** are improvements over UFD, not evidence of a method better than current tools.
+
+**Descriptive only.** UFD solved the most runs here and was the only one to solve every problem, in pure Python. The
+difference with Ipopt is small, was not a criterion, and in time there is no confirmed lead.
+
+**Limits.** These fits are small and fast, a few hundredths of a second, so the cost of preparing the formula weighs. The elimination
+is a direct implementation in CasADi, and a specialized variable-projection code could do better. The result does not say
+that variable projection is useless in general.

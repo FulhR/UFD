@@ -1,0 +1,7695 @@
+{
+ "versions": {
+  "casadi": "3.8.2"
+ },
+ "seconds": 1.0,
+ "seeds": 3,
+ "problems": 341,
+ "engines": {
+  "ufd_search": "8fb1370d113ca17b14551534a05746ed1945584a0a20227830d3aadbc48609bc",
+  "ufd_transform": "6f89c2484d60967b8f211610f87b9bfc1a2d036d255046c459bc10349c61e139",
+  "ufd_hybrid": "7a86b7dbad8570998f9095dc4f1478ba21eb48c5ced75f0c81a6b027f639e0c7"
+ },
+ "summary": {
+  "all": {
+   "problems": 341,
+   "success": {
+    "original": 0.9824046920821115,
+    "reformulated": 0.9442815249266863,
+    "split": 0.9912023460410557,
+    "project": 0.959921798631476,
+    "ufd": 0.9960899315738025
+   },
+   "against_original": {
+    "reformulated": {
+     "better": 12,
+     "equal": 0,
+     "worse": 147,
+     "p_one_sided": 1.0,
+     "median_speedup": 0.6345761029394731,
+     "mean_speedup": 0.5803444514956004
+    },
+    "split": {
+     "better": 40,
+     "equal": 0,
+     "worse": 119,
+     "p_one_sided": 0.9999999999567056,
+     "median_speedup": 0.9265987628059014,
+     "mean_speedup": 0.9370280811359222
+    },
+    "project": {
+     "better": 13,
+     "equal": 0,
+     "worse": 146,
+     "p_one_sided": 1.0,
+     "median_speedup": 0.6565317779997513,
+     "mean_speedup": 0.5923404813522306
+    },
+    "ufd": {
+     "better": 71,
+     "equal": 0,
+     "worse": 88,
+     "p_one_sided": 0.9233925266199337,
+     "median_speedup": 0.9543303932783318,
+     "mean_speedup": 0.9607921273921254
+    }
+   }
+  },
+  "one curve": {
+   "problems": 159,
+   "success": {
+    "original": 0.9958071278825996,
+    "reformulated": 0.9811320754716981,
+    "split": 0.9958071278825996,
+    "project": 0.9811320754716981,
+    "ufd": 0.9958071278825996
+   },
+   "against_original": {
+    "reformulated": {
+     "better": 6,
+     "equal": 0,
+     "worse": 153,
+     "p_one_sided": 1.0,
+     "median_speedup": 0.6685837362957769,
+     "mean_speedup": 0.5827193631116898
+    },
+    "split": {
+     "better": 47,
+     "equal": 0,
+     "worse": 112,
+     "p_one_sided": 0.9999999456374796,
+     "median_speedup": 0.972367529870959,
+     "mean_speedup": 0.9686278692822496
+    },
+    "project": {
+     "better": 7,
+     "equal": 0,
+     "worse": 152,
+     "p_one_sided": 1.0,
+     "median_speedup": 0.6730319138285092,
+     "mean_speedup": 0.5904703443463065
+    },
+    "ufd": {
+     "better": 60,
+     "equal": 0,
+     "worse": 99,
+     "p_one_sided": 0.9992827681197898,
+     "median_speedup": 0.9124637483676464,
+     "mean_speedup": 0.9326152189676792
+    }
+   }
+  },
+  "own parameters": {
+   "problems": 91,
+   "success": {
+    "original": 0.9523809523809524,
+    "reformulated": 0.8571428571428571,
+    "split": 0.9853479853479854,
+    "project": 0.9120879120879121,
+    "ufd": 0.9963369963369964
+   },
+   "against_original": {
+    "reformulated": {
+     "better": 13,
+     "equal": 1,
+     "worse": 77,
+     "p_one_sided": 0.9999999999997399,
+     "median_speedup": 0.5207859231128547,
+     "mean_speedup": 0.5029584464717382
+    },
+    "split": {
+     "better": 17,
+     "equal": 0,
+     "worse": 74,
+     "p_one_sided": 0.9999999998674142,
+     "median_speedup": 0.7407223441239852,
+     "mean_speedup": 0.7956241944128435
+    },
+    "project": {
+     "better": 21,
+     "equal": 1,
+     "worse": 69,
+     "p_one_sided": 0.9999999431821746,
+     "median_speedup": 0.6109689365281847,
+     "mean_speedup": 0.5365187425724461
+    },
+    "ufd": {
+     "better": 52,
+     "equal": 0,
+     "worse": 39,
+     "p_one_sided": 0.10408721119058793,
+     "median_speedup": 1.0575027503378147,
+     "mean_speedup": 1.272965795867937
+    }
+   }
+  },
+  "shared shape": {
+   "problems": 91,
+   "success": {
+    "original": 0.989010989010989,
+    "reformulated": 0.967032967032967,
+    "split": 0.989010989010989,
+    "project": 0.9706959706959707,
+    "ufd": 0.9963369963369964
+   },
+   "against_original": {
+    "reformulated": {
+     "better": 10,
+     "equal": 0,
+     "worse": 81,
+     "p_one_sided": 0.9999999999999997,
+     "median_speedup": 0.6127077383055963,
+     "mean_speedup": 0.5542771439687022
+    },
+    "split": {
+     "better": 26,
+     "equal": 1,
+     "worse": 64,
+     "p_one_sided": 0.9999851677353874,
+     "median_speedup": 0.9722368892330612,
+     "mean_speedup": 0.9682536107988916
+    },
+    "project": {
+     "better": 9,
+     "equal": 0,
+     "worse": 82,
+     "p_one_sided": 1.0,
+     "median_speedup": 0.648625621269339,
+     "mean_speedup": 0.5655423633792904
+    },
+    "ufd": {
+     "better": 22,
+     "equal": 0,
+     "worse": 69,
+     "p_one_sided": 0.9999998745456512,
+     "median_speedup": 0.6520676175115138,
+     "mean_speedup": 0.7202532902085764
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "drc/G.aparine, michaelis-menten, one curve",
+   "group": "drc/G.aparine",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 5.020031021900954,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.022522534333332622,
+    "reformulated": 0.03047941733333322,
+    "split": 0.02405961033333363,
+    "project": 0.0325331796666668,
+    "ufd": 0.019468272666664472
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/G.aparine, four-parameter logistic, own parameters",
+   "group": "drc/G.aparine",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.10486473041508305,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.058164520666666775,
+    "reformulated": null,
+    "split": 0.06948787266666685,
+    "project": 1.0690506680000003,
+    "ufd": 0.07066462466666638
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/G.aparine, biexponential, shared shape",
+   "group": "drc/G.aparine",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.10809873689015534,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.032389714666667103,
+    "reformulated": 0.05598806566666659,
+    "split": 0.03432709400000119,
+    "project": 0.050771053000000364,
+    "ufd": 0.05572818366666669
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/H.virescens, michaelis-menten, one curve",
+   "group": "drc/H.virescens",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 0.7626405006875839,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.007767594333332776,
+    "reformulated": 0.011487225333333092,
+    "split": 0.007774939666666647,
+    "project": 0.010227531333333243,
+    "ufd": 0.00476142199999995
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/H.virescens, asymptotic, own parameters",
+   "group": "drc/H.virescens",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.003426445067725209,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.012014826333333653,
+    "reformulated": 0.016868225333333875,
+    "split": 0.015688281666667248,
+    "project": 0.012938664333333646,
+    "ufd": 0.00672534500000103
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/H.virescens, biexponential, shared shape",
+   "group": "drc/H.virescens",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.0035145585394717447,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.013290600000000838,
+    "reformulated": 0.016853435666666822,
+    "split": 0.013058823333332784,
+    "project": 0.017158287999999633,
+    "ufd": 0.01264532533333263
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/M.bahia, logistic, one curve",
+   "group": "drc/M.bahia",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.32419065406393327,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.012193651999999666,
+    "reformulated": 0.021917316333333343,
+    "split": 0.013828473333333294,
+    "project": 0.022003706666666883,
+    "ufd": 0.012482249333333542
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/O.mykiss, biexponential, one curve",
+   "group": "drc/O.mykiss",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.24059293169463405,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02024308799999952,
+    "reformulated": 0.03179971333333246,
+    "split": 0.02132125899999922,
+    "project": 0.030981412333332514,
+    "ufd": 0.026209756666666213
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/O.mykiss, logistic, own parameters",
+   "group": "drc/O.mykiss",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.02050645351394719,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01834586100000024,
+    "reformulated": 0.022564487000000116,
+    "split": 0.025931955666666767,
+    "project": 0.01951233166666692,
+    "ufd": 0.011857257666666973
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/O.mykiss, asymptotic, shared shape",
+   "group": "drc/O.mykiss",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 0.006740177887635329,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.008552439000000097,
+    "reformulated": 0.01264241266666651,
+    "split": 0.009568599666666936,
+    "project": 0.012635579000000341,
+    "ufd": 0.008888607333333609
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/P.promelas, biexponential, one curve",
+   "group": "drc/P.promelas",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.061079171933850915,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.014271143333332978,
+    "reformulated": 0.014748720000000881,
+    "split": 0.015245811333333728,
+    "project": 0.016839912666666585,
+    "ufd": 0.011024521666666306
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/RScompetition, biexponential, one curve",
+   "group": "drc/RScompetition",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 3.830804839315898,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.023384180666666293,
+    "reformulated": 0.5276399650000005,
+    "split": 0.023092016666666382,
+    "project": 0.526087065,
+    "ufd": 0.0213118566666665
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/RScompetition, logistic, own parameters",
+   "group": "drc/RScompetition",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 1.2601382180008232,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.11106947400000038,
+    "reformulated": 0.07217119166666652,
+    "split": 0.14880692866666637,
+    "project": 0.06277958266666699,
+    "ufd": 0.025403615333334056
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/RScompetition, four-parameter logistic, shared shape",
+   "group": "drc/RScompetition",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 1.1770880504047432,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.016179690999999607,
+    "reformulated": 0.02213498999999978,
+    "split": 0.015138757999999494,
+    "project": 0.021220490000000147,
+    "ufd": 0.023323657000000164
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/S.alba, four-parameter logistic, one curve",
+   "group": "drc/S.alba",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 2.6029032213408283,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02971594999999949,
+    "reformulated": 0.04784254199999971,
+    "split": 0.033692322333333635,
+    "project": 0.048239830333333344,
+    "ufd": 0.04414212533333295
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/S.alba, weibull, own parameters",
+   "group": "drc/S.alba",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 1.6690810714685087,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 0.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.2486840050000001,
+    "reformulated": 0.14254838166666625,
+    "split": 0.14123583999999903,
+    "project": null,
+    "ufd": 0.2164246599999998
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/S.alba, logistic, shared shape",
+   "group": "drc/S.alba",
+   "kind": "shared shape",
+   "dimension": 8,
+   "reference": 3.129325259515571,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.10126688666666676,
+    "reformulated": 0.05817356766666645,
+    "split": 0.09643627833333286,
+    "project": 0.050997638999999616,
+    "ufd": 0.034666627333333366
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/S.capricornutum, logistic, one curve",
+   "group": "drc/S.capricornutum",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.08646242191247056,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.009488349999998777,
+    "reformulated": 0.013093402999999762,
+    "split": 0.01116550899999987,
+    "project": 0.014518156666667004,
+    "ufd": 0.008888773666667996
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/acidiq, weibull, one curve",
+   "group": "drc/acidiq",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.23456541837379669,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.025543263999999805,
+    "reformulated": 0.04326098733333337,
+    "split": 0.03246237466666687,
+    "project": 0.041464689333333395,
+    "ufd": 0.043157574666666886
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/acidiq, log-logistic, own parameters",
+   "group": "drc/acidiq",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 0.0027054829996948347,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.08460304100000027,
+    "reformulated": 0.6542149239999997,
+    "split": 0.1677188453333338,
+    "project": 0.6082029985000008,
+    "ufd": 0.14889250566666656
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/acidiq, weibull, shared shape",
+   "group": "drc/acidiq",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.002701572386698835,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.044723635333333345,
+    "reformulated": 1.070144396499999,
+    "split": 0.04528916399999964,
+    "project": 1.086402528,
+    "ufd": 0.14708001066666684
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/algae, biexponential, one curve",
+   "group": "drc/algae",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.06522757822973822,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.010503798333333,
+    "reformulated": 0.016700172666666013,
+    "split": 0.012282374333332532,
+    "project": 0.014444225666665625,
+    "ufd": 0.01026379000000007
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/auxins, asymptotic, one curve",
+   "group": "drc/auxins",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 8.438738993637745,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.026151485999999835,
+    "reformulated": 0.037130372666666744,
+    "split": 0.02592281733333332,
+    "project": 0.035793591333333076,
+    "ufd": 0.02542274266666696
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/auxins, weibull, own parameters",
+   "group": "drc/auxins",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.014428111244016262,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03715111666666656,
+    "reformulated": 0.06598915566666778,
+    "split": 0.047513910333333666,
+    "project": 0.06335468699999998,
+    "ufd": 0.06652503799999959
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/auxins, four-parameter logistic, shared shape",
+   "group": "drc/auxins",
+   "kind": "shared shape",
+   "dimension": 8,
+   "reference": 0.014453331050199492,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03718091566666715,
+    "reformulated": 0.051552031666666075,
+    "split": 0.037017008666666795,
+    "project": 0.05090009966666583,
+    "ufd": 0.07879651366666647
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/chickweed, log-logistic, one curve",
+   "group": "drc/chickweed",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.0007850432991731752,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.031075150999999874,
+    "reformulated": 0.04101440433333373,
+    "split": 0.02866561100000098,
+    "project": 0.04055308966666763,
+    "ufd": 0.03139201999999922
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/chickweed0, logistic, one curve",
+   "group": "drc/chickweed0",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.02135757650749088,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.021354588666667063,
+    "reformulated": 0.03134912166666707,
+    "split": 0.021355168333333358,
+    "project": 0.02954084066666714,
+    "ufd": 0.019592841999999777
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/chickweed0, biexponential, own parameters",
+   "group": "drc/chickweed0",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.0005401740886888601,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.2934222949999998,
+    "reformulated": 0.18955846799999967,
+    "split": 0.39224548200000103,
+    "project": 0.35884070366666726,
+    "ufd": 0.09692568533333319
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/chickweed0, log-logistic, shared shape",
+   "group": "drc/chickweed0",
+   "kind": "shared shape",
+   "dimension": 8,
+   "reference": 0.0005365365683971374,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.031490258666667735,
+    "reformulated": 0.043470776333332996,
+    "split": 0.03186972066666686,
+    "project": 0.044364205333333295,
+    "ufd": 0.04313391533333366
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/daphnids, four-parameter logistic, one curve",
+   "group": "drc/daphnids",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.5185259931203271,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.012732360000000179,
+    "reformulated": 0.01952444199999988,
+    "split": 0.013094184666665972,
+    "project": 0.01928361366666742,
+    "ufd": 0.012448374000000465
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/daphnids, gompertz, own parameters",
+   "group": "drc/daphnids",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.006984683977053463,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02213628133333338,
+    "reformulated": 0.03188889900000014,
+    "split": 0.02988472199999966,
+    "project": 0.028638577000000016,
+    "ufd": 0.018819410666665704
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/daphnids, michaelis-menten, shared shape",
+   "group": "drc/daphnids",
+   "kind": "shared shape",
+   "dimension": 3,
+   "reference": 0.7225353481535762,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.008282792000000446,
+    "reformulated": 0.011396685666666665,
+    "split": 0.008538498333333436,
+    "project": 0.012769757666666473,
+    "ufd": 0.007443908666666814
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/decontaminants, michaelis-menten, one curve",
+   "group": "drc/decontaminants",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 25.668903107446592,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02301630133333295,
+    "reformulated": 0.03442545799999941,
+    "split": 0.022400409000000582,
+    "project": 0.03265668100000004,
+    "ufd": 0.019663872000000315
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/decontaminants, michaelis-menten, own parameters",
+   "group": "drc/decontaminants",
+   "kind": "own parameters",
+   "dimension": 4,
+   "reference": 20.894324466953904,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.020845711666666784,
+    "reformulated": 0.040027410000000145,
+    "split": 0.02720122433333305,
+    "project": 0.0389702070000002,
+    "ufd": 0.019942405666666534
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/decontaminants, biexponential, shared shape",
+   "group": "drc/decontaminants",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.2522596779399316,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03178791966666624,
+    "reformulated": 0.044786361666666684,
+    "split": 0.02973944199999945,
+    "project": 0.050891372666666435,
+    "ufd": 0.04584446300000137
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/earthworms, michaelis-menten, one curve",
+   "group": "drc/earthworms",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 0.11133754616048827,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.010536935999999756,
+    "reformulated": 0.014944431000000572,
+    "split": 0.012578040666666604,
+    "project": 0.013323266,
+    "ufd": 0.008415168333333334
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/etmotc, michaelis-menten, one curve",
+   "group": "drc/etmotc",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 0.007689136729406861,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.018227550666666776,
+    "reformulated": 0.02994790366666633,
+    "split": 0.0204490866666666,
+    "project": 0.029730671666665653,
+    "ufd": 0.020436873333333327
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/etmotc, log-logistic, own parameters",
+   "group": "drc/etmotc",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 2.7148921862156888e-05,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.0,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.10287232533333206,
+    "reformulated": null,
+    "split": 0.42382073800000003,
+    "project": 0.6494356065,
+    "ufd": 0.10448408466666637
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/etmotc, michaelis-menten, shared shape",
+   "group": "drc/etmotc",
+   "kind": "shared shape",
+   "dimension": 9,
+   "reference": 0.007301277402549392,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.017966864666666044,
+    "reformulated": 0.030541427333332972,
+    "split": 0.02101955866666631,
+    "project": 0.03417324766666668,
+    "ufd": 0.033677444666665224
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/germination, log-logistic, one curve",
+   "group": "drc/germination",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.30369132240944,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.037360369000001135,
+    "reformulated": 0.06454198833333306,
+    "split": 0.03608652099999987,
+    "project": 0.059881482666665896,
+    "ufd": 0.055677408666666484
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/germination, michaelis-menten, own parameters",
+   "group": "drc/germination",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 1.0751901130228467,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.026975072666665767,
+    "reformulated": 0.07860199500000038,
+    "split": 0.04742335533333305,
+    "project": 0.0444798770000007,
+    "ufd": 0.026543747333332608
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/germination, logistic, shared shape",
+   "group": "drc/germination",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 0.27029431805785714,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.029187286999999618,
+    "reformulated": 0.04985003300000024,
+    "split": 0.02384725200000008,
+    "project": 0.044526316666668286,
+    "ufd": 0.06446019166666635
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/glymet, log-logistic, one curve",
+   "group": "drc/glymet",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.2890496837337535,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.027769635999999192,
+    "reformulated": 0.04570046700000003,
+    "split": 0.029165962999999923,
+    "project": 0.045426604333332087,
+    "ufd": 0.04057711866666688
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/glymet, michaelis-menten, own parameters",
+   "group": "drc/glymet",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 17.03373472608243,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04282357900000008,
+    "reformulated": 0.09247802566666685,
+    "split": 0.05912622700000014,
+    "project": 0.07755673100000005,
+    "ufd": 0.026768851333332993
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/glymet, michaelis-menten, shared shape",
+   "group": "drc/glymet",
+   "kind": "shared shape",
+   "dimension": 9,
+   "reference": 17.03373472608243,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.024618592333333328,
+    "reformulated": 0.041216061333332256,
+    "split": 0.0224906539999985,
+    "project": 0.043501021333333036,
+    "ufd": 0.041173588666666795
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/heartrate, four-parameter logistic, one curve",
+   "group": "drc/heartrate",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.021204583651482322,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01256297900000014,
+    "reformulated": 0.023392133333333415,
+    "split": 0.01428353933333426,
+    "project": 0.023210048999999622,
+    "ufd": 0.020240042666666607
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/leaflength, weibull, one curve",
+   "group": "drc/leaflength",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.07132915837324037,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0162520456666669,
+    "reformulated": 0.024992827333333523,
+    "split": 0.01805976033333323,
+    "project": 0.024902408333333497,
+    "ufd": 0.016325838333333564
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/lepidium, michaelis-menten, one curve",
+   "group": "drc/lepidium",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 0.19310797036926425,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.011489835333333698,
+    "reformulated": 0.016066880000000634,
+    "split": 0.01100075366666653,
+    "project": 0.015075564666666708,
+    "ufd": 0.009448098666666146
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/lettuce, four-parameter logistic, one curve",
+   "group": "drc/lettuce",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.08952559910208552,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.013678823666666359,
+    "reformulated": 1.0171094803333338,
+    "split": 0.015109498333333674,
+    "project": 1.0165032146666668,
+    "ufd": 0.011812141666667367
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/mecter, four-parameter logistic, one curve",
+   "group": "drc/mecter",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.2642562227964453,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.030200857666666654,
+    "reformulated": 0.041492408666666564,
+    "split": 0.030533137000000005,
+    "project": 0.04224109133333235,
+    "ufd": 0.0390108786666666
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/mecter, log-logistic, own parameters",
+   "group": "drc/mecter",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 0.005929572180525185,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05299441533333349,
+    "reformulated": 0.13301964133333324,
+    "split": 0.17008528633333345,
+    "project": 0.32217332299999973,
+    "ufd": 0.11057294100000004
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/mecter, biexponential, shared shape",
+   "group": "drc/mecter",
+   "kind": "shared shape",
+   "dimension": 14,
+   "reference": 0.006447196485298517,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03581678333333338,
+    "reformulated": 0.40114355166666654,
+    "split": 0.04366340600000029,
+    "project": 0.4002592483333333,
+    "ufd": 0.12251103533333325
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/metals, michaelis-menten, one curve",
+   "group": "drc/metals",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 9.417091275888541,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03681015366666607,
+    "reformulated": 0.05568441866666637,
+    "split": 0.036303908666666475,
+    "project": 0.0574673799999994,
+    "ufd": 0.04022779699999942
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/metals, biexponential, own parameters",
+   "group": "drc/metals",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 0.001004570769202144,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.21695367933333287,
+    "reformulated": 0.1551626516666662,
+    "split": 0.2560221223333337,
+    "project": 0.20900524366666584,
+    "ufd": 0.10419306599999938
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/metals, logistic, shared shape",
+   "group": "drc/metals",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 0.0030006341742504473,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.331461676666667,
+    "reformulated": 0.1108948923333329,
+    "split": 0.3622535573333335,
+    "project": 0.10777285466666668,
+    "ufd": 0.20595308099999957
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/methionine, gompertz, one curve",
+   "group": "drc/methionine",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.5290037244231307,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.00975815000000028,
+    "reformulated": 0.014263415333331864,
+    "split": 0.009349019333333578,
+    "project": 0.014082983666666493,
+    "ufd": 0.009066266666666767
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/nasturtium, michaelis-menten, one curve",
+   "group": "drc/nasturtium",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 0.29730249769227074,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01211342033333255,
+    "reformulated": 0.016718877333333566,
+    "split": 0.011450327333333288,
+    "project": 0.014588497666666736,
+    "ufd": 0.009752354666667054
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/ryegrass, michaelis-menten, one curve",
+   "group": "drc/ryegrass",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 0.20154068100177058,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.008936311333333613,
+    "reformulated": 0.013233410999999987,
+    "split": 0.008099734333333034,
+    "project": 0.013321790999999935,
+    "ufd": 0.006579246666665779
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/selenium, michaelis-menten, one curve",
+   "group": "drc/selenium",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 2.821560992453164,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.007669652000000286,
+    "reformulated": 0.014012054666665996,
+    "split": 0.00976578533333348,
+    "project": 0.012889212333333214,
+    "ufd": 0.005351465000000388
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/selenium, four-parameter logistic, own parameters",
+   "group": "drc/selenium",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 0.002064287261304792,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0493344199999998,
+    "reformulated": 0.39248533566666666,
+    "split": 0.08963580366666635,
+    "project": 1.0430833553333336,
+    "ufd": 0.03946079366666666
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/selenium, gompertz, shared shape",
+   "group": "drc/selenium",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.02643179401216677,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.014620417333333672,
+    "reformulated": 0.021858257666666676,
+    "split": 0.014658539000000323,
+    "project": 0.018389235999999736,
+    "ufd": 0.022421627666666815
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/spinach, four-parameter logistic, one curve",
+   "group": "drc/spinach",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.34921471290902883,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02718245799999967,
+    "reformulated": 0.041353410666667166,
+    "split": 0.02517249766666681,
+    "project": 0.037067226666667175,
+    "ufd": 0.03247901499999961
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/terbuthylazin, weibull, one curve",
+   "group": "drc/terbuthylazin",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.04352133715541604,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.012186293333333728,
+    "reformulated": 0.0200666663333345,
+    "split": 0.013147855666667022,
+    "project": 0.0175585519999996,
+    "ufd": 0.0166935119999998
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/vinclozolin, logistic, one curve",
+   "group": "drc/vinclozolin",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.3014015666475937,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.017866136000000015,
+    "reformulated": 0.02695779533333346,
+    "split": 0.01815459166666648,
+    "project": 0.024406321333333203,
+    "ufd": 0.020056052666666584
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/vinclozolin, gompertz, own parameters",
+   "group": "drc/vinclozolin",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 2.6107971134457597,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07017378000000019,
+    "reformulated": 0.09482580266666636,
+    "split": 0.08642548566666619,
+    "project": 0.0504838206666666,
+    "ufd": 0.08248675166666608
+   },
+   "errors": {}
+  },
+  {
+   "name": "drc/vinclozolin, gompertz, shared shape",
+   "group": "drc/vinclozolin",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 2.627288232266289,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01939683833333336,
+    "reformulated": 0.03086165966666643,
+    "split": 0.022062847333333302,
+    "project": 0.02777638666666693,
+    "ufd": 0.04560750099999996
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Alfalfa, log-logistic, one curve",
+   "group": "nlme/Alfalfa",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 5.350704264021537,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.027688449999999736,
+    "reformulated": 0.3653335603333338,
+    "split": 0.030090658000000364,
+    "project": 0.37206707533333433,
+    "ufd": 0.028479684000000265
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Alfalfa, asymptotic, own parameters",
+   "group": "nlme/Alfalfa",
+   "kind": "own parameters",
+   "dimension": 9,
+   "reference": 0.017372995650878572,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04107629500000032,
+    "reformulated": 0.07749441200000007,
+    "split": 0.05838057066666661,
+    "project": 0.05350006900000004,
+    "ufd": 0.023099135333333257
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Alfalfa, asymptotic, shared shape",
+   "group": "nlme/Alfalfa",
+   "kind": "shared shape",
+   "dimension": 7,
+   "reference": 0.017373826399987635,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.032796259333333445,
+    "reformulated": 0.04634635366666654,
+    "split": 0.03166643499999999,
+    "project": 0.04629475500000021,
+    "ufd": 0.02905350033333326
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Assay, gompertz, one curve",
+   "group": "nlme/Assay",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 4.965277779323635,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.036125311999999875,
+    "reformulated": 0.037887674333333475,
+    "split": 0.03929728033333347,
+    "project": 0.028603392666666522,
+    "ufd": 0.029768180999999894
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Assay, michaelis-menten, own parameters",
+   "group": "nlme/Assay",
+   "kind": "own parameters",
+   "dimension": 4,
+   "reference": 1.2205128795903557,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.013451704999999295,
+    "reformulated": 0.02674788666666572,
+    "split": 0.01799659033333356,
+    "project": 0.021633838000000516,
+    "ufd": 0.01272025533333337
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Assay, biexponential, shared shape",
+   "group": "nlme/Assay",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 1.215278041274087,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05580574533333257,
+    "reformulated": 0.06709224600000081,
+    "split": 0.054027581333332485,
+    "project": 0.06609433566666774,
+    "ufd": 0.01988071400000102
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/BodyWeight, gompertz, one curve",
+   "group": "nlme/BodyWeight",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.06581101613771805,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.031218127333333307,
+    "reformulated": 0.042194418666666365,
+    "split": 0.029139213000000108,
+    "project": 0.03621782300000002,
+    "ufd": 0.034731394999999964
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/BodyWeight, michaelis-menten, own parameters",
+   "group": "nlme/BodyWeight",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.008852959329176572,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.010468816000000011,
+    "reformulated": 0.033486862666666894,
+    "split": 0.02079188166666679,
+    "project": 0.01640136400000003,
+    "ufd": 0.007176166666666243
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/BodyWeight, asymptotic, shared shape",
+   "group": "nlme/BodyWeight",
+   "kind": "shared shape",
+   "dimension": 9,
+   "reference": 0.0017371811148239567,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02119593633333332,
+    "reformulated": 0.027056379999999658,
+    "split": 0.01713208166666765,
+    "project": 0.02732993800000057,
+    "ufd": 0.016821770333332726
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Cefamandole, four-parameter logistic, one curve",
+   "group": "nlme/Cefamandole",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.1934607754566409,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.020727009333333157,
+    "reformulated": 0.04260732500000034,
+    "split": 0.023713853000000285,
+    "project": 0.0308560800000001,
+    "ufd": 0.024661275000000298
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Cefamandole, weibull, own parameters",
+   "group": "nlme/Cefamandole",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 1.4724565632124789e-05,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07621184066666586,
+    "reformulated": 0.1827181110000001,
+    "split": 0.2026565773333331,
+    "project": 0.08688098533333359,
+    "ufd": 0.09521492233333362
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Cefamandole, asymptotic, shared shape",
+   "group": "nlme/Cefamandole",
+   "kind": "shared shape",
+   "dimension": 17,
+   "reference": 0.0006513727957727071,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.024026254999998404,
+    "reformulated": 0.04699108900000012,
+    "split": 0.023933871999999967,
+    "project": 0.04080631199999951,
+    "ufd": 0.06622324866666673
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Dialyzer, gompertz, one curve",
+   "group": "nlme/Dialyzer",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.05166239436801639,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03333976033333327,
+    "reformulated": 0.04320438366666698,
+    "split": 0.034445404999999894,
+    "project": 0.03762908566666686,
+    "ufd": 0.03617046733333277
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Dialyzer, log-logistic, own parameters",
+   "group": "nlme/Dialyzer",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.023634165417301498,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05249137333333361,
+    "reformulated": 0.8828134005000006,
+    "split": 0.0597616086666668,
+    "project": 0.08381181166666589,
+    "ufd": 0.08689151900000125
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Dialyzer, gompertz, shared shape",
+   "group": "nlme/Dialyzer",
+   "kind": "shared shape",
+   "dimension": 4,
+   "reference": 0.042569595793832106,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.030488774333333524,
+    "reformulated": 0.04348438733333312,
+    "split": 0.03450356700000009,
+    "project": 0.03916845233333296,
+    "ufd": 0.03393102333333312
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Earthquake, michaelis-menten, one curve",
+   "group": "nlme/Earthquake",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 1.1755018383244324,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02345641066666711,
+    "reformulated": 0.03475043000000033,
+    "split": 0.024245298999999203,
+    "project": 0.030229386999998862,
+    "ufd": 0.02241422266666652
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Earthquake, michaelis-menten, own parameters",
+   "group": "nlme/Earthquake",
+   "kind": "own parameters",
+   "dimension": 4,
+   "reference": 0.690373092157135,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.021167396666666782,
+    "reformulated": 0.036576715666666836,
+    "split": 0.02243872866666659,
+    "project": 0.03181854433333283,
+    "ufd": 0.02016020799999933
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Earthquake, biexponential, shared shape",
+   "group": "nlme/Earthquake",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.3689521082275854,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03884191633333304,
+    "reformulated": 0.38589274366666676,
+    "split": 0.03995108266666684,
+    "project": 0.3902407006666664,
+    "ufd": 0.06422146466666649
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Fatigue, weibull, one curve",
+   "group": "nlme/Fatigue",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.023411194010172238,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.039602349666666724,
+    "reformulated": 0.060797507000000195,
+    "split": 0.04582490200000048,
+    "project": 0.05733687966666645,
+    "ufd": 0.0537156250000006
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Fatigue, four-parameter logistic, own parameters",
+   "group": "nlme/Fatigue",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 2.845253565820899e-05,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04915448766666586,
+    "reformulated": 0.1142034326666667,
+    "split": 0.12611011399999997,
+    "project": 0.10210132533333427,
+    "ufd": 0.0864565123333332
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Fatigue, michaelis-menten, shared shape",
+   "group": "nlme/Fatigue",
+   "kind": "shared shape",
+   "dimension": 9,
+   "reference": 0.06766291397963496,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01518582766666668,
+    "reformulated": 0.03071030266666656,
+    "split": 0.01885591266666727,
+    "project": 0.03416047266666696,
+    "ufd": 0.02771810166666734
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Gasoline, four-parameter logistic, one curve",
+   "group": "nlme/Gasoline",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.917069119453531,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.020708938666668193,
+    "reformulated": 0.03263428699999982,
+    "split": 0.017575949333333545,
+    "project": 0.03077904766666754,
+    "ufd": 0.03265346199999941
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Glucose, log-logistic, one curve",
+   "group": "nlme/Glucose",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.27246348270037596,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03527876566666658,
+    "reformulated": 0.06384525766666667,
+    "split": 0.031944865666667134,
+    "project": 0.06242052566666848,
+    "ufd": 0.04587218499999973
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Glucose, logistic, own parameters",
+   "group": "nlme/Glucose",
+   "kind": "own parameters",
+   "dimension": 18,
+   "reference": 0.007033677668598302,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.445195501333333,
+    "reformulated": 0.49418244633333375,
+    "split": 0.4963177406666664,
+    "project": 0.21661400033333345,
+    "ufd": 0.050644247333333205
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Glucose, log-logistic, shared shape",
+   "group": "nlme/Glucose",
+   "kind": "shared shape",
+   "dimension": 14,
+   "reference": 0.007033677668598302,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.025920530999999396,
+    "reformulated": 0.07539531399999994,
+    "split": 0.030734677666666637,
+    "project": 0.0729024280000002,
+    "ufd": 0.05019884500000001
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Glucose2, michaelis-menten, one curve",
+   "group": "nlme/Glucose2",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 7.484153104347693,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.019705078333333386,
+    "reformulated": 0.02947134033333369,
+    "split": 0.01979797266666683,
+    "project": 0.03057601133333332,
+    "ufd": 0.02159546433333359
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Glucose2, biexponential, own parameters",
+   "group": "nlme/Glucose2",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 7.000156980945226,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 0.3333333333333333,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07108896566666682,
+    "reformulated": 0.4276367616666654,
+    "split": 0.17833860800000054,
+    "project": 2.165170013999999,
+    "ufd": 0.15739118799999918
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Glucose2, log-logistic, shared shape",
+   "group": "nlme/Glucose2",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 7.000042800613082,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03367733766666644,
+    "reformulated": 0.0831022379999992,
+    "split": 0.04026866266666662,
+    "project": 0.09290268899999947,
+    "ufd": 0.16359330333333424
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Gun, gompertz, one curve",
+   "group": "nlme/Gun",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 2.932764262373253,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.031146440000000258,
+    "reformulated": 0.04258305033333302,
+    "split": 0.02849133033333325,
+    "project": 0.043247124333333296,
+    "ufd": 0.021699498333333622
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Gun, asymptotic, own parameters",
+   "group": "nlme/Gun",
+   "kind": "own parameters",
+   "dimension": 9,
+   "reference": 2.8052044381614474,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.027740714666666683,
+    "reformulated": 0.0629516560000001,
+    "split": 0.04244917700000025,
+    "project": 1.5341921809999999,
+    "ufd": 0.02312818499999884
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Gun, logistic, shared shape",
+   "group": "nlme/Gun",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 2.7866088030298926,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.30338634500000045,
+    "reformulated": 0.08272538200000017,
+    "split": 0.2865134943333321,
+    "project": 0.07721113799999942,
+    "ufd": 0.15067527533333283
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/IGF, four-parameter logistic, one curve",
+   "group": "nlme/IGF",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.16339664761496614,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02927606933333286,
+    "reformulated": 0.04347721933333304,
+    "split": 0.035632873999999225,
+    "project": 0.04842380266666716,
+    "ufd": 0.0383896843333334
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/IGF, gompertz, own parameters",
+   "group": "nlme/IGF",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 0.04261754311162212,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.08886738966666652,
+    "reformulated": 0.08887994600000006,
+    "split": 0.0863446453333337,
+    "project": 0.06282733900000063,
+    "ufd": 0.0695145910000002
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/IGF, biexponential, shared shape",
+   "group": "nlme/IGF",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.025881722647050166,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03816201866666624,
+    "reformulated": 0.06228421199999993,
+    "split": 0.03937282033333389,
+    "project": 0.061005372333333106,
+    "ufd": 0.07728249000000116
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Machines, four-parameter logistic, one curve",
+   "group": "nlme/Machines",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 2.2443067394573,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.028122930999999813,
+    "reformulated": 0.04901918533333305,
+    "split": 0.030740210333333334,
+    "project": 0.04894347400000084,
+    "ufd": 0.05187315833333243
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Machines, logistic, own parameters",
+   "group": "nlme/Machines",
+   "kind": "own parameters",
+   "dimension": 9,
+   "reference": 0.4984567901234568,
+   "success": {
+    "original": 0.6666666666666666,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.7742954744999997,
+    "reformulated": 0.06886102433333363,
+    "split": 0.2407401193333333,
+    "project": 0.09880250400000001,
+    "ufd": 0.028100446999999917
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Machines, gompertz, shared shape",
+   "group": "nlme/Machines",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 0.4984567901234568,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.028029200333334003,
+    "reformulated": 0.042255461333332946,
+    "split": 0.029453664333333112,
+    "project": 0.04022610966666681,
+    "ufd": 0.023476653666666774
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/MathAchSchool, asymptotic, one curve",
+   "group": "nlme/MathAchSchool",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.0011673897390376056,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.048714785666666906,
+    "reformulated": 0.07025568266666642,
+    "split": 0.04940621466666606,
+    "project": 0.06995686899999971,
+    "ufd": 0.050629841999999904
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/MathAchSchool, asymptotic, own parameters",
+   "group": "nlme/MathAchSchool",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.00043635162878095945,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05299288099999947,
+    "reformulated": 0.08498409366666675,
+    "split": 0.06684741033333341,
+    "project": 0.07675148966666627,
+    "ufd": 0.06404242499999906
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/MathAchSchool, asymptotic, shared shape",
+   "group": "nlme/MathAchSchool",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 0.0004383049818708768,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05194509266666699,
+    "reformulated": 0.07283361833333342,
+    "split": 0.051565588333333544,
+    "project": 0.07134155966666682,
+    "ufd": 0.0778383500000001
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/MathAchieve, four-parameter logistic, one curve",
+   "group": "nlme/MathAchieve",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.031145081033348045,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04928655900000045,
+    "reformulated": 0.08583844799999958,
+    "split": 0.04281484499999877,
+    "project": 0.09274769833333345,
+    "ufd": 0.06155017099999949
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/MathAchieve, four-parameter logistic, own parameters",
+   "group": "nlme/MathAchieve",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.014140059803163633,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.056561381333333445,
+    "reformulated": 0.09022923966666714,
+    "split": 0.05733088433333333,
+    "project": 0.09297454499999863,
+    "ufd": 0.11076401566666709
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/MathAchieve, logistic, shared shape",
+   "group": "nlme/MathAchieve",
+   "kind": "shared shape",
+   "dimension": 4,
+   "reference": 0.024132419415622712,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.038079128333333344,
+    "reformulated": 0.07469825200000013,
+    "split": 0.04453557499999997,
+    "project": 0.06776380699999922,
+    "ufd": 0.06215341766666634
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Meat, logistic, one curve",
+   "group": "nlme/Meat",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 2.2511970024595818,
+   "success": {
+    "original": 0.6666666666666666,
+    "reformulated": 0.0,
+    "split": 0.6666666666666666,
+    "project": 0.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 1.104942478500001,
+    "reformulated": null,
+    "split": 1.1146420580000003,
+    "project": null,
+    "ufd": 0.4131392139999998
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Meat, biexponential, own parameters",
+   "group": "nlme/Meat",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 0.029692378337472132,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04864186566666673,
+    "reformulated": null,
+    "split": 0.09931614300000054,
+    "project": 0.38892801500000057,
+    "ufd": 0.04777492266666661
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Meat, log-logistic, shared shape",
+   "group": "nlme/Meat",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 0.032066242992182754,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02915361633333428,
+    "reformulated": 0.027352856333334213,
+    "split": 0.030380087333333233,
+    "project": 0.036488665666666975,
+    "ufd": 0.04501801733333366
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Milk, log-logistic, one curve",
+   "group": "nlme/Milk",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 9.732811415205923,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05431398733333322,
+    "reformulated": 0.1507755836666671,
+    "split": 0.05559644966666664,
+    "project": 0.1515848336666669,
+    "ufd": 0.07008043166666589
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Milk, logistic, own parameters",
+   "group": "nlme/Milk",
+   "kind": "own parameters",
+   "dimension": 9,
+   "reference": 0.09549306682478208,
+   "success": {
+    "original": 0.6666666666666666,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.9309629655,
+    "reformulated": 0.1096416756666665,
+    "split": 0.4821933313333329,
+    "project": 0.09869599600000041,
+    "ufd": 0.05424562700000083
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Milk, biexponential, shared shape",
+   "group": "nlme/Milk",
+   "kind": "shared shape",
+   "dimension": 8,
+   "reference": 0.09018134303532382,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.12975951266666552,
+    "reformulated": 0.13205683966666637,
+    "split": 0.1526072160000004,
+    "project": 0.13357661600000034,
+    "ufd": 0.09749871666666647
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Muscle, asymptotic, one curve",
+   "group": "nlme/Muscle",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 4.677476010276012,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.023853082333332647,
+    "reformulated": 0.0388622010000003,
+    "split": 0.025412205999999844,
+    "project": 0.03727336766666648,
+    "ufd": 0.027553594666665997
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Muscle, log-logistic, own parameters",
+   "group": "nlme/Muscle",
+   "kind": "own parameters",
+   "dimension": 20,
+   "reference": 3.692765512275545,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.12481195899999864,
+    "reformulated": 1.0898624399999999,
+    "split": 0.12599203766666592,
+    "project": 0.647737223,
+    "ufd": 0.09613900799999997
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Muscle, gompertz, shared shape",
+   "group": "nlme/Muscle",
+   "kind": "shared shape",
+   "dimension": 7,
+   "reference": 4.066516987223748,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.028073386999999467,
+    "reformulated": 0.040104163999999554,
+    "split": 0.02889548700000022,
+    "project": 0.04149164100000036,
+    "ufd": 0.044904426333333414
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Nitrendipene, weibull, one curve",
+   "group": "nlme/Nitrendipene",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 6.898067213004573,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.026465113999999918,
+    "reformulated": 0.042089597999999784,
+    "split": 0.030571824666667524,
+    "project": 0.040089205666666405,
+    "ufd": 0.03439140833333338
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Nitrendipene, asymptotic, own parameters",
+   "group": "nlme/Nitrendipene",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.24313081853611498,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.033028976666666786,
+    "reformulated": 0.05725503666666657,
+    "split": 0.04481469899999979,
+    "project": 0.043982213333333554,
+    "ufd": 0.031622915333333466
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Nitrendipene, biexponential, shared shape",
+   "group": "nlme/Nitrendipene",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 0.24487016739967427,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03706152699999995,
+    "reformulated": 0.05494242633333327,
+    "split": 0.036725488666666216,
+    "project": 0.04359732666666716,
+    "ufd": 0.051700127999999936
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Oats, log-logistic, one curve",
+   "group": "nlme/Oats",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 4.804419738302459,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04276239099999953,
+    "reformulated": 0.053599502666666986,
+    "split": 0.043730869666667026,
+    "project": 0.05156915699999992,
+    "ufd": 0.04321791800000022
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Oats, log-logistic, own parameters",
+   "group": "nlme/Oats",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 4.397806194161327,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.0,
+    "split": 1.0,
+    "project": 0.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.19774471800000062,
+    "reformulated": null,
+    "split": 0.543050575,
+    "project": null,
+    "ufd": 0.09090608366666685
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Oats, weibull, shared shape",
+   "group": "nlme/Oats",
+   "kind": "shared shape",
+   "dimension": 8,
+   "reference": 4.551816837701738,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04134331999999991,
+    "reformulated": 0.09288842100000021,
+    "split": 0.04242517233333339,
+    "project": 0.0842540206666665,
+    "ufd": 0.060396608999999955
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Orthodont, log-logistic, one curve",
+   "group": "nlme/Orthodont",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 7.82937876299974,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04026988166666682,
+    "reformulated": 0.05293322000000048,
+    "split": 0.04580551666666651,
+    "project": 0.0507902403333329,
+    "ufd": 0.04461275400000009
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Orthodont, log-logistic, own parameters",
+   "group": "nlme/Orthodont",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 7.0002765619930205,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.3333333333333333,
+    "split": 1.0,
+    "project": 0.3333333333333333,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.08205316299999968,
+    "reformulated": 2.1047510689999998,
+    "split": 0.12594101899999988,
+    "project": 2.2148006779999996,
+    "ufd": 0.1674588296666665
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Orthodont, log-logistic, shared shape",
+   "group": "nlme/Orthodont",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 7.141570083623319,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03965268266666596,
+    "reformulated": 0.06571636466666704,
+    "split": 0.04265923099999943,
+    "project": 0.07264411833333462,
+    "ufd": 0.10883036366666647
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Ovary, asymptotic, one curve",
+   "group": "nlme/Ovary",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.0851799307330898,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03317844200000036,
+    "reformulated": 0.04324676466666607,
+    "split": 0.03356353799999967,
+    "project": 0.042353452333333465,
+    "ufd": 0.02956289799999882
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Ovary, michaelis-menten, own parameters",
+   "group": "nlme/Ovary",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 0.141510998020482,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.030062436999999775,
+    "reformulated": 0.08254480166666678,
+    "split": 0.05271305266666541,
+    "project": 0.050966367333333075,
+    "ufd": 0.04577065799999991
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Ovary, asymptotic, shared shape",
+   "group": "nlme/Ovary",
+   "kind": "shared shape",
+   "dimension": 17,
+   "reference": 0.08018945231618599,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03686961699999913,
+    "reformulated": 0.07817836133333393,
+    "split": 0.0388137920000009,
+    "project": 0.0718596986666676,
+    "ufd": 0.11489098999999985
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Oxboys, logistic, one curve",
+   "group": "nlme/Oxboys",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.07183275184733179,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.034660950333333794,
+    "reformulated": 0.04096851833333274,
+    "split": 0.035393532666666706,
+    "project": 0.042227514666666556,
+    "ufd": 0.04304819099999927
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Oxboys, gompertz, own parameters",
+   "group": "nlme/Oxboys",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 0.01286387872563214,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.12741232900000007,
+    "reformulated": 0.1316523156666669,
+    "split": 0.10341624266666649,
+    "project": 0.11585461566666784,
+    "ufd": 0.0889106616666675
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Oxboys, weibull, shared shape",
+   "group": "nlme/Oxboys",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 1.4771313339887667e-05,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05790519233333343,
+    "reformulated": 0.11957001333333335,
+    "split": 0.061901471666666964,
+    "project": 0.10851561333333375,
+    "ufd": 0.1802931120000002
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Oxide, asymptotic, one curve",
+   "group": "nlme/Oxide",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.09363102438489043,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.018814924333333316,
+    "reformulated": 0.03005215866666644,
+    "split": 0.019649850666667135,
+    "project": 0.02790193266666637,
+    "ufd": 0.021057195333333983
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Oxide, biexponential, own parameters",
+   "group": "nlme/Oxide",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.010604662651796387,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.038435863000000126,
+    "reformulated": null,
+    "split": 0.0641679789999993,
+    "project": 0.25102292733333353,
+    "ufd": 0.08478833566666684
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Oxide, biexponential, shared shape",
+   "group": "nlme/Oxide",
+   "kind": "shared shape",
+   "dimension": 8,
+   "reference": 0.01060495957288298,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03264847400000015,
+    "reformulated": 0.39633590433333293,
+    "split": 0.033228742333333505,
+    "project": 0.38711378266666685,
+    "ufd": 0.09171266800000015
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/PBG, gompertz, one curve",
+   "group": "nlme/PBG",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 3.79869245493207,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.021425264333333815,
+    "reformulated": 0.022903113000000808,
+    "split": 0.023185622999999527,
+    "project": 0.022116009333333093,
+    "ufd": 0.018312087333333338
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/PBG, asymptotic, own parameters",
+   "group": "nlme/PBG",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.04865803028608679,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02859002899999889,
+    "reformulated": 0.04538791233333347,
+    "split": 0.04116485566666661,
+    "project": 0.038985858666665894,
+    "ufd": 0.022198710999999705
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/PBG, gompertz, shared shape",
+   "group": "nlme/PBG",
+   "kind": "shared shape",
+   "dimension": 4,
+   "reference": 0.2710621300227347,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02215412866666681,
+    "reformulated": 0.02744990199999971,
+    "split": 0.022239902000000072,
+    "project": 0.02345802333333295,
+    "ufd": 0.01864396266666783
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Phenobarb, weibull, one curve",
+   "group": "nlme/Phenobarb",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.02053661500755629,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03887572933333209,
+    "reformulated": 0.06238780433333361,
+    "split": 0.0447577576666666,
+    "project": 0.05521127433333254,
+    "ufd": 0.056015972333333774
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Phenobarb, biexponential, own parameters",
+   "group": "nlme/Phenobarb",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.005677405133519904,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.3333333333333333,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.085463006333334,
+    "reformulated": 3.0948702790000002,
+    "split": 0.09159124099999971,
+    "project": 0.23937668866666603,
+    "ufd": 0.08427848066666706
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Phenobarb, gompertz, shared shape",
+   "group": "nlme/Phenobarb",
+   "kind": "shared shape",
+   "dimension": 4,
+   "reference": 0.008334846312296022,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.033935140999999135,
+    "reformulated": 0.04856297600000007,
+    "split": 0.03453185766666644,
+    "project": 0.047641370333333675,
+    "ufd": 0.03817246433333262
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Pixel, michaelis-menten, one curve",
+   "group": "nlme/Pixel",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 6.497257222071507,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.020550755333333726,
+    "reformulated": 0.02903841900000015,
+    "split": 0.020594538999999745,
+    "project": 0.0289679673333334,
+    "ufd": 0.01990991466666614
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Pixel, log-logistic, own parameters",
+   "group": "nlme/Pixel",
+   "kind": "own parameters",
+   "dimension": 20,
+   "reference": 5.125846667323182,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05908695066666484,
+    "reformulated": 0.45715373133333365,
+    "split": 0.1097371673333337,
+    "project": 0.44398128333333337,
+    "ufd": 0.11166469733333262
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Pixel, gompertz, shared shape",
+   "group": "nlme/Pixel",
+   "kind": "shared shape",
+   "dimension": 7,
+   "reference": 5.126879166502018,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.026728580333333696,
+    "reformulated": 0.04107667733333287,
+    "split": 0.02802078299999966,
+    "project": 0.03908312166666672,
+    "ufd": 0.03524392933333272
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Quinidine, logistic, one curve",
+   "group": "nlme/Quinidine",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 1.8075110980214402,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05194549200000035,
+    "reformulated": 0.07181417699999988,
+    "split": 0.04319699466666638,
+    "project": 0.06717434866666612,
+    "ufd": 0.058428636666666645
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Quinidine, log-logistic, own parameters",
+   "group": "nlme/Quinidine",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.538647170232804,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04848572399999984,
+    "reformulated": 0.08767312866666647,
+    "split": 0.058787211333334234,
+    "project": 0.09955824799999968,
+    "ufd": 0.0819494773333324
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Quinidine, biexponential, shared shape",
+   "group": "nlme/Quinidine",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.257056261841788,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.044409611999999786,
+    "reformulated": 1.0758366343333339,
+    "split": 0.05265564566666662,
+    "project": 1.0706912423333337,
+    "ufd": 0.09282583433333276
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Rail, four-parameter logistic, one curve",
+   "group": "nlme/Rail",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.037038835859378456,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.011935846333333444,
+    "reformulated": 0.016888665666666535,
+    "split": 0.012365502000000342,
+    "project": 0.0154131083333333,
+    "ufd": 0.009788183333332867
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/RatPupWeight, log-logistic, one curve",
+   "group": "nlme/RatPupWeight",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.03349913058419758,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03704983666666761,
+    "reformulated": 0.06503629366666708,
+    "split": 0.03826065800000045,
+    "project": 0.06760288333333382,
+    "ufd": 0.05354947066666645
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/RatPupWeight, log-logistic, own parameters",
+   "group": "nlme/RatPupWeight",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.01312083529344029,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04714074733333362,
+    "reformulated": 0.06580499300000042,
+    "split": 0.055563158333333064,
+    "project": 0.07715735533333283,
+    "ufd": 0.08152822700000005
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/RatPupWeight, asymptotic, shared shape",
+   "group": "nlme/RatPupWeight",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 0.029362222364797047,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.027016733666665498,
+    "reformulated": 0.049932805666665914,
+    "split": 0.035490704666666914,
+    "project": 0.040728427999999685,
+    "ufd": 0.048336584999999654
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Relaxin, biexponential, one curve",
+   "group": "nlme/Relaxin",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.12642229378596365,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03697282533333368,
+    "reformulated": 0.3695339863333332,
+    "split": 0.038307424999999284,
+    "project": 0.36041799099999966,
+    "ufd": 0.06351744433333344
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Relaxin, log-logistic, own parameters",
+   "group": "nlme/Relaxin",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 0.001812789950598815,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.0,
+    "split": 1.0,
+    "project": 0.3333333333333333,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.11140252966666668,
+    "reformulated": null,
+    "split": 0.23448223333333387,
+    "project": 2.6137866659999993,
+    "ufd": 0.13677824533333371
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Relaxin, four-parameter logistic, shared shape",
+   "group": "nlme/Relaxin",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.0017913196711473601,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.034845031333333276,
+    "reformulated": 0.08193472000000046,
+    "split": 0.03618171933333356,
+    "project": 0.0817165976666668,
+    "ufd": 0.09871869766666681
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Remifentanil, logistic, one curve",
+   "group": "nlme/Remifentanil",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.13295056591634116,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04423425233333352,
+    "reformulated": 0.06109891799999959,
+    "split": 0.04068793499999964,
+    "project": 0.05837037133333345,
+    "ufd": 0.05271639700000019
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Remifentanil, biexponential, own parameters",
+   "group": "nlme/Remifentanil",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 0.0036305947349843334,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.3333333333333333,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.09038741766666665,
+    "reformulated": 3.0629358790000003,
+    "split": 0.045522402999999954,
+    "project": 0.5218960206666666,
+    "ufd": 0.030308112999998915
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Remifentanil, asymptotic, shared shape",
+   "group": "nlme/Remifentanil",
+   "kind": "shared shape",
+   "dimension": 9,
+   "reference": 0.0036305947349843334,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.06636909999999996,
+    "reformulated": 1.0552168484999989,
+    "split": 0.06779485733333239,
+    "project": 1.0464243954999999,
+    "ufd": 0.0366121916666667
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Soybean, weibull, one curve",
+   "group": "nlme/Soybean",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 10.354908164693477,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03279349500000084,
+    "reformulated": 0.04353355500000008,
+    "split": 0.03423945366666657,
+    "project": 0.04804833499999983,
+    "ufd": 0.0493541706666664
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Soybean, gompertz, own parameters",
+   "group": "nlme/Soybean",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 3.644320732125508e-06,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.17777300533333337,
+    "reformulated": 0.2624793186666663,
+    "split": 0.29970778733333403,
+    "project": 0.1693754833333331,
+    "ufd": 0.0890870446666671
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Soybean, asymptotic, shared shape",
+   "group": "nlme/Soybean",
+   "kind": "shared shape",
+   "dimension": 17,
+   "reference": 7.778167562813545e-06,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.032944046333333254,
+    "reformulated": 0.05777646100000015,
+    "split": 0.02957083233333317,
+    "project": 0.057634066000000615,
+    "ufd": 0.04948044099999945
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Spruce, gompertz, one curve",
+   "group": "nlme/Spruce",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 10.163133758915201,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0922942106666677,
+    "reformulated": 0.07127663000000013,
+    "split": 0.09161973400000045,
+    "project": 0.07070743266666686,
+    "ufd": 0.05820659299999983
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Spruce, four-parameter logistic, own parameters",
+   "group": "nlme/Spruce",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 0.2958157095803994,
+   "success": {
+    "original": 0.0,
+    "reformulated": 0.0,
+    "split": 0.3333333333333333,
+    "project": 0.0,
+    "ufd": 0.6666666666666666
+   },
+   "expected_time": {
+    "original": null,
+    "reformulated": null,
+    "split": 2.6400649639999996,
+    "project": null,
+    "ufd": 1.3662738835000006
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Spruce, biexponential, shared shape",
+   "group": "nlme/Spruce",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.3232393620967939,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0718743616666672,
+    "reformulated": 0.7915388694999992,
+    "split": 0.07415514333333384,
+    "project": 0.5294475473333323,
+    "ufd": 0.20043971200000074
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Tetracycline1, biexponential, one curve",
+   "group": "nlme/Tetracycline1",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.1319085806434157,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.020978969333332504,
+    "reformulated": 1.0233152130000007,
+    "split": 0.01941346966666724,
+    "project": 1.0082845613333333,
+    "ufd": 0.038241825666666784
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Tetracycline1, michaelis-menten, own parameters",
+   "group": "nlme/Tetracycline1",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.19603991248904343,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.011674110999999598,
+    "reformulated": 0.037477356666666926,
+    "split": 0.021604888999999794,
+    "project": 0.021223201333333108,
+    "ufd": 0.0130209973333321
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Tetracycline1, michaelis-menten, shared shape",
+   "group": "nlme/Tetracycline1",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 0.1961559048797521,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.011532863000000323,
+    "reformulated": 0.018839306333333344,
+    "split": 0.012415504666666521,
+    "project": 0.01614206399999955,
+    "ufd": 0.012265496666665618
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Wafer, log-logistic, one curve",
+   "group": "nlme/Wafer",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.1018163885487611,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03420650733333367,
+    "reformulated": 0.06550701866666649,
+    "split": 0.034934753000000096,
+    "project": 0.06400255266666714,
+    "ufd": 0.04375411133333329
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Wafer, logistic, own parameters",
+   "group": "nlme/Wafer",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 0.0014999999999999994,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05322579066666622,
+    "reformulated": 0.11521713633333282,
+    "split": 0.1103470436666667,
+    "project": 0.09380762366666673,
+    "ufd": 0.0967373840000006
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Wafer, log-logistic, shared shape",
+   "group": "nlme/Wafer",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.0014999999999999994,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03849703766666609,
+    "reformulated": 0.08774216300000119,
+    "split": 0.03233980499999974,
+    "project": 0.07978428033333292,
+    "ufd": 0.18593636033333225
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Wheat, asymptotic, one curve",
+   "group": "nlme/Wheat",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.026762520994270095,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.017835664666666418,
+    "reformulated": 0.026525190000000975,
+    "split": 0.018890668666666183,
+    "project": 0.027871772999999617,
+    "ufd": 0.01835958533333371
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Wheat, asymptotic, own parameters",
+   "group": "nlme/Wheat",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.0007208543276034429,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.031718303999999906,
+    "reformulated": 0.05882757200000022,
+    "split": 0.054466891666666704,
+    "project": 0.03854843700000051,
+    "ufd": 0.03451616666666646
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Wheat, gompertz, shared shape",
+   "group": "nlme/Wheat",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.01708901190008683,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02067948766666694,
+    "reformulated": 0.029243683000000093,
+    "split": 0.0214726670000005,
+    "project": 0.02880590933333327,
+    "ufd": 0.02737377599999924
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Wheat2, four-parameter logistic, one curve",
+   "group": "nlme/Wheat2",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.08785520601375585,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.030097024000000028,
+    "reformulated": 0.047121945000000075,
+    "split": 0.031282992333333315,
+    "project": 0.04569465399999976,
+    "ufd": 0.04532844599999978
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Wheat2, four-parameter logistic, own parameters",
+   "group": "nlme/Wheat2",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 0.00012934089717776768,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05361546166666701,
+    "reformulated": 0.12976575533333387,
+    "split": 0.12335822466666595,
+    "project": 0.10953762333333349,
+    "ufd": 0.071435830333332
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/Wheat2, asymptotic, shared shape",
+   "group": "nlme/Wheat2",
+   "kind": "shared shape",
+   "dimension": 17,
+   "reference": 0.0011105868409290454,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.027559517666666682,
+    "reformulated": 0.059987722666666854,
+    "split": 0.02790283999999943,
+    "project": 0.05912046299999988,
+    "ufd": 0.09464988033333348
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/bdf, asymptotic, one curve",
+   "group": "nlme/bdf",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.027319102873567074,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04499280766666717,
+    "reformulated": 0.06760161266666682,
+    "split": 0.04945265066666662,
+    "project": 0.06705251566666615,
+    "ufd": 0.04714894533333217
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/bdf, biexponential, own parameters",
+   "group": "nlme/bdf",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 0.0022961655518505186,
+   "success": {
+    "original": 0.3333333333333333,
+    "reformulated": 0.0,
+    "split": 0.3333333333333333,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 2.8179670650000004,
+    "reformulated": null,
+    "split": 2.9497269160000004,
+    "project": 1.3064750905000002,
+    "ufd": 0.17797839033333337
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/bdf, gompertz, shared shape",
+   "group": "nlme/bdf",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 0.0011255118199755124,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.061481662999998576,
+    "reformulated": 0.08892625366666677,
+    "split": 0.05464032333333346,
+    "project": 0.07683239233333324,
+    "ufd": 0.11946018633333318
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/ergoStool, gompertz, one curve",
+   "group": "nlme/ergoStool",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.04204233543856036,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.015536421333333328,
+    "reformulated": 0.019077245666666798,
+    "split": 0.017457839999999614,
+    "project": 0.01892428933333316,
+    "ufd": 0.013046796333333019
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/ergoStool, four-parameter logistic, own parameters",
+   "group": "nlme/ergoStool",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.002585983778469169,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.016286464666666944,
+    "reformulated": 0.02481329033333335,
+    "split": 0.019266533666667012,
+    "project": 0.017991437000000204,
+    "ufd": 0.021044410333333968
+   },
+   "errors": {}
+  },
+  {
+   "name": "nlme/ergoStool, michaelis-menten, shared shape",
+   "group": "nlme/ergoStool",
+   "kind": "shared shape",
+   "dimension": 3,
+   "reference": 0.0151175768631058,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.006365584333333156,
+    "reformulated": 0.01040089333333342,
+    "split": 0.005746910333333706,
+    "project": 0.010901815333333162,
+    "ufd": 0.005051583666666544
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/AirPassengers, michaelis-menten, one curve",
+   "group": "datasets/AirPassengers",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 9.79389464236668,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.033267458333332854,
+    "reformulated": 0.053577584333333185,
+    "split": 0.03523066666666649,
+    "project": 0.053049971333333446,
+    "ufd": 0.03532004666666744
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/BJsales.lead, log-logistic, one curve",
+   "group": "datasets/BJsales.lead",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.0005019995647243588,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05803508433333401,
+    "reformulated": 0.09572760999999937,
+    "split": 0.06051888433333307,
+    "project": 0.09864385099999977,
+    "ufd": 0.10299413633333354
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/BJsales, four-parameter logistic, one curve",
+   "group": "datasets/BJsales",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 1.951071887395342e-05,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0627397593333338,
+    "reformulated": 0.0981478426666668,
+    "split": 0.056409901999999214,
+    "project": 0.09801664733333244,
+    "ufd": 0.07177554433333337
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/ChickWeight, weibull, one curve",
+   "group": "datasets/ChickWeight",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.00951312730635149,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04832961699999938,
+    "reformulated": 0.06845948999999892,
+    "split": 0.0448464476666676,
+    "project": 0.06656313299999993,
+    "ufd": 0.06833611766666674
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/ChickWeight, biexponential, own parameters",
+   "group": "datasets/ChickWeight",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 0.0036528143651200075,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.29472122333333245,
+    "reformulated": 0.4418917443333334,
+    "split": 0.46285228466666734,
+    "project": 0.6211938886666667,
+    "ufd": 0.09790723933333349
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/ChickWeight, four-parameter logistic, shared shape",
+   "group": "datasets/ChickWeight",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 0.003740384365347612,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07918775366666668,
+    "reformulated": 0.11538723466666638,
+    "split": 0.10076273199999974,
+    "project": 0.11831422233333348,
+    "ufd": 0.08302919066666666
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/DNase, asymptotic, one curve",
+   "group": "datasets/DNase",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.0809352048841532,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02628937066666648,
+    "reformulated": 0.036880007333333374,
+    "split": 0.02885756400000024,
+    "project": 0.03893813666666605,
+    "ufd": 0.03558681833333388
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/DNase, biexponential, own parameters",
+   "group": "datasets/DNase",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 0.001277809316902521,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07829126766666657,
+    "reformulated": 0.15735927499999924,
+    "split": 0.15700605366666545,
+    "project": 0.15984462966666677,
+    "ufd": 0.17312920100000007
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/DNase, logistic, shared shape",
+   "group": "datasets/DNase",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 0.05604631935939833,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03459046433333294,
+    "reformulated": 0.061565169999999725,
+    "split": 0.0346154443333338,
+    "project": 0.06060926099999986,
+    "ufd": 0.08605531133333362
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/EuStockMarkets, logistic, one curve",
+   "group": "datasets/EuStockMarkets",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.6435397995490295,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05691459200000004,
+    "reformulated": 0.09506792200000014,
+    "split": 0.05150264100000079,
+    "project": 0.08904580633333303,
+    "ufd": 0.07339064700000009
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/HairEyeColor, biexponential, one curve",
+   "group": "datasets/HairEyeColor",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 2.497665272422911,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.022650579999999643,
+    "reformulated": 0.04437979266666625,
+    "split": 0.023868509999999194,
+    "project": 0.038373103,
+    "ufd": 0.0779771260000001
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/HairEyeColor, michaelis-menten, own parameters",
+   "group": "datasets/HairEyeColor",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 1.9486616228378486,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01360600366666683,
+    "reformulated": 0.030596508333333123,
+    "split": 0.018402269999999277,
+    "project": 0.02347724099999975,
+    "ufd": 0.011418068333332995
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/HairEyeColor, logistic, shared shape",
+   "group": "datasets/HairEyeColor",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 1.96875,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.10599798733333299,
+    "reformulated": 0.033438568666666946,
+    "split": 0.08760535866666667,
+    "project": 0.03679588633333308,
+    "ufd": 0.013102950333332272
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Harman23.cor, log-logistic, one curve",
+   "group": "datasets/Harman23.cor",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.024840297107276397,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.011915912000000972,
+    "reformulated": 0.012877242999999853,
+    "split": 0.013221907666666421,
+    "project": 0.013976694333333187,
+    "ufd": 0.01973747466666668
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Harman74.cor, michaelis-menten, one curve",
+   "group": "datasets/Harman74.cor",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 0.3834378661232574,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.011146098333333576,
+    "reformulated": 0.015123163666666573,
+    "split": 0.011111300999999685,
+    "project": 0.016369915333332468,
+    "ufd": 0.008849023666666808
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Indometh, weibull, one curve",
+   "group": "datasets/Indometh",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.15153539779218772,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03749712200000014,
+    "reformulated": 0.04586946599999949,
+    "split": 0.03907903800000049,
+    "project": 0.0447381869999998,
+    "ufd": 0.027187418666667185
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Indometh, asymptotic, own parameters",
+   "group": "datasets/Indometh",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 0.000651372795772674,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03927638966666702,
+    "reformulated": 0.10843761233333422,
+    "split": 0.11653861533333358,
+    "project": 0.05671305366666749,
+    "ufd": 0.0444756273333334
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Indometh, biexponential, shared shape",
+   "group": "datasets/Indometh",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.0008434613943124726,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03260330299999984,
+    "reformulated": 0.08473641066666666,
+    "split": 0.03260740166666606,
+    "project": 0.07919167000000038,
+    "ufd": 0.1282472446666664
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/InsectSprays, gompertz, one curve",
+   "group": "datasets/InsectSprays",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 5.979540767032887,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0320814210000003,
+    "reformulated": 0.03713811033333414,
+    "split": 0.039391714999999904,
+    "project": 0.04053897633333362,
+    "ufd": 0.0883260786666682
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/InsectSprays, gompertz, own parameters",
+   "group": "datasets/InsectSprays",
+   "kind": "own parameters",
+   "dimension": 18,
+   "reference": 0.1516014633734122,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.1904290186666667,
+    "reformulated": 0.36739161766666645,
+    "split": 0.1510458703333332,
+    "project": 1.0415550465,
+    "ufd": 0.2039377983333329
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/InsectSprays, gompertz, shared shape",
+   "group": "datasets/InsectSprays",
+   "kind": "shared shape",
+   "dimension": 8,
+   "reference": 0.16197287103857058,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05280404000000013,
+    "reformulated": 0.06646369166666714,
+    "split": 0.053044892666666975,
+    "project": 0.06062556333333369,
+    "ufd": 0.2070691543333331
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/JohnsonJohnson, biexponential, one curve",
+   "group": "datasets/JohnsonJohnson",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 6.464939416996348,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05328145200000023,
+    "reformulated": 0.08174633600000132,
+    "split": 0.055226491333334536,
+    "project": 0.08001247533333296,
+    "ufd": 0.058567755666666166
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/LakeHuron, biexponential, one curve",
+   "group": "datasets/LakeHuron",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 5.410046366987963,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05792554733333244,
+    "reformulated": 0.10308549999999987,
+    "split": 0.05806412166666686,
+    "project": 0.09381521533333297,
+    "ufd": 0.055354148333333075
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/LifeCycleSavings, log-logistic, one curve",
+   "group": "datasets/LifeCycleSavings",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.2516000972627951,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.031083638999999774,
+    "reformulated": 0.07282007699999922,
+    "split": 0.03611325200000041,
+    "project": 0.07334898633333313,
+    "ufd": 0.037383113000000634
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Loblolly, asymptotic, one curve",
+   "group": "datasets/Loblolly",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.24157369232479659,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.018264851000000224,
+    "reformulated": 0.027530959333332678,
+    "split": 0.018829351333333206,
+    "project": 0.02695874499999995,
+    "ufd": 0.021110539333333424
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Loblolly, gompertz, own parameters",
+   "group": "datasets/Loblolly",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 0.0589844816334636,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.06413779633333361,
+    "reformulated": 0.08576071600000053,
+    "split": 0.08056852366666667,
+    "project": 0.05433092266666615,
+    "ufd": 0.05037581300000012
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Loblolly, weibull, shared shape",
+   "group": "datasets/Loblolly",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.02165732719906251,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02926934733333327,
+    "reformulated": 0.058151586999999484,
+    "split": 0.03048915066666602,
+    "project": 0.05613697400000062,
+    "ufd": 0.09649573333333339
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Nile, logistic, one curve",
+   "group": "datasets/Nile",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.06821505918389396,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0436058863333327,
+    "reformulated": 0.07670978766666685,
+    "split": 0.04938885966666658,
+    "project": 0.07459784933333347,
+    "ufd": 0.06374953866666629
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Orange, asymptotic, one curve",
+   "group": "datasets/Orange",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.114730606161747,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0170670533333331,
+    "reformulated": 0.022309991666666782,
+    "split": 0.015562612999999689,
+    "project": 0.021086468333333535,
+    "ufd": 0.010721144333332452
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Orange, asymptotic, own parameters",
+   "group": "datasets/Orange",
+   "kind": "own parameters",
+   "dimension": 21,
+   "reference": 0.00044489187603273615,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03454479233333352,
+    "reformulated": 0.08887769366666672,
+    "split": 0.11288017433333437,
+    "project": 0.045287568999999785,
+    "ufd": 0.03183510833333333
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Orange, gompertz, shared shape",
+   "group": "datasets/Orange",
+   "kind": "shared shape",
+   "dimension": 9,
+   "reference": 0.030540058826690336,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01551428066666638,
+    "reformulated": 0.024150168333332427,
+    "split": 0.01582242099999968,
+    "project": 0.023946645999999443,
+    "ufd": 0.025141604333334122
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/OrchardSprays, log-logistic, one curve",
+   "group": "datasets/OrchardSprays",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.0821450492049883,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.027477977333333237,
+    "reformulated": 0.0631771273333334,
+    "split": 0.029258238999999502,
+    "project": 0.05168335433333363,
+    "ufd": 0.03762865533333404
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/OrchardSprays, four-parameter logistic, own parameters",
+   "group": "datasets/OrchardSprays",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 0.040345032298988864,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.057876715999999696,
+    "reformulated": 0.1275812710000007,
+    "split": 0.0950285313333326,
+    "project": 0.10076231233333255,
+    "ufd": 0.0769263639999996
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/OrchardSprays, logistic, shared shape",
+   "group": "datasets/OrchardSprays",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 0.11432666255446754,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.022365011333333722,
+    "reformulated": 0.04022263833333343,
+    "split": 0.023998506666666586,
+    "project": 0.04216540300000086,
+    "ufd": 0.04094634066666583
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/PlantGrowth, four-parameter logistic, one curve",
+   "group": "datasets/PlantGrowth",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 2.1797874383310303,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01930090266666736,
+    "reformulated": 0.032886470666666355,
+    "split": 0.02302497066666624,
+    "project": 0.0305089349999997,
+    "ufd": 0.026244941000000743
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/PlantGrowth, weibull, own parameters",
+   "group": "datasets/PlantGrowth",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.2422202685098654,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07243675300000045,
+    "reformulated": 0.047947384666667446,
+    "split": 0.060866575666666346,
+    "project": 0.36862783333333365,
+    "ufd": 0.02855727766666642
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/PlantGrowth, weibull, shared shape",
+   "group": "datasets/PlantGrowth",
+   "kind": "shared shape",
+   "dimension": 8,
+   "reference": 0.24771409759191143,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.034966438333333016,
+    "reformulated": 1.027571882666667,
+    "split": 0.03706094766666679,
+    "project": 1.029106992,
+    "ufd": 0.0373672563333336
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Puromycin, four-parameter logistic, one curve",
+   "group": "datasets/Puromycin",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 1.5387872980697623,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.021295272333334243,
+    "reformulated": 0.02487767233333334,
+    "split": 0.023336153999999887,
+    "project": 0.027075858000000192,
+    "ufd": 0.012017182666667145
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Puromycin, gompertz, own parameters",
+   "group": "datasets/Puromycin",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.022428377554490068,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.020977313666667403,
+    "reformulated": 0.02588154366666655,
+    "split": 0.023785936000000635,
+    "project": 0.020606762333333844,
+    "ufd": 0.013668745333333435
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Puromycin, logistic, shared shape",
+   "group": "datasets/Puromycin",
+   "kind": "shared shape",
+   "dimension": 4,
+   "reference": 0.11747554676354588,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.011511446666666222,
+    "reformulated": 0.017614192000000067,
+    "split": 0.010453829666666673,
+    "project": 0.017231458000000366,
+    "ufd": 0.01032643500000067
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Seatbelts, log-logistic, one curve",
+   "group": "datasets/Seatbelts",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 3.6745968011303374,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.06463129100000027,
+    "reformulated": 0.09171170133333344,
+    "split": 0.07381951966666651,
+    "project": 0.09062380666666658,
+    "ufd": 0.09350706799999951
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Seatbelts, michaelis-menten, own parameters",
+   "group": "datasets/Seatbelts",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 1.5524893949626306,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.016993841666666915,
+    "reformulated": 0.06448754666666649,
+    "split": 0.0399600806666666,
+    "project": 0.03150879500000059,
+    "ufd": 0.026340695333332203
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Seatbelts, weibull, shared shape",
+   "group": "datasets/Seatbelts",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.7402532234699559,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.029895130333332947,
+    "reformulated": 0.12607838433333404,
+    "split": 0.031156864000000173,
+    "project": 0.1215201686666667,
+    "ufd": 0.08975386700000006
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Theoph, four-parameter logistic, one curve",
+   "group": "datasets/Theoph",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.06822774096658013,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03524277666666742,
+    "reformulated": 0.04423010533333279,
+    "split": 0.034001556000000065,
+    "project": 0.042745374999999676,
+    "ufd": 0.03658576500000047
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Theoph, four-parameter logistic, own parameters",
+   "group": "datasets/Theoph",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 2.2992737197298275e-06,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.022619185333333885,
+    "reformulated": 0.055593337666666486,
+    "split": 0.044172992666666154,
+    "project": 0.03998910999999931,
+    "ufd": 0.030561514666667344
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Theoph, biexponential, shared shape",
+   "group": "datasets/Theoph",
+   "kind": "shared shape",
+   "dimension": 10,
+   "reference": 0.00047335363932527526,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.027270576999999463,
+    "reformulated": 0.7119686980000001,
+    "split": 0.0273868626666669,
+    "project": 0.7077221409999993,
+    "ufd": 0.0623015193333328
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Titanic, four-parameter logistic, one curve",
+   "group": "datasets/Titanic",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 2.1028914466794912,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04080991166666692,
+    "reformulated": 1.0314465690000005,
+    "split": 0.032238946000000844,
+    "project": 1.0378059779999995,
+    "ufd": 0.024241255000000333
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Titanic, log-logistic, own parameters",
+   "group": "datasets/Titanic",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 1.7207588397757234,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04870621333333336,
+    "reformulated": 0.5639071389999999,
+    "split": 0.039307520999999866,
+    "project": 0.5624231869999994,
+    "ufd": 0.11799959599999887
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/Titanic, log-logistic, shared shape",
+   "group": "datasets/Titanic",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 1.8713040247871242,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03148385933333331,
+    "reformulated": 0.05177721733333337,
+    "split": 0.03367107233333355,
+    "project": 0.05090904766666693,
+    "ufd": 0.0406190616666664
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/ToothGrowth, log-logistic, one curve",
+   "group": "datasets/ToothGrowth",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 3.0693407590001285,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.039961333333332405,
+    "reformulated": 0.5441830529999998,
+    "split": 0.05015196399999944,
+    "project": 0.5456846819999992,
+    "ufd": 0.06125262199999997
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/ToothGrowth, log-logistic, own parameters",
+   "group": "datasets/ToothGrowth",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.3740813164787756,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.042182297999999584,
+    "reformulated": 0.5838400660000005,
+    "split": 0.04850021100000035,
+    "project": 0.4093906460000008,
+    "ufd": 0.06316007933333327
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/ToothGrowth, asymptotic, shared shape",
+   "group": "datasets/ToothGrowth",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 0.4417816717347557,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02753963366666638,
+    "reformulated": 0.03595236566666693,
+    "split": 0.03063648600000028,
+    "project": 0.032537719666667186,
+    "ufd": 0.031453431000000386
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/UCBAdmissions, biexponential, one curve",
+   "group": "datasets/UCBAdmissions",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 1.8542975344495205,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.018375857333333617,
+    "reformulated": 0.5240182759999998,
+    "split": 0.018532899000000214,
+    "project": 0.5206213659999996,
+    "ufd": 0.021205539333333096
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/UCBAdmissions, gompertz, own parameters",
+   "group": "datasets/UCBAdmissions",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 1.7631225942708328,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.049544185666666664,
+    "reformulated": 0.048449945666667084,
+    "split": 0.0522460293333333,
+    "project": 0.03698327500000017,
+    "ufd": 0.013641879999999959
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/UCBAdmissions, four-parameter logistic, shared shape",
+   "group": "datasets/UCBAdmissions",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 1.4396709225272017,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01939462900000007,
+    "reformulated": 0.03143908266666736,
+    "split": 0.02429289233333343,
+    "project": 0.02757859899999988,
+    "ufd": 0.02002884866666636
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/UKDriverDeaths, gompertz, one curve",
+   "group": "datasets/UKDriverDeaths",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 10.034108617268057,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05445556133333337,
+    "reformulated": 0.0682772069999998,
+    "split": 0.05457276399999955,
+    "project": 0.07386573199999957,
+    "ufd": 0.07118858166666701
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/UKgas, biexponential, one curve",
+   "group": "datasets/UKgas",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 8.122623036232467,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.06431112733333307,
+    "reformulated": 0.0963537849999998,
+    "split": 0.0663370313333333,
+    "project": 0.09931399666666667,
+    "ufd": 0.0754955586666662
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/USAccDeaths, four-parameter logistic, one curve",
+   "group": "datasets/USAccDeaths",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.35387297849258803,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04574186066666588,
+    "reformulated": 0.0641223076666666,
+    "split": 0.04053820633333327,
+    "project": 0.07162784833333369,
+    "ufd": 0.04960951500000014
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/USArrests, michaelis-menten, one curve",
+   "group": "datasets/USArrests",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 1.098496793462106,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.017163183333333148,
+    "reformulated": 0.02676273033333369,
+    "split": 0.01613008200000099,
+    "project": 0.02728981100000046,
+    "ufd": 0.01623760266666648
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/USJudgeRatings, michaelis-menten, one curve",
+   "group": "datasets/USJudgeRatings",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 0.014981495583999953,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.011658328333333282,
+    "reformulated": 0.020723321666665722,
+    "split": 0.012042495333333273,
+    "project": 0.020564321999999653,
+    "ufd": 0.011725896333333171
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/UScitiesD, weibull, one curve",
+   "group": "datasets/UScitiesD",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 2.8044106683934578,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02726400533333284,
+    "reformulated": 0.035791795999999376,
+    "split": 0.030807589999999774,
+    "project": 0.035613205999999994,
+    "ufd": 0.026910753666666076
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/WWWusage, logistic, one curve",
+   "group": "datasets/WWWusage",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.06821505918389409,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04703633033333346,
+    "reformulated": 0.07122601299999991,
+    "split": 0.04204656999999953,
+    "project": 0.06889969899999926,
+    "ufd": 0.05788460700000031
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/airmiles, weibull, one curve",
+   "group": "datasets/airmiles",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.5974771243139838,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.019731393000000708,
+    "reformulated": 0.02667750999999985,
+    "split": 0.019085367333332808,
+    "project": 0.026750394999999334,
+    "ufd": 0.014933403333333114
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/airquality, gompertz, one curve",
+   "group": "datasets/airquality",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.41423335054197086,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.023773035666665443,
+    "reformulated": 0.03916737399999981,
+    "split": 0.02909142733333307,
+    "project": 0.03869633733333334,
+    "ufd": 0.037982361000000076
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/airquality, gompertz, own parameters",
+   "group": "datasets/airquality",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 0.03131500210254255,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.06391150733333338,
+    "reformulated": 0.08038987033333515,
+    "split": 0.07372100966666768,
+    "project": 0.047687610000001136,
+    "ufd": 0.04286900933333326
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/airquality, log-logistic, shared shape",
+   "group": "datasets/airquality",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.00012494654568863427,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.030202451333332547,
+    "reformulated": 0.054596928999999794,
+    "split": 0.03733655099999981,
+    "project": 0.059212574333333746,
+    "ufd": 0.13625915566666644
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/anscombe, log-logistic, one curve",
+   "group": "datasets/anscombe",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.49996497504767434,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.019335332333333694,
+    "reformulated": 0.3514876960000001,
+    "split": 0.01959124599999945,
+    "project": 0.3528360963333341,
+    "ufd": 0.012218877999999952
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/attenu, four-parameter logistic, one curve",
+   "group": "datasets/attenu",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.39079678341440843,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03610975299999989,
+    "reformulated": 0.055074000000000435,
+    "split": 0.031538429,
+    "project": 0.05365236366666674,
+    "ufd": 0.062409226666666484
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/attitude, logistic, one curve",
+   "group": "datasets/attitude",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 2.403970128639318,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01840464933333334,
+    "reformulated": 0.024208781999999724,
+    "split": 0.017045307999999853,
+    "project": 0.026421000333333684,
+    "ufd": 0.015740580666666688
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/austres, four-parameter logistic, one curve",
+   "group": "datasets/austres",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 5.6584053100129874e-06,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05342511800000042,
+    "reformulated": 0.07487396000000057,
+    "split": 0.04754726000000117,
+    "project": 0.0837470903333332,
+    "ufd": 0.07723316766666659
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/beaver1, michaelis-menten, one curve",
+   "group": "datasets/beaver1",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 9.43360590348907,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02803269233333457,
+    "reformulated": 0.04114074499999987,
+    "split": 0.028643015666666383,
+    "project": 0.03992670133333339,
+    "ufd": 0.027537453333333684
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/beaver1, asymptotic, own parameters",
+   "group": "datasets/beaver1",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 1.4245760352241663,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.055902205666666704,
+    "reformulated": null,
+    "split": 0.04624906599999967,
+    "project": 0.7191789243333336,
+    "ufd": 0.04121532199999933
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/beaver1, michaelis-menten, shared shape",
+   "group": "datasets/beaver1",
+   "kind": "shared shape",
+   "dimension": 3,
+   "reference": 1.5574833357389417,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.019117735333333385,
+    "reformulated": 0.02360630366666605,
+    "split": 0.019633730999999877,
+    "project": 0.026276322666666855,
+    "ufd": 0.02088829933333349
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/beaver2, log-logistic, one curve",
+   "group": "datasets/beaver2",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 4.015153403058348,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04783368666666762,
+    "reformulated": 1.0758078855000008,
+    "split": 0.05446225033333244,
+    "project": 1.0757657419999997,
+    "ufd": 0.06781650200000124
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/beaver2, weibull, own parameters",
+   "group": "datasets/beaver2",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 0.3783575913151467,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.06835847166666564,
+    "reformulated": 0.08263289299999954,
+    "split": 0.07343091500000003,
+    "project": 0.06818267366666635,
+    "ufd": 0.13757249533333274
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/beaver2, weibull, shared shape",
+   "group": "datasets/beaver2",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.3785946194202963,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03575167533333431,
+    "reformulated": 0.060432297666666614,
+    "split": 0.03650956266666672,
+    "project": 0.054092298999999976,
+    "ufd": 0.07558424299999977
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/cars, four-parameter logistic, one curve",
+   "group": "datasets/cars",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.0290749912463658,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.018935538333333096,
+    "reformulated": 0.03184486333333384,
+    "split": 0.020516088000000376,
+    "project": 0.028484341333333944,
+    "ufd": 0.029680649666666465
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/chickwts, logistic, one curve",
+   "group": "datasets/chickwts",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 3.7122961716344673,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03478189333333326,
+    "reformulated": 0.048711681999999534,
+    "split": 0.03694503133333349,
+    "project": 0.052441246333333545,
+    "ufd": 0.041746064333333555
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/chickwts, michaelis-menten, own parameters",
+   "group": "datasets/chickwts",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.16840971056065562,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.027845693666666633,
+    "reformulated": 0.058441044666667,
+    "split": 0.04258144700000016,
+    "project": 0.04378967299999973,
+    "ufd": 0.03049705299999979
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/chickwts, biexponential, shared shape",
+   "group": "datasets/chickwts",
+   "kind": "shared shape",
+   "dimension": 14,
+   "reference": 0.13391377147312467,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.042417614666667415,
+    "reformulated": 0.08569488600000004,
+    "split": 0.039517595333333176,
+    "project": 0.08174710933333351,
+    "ufd": 0.13908593199999966
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/co2, biexponential, one curve",
+   "group": "datasets/co2",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 4.390090899076994,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0523713093333343,
+    "reformulated": 1.5692361999999997,
+    "split": 0.0544521876666663,
+    "project": 1.5710535210000005,
+    "ufd": 0.10041731866666659
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/co2, logistic, own parameters",
+   "group": "datasets/co2",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 1.7473697328349367,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.1500074150000009,
+    "reformulated": 0.11989992533333371,
+    "split": 0.09973307100000008,
+    "project": 0.09845416399999977,
+    "ufd": 0.04195518199999985
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/co2, four-parameter logistic, shared shape",
+   "group": "datasets/co2",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 1.4372764566184564,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.5619754733333325,
+    "reformulated": 0.08339237366666612,
+    "split": 0.6385369560000012,
+    "project": 0.08159973266666753,
+    "ufd": 0.19916598066666738
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/crimtab, biexponential, one curve",
+   "group": "datasets/crimtab",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.02782619489352493,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04482953799999967,
+    "reformulated": 0.5673269593333333,
+    "split": 0.048474611666666854,
+    "project": 0.5654930403333337,
+    "ufd": 0.055692362666666106
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/crimtab, biexponential, own parameters",
+   "group": "datasets/crimtab",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 0.0009251262838313931,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.10985631133333366,
+    "reformulated": 0.24564065033333304,
+    "split": 0.18522611766666763,
+    "project": 0.696079954,
+    "ufd": 0.15849708733333312
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/crimtab, asymptotic, shared shape",
+   "group": "datasets/crimtab",
+   "kind": "shared shape",
+   "dimension": 17,
+   "reference": 0.0008612682674066693,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04578699966666629,
+    "reformulated": 0.09535247366666659,
+    "split": 0.046163004666667305,
+    "project": 0.09453901099999958,
+    "ufd": 0.12296817399999978
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/discoveries, log-logistic, one curve",
+   "group": "datasets/discoveries",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 6.576053646445012e-06,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07010301233333394,
+    "reformulated": 0.11384371699999966,
+    "split": 0.0647329950000002,
+    "project": 0.12212656366666745,
+    "ufd": 0.0955850293333335
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/discoveries, asymptotic, own parameters",
+   "group": "datasets/discoveries",
+   "kind": "own parameters",
+   "dimension": 21,
+   "reference": 3.4034686424524634,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07353357633333364,
+    "reformulated": 0.1184618526666673,
+    "split": 0.10185142799999995,
+    "project": 0.41368602300000035,
+    "ufd": 0.06455000100000041
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/discoveries, asymptotic, shared shape",
+   "group": "datasets/discoveries",
+   "kind": "shared shape",
+   "dimension": 15,
+   "reference": 3.4034853248128107,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03366606833333357,
+    "reformulated": 0.07121963033333352,
+    "split": 0.039855294000000395,
+    "project": 0.0715420473333328,
+    "ufd": 0.07203911666666614
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/esoph, gompertz, one curve",
+   "group": "datasets/esoph",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 3.998782665673823,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.026200381333334022,
+    "reformulated": 0.03464162499999901,
+    "split": 0.02711075066666709,
+    "project": 0.033208628333333046,
+    "ufd": 0.02899168399999989
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/esoph, logistic, own parameters",
+   "group": "datasets/esoph",
+   "kind": "own parameters",
+   "dimension": 9,
+   "reference": 0.10325815637569866,
+   "success": {
+    "original": 0.3333333333333333,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 2.3099704239999994,
+    "reformulated": 0.09930967966666711,
+    "split": 0.3403365763333331,
+    "project": 0.13963700466666662,
+    "ufd": 0.06753714100000015
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/esoph, michaelis-menten, shared shape",
+   "group": "datasets/esoph",
+   "kind": "shared shape",
+   "dimension": 4,
+   "reference": 1.0958202932694203,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.012521263666666135,
+    "reformulated": 0.019884768333333226,
+    "split": 0.015181195666665648,
+    "project": 0.020469053666666664,
+    "ufd": 0.01341165999999916
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/euro.cross, asymptotic, one curve",
+   "group": "datasets/euro.cross",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.00021509726018876455,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01087506533333323,
+    "reformulated": 0.012252777999999983,
+    "split": 0.011050101333333284,
+    "project": 0.013872519666666841,
+    "ufd": 0.008412170666666588
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/eurodist, log-logistic, one curve",
+   "group": "datasets/eurodist",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 9.140473704046052,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07427700099999927,
+    "reformulated": 0.0917134613333334,
+    "split": 0.06820481666666674,
+    "project": 0.08489051166666546,
+    "ufd": 0.08897957066666724
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/faithful, logistic, one curve",
+   "group": "datasets/faithful",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 10.544769728223349,
+   "success": {
+    "original": 0.6666666666666666,
+    "reformulated": 1.0,
+    "split": 0.6666666666666666,
+    "project": 1.0,
+    "ufd": 0.3333333333333333
+   },
+   "expected_time": {
+    "original": 0.806468603499999,
+    "reformulated": 0.29579705066666645,
+    "split": 0.826568075,
+    "project": 0.27314523466666635,
+    "ufd": 2.3098485130000004
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/faithful, asymptotic, own parameters",
+   "group": "datasets/faithful",
+   "kind": "own parameters",
+   "dimension": 24,
+   "reference": 2.4216495034231778,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07968783633333427,
+    "reformulated": 0.11044972399999964,
+    "split": 0.11008334133333397,
+    "project": 1.5598475889999999,
+    "ufd": 0.07394787633333322
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/faithful, log-logistic, shared shape",
+   "group": "datasets/faithful",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 2.449086620007211,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03630141700000008,
+    "reformulated": 0.39314866633333345,
+    "split": 0.03879354000000035,
+    "project": 0.3990596796666666,
+    "ufd": 0.09327218433333447
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/fdeaths, weibull, one curve",
+   "group": "datasets/fdeaths",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 4.734106363457742,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.041339992333333964,
+    "reformulated": 0.05842200833333303,
+    "split": 0.04149988666666685,
+    "project": 0.056982107333332976,
+    "ufd": 0.03975470700000002
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/freeny, gompertz, one curve",
+   "group": "datasets/freeny",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 4.1570910232062196e-07,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.042042143333333705,
+    "reformulated": 0.03580924466666676,
+    "split": 0.041584364000000505,
+    "project": 0.03741872099999958,
+    "ufd": 0.015122409333333309
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/freeny.x, asymptotic, one curve",
+   "group": "datasets/freeny.x",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 2.857983076471236,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.016418483333333327,
+    "reformulated": 0.026245227666666555,
+    "split": 0.022136672666667707,
+    "project": 0.027365742333332516,
+    "ufd": 0.016590519999999387
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/freeny.y, michaelis-menten, one curve",
+   "group": "datasets/freeny.y",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 3.2328611477663327,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.014037638333332991,
+    "reformulated": 0.022250513333332906,
+    "split": 0.016094976666667076,
+    "project": 0.02227245066666635,
+    "ufd": 0.011007635999999543
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/infert, weibull, one curve",
+   "group": "datasets/infert",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 8.959460885272087,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.05386798833333373,
+    "reformulated": 0.05569763166666656,
+    "split": 0.05377559500000029,
+    "project": 0.06849400366666665,
+    "ufd": 0.060694894333333714
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/infert, logistic, own parameters",
+   "group": "datasets/infert",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 2.5600368507173594,
+   "success": {
+    "original": 0.6666666666666666,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 1.0104140989999997,
+    "reformulated": 0.11043917266666625,
+    "split": 0.5733915816666656,
+    "project": 0.1538497750000006,
+    "ufd": 0.24658429366666704
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/infert, log-logistic, shared shape",
+   "group": "datasets/infert",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 2.479365523649309,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 0.6666666666666666
+   },
+   "expected_time": {
+    "original": 0.39126950666666654,
+    "reformulated": 0.07827279866666596,
+    "split": 0.33244700333333377,
+    "project": 0.08745278833333359,
+    "ufd": 0.6764303595000007
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/iris, gompertz, one curve",
+   "group": "datasets/iris",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 1.9492941741434948,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.032875887000000624,
+    "reformulated": 0.04378257133333307,
+    "split": 0.03858954899999981,
+    "project": 0.043585129666666944,
+    "ufd": 0.030105459666667236
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/iris, asymptotic, own parameters",
+   "group": "datasets/iris",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.19758802844895682,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02068944000000002,
+    "reformulated": 0.021590383666666806,
+    "split": 0.032391451333333876,
+    "project": 0.019290107666665463,
+    "ufd": 0.00943485299999954
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/iris, gompertz, shared shape",
+   "group": "datasets/iris",
+   "kind": "shared shape",
+   "dimension": 4,
+   "reference": 0.19795822558882722,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03431262033333423,
+    "reformulated": 0.025547253333333703,
+    "split": 0.03316611600000003,
+    "project": 0.025517164000000037,
+    "ufd": 0.0160856546666673
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/iris3, four-parameter logistic, one curve",
+   "group": "datasets/iris3",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 3.6670256977614883,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02762075766666605,
+    "reformulated": 0.038980101666666656,
+    "split": 0.030997131333334,
+    "project": 0.03724014233333359,
+    "ufd": 0.03422702233333282
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/iris3, weibull, own parameters",
+   "group": "datasets/iris3",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.7793074199671538,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.023792575999999954,
+    "reformulated": 0.03897665666666642,
+    "split": 0.034607521333333224,
+    "project": 1.0253243856666685,
+    "ufd": 0.12249508066666633
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/iris3, four-parameter logistic, shared shape",
+   "group": "datasets/iris3",
+   "kind": "shared shape",
+   "dimension": 8,
+   "reference": 0.674663776156493,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.02043984599999978,
+    "reformulated": 0.732561747999999,
+    "split": 0.022650814999999918,
+    "project": 0.7224469996666665,
+    "ufd": 0.03566222999999994
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/lh, gompertz, one curve",
+   "group": "datasets/lh",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.01193086273178923,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.026434011333333746,
+    "reformulated": 0.03437740999999983,
+    "split": 0.028880230666666878,
+    "project": 0.03265512500000012,
+    "ufd": 0.021971301999999564
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/longley, asymptotic, one curve",
+   "group": "datasets/longley",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 7.624704074567069e-08,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.020943418000000175,
+    "reformulated": 0.019500405666666627,
+    "split": 0.017697574666666327,
+    "project": 0.019881701999999963,
+    "ufd": 0.006691660999999849
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/lynx, four-parameter logistic, one curve",
+   "group": "datasets/lynx",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 7.2528404932140085e-06,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.06418720266666611,
+    "reformulated": 0.10574521299999999,
+    "split": 0.0589003759999999,
+    "project": 0.10275391566666532,
+    "ufd": 0.13960386266666655
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/morley, log-logistic, one curve",
+   "group": "datasets/morley",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.33258678331263747,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03377113633333284,
+    "reformulated": 0.05674846499999949,
+    "split": 0.03466871833333407,
+    "project": 0.05654564533333358,
+    "ufd": 0.04264305099999882
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/morley, weibull, own parameters",
+   "group": "datasets/morley",
+   "kind": "own parameters",
+   "dimension": 32,
+   "reference": 8.741094942576763e-06,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07107536766666707,
+    "reformulated": 0.18256336700000078,
+    "split": 0.21900497400000005,
+    "project": 0.07963061400000064,
+    "ufd": 0.08952894866666646
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/morley, weibull, shared shape",
+   "group": "datasets/morley",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 8.740957902469013e-06,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04264282700000003,
+    "reformulated": 0.05586337866666639,
+    "split": 0.04299922799999961,
+    "project": 0.05836969266666666,
+    "ufd": 0.08837223733333333
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/mtcars, michaelis-menten, one curve",
+   "group": "datasets/mtcars",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 0.19198866304126241,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.009107316666666273,
+    "reformulated": 0.01603750899999949,
+    "split": 0.01154915133333323,
+    "project": 0.015928062333332587,
+    "ufd": 0.008837605333333295
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/mtcars, logistic, own parameters",
+   "group": "datasets/mtcars",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.08878082980822401,
+   "success": {
+    "original": 0.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": null,
+    "reformulated": 0.07518718233333388,
+    "split": 0.24743578666666602,
+    "project": 0.0699270236666667,
+    "ufd": 0.04806456499999993
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/mtcars, four-parameter logistic, shared shape",
+   "group": "datasets/mtcars",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.05692963637010076,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.0,
+    "split": 1.0,
+    "project": 0.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0297195479999998,
+    "reformulated": null,
+    "split": 0.03272377300000102,
+    "project": null,
+    "ufd": 0.032724794666666966
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/nhtemp, gompertz, one curve",
+   "group": "datasets/nhtemp",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 4.14049251150679,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.029125914333333336,
+    "reformulated": 0.04484776999999992,
+    "split": 0.029432092666666538,
+    "project": 0.043216051333332985,
+    "ufd": 0.03844845399999978
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/nottem, michaelis-menten, one curve",
+   "group": "datasets/nottem",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 9.213491155990594,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.037819725000000304,
+    "reformulated": 0.04509564366666674,
+    "split": 0.0325646963333334,
+    "project": 0.0513315160000006,
+    "ufd": 0.036494623333333864
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/npk, logistic, one curve",
+   "group": "datasets/npk",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.06274577091962961,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.011963765999999746,
+    "reformulated": 0.015999960999999896,
+    "split": 0.012678685999999809,
+    "project": 0.015594456666667256,
+    "ufd": 0.009033930999999384
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/npk, asymptotic, own parameters",
+   "group": "datasets/npk",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.05078140073145103,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.017006541999999552,
+    "reformulated": 0.02591371566666763,
+    "split": 0.02304439033333298,
+    "project": 0.021001275000000447,
+    "ufd": 0.015678144666666505
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/npk, four-parameter logistic, shared shape",
+   "group": "datasets/npk",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.050928321679584033,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.015422949666666417,
+    "reformulated": 0.023641977999999984,
+    "split": 0.014497613333332984,
+    "project": 0.022666977999999578,
+    "ufd": 0.013085135999999645
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/precip, weibull, one curve",
+   "group": "datasets/precip",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 5.552273501763113,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.035267690999999955,
+    "reformulated": 0.047526688000000185,
+    "split": 0.04128669499999985,
+    "project": 0.05198059200000019,
+    "ufd": 0.036955430999999685
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/presidents, biexponential, one curve",
+   "group": "datasets/presidents",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 8.912910914061186,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07118107833333316,
+    "reformulated": 0.10988607533333283,
+    "split": 0.07944129633333359,
+    "project": 0.10863185499999967,
+    "ufd": 0.0843495376666669
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/presidents, logistic, own parameters",
+   "group": "datasets/presidents",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.06199233245922282,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.0318363876666666,
+    "reformulated": 0.072915528,
+    "split": 0.057603426333333374,
+    "project": 0.04478470000000042,
+    "ufd": 0.04178433533333248
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/presidents, michaelis-menten, shared shape",
+   "group": "datasets/presidents",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 0.643926712040185,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.010319703666666088,
+    "reformulated": 0.017749755666666516,
+    "split": 0.010710564666666237,
+    "project": 0.018028332333334136,
+    "ufd": 0.010497417000000286
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/pressure, asymptotic, one curve",
+   "group": "datasets/pressure",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.0002898320413494051,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.014552151333333244,
+    "reformulated": 0.018787578999999905,
+    "split": 0.014958517666666596,
+    "project": 0.018157774666666644,
+    "ufd": 0.011440218999999807
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/quakes, logistic, one curve",
+   "group": "datasets/quakes",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 8.162630756197158,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03841661400000026,
+    "reformulated": 0.05169405800000012,
+    "split": 0.04264607600000003,
+    "project": 0.058729755666666904,
+    "ufd": 0.046181917333333246
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/quakes, michaelis-menten, own parameters",
+   "group": "datasets/quakes",
+   "kind": "own parameters",
+   "dimension": 16,
+   "reference": 0.27452551423182325,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04310738566666572,
+    "reformulated": 0.0972203033333331,
+    "split": 0.05739652666666709,
+    "project": 0.07049922200000018,
+    "ufd": 0.03775251166666775
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/quakes, log-logistic, shared shape",
+   "group": "datasets/quakes",
+   "kind": "shared shape",
+   "dimension": 18,
+   "reference": 0.2581554844196331,
+   "success": {
+    "original": 0.0,
+    "reformulated": 0.3333333333333333,
+    "split": 0.0,
+    "project": 0.3333333333333333,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": null,
+    "reformulated": 2.1009058080000003,
+    "split": null,
+    "project": 2.067141524,
+    "ufd": 0.5473383406666664
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/randu, four-parameter logistic, one curve",
+   "group": "datasets/randu",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 8.920394340157408,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.06591120966666623,
+    "reformulated": 0.08860361066666744,
+    "split": 0.06764526766666663,
+    "project": 0.09168738499999951,
+    "ufd": 0.10565288333333411
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/rivers, michaelis-menten, one curve",
+   "group": "datasets/rivers",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 9.898039459913376,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03495663366666572,
+    "reformulated": 0.0473893889999998,
+    "split": 0.03545445266666617,
+    "project": 0.05152353600000185,
+    "ufd": 0.038300191333333324
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/rock, four-parameter logistic, one curve",
+   "group": "datasets/rock",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 1.3913514393699034,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.023330612000000233,
+    "reformulated": 0.03331392033333369,
+    "split": 0.018510251999999266,
+    "project": 0.0374354599999999,
+    "ufd": 0.028368187000000173
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/sleep, logistic, one curve",
+   "group": "datasets/sleep",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 1.2501487083724687,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01140907599999963,
+    "reformulated": 0.01565438766666727,
+    "split": 0.010719053333333561,
+    "project": 0.013361129999999832,
+    "ufd": 0.009002674333333646
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/sleep, log-logistic, own parameters",
+   "group": "datasets/sleep",
+   "kind": "own parameters",
+   "dimension": 8,
+   "reference": 1.0819162781619546e-05,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.026978905666666348,
+    "reformulated": 1.0418573640000002,
+    "split": 0.03840305566666835,
+    "project": 0.3685866413333339,
+    "ufd": 0.02918806566666632
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/sleep, gompertz, shared shape",
+   "group": "datasets/sleep",
+   "kind": "shared shape",
+   "dimension": 4,
+   "reference": 0.07261334927195294,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.016211408999999104,
+    "reformulated": 0.0166719730000003,
+    "split": 0.015236955666665756,
+    "project": 0.019214323666666644,
+    "ufd": 0.010581745333334261
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/stack.loss, four-parameter logistic, one curve",
+   "group": "datasets/stack.loss",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.48415571656140083,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01959667733333348,
+    "reformulated": 0.02113310933333305,
+    "split": 0.02186316766666711,
+    "project": 0.022146134000000945,
+    "ufd": 0.02033348333333418
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/stack.x, asymptotic, one curve",
+   "group": "datasets/stack.x",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.8598538177327603,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.014717716333333478,
+    "reformulated": 0.014032050333333027,
+    "split": 0.014928083000000333,
+    "project": 0.013472246999999715,
+    "ufd": 0.006746794666665205
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/state.area, log-logistic, one curve",
+   "group": "datasets/state.area",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 3.939591882762515,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.10100897400000042,
+    "reformulated": 0.14232195599999997,
+    "split": 0.10317355166666682,
+    "project": 0.14137763266666648,
+    "ufd": 0.05043277400000027
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/state.center, michaelis-menten, one curve",
+   "group": "datasets/state.center",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 3.9259439134365186,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.013101532000000126,
+    "reformulated": 0.02278465166666625,
+    "split": 0.016542375666666942,
+    "project": 0.025282547666666783,
+    "ufd": 0.014694157666667115
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/state.x77, michaelis-menten, one curve",
+   "group": "datasets/state.x77",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 2.152964631733333,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.016486839666666125,
+    "reformulated": 0.025952380666666535,
+    "split": 0.017532122333332605,
+    "project": 0.02549018166666676,
+    "ufd": 0.014301927999999778
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/state.x77, weibull, own parameters",
+   "group": "datasets/state.x77",
+   "kind": "own parameters",
+   "dimension": 12,
+   "reference": 0.06117092498009778,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.09703099200000025,
+    "reformulated": 0.09974555266666678,
+    "split": 0.08925767999999913,
+    "project": 0.38138309500000006,
+    "ufd": 0.03474791833333368
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/state.x77, logistic, shared shape",
+   "group": "datasets/state.x77",
+   "kind": "shared shape",
+   "dimension": 5,
+   "reference": 0.583476333346303,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03636579000000021,
+    "reformulated": 0.034303069666666484,
+    "split": 0.03872573466666666,
+    "project": 0.035352967999999506,
+    "ufd": 0.011619307333332904
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/sunspot.month, michaelis-menten, one curve",
+   "group": "datasets/sunspot.month",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 9.48730281069605,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03523257233333332,
+    "reformulated": 0.04807016299999933,
+    "split": 0.03208703733333351,
+    "project": 0.053453873999999534,
+    "ufd": 0.03456687866666641
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/sunspot.year, biexponential, one curve",
+   "group": "datasets/sunspot.year",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 1.7723369001116709,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.06003282533333406,
+    "reformulated": 0.5473946663333322,
+    "split": 0.06021725933333322,
+    "project": 0.5181993866666664,
+    "ufd": 0.07367497300000037
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/sunspots, asymptotic, one curve",
+   "group": "datasets/sunspots",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 3.1399827769953093,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04128854233333357,
+    "reformulated": 0.06912128799999984,
+    "split": 0.048624343000000035,
+    "project": 0.06865192200000021,
+    "ufd": 0.050126634666666746
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/swiss, michaelis-menten, one curve",
+   "group": "datasets/swiss",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 3.010056718749909,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.012608203333334345,
+    "reformulated": 0.02103229033333302,
+    "split": 0.01485087133333396,
+    "project": 0.01883429666666636,
+    "ufd": 0.011149218333333266
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/treering, weibull, one curve",
+   "group": "datasets/treering",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 9.964610351426124,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.3703993316666662,
+    "reformulated": 0.13853664600000037,
+    "split": 0.37147761266666696,
+    "project": 0.12485007166666644,
+    "ufd": 0.37858637733333317
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/trees, weibull, one curve",
+   "group": "datasets/trees",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 0.07024879548775861,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.01891120633333306,
+    "reformulated": 0.025649622333333344,
+    "split": 0.019291552000000028,
+    "project": 0.025221997666665958,
+    "ufd": 0.032678977000000074
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/uspop, michaelis-menten, one curve",
+   "group": "datasets/uspop",
+   "kind": "one curve",
+   "dimension": 2,
+   "reference": 1.4283085872118957,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.008979944999999804,
+    "reformulated": 0.013603522333332693,
+    "split": 0.00883378433333378,
+    "project": 0.014088044999999641,
+    "ufd": 0.0061221599999994325
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/volcano, biexponential, one curve",
+   "group": "datasets/volcano",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 2.634180070004971,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04328797566666687,
+    "reformulated": 0.0771387433333331,
+    "split": 0.044416461333333025,
+    "project": 0.0771882046666678,
+    "ufd": 0.0388079423333331
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/volcano, logistic, own parameters",
+   "group": "datasets/volcano",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.37898077612703057,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.2380755696666661,
+    "reformulated": 0.02881432466666664,
+    "split": 0.11042528799999947,
+    "project": 0.028702609333333424,
+    "ufd": 0.008867186666665935
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/volcano, biexponential, shared shape",
+   "group": "datasets/volcano",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.09660437734890572,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.07225276699999957,
+    "reformulated": 1.025161728,
+    "split": 0.06178265666666638,
+    "project": 1.0252594215,
+    "ufd": 0.014320799000000333
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/warpbreaks, log-logistic, one curve",
+   "group": "datasets/warpbreaks",
+   "kind": "one curve",
+   "dimension": 4,
+   "reference": 3.6650950929566197,
+   "success": {
+    "original": 1.0,
+    "reformulated": 0.6666666666666666,
+    "split": 1.0,
+    "project": 0.6666666666666666,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.04462270933333349,
+    "reformulated": 0.7155373444999996,
+    "split": 0.03996719133333304,
+    "project": 0.7152810615,
+    "ufd": 0.03333922766666664
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/warpbreaks, asymptotic, own parameters",
+   "group": "datasets/warpbreaks",
+   "kind": "own parameters",
+   "dimension": 6,
+   "reference": 0.9532900447556296,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.034219217666666545,
+    "reformulated": 0.04296269899999968,
+    "split": 0.03774520300000006,
+    "project": 0.03792164666666705,
+    "ufd": 0.021371301666667602
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/warpbreaks, four-parameter logistic, shared shape",
+   "group": "datasets/warpbreaks",
+   "kind": "shared shape",
+   "dimension": 6,
+   "reference": 0.9627068598657837,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.03153498666666751,
+    "reformulated": 0.04581919299999937,
+    "split": 0.03734213133333345,
+    "project": 0.04427064499999952,
+    "ufd": 0.0354632093333335
+   },
+   "errors": {}
+  },
+  {
+   "name": "datasets/women, asymptotic, one curve",
+   "group": "datasets/women",
+   "kind": "one curve",
+   "dimension": 3,
+   "reference": 0.02875607052692084,
+   "success": {
+    "original": 1.0,
+    "reformulated": 1.0,
+    "split": 1.0,
+    "project": 1.0,
+    "ufd": 1.0
+   },
+   "expected_time": {
+    "original": 0.014594433666666498,
+    "reformulated": 0.01696997733333383,
+    "split": 0.013713516666664797,
+    "project": 0.017825241999999502,
+    "ufd": 0.006873713666667077
+   },
+   "errors": {}
+  }
+ ]
+}
