@@ -132,8 +132,8 @@ rejected all three.
 **Measurement.** The [protocol](EVOLVE_PROTOCOL.md) was committed before the runs. Three of its six predictions failed. While the runs were in progress we limited the number of terms by the number of rows, for tables with fewer than 26 rows. Afterwards we removed an option that did not help. Twelve stored results, repeated with the final code, gave identical laws. To repeat, run from the repository root
 
 ~~~sh
-python -m benchmarks.laws laws.json
-python -m benchmarks.laws noise.json --noise 0.01 --methods evolve,ufd_gp
+python -m benchmarks.laws laws.json --methods previous,screen,breed,ufd_gp
+python -m benchmarks.laws noise.json --noise 0.01 --methods previous,ufd_gp
 python -m benchmarks.laws gplearn.json --methods gplearn --budget 20000
 python -m benchmarks.loading breed --seed 14
 python -m benchmarks.loading judge DATA_DIR loading.json
@@ -200,6 +200,31 @@ L-BFGS-B or CMA-ES.
 
 **Next priority for the search.** Strongly multimodal functions, which no compared method solves at this budget.
 
+## 2026-12-25 · Nested formulas
+
+**Question.** Does the law tool recover more unseen laws when it can write quotients of sums and functions of a sum?
+
+**First measurement, not confirmed.** [Protocol](NESTED_PROTOCOL.md). On 53 new laws and with equal time it recovered 21 in
+most seeds, against 16 for the released search, but it won 14 laws and lost 10 (p = 0.54). Quotients that imitate simple
+laws crowded them out. Data: [Feynman](nested-feynman.json), [other](nested-other.json).
+
+**Change.** The narrow grammar runs first and the nested one only if no exact law appeared.
+
+**Second measurement, not confirmed.** [Protocol](STAGED_PROTOCOL.md) · [Data](staged-bonus.json). On 40 other new laws it
+recovered 8 against 5, and 44 of 200 runs against 26. By law it won 6 and lost 1 (p = 0.125, threshold 0.05). The tool
+keeps the change because it lost only one law, but the advantage is not proven. The [guide](../universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md#results) has
+the noise results and the failed predictions.
+
+~~~sh
+python -m benchmarks.laws nested.json --panel feynman
+python -m benchmarks.laws staged.json --panel bonus --methods staged,previous_long
+~~~
+
+In the stored files of the first panel, the method called `evolve` is the one now called `previous`.
+
+**Next priority for laws.** A panel large enough to confirm an advantage of this size, and a comparison with a dedicated
+symbolic regression system. All 123 laws used so far are spent.
+
 ## 2026-12-25 · CUTEst
 
 **Question.** Does the lead on BBOB hold on another collection, without adjusting the search?
@@ -208,7 +233,7 @@ L-BFGS-B or CMA-ES.
 69.7% and restarted L-BFGS-B 70.7%, with 25 problems better and 25 worse. The lead over dual annealing (64.0%) and SciPy
 differential evolution (15.7%) is confirmed. The one over CMA-ES (62.1%) is not, against the prediction.
 
-**Reading.** The advantage on BBOB came largely from functions with uneven slopes or bad scaling. On mostly smooth
+**Reading.** The clearest wins on BBOB were functions with uneven slopes or bad scaling. On mostly smooth
 problems a good local method with restarts is just as effective.
 
 These problems have now been seen and cannot serve as a new test for a later version of the search.
