@@ -2,12 +2,15 @@ name: UFD autonomous integration
 on:
   push:
     branches: [main]
-    paths: ['tools/ufd_orchestrator.py','tools/ufd_search.py','tools/ufd_profile.py','tests/test_continuity.py','tests/test_profile.py','tests/test_orchestrator.py','universal-form-discovery/tools/ufd_orchestrator.py','universal-form-discovery/tests/test_orchestrator.py','.github/workflows/autonomous-integration.yml']
+    paths: ['universal-form-discovery/tools/ufd_orchestrator.py','universal-form-discovery/tools/ufd_search.py','universal-form-discovery/tools/ufd_profile.py','universal-form-discovery/tests/test_continuity.py','universal-form-discovery/tests/test_profile.py','universal-form-discovery/tests/test_orchestrator.py','.github/workflows/autonomous-integration.yml']
   pull_request:
-    paths: ['tools/ufd_orchestrator.py','tools/ufd_search.py','tools/ufd_profile.py','tests/test_continuity.py','tests/test_profile.py','tests/test_orchestrator.py','universal-form-discovery/tools/ufd_orchestrator.py','universal-form-discovery/tests/test_orchestrator.py','.github/workflows/autonomous-integration.yml']
+    paths: ['universal-form-discovery/tools/ufd_orchestrator.py','universal-form-discovery/tools/ufd_search.py','universal-form-discovery/tools/ufd_profile.py','universal-form-discovery/tests/test_continuity.py','universal-form-discovery/tests/test_profile.py','universal-form-discovery/tests/test_orchestrator.py','.github/workflows/autonomous-integration.yml']
 jobs:
   integration:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: universal-form-discovery
     strategy:
       fail-fast: false
       matrix:
@@ -17,24 +20,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Root tests
+      - name: Tests
         run: python -m unittest tests.test_orchestrator tests.test_continuity tests.test_profile -v
-      - name: Root run and replay
+      - name: Run and replay
         run: |
           python tools/ufd_orchestrator.py run templates/autonomous-integration.example.json --out "$RUNNER_TEMP/portfolio.json"
           python tools/ufd_orchestrator.py verify "$RUNNER_TEMP/portfolio.json"
-      - name: Verify package mirror
-        run: |
-          cmp tools/ufd_orchestrator.py universal-form-discovery/tools/ufd_orchestrator.py
-          cmp tests/test_orchestrator.py universal-form-discovery/tests/test_orchestrator.py
-          cmp templates/autonomous-integration.example.json universal-form-discovery/templates/autonomous-integration.example.json
-          cmp schemas/autonomous-integration.schema.json universal-form-discovery/schemas/autonomous-integration.schema.json
-          cmp references/AUTONOMOUS_INTEGRATION.md universal-form-discovery/references/AUTONOMOUS_INTEGRATION.md
-      - name: Package tests
-        working-directory: universal-form-discovery
-        run: python -m unittest tests.test_orchestrator tests.test_continuity tests.test_profile -v
-      - name: Package run and replay
-        working-directory: universal-form-discovery
-        run: |
-          python tools/ufd_orchestrator.py run templates/autonomous-integration.example.json --out "$RUNNER_TEMP/package.json"
-          python tools/ufd_orchestrator.py verify "$RUNNER_TEMP/package.json"

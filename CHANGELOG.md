@@ -2,7 +2,13 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added tools/ufd_audit.py, a separately written checker for decisions of the engine. ufd.py verify now runs it as well.
+- Added --memory for every tool of ufd.py.
+- Removed the second copy of the code. universal-form-discovery/ is now both the source and the installable skill, so run the commands from that folder.
+- Fixed the check of the stored benchmark results, which had failed since the search code was compiled. It now requires intact data and names the source files that changed later.
 - Added a hybrid search and a direct solve command, compiled expressions with identical results, and a held-out comparison on SciPy's benchmark functions.
+- Added one entry point, tools/ufd.py, that lists, runs and verifies ten tools with JSON answers for any agent.
+- Added the Heilbronn challenge with exact lower bounds for 7 to 20 points and a protocol fixed before the run.
 - Added a decision engine that proves or refutes bounded problems with rational constraints, returns exact certificates, resumes unfinished proofs from memory and reuses earlier decisions.
 - Translated the whole repository to English. The example identifiers and the text summaries of ufd_certify and ufd_inquiry changed. Report formats did not.
 - Added a discovery-memory command that searches recorded outcomes and reports supported/refuted pairs, separating direct conflicts from results with different or undeclared conditions. Existing v1 records remain readable.

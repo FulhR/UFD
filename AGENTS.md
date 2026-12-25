@@ -1,5 +1,7 @@
 # UFD 4.24.0-dev — Instructions for project agents
 
+Paths such as `tools/`, `references/`, `templates/`, `integrations/` and `skills/` are inside `universal-form-discovery/`. Run its commands from that folder.
+
 For substantial research, load universal-form-discovery/SKILL.md (or the path configured by the project) and only the relevant references.
 
 ## Operating contract

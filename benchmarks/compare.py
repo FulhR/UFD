@@ -14,6 +14,7 @@ import numpy as np
 import scipy
 from scipy.optimize import differential_evolution, least_squares
 
+from . import SKILL
 from tools import ufd_orchestrator as orch, ufd_search as search, ufd_profile
 
 BUDGET = 640
@@ -23,7 +24,7 @@ FAMILIES = (*search.DEFAULT_BOUNDS, "ellipsoid", "cigar", "griewank",
 CANDIDATES = ("random", "continuous", "de", "de05")
 METHODS = (*CANDIDATES, "restart", "scipy_de")
 # Pressure, volume. https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/Misra1a.dat
-DATA = Path(__file__).resolve().parents[1] / "templates" / "misra1a.example.json"
+DATA = SKILL / "templates" / "misra1a.example.json"
 SPEC = json.loads(DATA.read_text(encoding="utf-8"))
 OBS = SPEC["rows"]
 CERTIFIED = 0.12455138894

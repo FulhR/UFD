@@ -1,14 +1,13 @@
 """Compare full and reduced case 955 using the same elimination budget."""
 from fractions import Fraction
-from pathlib import Path
 import json
 
+from . import SKILL
 from tools import ufd_certify, ufd_reformulate, ufd_reduce, ufd_linear, ufd_certificate
 
 
 def run():
-    root = Path(__file__).resolve().parents[1]
-    case = ufd_certify.load(root/"templates/reformulate.example.json")["cases"][0]
+    case = ufd_certify.load(SKILL/"templates/reformulate.example.json")["cases"][0]
     A, b, _, _ = ufd_reformulate.build(case["input"])
     reduction = ufd_reduce.reduce_rows(A, b)
     ufd_reduce.verify_reduction(A, b, reduction)

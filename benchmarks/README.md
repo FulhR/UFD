@@ -16,7 +16,8 @@ python -m benchmarks.check_results new-results
 ```
 
 The destination must be new. Run `python -m benchmarks.check_results benchmarks/results`
-to check the included files. For bytewise checks preserve LF endings. Different
+to check the included files. It names any source file
+that has changed since the measurement. For bytewise checks preserve LF endings. Different
 platforms and math libraries can change floating-point results and trajectories.
 See [protocol](PROTOCOL.md) and [summary](results/summary.json). Raw rows and the
 frozen selector are in [results](results/).

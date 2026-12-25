@@ -13,7 +13,7 @@
   <a href="#one-decision-for-every-gain">Worked example</a> ·
   <a href="#results">Results</a> ·
   <a href="GUIDE.md">CLI guide</a> ·
-  <a href="references/DECISION_ENGINE.md">Decision engine</a>
+  <a href="universal-form-discovery/references/DECISION_ENGINE.md">Decision engine</a>
 </p>
 
 **Universal Form Discovery** turns mathematical questions into reproducible experiments. Write constraints as equations, search for candidates, and check the evidence behind a result. For supported linear models, UFD returns a point you can substitute or a weighted sum of constraints that proves a contradiction.
@@ -26,7 +26,7 @@ Python 3.10 or later is enough for the core tools. From a terminal, run
 
 ```sh
 git clone https://github.com/FulhR/UFD.git
-cd UFD
+cd UFD/universal-form-discovery
 python tools/ufd_certify.py templates/reformulate.example.json --out checks.json
 python tools/ufd_certify.py templates/reformulate.example.json --verify checks.json
 ```
@@ -60,26 +60,30 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 
 ## Explore the toolkit
 
+From that folder, agents can start with `python tools/ufd.py list`, which describes ten tools in JSON and runs or verifies any of them. With `--memory DIR`, it also reuses earlier results. Decisions are checked twice, the second time by a [program that shares no code with the solver](universal-form-discovery/references/DECISION_ENGINE.md#results-and-evidence).
+
 | Goal | Start here | Evidence produced |
 |---|---|---|
-| Decide a bounded problem | [Decision engine](references/DECISION_ENGINE.md) | Exact solution, optimum bounds or proof that none exists |
-| Solve a system exactly | [Linear certificates](references/CERTIFICATES.md) · [Reformulation](references/REFORMULATION.md) | Rational witness or contradiction |
-| Check mathematical assumptions | [Regularity, spectral bounds, recoil and stability](references/INQUIRY.md) | Conditional results and counterexamples |
-| Fit a model to observations | [Symbolic discovery](references/SYMBOLIC_DISCOVERY.md) · [NIST fit](benchmarks/README.md) | Candidate equations and fit errors |
-| Search a design space | [Scalar](references/COMPUTATIONAL_SEARCH.md) · [Pareto](references/PARETO_SEARCH.md) · [MAP-Elites](references/QUALITY_DIVERSITY_SEARCH.md) | Candidates under a fixed budget |
-| Recall earlier results | [Discovery memory](references/DISCOVERY_MEMORY.md) | Ranked records and conflicting outcomes |
-| Compare strategies | [Adaptive search](references/AUTONOMOUS_INTEGRATION.md) · [Representations](references/REPRESENTATION_TOURNAMENT.md) · [Transformation discovery](references/TRANSFORM_DISCOVERY.md) | Replayable comparisons |
-| Document an experiment | [Protocols](references/EXPERIMENT_PROTOCOLS.md) · [Evidence canvas](references/EVIDENCE_CANVAS.md) | Run records, sources and claims |
+| Decide a bounded problem | [Decision engine](universal-form-discovery/references/DECISION_ENGINE.md) | Exact solution, optimum bounds or proof that none exists |
+| Solve a system exactly | [Linear certificates](universal-form-discovery/references/CERTIFICATES.md) · [Reformulation](universal-form-discovery/references/REFORMULATION.md) | Rational witness or contradiction |
+| Check mathematical assumptions | [Regularity, spectral bounds, recoil and stability](universal-form-discovery/references/INQUIRY.md) | Conditional results and counterexamples |
+| Fit a model to observations | [Symbolic discovery](universal-form-discovery/references/SYMBOLIC_DISCOVERY.md) · [NIST fit](benchmarks/README.md) | Candidate equations and fit errors |
+| Search a design space | [Scalar](universal-form-discovery/references/COMPUTATIONAL_SEARCH.md) · [Pareto](universal-form-discovery/references/PARETO_SEARCH.md) · [MAP-Elites](universal-form-discovery/references/QUALITY_DIVERSITY_SEARCH.md) | Candidates under a fixed budget |
+| Recall earlier results | [Discovery memory](universal-form-discovery/references/DISCOVERY_MEMORY.md) | Ranked records and conflicting outcomes |
+| Compare strategies | [Adaptive search](universal-form-discovery/references/AUTONOMOUS_INTEGRATION.md) · [Representations](universal-form-discovery/references/REPRESENTATION_TOURNAMENT.md) · [Transformation discovery](universal-form-discovery/references/TRANSFORM_DISCOVERY.md) | Replayable comparisons |
+| Document an experiment | [Protocols](universal-form-discovery/references/EXPERIMENT_PROTOCOLS.md) · [Evidence canvas](universal-form-discovery/references/EVIDENCE_CANVAS.md) | Run records, sources and claims |
 
 ## Results
 
+**[Heilbronn challenge](universal-form-discovery/references/HEILBRONN_CHALLENGE.md):** the published records for 7 to 14 points were matched to 8 decimals, with exact lower bounds. From 15 to 20 points the results are 89% to 99.5% of the records. None was improved.
+
 | Experiment | Outcome | Interpretation |
 |---|---|---|
-| [Case 955](references/REFORMULATION.md) | 13 rows reduced to 5 · 16 pairs after preprocessing | [Full and reduced checks](benchmarks/case955.json) agree on feasibility |
+| [Case 955](universal-form-discovery/references/REFORMULATION.md) | 13 rows reduced to 5 · 16 pairs after preprocessing | [Full and reduced checks](benchmarks/case955.json) agree on feasibility |
 | [Fresh feasibility panel](benchmarks/projection-42679.json) | 460 feasible · 540 infeasible | All 1,000 decisions agreed with SciPy HiGHS on these small systems |
 | [Search continuity](benchmarks/README.md) | 44 wins in 50 held-out instances against restarts | SciPy differential evolution still beat the continuous scheduler in 48 |
-| [Transformation selector](references/TRANSFORM_DISCOVERY.md) | 34 of 40 structured problems improved · 0 of 30 controls changed | Generated families with structure the selector can recognize |
-| [External problems](references/TRANSFORM_DISCOVERY.md#external-problems) | 0.833 mean success on 132 held-out SciPy benchmark cases, against 0.784 for the best external tool | Confirmed against differential evolution and CMA-ES, not against dual annealing or L-BFGS-B. UFD reads the formula and they do not |
+| [Transformation selector](universal-form-discovery/references/TRANSFORM_DISCOVERY.md) | 34 of 40 structured problems improved · 0 of 30 controls changed | Generated families with structure the selector can recognize |
+| [External problems](universal-form-discovery/references/TRANSFORM_DISCOVERY.md#external-problems) | 0.833 mean success on 132 held-out SciPy benchmark cases, against 0.784 for the best external tool | Confirmed against differential evolution and CMA-ES, not against dual annealing or L-BFGS-B. UFD reads the formula and they do not |
 | [NIST Misra1a](benchmarks/results/misra1a.csv) | 62 profile evaluations · 87 least-squares residual calls | Both reached the RSS target. The calls have different costs |
 
 The [experiment log](benchmarks/PROGRESS.md) records the failures that motivated the changes. SciPy is optional and only needed for the comparison scripts.
@@ -87,12 +91,13 @@ The [experiment log](benchmarks/PROGRESS.md) records the failures that motivated
 ## Development
 
 ```sh
+cd universal-form-discovery
 python -m unittest discover -s tests
 python tools/ufd_check.py
 ```
 
-The second command checks that the installable package mirrors the repository. Keep changes to tools, templates, references and tests synchronized across both trees.
+The `universal-form-discovery` folder is both the source and the installable package, so there is one copy to edit. The last command checks its resources. Run the [benchmarks](benchmarks/README.md) from the repository root instead.
 
-**Agent packages** · [Universal Form Discovery](universal-form-discovery/SKILL.md) · [Noncanonical optimization](skills/noncanonical-optimization/SKILL.md)
+**Agent packages** · [Universal Form Discovery](universal-form-discovery/SKILL.md) · [Noncanonical optimization](universal-form-discovery/skills/noncanonical-optimization/SKILL.md)
 
 Copy the entire package directory when installing it. For the full set of commands, output conventions and statistical limitations, see the [command reference](GUIDE.md).
