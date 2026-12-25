@@ -1,9 +1,0 @@
-{
-  "objective": "rastrigin",
-  "dimension": 5,
-  "bounds": [-5.12, 5.12],
-  "budget": 600,
-  "population_size": 24,
-  "mutation": 0.8,
-  "crossover_probability": 0.9
-}

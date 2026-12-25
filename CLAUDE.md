@@ -1,7 +1,7 @@
 # UFD 4.24.0-dev — Instructions for Claude Code
 
 - Activate `universal-form-discovery` for substantial research, open problems, new mechanisms, mathematical or scientific analysis, experiments, inverse design, optimization or auditing of discoveries.
-- Read `universal-form-discovery/SKILL.md`. Load only the references needed for the field and method.
+- Read `universal-form-discovery/SKILL.md`. Load only the references needed for the field and method. The paths `tools/`, `references/`, `templates/` and `integrations/` are inside `universal-form-discovery/`: run its commands from there. It is the only copy of the code.
 - Use the UFD state and gates G0–G6. Do not turn the process into a rigid chain of messages or use up cycles without informative value.
 - When there are several truly independent tasks, consider exploring sources, formalizing, designing tests and red teaming separately. State the real level of independence. Do not call a second answer from the same model independent.
 - Do not claim to have run commands, searches, tests, simulations, tools or formal proofs without running them and inspecting their results.

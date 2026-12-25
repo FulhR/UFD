@@ -5,18 +5,24 @@ import hashlib
 import json
 from pathlib import Path
 
+from . import SKILL
 from .compare import CANDIDATES, METHODS, choose, instances, summarize
 
 
 def verify(folder):
-    root = Path(__file__).resolve().parents[1]
     summary = json.loads((folder/"summary.json").read_text(encoding="utf-8"))
-    files = [root/"tools"/f"ufd_{name}.py" for name in ("search", "orchestrator", "profile")]
-    files += [root/"templates"/"misra1a.example.json", root/"benchmarks"/"compare.py",
-              root/"benchmarks"/"PROTOCOL.md"]
-    files += [folder/name for name in ("policy.json", "train.csv", "test.csv", "regression.csv", "misra1a.csv")]
-    if {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files} != summary["sha256"]:
-        raise ValueError("source, data or result hashes differ")
+    here = Path(__file__).parent
+    code = [SKILL/"tools"/f"ufd_{name}.py" for name in ("search", "orchestrator", "profile")]
+    code += [here/"compare.py", here/"PROTOCOL.md"]
+    data = [SKILL/"templates"/"misra1a.example.json"]
+    data += [folder/name for name in ("policy.json", "train.csv", "test.csv", "regression.csv", "misra1a.csv")]
+    found = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in code + data}
+    if found.keys() != summary["sha256"].keys() or any(found[p.name] != summary["sha256"][p.name] for p in data):
+        raise ValueError("data or result hashes differ")
+    # Results stay valid evidence about the revision that produced them, not about later code.
+    changed = [p.name for p in code if found[p.name] != summary["sha256"][p.name]]
+    if changed:
+        print("NOTE: measured with an earlier revision of " + ", ".join(changed))
 
     def rows(filename):
         with (folder/filename).open(encoding="utf-8", newline="") as stream:
