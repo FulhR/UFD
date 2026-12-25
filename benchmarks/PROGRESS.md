@@ -260,3 +260,12 @@ now been seen.
 
 **A mistake found before freezing.** In the first trial, some runs paid for loading CasADi and Ipopt, which
 favored UFD. Both are now loaded beforehand, and the trial was repeated.
+
+## 2026-12-25 · Constant-weight codes
+
+**Question.** Can UFD find a constant-weight code larger than any published one?
+
+**Result.** [Write-up](CW_CODES.md). No. A cyclic orbit search, a tabu search and an inversive-plane construction found
+no code above the values in recent preprints. The construction reproduces three values that a 2026 preprint
+reported as new ($A(57,12,8)\ge 374$, $A(58,12,8)\ge 401$, $A(59,12,8)\ge 425$), so those follow from a classical
+design. Twenty minutes of tabu search per cell added no word. Discovery is not raised by this test.
