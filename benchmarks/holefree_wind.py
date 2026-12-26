@@ -1,8 +1,12 @@
-"""Cages without a hole made of separate wires. See HOLE_FREE_FORCES.md.
+"""Cages without a hole that can be wound with separate wires. See HOLE_FREE_WINDING.md.
 
-python -m benchmarks.holefree_wind A free 5 [PATHS.csv]    case, free or closed_smooth, tightest bend allowed in mm. Needs contourpy
+python -m benchmarks.holefree_wind A free 5 [PATHS.csv]       the first design, which was searched without a limit on the bends
+python -m benchmarks.holefree_wind A wound_free 5 [PATHS.csv]  the design with that limit. Also closed_smooth and wound_ioffe, the rivals
+python -m benchmarks.holefree_wind draw PATHS.csv FILE.png     picture of the wires and of their field. Needs matplotlib
+python -m benchmarks.holefree_wind A search FILE.json          search again from the stored first design, a few minutes
 
-It builds the stored design from separate wires. Every loop with a tighter bend is removed before measuring. Lengths in metres unless said otherwise.
+A design becomes closed wires along the level lines of psi. Every loop with a tighter bend, in mm, is removed before measuring. If the stored
+design has `bands`, they are the currents of its groups of wires. Needs contourpy. Lengths in metres unless said otherwise.
 """
 import json
 import sys
@@ -14,11 +18,11 @@ from benchmarks import holefree as h
 from benchmarks.holefree_check import psi
 
 METRE, TESLA, MU0 = 0.05, 5.0, 4e-7 * np.pi
-BEND, AMPS, SHEETS, STEP = 5e-3, 1000.0, 5, 2e-3
+BEND, AMPS, SHEETS, STEP, BANDS = 5e-3, 1000.0, 5, 2e-3, 6
 
 
 def loops(case, form, numbers, top, bend=BEND):
-    """Closed level lines of psi, with a point every 2 mm: (layer, sheet, points in metres, tightest bend). top: peak field of the smooth design."""
+    """Closed level lines of psi, with a point every 2 mm: (layer, sheet, points in metres, tightest bend, level). top: peak field of the smooth design."""
     from contourpy import contour_generator
     opening = np.radians(form[4]) if len(form) > 4 else h.OPENING
     t, f = np.meshgrid(np.linspace(opening, np.pi - opening, 361), np.linspace(0, 2 * np.pi, 721), indexing="ij")
@@ -43,7 +47,7 @@ def loops(case, form, numbers, top, bend=BEND):
                     if tight < bend:
                         lost += 1
                     else:
-                        kept.append((k, i, even, tight))
+                        kept.append((k, i, even, tight, float(level)))
     return kept, lost
 
 
@@ -80,41 +84,153 @@ def wire_field(start, end, amps, points, core=0.0):
     return out
 
 
-def measure(case, form, numbers, bend=BEND, path=None):
-    """Depth over peak field of the design made of separate wires, with the loops that cannot be wound removed."""
+class Bent(h.Cage):
+    """A cage whose search also limits the curvature of the level lines of psi, where there is current."""
+
+    def __init__(self, case, form, radius, points=1500, **mesh):
+        super().__init__(case, form, **mesh)
+        self.tightest, self.bend_weight = METRE / radius, 0.0  # curvature at a wall of radius 1
+        fold, orders, knots, _, *opening = form
+        opening = np.radians(opening[0]) if opening else h.OPENING
+        t, f = (q[2:] for q in h.spiral(points, fold))
+        inside = (t > opening) & (t < np.pi - opening)
+        t, f = t[inside], f[inside]
+        s, cot, e, columns = np.sin(t), 1 / np.tan(t), 1e-3, []
+        for m in range(0, orders * fold + 1, fold):
+            for shape in h.splines(knots, m == 0, opening):
+                v, up, down = shape(t), shape(t + e), shape(t - e)
+                d, dd, cos, sin = (up - down) / 2 / e, (up - 2 * v + down) / e ** 2, np.cos(m * f), np.sin(m * f)
+                columns.append(np.stack([d * cos, -m * v * sin / s, dd * cos, (-m * d * sin + cot * m * v * sin) / s,
+                                         -m * m * v * cos / s ** 2 + cot * d * cos]))
+        self.slopes = np.array(columns).transpose(1, 2, 0)  # gradient (2) and Hessian (3) on the unit sphere
+
+    def smooth(self, c, p, weight):
+        value, slope = super().smooth(c, p, weight)
+        if not self.bend_weight:
+            return value, slope
+        limit = np.tensordot(self.limit, c, 1)
+        size = (limit ** 2).sum(1)
+        i, top = size.argmax(), np.sqrt(size.max())
+        dtop, units = limit[i] @ self.limit[i] / top, c / self.size / top
+        excess, pull = 0.0, []
+        for (r0, _), u in zip(self.layers, units.reshape(len(self.layers), -1)):
+            g1, g2, a1, a2, a3 = self.slopes @ u
+            rr = g1 * g1 + g2 * g2 + 1e-12
+            r = np.sqrt(rr)
+            n = a1 * g2 * g2 - 2 * a2 * g1 * g2 + a3 * g1 * g1  # second derivative along the line, times r^2
+            over = np.maximum(0, np.abs(n) / rr - self.tightest * r0 * r)
+            excess += (over ** 2).mean()
+            z, sign = 2 * over / len(over), np.sign(n)
+            parts = (sign * ((2 * a3 * g1 - 2 * a2 * g2) / rr - 2 * n * g1 / rr ** 2) - self.tightest * r0 * g1 / r,
+                     sign * ((2 * a1 * g2 - 2 * a2 * g1) / rr - 2 * n * g2 / rr ** 2) - self.tightest * r0 * g2 / r,
+                     sign * g2 * g2 / rr, -2 * sign * g1 * g2 / rr, sign * g1 * g1 / rr)
+            pull.append(sum((z * q) @ rows for q, rows in zip(parts, self.slopes)))
+        pull = np.concatenate(pull)
+        return value + self.bend_weight * excess, slope + self.bend_weight * (pull / self.size / top - (pull @ units) / top * dtop)
+
+
+def search(case, form, numbers, radius=9e-3, weight=0.1, floor=1.3):
+    """Start from a design and give way to the bends little by little. `floor` leaves room for the loops that will be removed."""
+    cage = Bent(case, form, radius)
+    cage.inside = np.concatenate([cage.inside, cage.rows(h.ball(1500, form[0]))])
+    c, low = np.array(numbers) * cage.size, floor * case[2]
+    for cage.bend_weight in (weight / 100, weight / 10, weight, weight):
+        c = cage.climb(c, ((100, 5, low), (400, 20, low)), 150)
+    return c / cage.size
+
+
+def bands(kept, layers):
+    """The group of every loop: six bands of consecutive level lines per layer."""
+    groups = []
+    for layer in range(layers):
+        lines = sorted({q[4] for q in kept if q[0] == layer})
+        groups.append({level: layer * BANDS + min(BANDS - 1, i * BANDS // len(lines)) for i, level in enumerate(lines)})
+    return [groups[q[0]][q[4]] for q in kept]
+
+
+def measure(case, form, numbers, bend=BEND, path=None, currents=None):
+    """Depth of the design made of separate wires, over the larger of the peak field at the wires and 5 T."""
     cage, c, got = h.fine_score(case, form, numbers)
     top = np.linalg.norm(cage.limit @ c, axis=1).max()
     kept, lost = loops(case, form, numbers, top, bend)
-    start = np.concatenate([q for _, _, q, _ in kept])
-    end = np.concatenate([np.roll(q, -1, 0) for _, _, q, _ in kept])
-    amps = np.full(len(start), AMPS)
-    wall = h.frame(*h.spiral(500, form[0]))[0] * METRE
-    x, low = cage.lowest(c, h.ball(20000, form[0]), keep=200, steps=40)
-    seeds = np.r_[x[np.argsort(low)[:12]], h.ball(300, form[0])] * METRE
-    inside = np.linalg.norm(wire_field(start, end, amps, seeds), axis=1)
-    lowest = inside.min()
-    for i in np.argsort(inside)[:3]:  # the hole can move when loops are removed, so descend again
+    start, end = np.concatenate([q[2] for q in kept]), np.concatenate([np.roll(q[2], -1, 0) for q in kept])
+    share = [(currents or {}).get(str(g), 1.0) for g in bands(kept, form[3])]
+    amps = AMPS * np.concatenate([np.full(len(q[2]), v) for q, v in zip(kept, share)])
 
-        def strength(p):
-            p = p * METRE / max(1, np.linalg.norm(p))
-            return np.linalg.norm(wire_field(start, end, amps, p[None])[0])
-        lowest = min(lowest, minimize(strength, seeds[i] / METRE, method="Nelder-Mead", options={"maxfev": 60, "xatol": 1e-3, "fatol": 1e-4}).fun)
-    at_wall = np.linalg.norm(wire_field(start, end, amps, wall), axis=1).min()
-    # peak: at wires with the strongest smooth field, softened to the size of the cable
-    chosen = np.random.default_rng(0).choice(len(start), 1200, replace=False)
-    peak = np.linalg.norm(wire_field(start, end, amps, start[chosen], core=0.6e-3), axis=1).max()
+    def strength(points, core=0.0):
+        return np.linalg.norm(wire_field(start, end, amps, points * METRE, core), axis=1) / TESLA
+    at_wall = strength(h.frame(*h.spiral(500, form[0]))[0]).min()
+    x, low = cage.lowest(c, h.ball(20000, form[0]), keep=200, steps=40)
+    seeds = np.r_[x[np.argsort(low)[:40]], h.ball(1500, form[0])]
+    inside = strength(seeds)
+    lowest = inside.min()
+    for i in np.argsort(inside)[:8]:  # the weakest point moves when loops are removed, so descend again
+        first = np.r_[[seeds[i]], seeds[i] + 0.05 * np.eye(3)]
+        lowest = min(lowest, minimize(lambda p: strength(p[None] / max(1, np.linalg.norm(p)))[0], seeds[i], method="Nelder-Mead",
+                                      options={"maxfev": 90, "xatol": 1e-3, "fatol": 1e-5, "initial_simplex": first}).fun)
+    chosen = np.random.default_rng(1).choice(len(start), 4000, replace=False)
+    peak = strength(start[chosen] / METRE, core=0.6e-3).max()
     if path:
         with open(path, "w", encoding="utf-8") as file:
-            file.write("layer,sheet,wire,x_mm,y_mm,z_mm\n")
-            for number, (k, i, q, _) in enumerate(kept, 1):
-                file.writelines(f"{k + 1},{i + 1},{number},{a:.2f},{b:.2f},{c_:.2f}\n" for a, b, c_ in q * 1e3)
+            file.write("layer,sheet,wire,amperes,x_mm,y_mm,z_mm\n")
+            for number, (q, v) in enumerate(zip(kept, share), 1):
+                file.writelines(f"{q[0] + 1},{q[1] + 1},{number},{v * AMPS:.1f},{a:.2f},{b:.2f},{z:.2f}\n" for a, b, z in q[2] * 1e3)
     return {"smooth": got["depth"], "loops": len(kept), "removed": lost, "metres": float(np.linalg.norm(end - start, axis=1).sum()),
-            "tightest_mm": min(q[3] for q in kept) * 1e3, "wall": at_wall / TESLA, "lowest": lowest / TESLA, "peak": peak / TESLA,
-            "depth": (at_wall - lowest) / max(TESLA, peak)}
+            "tightest_mm": min(q[3] for q in kept) * 1e3, "wall": at_wall, "lowest": lowest, "peak": peak,
+            "depth": (at_wall - lowest) / max(1, peak)}
+
+
+def draw(paths, picture):
+    """The wires of each layer in space, and the field that the wires of the file make in two sections."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    rows = np.genfromtxt(paths, delimiter=",", skip_header=1)
+    cuts = np.flatnonzero(np.diff(rows[:, 2])) + 1
+    wires = np.split(rows, cuts)
+    start, end = rows[:, 4:] / 1e3, np.concatenate([np.roll(w[:, 4:], -1, 0) for w in wires]) / 1e3
+    figure = plt.figure(figsize=(12.5, 11), facecolor="white")
+    for k, (name, color) in enumerate((("inner layer", "#2a5fa5"), ("outer layer", "#c4572e"))):
+        ax = figure.add_subplot(2, 2, 1 + k, projection="3d")
+        eye = np.array([np.cos(np.radians(20)) * np.cos(np.radians(-50)), np.cos(np.radians(20)) * np.sin(np.radians(-50)), np.sin(np.radians(20))])
+        for w in wires:
+            if w[0, 0] == k + 1 and w[0, 1] == SHEETS:
+                line = np.r_[w, w[:1]][:, 4:]
+                front = line @ eye > 0
+                ax.plot(*np.where(front, line.T, np.nan), color=color, lw=1.1)
+                ax.plot(*np.where(front, np.nan, line.T), color=color, lw=.6, alpha=.18)
+        ax.set(title=f"Wires of the {name} (outermost of {SHEETS} sheets)", xlabel="x (mm)", ylabel="y (mm)", zlabel="z (mm)")
+        ax.set_box_aspect((1, 1, 1))
+        ax.view_init(20, -50)
+    side = np.linspace(-1, 1, 81) + 1e-6
+    x, z = np.meshgrid(side, side)
+    inside = x ** 2 + z ** 2 <= 1
+    for k, name in enumerate(("x-z", "y-z")):
+        points = np.stack([x[inside], 0 * x[inside], z[inside]] if k == 0 else [0 * x[inside], x[inside], z[inside]], 1) * METRE
+        value = np.full(x.shape, np.nan)
+        value[inside] = np.linalg.norm(wire_field(start, end, rows[:, 3], points), axis=1)
+        ax = figure.add_subplot(2, 2, 3 + k)
+        image = ax.contourf(50 * x, 50 * z, value, levels=np.linspace(0, 5, 21), cmap="viridis")
+        ax.contour(50 * x, 50 * z, value, levels=[0.5, 1, 2, 3], colors="white", linewidths=.7)
+        ax.set(title=f"Field of the wires, plane {name}", aspect="equal", xlabel=f"{name[0]} (mm)", ylabel="z (mm)")
+        figure.colorbar(image, ax=ax, label="field (T)")
+    figure.tight_layout()
+    figure.savefig(picture, dpi=130)
 
 
 if __name__ == "__main__":
-    name, kind, millimetres = sys.argv[1:4]
-    stored = json.loads(h.DATA.read_text())[kind][name]
-    found = measure(h.CASES[name], stored["form"], stored["numbers"], float(millimetres) / 1e3, *sys.argv[4:5])
-    print({k: float(f"{v:.4g}") for k, v in found.items()})
+    if sys.argv[1] == "draw":
+        draw(*sys.argv[2:4])
+        sys.exit()
+    name, kind, last = sys.argv[1:4]
+    data = json.loads(h.DATA.read_text())
+    if kind == "search":
+        first = data["free"][name]
+        design = {"form": first["form"], "numbers": [float(f"{v:.9g}") for v in search(h.CASES[name], first["form"], first["numbers"])]}
+        with open(last, "w", encoding="utf-8") as out:
+            json.dump(design, out)
+        print({k: float(f"{v:.4g}") for k, v in measure(h.CASES[name], design["form"], design["numbers"]).items()})
+    else:
+        stored = data[kind][name]
+        found = measure(h.CASES[name], stored["form"], stored["numbers"], float(last) / 1e3, *sys.argv[4:5], currents=stored.get("bands"))
+        print({k: float(f"{v:.4g}") for k, v in found.items()})
