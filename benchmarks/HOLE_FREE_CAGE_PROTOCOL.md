@@ -31,3 +31,7 @@ whole shell, which is stricter.
 The paper gives 1.16, 1.09 and 2.25 T.
 
 **Known before writing this**, in case A: free forms of about 0.69 with one mirror plane and 0.66 with two-fold symmetry, and a baseball coil of about 0.55.
+
+**Amendment, before the final runs.** The second program found an error in the first: fields with an order above zero were twice too strong, in the free forms and in the rivals. The first final run was stopped after 10 of 32 free
+forms, whose wrong values had been seen for all four cases, and no rival of cases B, C and D. The error was corrected, both programs now agree within 0.13 % on random free forms, a baseball coil and an Ioffe trap, and everything is run again.
+Nothing else in this protocol changed. After the correction, in case A: 0.69 with one mirror plane and 0.65 with two-fold symmetry. The baseball coil has not been measured again.
