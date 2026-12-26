@@ -154,5 +154,58 @@ def history(names):
     return int(not good)
 
 
+
+# ---------------------------------------------------------------- 2. blind cases
+
+def _blind(job):
+    from benchmarks import redteam_cases as cases
+    field, kind, number = job
+    made = cases.make(field, kind, number)
+    if made is None:
+        return {"field": field, "kind": kind, "number": number, "skipped": True}
+    case, truth = made
+    report = redteam.audit(case, budget=1000, seed=number)
+    return {"field": field, "kind": kind, "number": number, "errors": report["errors"], "verdict": report["verdict"],
+            "gain_left": report["gain_left"], "truth": truth,
+            "found": {c["check"]: c["found"] for c in report["checks"] if c["status"] == "error"}}
+
+
+def blind(out, workers=4):
+    from benchmarks import redteam_cases as cases
+    jobs = [(f, k, i) for k in (*cases.KINDS, "clean") for f in cases.FIELDS for i in range(8 if k == "clean" else 4)]
+    with Pool(workers) as pool:
+        rows = pool.map(_blind, jobs, 1)
+    Path(out).write_text("[\n" + ",\n".join(json.dumps(redteam._plain(r)) for r in rows) + "\n]\n", encoding="utf-8")
+    return report(out)
+
+
+def report(path):
+    rows = json.loads(Path(path).read_text(encoding="utf-8"))
+    made = [r for r in rows if not r.get("skipped")]
+    print(f"{len(made)} cases, {len(rows) - len(made)} not possible")
+    for kind in dict.fromkeys(r["kind"] for r in made if r["kind"] != "clean"):
+        some = [r for r in made if r["kind"] == kind]
+        print(f"  {kind:9} flagged by the right check {sum(kind in r['errors'] for r in some)} of {len(some)}, by any {sum(bool(r['errors']) for r in some)}")
+    hidden, clean = [r for r in made if r["kind"] != "clean"], [r for r in made if r["kind"] == "clean"]
+    hits, false = sum(r["kind"] in r["errors"] for r in hidden), sum(bool(r["errors"]) for r in clean)
+    print(f"  hidden mistakes flagged by the right check: {hits} of {len(hidden)} ({hits / len(hidden):.1%}). Clean cases with an error: {false} of {len(clean)} ({false / len(clean):.1%})")
+    for field in dict.fromkeys(r["field"] for r in made):
+        some = [r for r in hidden if r["field"] == field]
+        print(f"  {field:9} {sum(r['kind'] in r['errors'] for r in some)} of {len(some)}, clean with an error {sum(bool(r['errors']) for r in clean if r['field'] == field)}")
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("history").add_argument("names", nargs="*", choices=[*HISTORY, []])
+    commands.add_parser("blind").add_argument("--out", required=True)
+    commands.add_parser("report").add_argument("file")
+    args = parser.parse_args(argv)
+    if args.command == "history":
+        return history(args.names)
+    return blind(args.out) if args.command == "blind" else report(args.file)
+
+
 if __name__ == "__main__":
-    raise SystemExit(history(sys.argv[2:]))
+    raise SystemExit(main())
