@@ -353,3 +353,11 @@ With them, five bits need 42 and 63 million regions and not the $10^{10}$ estima
 **What made it possible.** Starting with a high floor for the field and lowering it. The larger gains of the protocol, 31% to 56%, came mostly from orientation, so they are not the headline.
 
 **Next priority.** Forces and stresses in the windings, which decide whether it could be built.
+
+## 2026-12-26 · Real wire and forces in the cage without a hole
+
+**Question.** Does the lead survive the limits of a real superconductor and of the stresses?
+
+**Result.** [Protocol](HOLE_FREE_FORCES_PROTOCOL.md) · [Results and building plan](HOLE_FREE_FORCES.md). Yes: 11.5% to 13.8%. The wire limits the field, not the force.
+
+**Next priority.** A limit on the bends of the wire inside the search. 379 of 1200 loops bend too tightly.

@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added superconductor limits, stresses and a building plan for the cage without a hole. It keeps an 11.5% to 13.8% lead; some bends are still too tight to wind.
 - Added a magnetic cage for antimatter whose field never vanishes: 11.8% to 15.1% deeper than the strongest rival, checked by a second program.
 - Proved by computer that the warp shell satisfies the energy conditions at every point. The first published version did not, in a thin strip at the axis, and was repaired without a change in mass.
 - Added the same warp shell with Einstein's equations in full: 33.6% less mass than the best spherical shell found. The lower bound to leading order is now checked with exact fractions.

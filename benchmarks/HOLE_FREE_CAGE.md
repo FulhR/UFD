@@ -58,7 +58,7 @@ Without openings, bars and baseball coils reach at most 0.4163, 0.4407, 0.3763 a
 | 4. Lowest field by descent, and degree | **Met**: at least 0.0199 and 0.0996, and degree 0 |
 
 - **Errors in manufacture.** With every number of the design wrong by up to 1 %, in 50 trials, the depth stays above 0.671, 0.611, 0.475 and 0.626, and the field never reaches zero.
-- **Separate wires.** Case A built from closed wires of 1000 A along those lines, about 370 m in total, keeps a depth of 0.684. The field at the wires themselves was not computed for this version.
+- **Separate wires.** Case A built from closed wires of 1000 A along those lines keeps a depth of 0.684, or 0.662 without the loops that are too small to wind. The field at the wires themselves was not computed for this version.
 
 ## Mistakes found on the way
 
@@ -68,7 +68,7 @@ Without openings, bars and baseball coils reach at most 0.4163, 0.4407, 0.3763 a
 
 ## Limits
 
-- Calculated, not built. Forces between windings, quenches, cooling, supports, joints and the entrance of the atoms are not modelled. The windings are thicker and more complex than those of a classical trap.
+- Calculated, not built. [Forces and real wire](HOLE_FREE_FORCES.md) were studied afterwards. Quenches, cooling, supports, joints and the entrance of the atoms are not modelled. The windings are thicker and more complex than those of a classical trap.
 - Best shapes found, not proved optimal. The holes were searched numerically, which is not a proof that there is none.
 - Not comparable with ALPHA, whose trap is long, has 1 T along its axis and must also hold charged particles.
 - We found no published optimum of the depth for a given peak field, in a short search. [Performance bounds of magnetic traps](https://arxiv.org/abs/2208.13192) treats curvature for a given power.
@@ -80,7 +80,7 @@ Without openings, bars and baseball coils reach at most 0.4163, 0.4407, 0.3763 a
 ~~~sh
 python -m benchmarks.holefree score             # all depths, about 5 minutes, needs NumPy and SciPy
 python -m benchmarks.holefree_check             # second program, about 2 minutes per case
-python -m benchmarks.holefree_check wires       # separate wires, about 5 minutes, needs contourpy
+python -m benchmarks.holefree_check wires       # separate wires, about 3 minutes, needs contourpy
 python -m benchmarks.holefree_check alpha       # the published ALPHA design
 python -m benchmarks.holefree search A 1 6 102 new.json
 python -m benchmarks.holefree_rivals baseball A 300 4000    # needs cma
