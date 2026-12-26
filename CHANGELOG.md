@@ -3,6 +3,7 @@
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
 - Tested free targets and magnets for a positron source with two simulators. None beats the published design, and an apparent 13% lead was a mistake of our first accelerator model.
+- Added the lightest warp shell found to leading order in gravity, with all energy conditions, and a lower bound for every shape.
 - Tested magnetic field concentrators for tiny sensors with real ferrite. Free shapes gain less than 4% over an ordinary optimized design, so the line is closed.
 - Added tools/ufd_reality.py, which labels an advantage as robust, fragile or only present in a simple model. Tested on the vacuum force with real gold: no free shape found is much better than a plate with a hole.
 - Added tools/ufd_freeform.py, which finds the shape of a field and its sources from a linear physical law, explains each decision and returns a building plan. Tested on a magnetic cage for antimatter: 8% to 10% deeper than the best classical pair of coils.
