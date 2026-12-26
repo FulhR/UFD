@@ -112,6 +112,8 @@ class Goal:
         """The same shape with its largest value on the limit points equal to one."""
         c = self.project(c)
         top = math.sqrt(max(max(self.squares(rows, size, c)[1]) for rows, size in self.limits))
+        if not top > 0:
+            raise ValueError("a shape can vanish on every limit point, so the score has no bound: add limit points")
         return [a / top for a in c]
 
     def only(self, keep: list[int]) -> Goal:
@@ -868,6 +870,8 @@ def story(artifact: dict[str, Any]) -> str:
                          f"{e['current'] / top:+.3f} |" + (f" {e['ampere_turns']:+.0f} |" if units else ""))
         if units:
             lines += [""] + [f"- {name.replace('_', ' ')}: {value:.4g}" for name, value in units.items()]
+    lines += ["", "## Reality check", "", "Not done yet, so this advantage is undecided. Score this design and its rival, unchanged, with the physics that "
+              "this law leaves out, and give the scores to ufd_reality.py."]
     return "\n".join(lines + ["", "## Limits", "", artifact["limits"]])
 
 

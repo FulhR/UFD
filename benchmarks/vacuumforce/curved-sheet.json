@@ -1,0 +1,72 @@
+{
+ "name": "curved-sheet",
+ "domain": "vacuum forces",
+ "question": "Does the curved sheet repel more than the plate?",
+ "threshold": 0,
+ "cases": [
+  {
+   "name": "gold plates, gold needle of aspect 8",
+   "kind": "realistic",
+   "design": 0.00022120170030349342,
+   "rival": 0.00021803049139487932,
+   "design_error": 1.1060085015174671e-06,
+   "rival_error": 1.0901524569743967e-06
+  },
+  {
+   "name": "finer mesh",
+   "kind": "mesh",
+   "design": 0.00022120020606849504,
+   "rival": 0.00021819305251462258,
+   "design_error": 1.1060010303424753e-06,
+   "rival_error": 1.0909652625731129e-06
+  },
+  {
+   "name": "needle of aspect 6",
+   "kind": "variation",
+   "design": 1.6812485767443422e-05,
+   "rival": 1.7266660135779337e-05,
+   "design_error": 8.406242883721711e-08,
+   "rival_error": 8.633330067889668e-08
+  },
+  {
+   "name": "needle of aspect 12",
+   "kind": "variation",
+   "design": 0.00046844472481693194,
+   "rival": 0.0004622011509731061,
+   "design_error": 2.3422236240846596e-06,
+   "rival_error": 2.3110057548655308e-06
+  },
+  {
+   "name": "gold with losses",
+   "kind": "variation",
+   "design": 0.00021552532564479536,
+   "rival": 0.00021231538588693545,
+   "design_error": 1.0776266282239768e-06,
+   "rival_error": 1.0615769294346772e-06
+  },
+  {
+   "name": "particle at 0.9 of the distance",
+   "kind": "variation",
+   "design": 0.0002915923856540552,
+   "rival": 0.0002885417763959887,
+   "design_error": 1.4579619282702762e-06,
+   "rival_error": 1.4427088819799435e-06
+  },
+  {
+   "name": "particle at 1.1 times the distance",
+   "kind": "variation",
+   "design": 0.0001418290865990614,
+   "rival": 0.00013876535818392268,
+   "design_error": 7.09145432995307e-07,
+   "rival_error": 6.938267909196134e-07
+  },
+  {
+   "name": "bodies 10 % thicker",
+   "kind": "variation",
+   "design": 0.0002003106777187473,
+   "rival": 0.00019806671163415424,
+   "design_error": 1.0015533885937364e-06,
+   "rival_error": 9.903335581707712e-07
+  }
+ ]
+}

@@ -68,6 +68,9 @@ TOOLS = {
     "freeform": Tool("ufd_freeform.py", ("ufd.freeform.v1",), "freeform.example.json",
                      "Find the shape of a field and its sources from a linear physical law, without giving any shape",
                      "best shape found, with a certified bound for vacuum fields", word="VERIFIED:"),
+    "reality": Tool("ufd_reality.py", ("ufd.reality.v1",), "reality.example.json",
+                    "Label an advantage: does it survive realistic physics, finer meshes and small changes?",
+                    "label that follows from the supplied scores", _PLAIN, ("{spec}", "--verify", "{artifact}")),
 }
 
 

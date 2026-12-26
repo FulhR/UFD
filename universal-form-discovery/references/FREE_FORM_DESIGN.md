@@ -38,6 +38,29 @@ covered by a margin, not by directed rounding.
 homogeneous harmonic polynomials, and different degrees are orthogonal on a sphere, so the mean of $|F|^2$ on radius $r$ is $\sum_{n\ge1}\beta_nr^{2n}$ with $\beta_n\ge0$. There is no $n=0$ term, because it is the field at the
 centre. The mean on radius 1 is then at most $a^{-2}$ times the mean on radius $a$, which is at most the square of the limit, and the minimum is not above the mean.
 
+## Reality filter
+
+A shape can win only because it exploits what a simple model leaves out. `tools/ufd_reality.py` takes the scores of a design and of its rival, both unchanged, under several models and
+returns a label. The scores can come from any simulator, so it works for any field. Higher is better.
+
+~~~sh
+python tools/ufd.py run reality templates/reality.example.json --out research/label.json
+python tools/ufd.py verify research/label.json --spec templates/reality.example.json
+~~~
+
+| Label | Meaning |
+|---|---|
+| `robust` | It wins in every realistic, mesh and variation case, by more than the stated errors |
+| `fragile` | It wins in the realistic and mesh cases, but not in every variation |
+| `simple-only` | It wins in the simple model and loses in a realistic one |
+| `numerical` | The advantage disappears with a finer mesh |
+| `not-an-advantage` | It does not win in a realistic model, nor in the simple one if there is any |
+| `undecided` | The errors are too large somewhere, or no realistic case was given |
+
+Mark each case as `simple`, `realistic`, `mesh` or `variation`. `threshold` is a score that the design must also reach, such as 0 for a force that must still push. Choose the cases and
+the size of the variations before the search. The label is only as good as the scores, and it says nothing about effects that no case includes. A robust label does not say that
+the advantage is large. The example is a [real case](https://github.com/FulhR/UFD/blob/main/benchmarks/VACUUM_FORCE.md): a shape 48 % better in the ideal model that fails with a real thickness.
+
 ## Limits
 
 - A result is the best shape found, not a proven optimum. The ceiling is not reached.

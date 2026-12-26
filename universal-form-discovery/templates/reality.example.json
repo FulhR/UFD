@@ -1,0 +1,46 @@
+{
+ "name": "tilted-rings",
+ "domain": "vacuum forces",
+ "question": "Does the tilted rings repel more than the ideal plate?",
+ "threshold": 0,
+ "cases": [
+  {
+   "name": "infinitely thin perfect metal, ideal needle",
+   "kind": "simple",
+   "design": 0.0062201,
+   "rival": 0.0042144
+  },
+  {
+   "name": "perfect metal, ideal needle, real thickness",
+   "kind": "realistic",
+   "design": -0.02265050216248014,
+   "rival": 0.0010428568123342224,
+   "design_error": 0.0001132525108124007,
+   "rival_error": 5.2142840616711126e-06
+  },
+  {
+   "name": "perfect metal, needle of aspect 8, real thickness",
+   "kind": "realistic",
+   "design": -0.07395284551897952,
+   "rival": -0.013866166633543515,
+   "design_error": 0.0003697642275948976,
+   "rival_error": 6.933083316771757e-05
+  },
+  {
+   "name": "gold, needle of aspect 8, real thickness",
+   "kind": "realistic",
+   "design": -0.03593708599796953,
+   "rival": -0.003765452037300449,
+   "design_error": 0.00017968542998984764,
+   "rival_error": 1.8827260186502244e-05
+  },
+  {
+   "name": "finer mesh",
+   "kind": "mesh",
+   "design": -0.03596502193867867,
+   "rival": -0.0037797529019823195,
+   "design_error": 0.00017982510969339336,
+   "rival_error": 1.88987645099116e-05
+  }
+ ]
+}
