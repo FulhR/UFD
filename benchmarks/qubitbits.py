@@ -1,7 +1,8 @@
-"""Largest probability of reading one of four bits back from a qubit. See QUBIT_BITS.md.
+"""Largest probability of reading one of four, five or six bits back from a qubit. See QUBIT_BITS.md.
 
 python -m benchmarks.qubitbits check benchmarks/qubitbits/certificates.json.gz   exact proof, standard library only
 python -m benchmarks.qubitbits second                                            second proof, needs rustc
+python -m benchmarks.qubitbits cells 5                                           both proofs for five bits, needs rustc and gcc
 python -m benchmarks.qubitbits search --out new.json.gz                          find the certificates again, needs NumPy
 python -m benchmarks.qubitbits local                                             best known codes for 4 to 8 bits, needs NumPy
 """
@@ -26,7 +27,7 @@ MAX_DEPTH = 60
 
 def root_below(n, digits=40):
     """A rational number just below sqrt(n)."""
-    return Fraction(isqrt(n * 100 ** digits), 10 ** digits)
+    return Fraction(isqrt(int(n * 100 ** digits)), 10 ** digits)
 
 
 TARGET = (root_below(2) + root_below(6)) / 2
@@ -121,6 +122,118 @@ def check_lemma():
     assert root * root > 2 + t
     keep_e = 1 / (2 * (2 + t) * root) + 1 / (12 * (r6 + up))
     return lose_q < keep_q and linear + (square + cross ** 2 / (4 * keep_e)) * t < 0
+
+
+# Five and six bits: search over the axes, and a local lemma around the best known code
+
+CODES = {  # axes, before dividing by their length
+    5: ((1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 1, 1), (0, 1, -1)),
+    6: ((0, 1, 1), (0, 1, -1), (1, 0, 1), (1, 0, -1), (1, 1, 0), (1, -1, 0)),
+}
+# A direction along which F is almost flat, before dividing by its length. Zero if there is none.
+FLAT = {5: ((0, 0, 0),) * 5, 6: ((0, 1, -1), (0, 1, 1), (-1, 0, 1), (-1, 0, -1), (1, -1, 0), (1, 1, 0))}
+RADIUS = {5: Fraction(50, 1000), 6: Fraction(40, 1000)}
+GAMMA = {5: 4, 6: Fraction(3, 10)}  # any value is valid, these work
+
+
+def inner(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def cubic_vanishes(axes, flat):
+    """Exact test that the cubic term has no part flat^3, nor flat^2 times a displacement perpendicular to the axes.
+
+    The axes are integer vectors of equal length unless flat is zero. The terms are grouped by the length of the signed
+    sum, so all the irrational factors are common to a group.
+    """
+    if not any(map(any, flat)):
+        return True
+    n, groups = len(axes), {}
+    for s in itertools.product((1, -1), repeat=n):
+        total = [inner(s, column) for column in zip(*axes)]
+        move = [inner(s, column) for column in zip(*flat)]
+        square, a = inner(total, total), inner(total, move)
+        rest = [Fraction(m) - Fraction(a * t, square) for m, t in zip(move, total)]
+        cube, linear = groups.setdefault(square, ([0], [[0] * 3 for _ in axes]))
+        cube[0] += a * inner(rest, rest)
+        for i, x in itertools.product(range(n), range(3)):
+            linear[i][x] += s[i] * (total[x] * inner(rest, rest) + 2 * a * rest[x])
+    return len({inner(v, v) for v in axes}) == 1 and all(inner(v, f) == 0 for v, f in zip(axes, flat)) and all(
+        cube[0] == 0 and all(g[x] * v[y] == g[y] * v[x] for g, v in zip(linear, axes) for x in range(3) for y in range(x))
+        for cube, linear in groups.values())
+
+
+def check_neighbourhood(n, radius=None):
+    """Exact test of the local lemma: F has no other maximizer within the radius of the best known code.
+
+    The matrix of the lemma is rounded to multiples of 2^-80 and must be negative definite with a margin of 10^-7,
+    far above the effect of the rounding.
+    """
+    radius = RADIUS[n] if radius is None else Fraction(radius)
+    if not cubic_vanishes(CODES[n], FLAT[n]):
+        return False
+    axes = [[x / root_below(inner(v, v)) for x in v] for v in CODES[n]]
+    size = root_below(sum(inner(v, v) for v in FLAT[n])) or 1
+    flat = [[x / size for x in v] for v in FLAT[n]]
+    e = [x for v in flat for x in v]
+    signs = [(1, *s) for s in itertools.product((1, -1), repeat=n - 1)]
+    every, wide = range(n), range(3 * n)
+    main = [[Fraction(0)] * (3 * n) for _ in wide]  # acts on d
+    side = [[Fraction(0)] * (3 * n) for _ in wide]  # acts on the part of d perpendicular to e
+    along, normal = [Fraction(0)] * n, [Fraction(0)] * n
+    for s in signs:
+        total = [inner(s, column) for column in zip(*axes)]
+        square = inner(total, total)
+        m = root_below(square)
+        reach = root_below(n) * radius
+        if reach >= m:
+            return False
+        move = [inner(s, column) for column in zip(*flat)]
+        a = inner(total, move) / m
+        rest = [x - a * t / m for x, t in zip(move, total)]
+        turn = root_below(inner(rest, rest))
+        first = (1 / m + reach ** 2 / (m ** 2 * (m - reach))) / len(signs)
+        for i in every:
+            along[i] += s[i] * inner(axes[i], total) / m / len(signs)
+            normal[i] += s[i] * (inner(axes[i], total) / m * inner(rest, rest) + 2 * a * inner(axes[i], rest)) / (2 * square) / len(signs)
+        for x, y in itertools.product(range(3), repeat=2):
+            project = (x == y) - total[x] * total[y] / square
+            second = (reach * project + radius * turn * (x == y)) / square / len(signs)
+            for i, j in itertools.product(every, repeat=2):
+                main[3 * i + x][3 * j + y] += s[i] * s[j] * first * project
+                side[3 * i + x][3 * j + y] += s[i] * s[j] * second
+    # side becomes (1 - e e^T) side (1 - e e^T)
+    image = [inner(row, e) for row in side]
+    middle = inner(image, e)
+    turns = [[a for part in v for a in part] for v in zip(*[((0, -z, y), (z, 0, -x), (-y, x, 0)) for x, y, z in axes])]
+    matrix = [[main[i][j] + side[i][j] - e[i] * image[j] - image[i] * e[j] + middle * e[i] * e[j]
+               - sum(t[i] * t[j] for t in turns) for j in wide] for i in wide]
+    extra = (Fraction(GAMMA[n]) / 4 + max(map(abs, normal))) * radius ** 2
+    for i, x in itertools.product(every, range(3)):
+        matrix[3 * i + x][3 * i + x] += extra - along[i]
+        for y in range(3):
+            matrix[3 * i + x][3 * i + y] -= GAMMA[n] * axes[i][x] * axes[i][y]
+    margin = Fraction(1, 10 ** 7)
+    return positive_definite([[Fraction(-round(matrix[i][j] * 2 ** 80), 2 ** 80) - (margin if i == j else 0)
+                               for j in wide] for i in wide])
+
+
+def cells(n):
+    """Run both searches over the axes. True if nothing is left and the local lemma holds."""
+    lemma = check_neighbourhood(n)
+    print(f"n {n}: local lemma within {float(RADIUS[n])} {'holds' if lemma else 'FAILS'}", flush=True)
+    closed = lemma
+    with tempfile.TemporaryDirectory() as folder:
+        first, last, test = (str(Path(folder) / name) for name in ("cells", "lines", "test"))
+        subprocess.run(["rustc", "-O", "--test", "-o", test, str(HERE / "cells.rs")], check=True)
+        subprocess.run([test, "--quiet"], check=True)
+        subprocess.run(["rustc", "-O", "-o", first, str(HERE / "cells.rs")], check=True)
+        subprocess.run(["gcc", "-O3", "-march=native", "-fopenmp", "-o", last, str(HERE / "lines.c"), "-lm"], check=True)
+        for command in ([first, str(n), str(float(RADIUS[n])), "0", "0.0003"], [last, str(n), str(int(RADIUS[n] * 1000))]):
+            output = subprocess.run(command, check=True, capture_output=True, text=True).stdout
+            print(output, end="", flush=True)
+            closed = closed and output.rstrip().endswith("left 0")
+    return closed
 
 
 # Search for certificates
@@ -278,6 +391,7 @@ def main():
     commands.add_parser("search").add_argument("--out", type=Path, required=True)
     commands.add_parser("second")
     commands.add_parser("local")
+    commands.add_parser("cells").add_argument("n", type=int, choices=(5, 6))
     options = parser.parse_args()
     if options.command == "check":
         used, left = check_certificates(json.loads(gzip.decompress(options.file.read_bytes())))
@@ -291,6 +405,8 @@ def main():
         options.out.write_bytes(gzip.compress(data, mtime=0))
     elif options.command == "second":
         sys.exit(not second())
+    elif options.command == "cells":
+        sys.exit(not cells(options.n))
     else:
         for n in range(4, 9):
             print(n, f"{local_search(n):.6f}")
