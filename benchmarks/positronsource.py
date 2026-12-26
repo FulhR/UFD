@@ -4,6 +4,7 @@ python -m benchmarks.positronsource limits                 conductor, peak field
 python -m benchmarks.positronsource shower MAGNET FIRST N  make N batches of particles in the true field of a magnet
 python -m benchmarks.positronsource quick MAGNET N         accepted positrons with the tracker of this file
 python -m benchmarks.positronsource rftrack MAGNET N       the same with CERN's RF-Track
+python -m benchmarks.positronsource position disk|cone MM   published coils with the target exit at MM from their centre, in both trackers
 python -m benchmarks.positronsource report                 compare the magnets from the stored counts
 python -m benchmarks.positronsource search free|one SEED   repeat one search of the magnet shape (after `uniform`)
 python -m benchmarks.positronsource uniform B              make the particles of the search in a uniform field of B = 3, 6 ... 21 T
@@ -27,7 +28,8 @@ MASS, LIGHT = 0.51099895, 299.792458  # MeV, mm/ns
 J0 = 743.6888274796327  # A/mm2 in the published coils, scaled so that they give their 15.2 T at the centre
 CAPTURE = 0.5  # uniform field of the linac solenoid
 BATCH = 250  # electrons per batch
-CONE = [(25.0, 1.8, 0.6)]  # published target: length, radius at the entrance and at the exit
+DISK = [(17.5, 20.0, 20.0)]
+CONE = [(25.0, 1.8, 0.6)]  # published target: length, radius at the entrance and at the exit, and optionally the radii of a hole; radius 0 is a gap
 FINAL, SPREAD, WINDOW, FREQUENCY, GRADIENT = 1540.0, 0.038, 16.7, 2.0, 13.3  # MeV, share, mm, GHz, MV/m
 BORE, APERTURE, CRYOSTAT = 30.0, 30.0, 68.0
 
@@ -166,9 +168,11 @@ def shower(coils, seed, electrons=BATCH, target=CONE, spot=0.5, energy=6000.0, o
             self.exit = tube("exit", 40, 0.02)
             place(depth / 2 + 0.01, self.exit, self.world, "exit")
             z = -depth / 2 + 2
-            for i, (length, first, last) in enumerate(target):
-                piece = g.G4LogicalVolume(g.G4Cons(f"p{i}", 0, first, 0, last, length / 2, 0, g.twopi), tungsten, f"p{i}")
-                place(z + length / 2, piece, around, f"p{i}")
+            for i, (length, first, last, *hole) in enumerate(target):
+                near, far = hole or (0, 0)
+                if first > 0:
+                    piece = g.G4LogicalVolume(g.G4Cons(f"p{i}", near, first, far, last, length / 2, 0, g.twopi), tungsten, f"p{i}")
+                    place(z + length / 2, piece, around, f"p{i}")
                 z += length
             return world
 
@@ -376,16 +380,16 @@ def rf_entrance(coils, linac, h, bore=BORE):
     return rf_volume(coils, linac, 0, 0, (), bore, bore).track(rft.Bunch6d(MASS, 1.0, 1.0, x)).get_phase_space("%x %xp %y %yp %t %Pc")
 
 
-def rf_linac(coils, linac, entrance, phase, aperture=APERTURE):
+def rf_linac(coils, linac, entrance, phase, aperture=APERTURE, gradient=GRADIENT):
     """RF-Track through five travelling-wave structures of 3 m. Returns energy and time."""
     import RF_Track as rft
 
-    v = rf_volume(coils, linac, phase, linac, (GRADIENT,) * 5, BORE, aperture)
+    v = rf_volume(coils, linac, phase, linac, (gradient,) * round(5 * GRADIENT / gradient), BORE, aperture)
     q = v.track(rft.Bunch6d(MASS, 1.0, 1.0, entrance)).get_phase_space("%t %Pc")
     return np.hypot(q[:, 1], MASS), q[:, 0]
 
 
-def rf_choice(parts, setting=None):
+def rf_choice(parts, setting=None, width=WINDOW):
     """The rest of the acceleration follows the wave: best crest, final gain and time window. parts holds (energy, time) of each group."""
     energy = np.concatenate([p[0] for p in parts])
     delay = np.concatenate([p[1] for p in parts])
@@ -393,9 +397,9 @@ def rf_choice(parts, setting=None):
     wave, best = 2 * np.pi * FREQUENCY / LIGHT, (0, None, 0)
     if setting:
         crest, choice = setting
-        return window(energy, np.cos(wave * (delay - crest)), delay, group, choice)[0]
+        return window(energy, np.cos(wave * (delay - crest)), delay, group, choice, width)[0]
     for crest in np.linspace(0, LIGHT / FREQUENCY, 48, endpoint=False):
-        count, choice = window(energy, np.cos(wave * (delay - crest)), delay, group)
+        count, choice = window(energy, np.cos(wave * (delay - crest)), delay, group, None, width)
         best = max(best, (count, choice, crest), key=lambda b: b[0])
     return best[0], (best[2], best[1])
 
@@ -512,6 +516,18 @@ def make(job):
     return k
 
 
+def shower_alone(coils, seed, target):
+    """Particles of one shower, made in a process that ends with it."""
+    import subprocess
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as folder:
+        path = str(Path(folder) / "h.npy")
+        code = f"import os, numpy; from benchmarks.positronsource import shower; numpy.save({path!r}, shower({coils!r}, {seed}, target={target!r})); os._exit(0)"
+        subprocess.run([sys.executable, "-c", code], check=True, stdout=subprocess.DEVNULL, timeout=600)
+        return np.load(path)
+
+
 def positions(name):
     """Starts of the linac that every magnet may choose from."""
     magnet = magnets()[name.removesuffix("-option4")]
@@ -555,6 +571,24 @@ def store(kind, name, value):
     print(kind, name, {k: v for k, v in value.items() if k != "counts"}, flush=True)
 
 
+def position(target, distance):
+    """The linac stays 280 mm after the centre of the coils. The disk uses the aperture, window and gradient of the 2022 study."""
+    disk = target == "disk"
+    coils, linac = [(c[0] + 30 - distance, *c[1:]) for c in magnets()["published"]["coils"]], 280 - distance
+    parts = [shower_alone(coils, 7_700_000 + k, DISK if disk else CONE) for k in range(3)]
+    h = np.concatenate([np.c_[p, np.zeros(len(p))] for p in parts])
+    width, aperture, gradient = (9.33, 20.0, 20.0) if disk else (WINDOW, APERTURE, GRADIENT)
+    fast = len(quick(coils, linac, h, gradient=gradient, width=width, bore=aperture, aperture=aperture))
+    entrance = rf_entrance(coils, linac, h, aperture)
+
+    def at(phase, particles):
+        return rf_choice([rf_linac(coils, linac, particles, phase, aperture, gradient)], width=width)[0]
+
+    rough = max(range(0, 360, 30), key=lambda p: at(p, entrance[::20]))
+    slow = max(at(p, entrance) for p in (rough - 15, rough, rough + 15))
+    print(target, distance, "quick", round(fast / 3 / BATCH, 2), "rftrack", round(slow / 3 / BATCH, 2))
+
+
 def report():
     results = json.loads((DATA / "results.json").read_text())
     for kind, table in results.items():
@@ -575,8 +609,8 @@ def main(argv):
             print(f"{name:12} conductor {used:.2f}  peak {peak:.1f} T  stress {stress:.0f} MPa  linac {magnet['linac']} mm")
     elif command == "batch":
         name, k, option = rest[0], int(rest[1]), int(rest[2])
-        coils = float(name[5:-1]) if name.startswith("cone-") else magnets()[name.removesuffix("-option4")]["coils"]
-        found = shower(coils, 20_000_000 + k, option=option)
+        magnet = dict(coils=float(name[5:-1])) if name.startswith("cone-") else magnets()[name.removesuffix("-option4")]
+        found = shower(magnet["coils"], 20_000_000 + k, option=option, target=magnet.get("target", CONE))
         WORK.mkdir(parents=True, exist_ok=True)
         np.save(WORK / f"{name}-{k}.npy", found)
         sys.stdout.flush()
@@ -599,6 +633,8 @@ def main(argv):
         choices = [(rf_choice([run[i] for run in runs]), i) for i in range(3)]
         (_, setting), i = max(choices, key=lambda c: c[0][0])
         store("rftrack", name, dict(summary(rf_choice([run[i] for run in runs], setting), count), linac=linac, phase=phases[i]))
+    elif command == "position":
+        position(rest[0], float(rest[1]))
     elif command == "uniform":
         for k in range(2):
             make((f"cone-{int(rest[0])}T", k, 0))

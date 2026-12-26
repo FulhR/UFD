@@ -23,3 +23,8 @@ positions (15.0 and 15.8 at 30 and 41 mm with 750 electrons, the others still ru
 3. **Original goal**: at least 5 % over all rivals. It was missed before (3.6 % over the plain solenoid) and will be reported again whatever the result.
 
 Reported but not used to decide: 20 MV/m, a window of 9.33 mm, steps of 2 mm, an aperture of 20 mm, and showers with the more detailed Geant4 option 4 for the plain and reversed magnets.
+
+## Added after the result, before the runs named here
+
+- The Geant4 option 4 showers were stopped: not one batch finished in about ten minutes. They were not part of the decision, and the reversed coil had already failed it.
+- The three targets of the earlier target search are measured again in both trackers, with new particles and the baseline magnet. The rule of that search stays: the free target needs 5 % and 3 sigma over both cones.
