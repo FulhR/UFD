@@ -1,5 +1,8 @@
 # UFD's wind-farm search against TopFarm, on the same wind and the same computing time
 
+**Outcome.** UFD wins with 36 and 64 turbines, by 0.10% to 0.62% in the three reserved models. With 16 there is no winner. The condition to continue
+this line was not met, so it is closed.
+
 ## Protocol, fixed before the comparison runs
 
 **Question.** The layouts of the [previous test](WIND_FARM_ROBUST.md) beat every published one in the reserved models, but nobody had tuned
@@ -56,3 +59,56 @@ Margins over the best published layout in the selection models:
 | 64 | UFD | +0.505% | +0.484% | `race-ufd-64` |
 | 64 | TopFarm, compiled energy | +0.235% | +0.218% | `race-topfarm-64` (rival) |
 | 64 | TopFarm, as normally used | -0.158% | +0.010% | `race-topfarm-pywake-64` |
+
+## Result
+
+Annual energy of UFD's final layout against each TopFarm final, with Weibull speeds and 360 directions:
+
+| Turbines | TopFarm setup | Zong (reserved) | Blondel (reserved) | Cumulative (reserved) | Niayifar (selection) | Nygaard (selection) |
+|---:|---|---:|---:|---:|---:|---:|
+| 16 | compiled energy (rival) | -0.002% | +0.027% | +0.050% | +0.056% | +0.031% |
+| 16 | as normally used | +0.141% | +0.079% | +0.016% | +0.221% | +0.071% |
+| 36 | compiled energy (rival) | +0.157% | +0.135% | +0.098% | +0.135% | +0.088% |
+| 36 | as normally used | +0.326% | +0.501% | +0.327% | +0.344% | +0.264% |
+| 64 | compiled energy (rival) | +0.349% | +0.621% | +0.435% | +0.269% | +0.266% |
+| 64 | as normally used | +0.637% | +0.816% | +0.557% | +0.664% | +0.475% |
+
+**Decision.** No winner with 16 turbines, because Zong's model is a tie. UFD wins with 36 and 64.
+
+**Against the predictions.** Right about who wins. The margin with 64 turbines is larger than predicted in Blondel's model (0.62%, not below 0.5%).
+
+**Is it luck?** With 64 turbines, all four UFD runs beat the best of the eight TopFarm runs by the selection rule. With 36, three of four do.
+With 16, all four do, by at most 0.03%, and the reserved models do not confirm it. Every run is in
+[the list of candidates](windfarm/race-candidates.json).
+
+**Where the advantage comes from.** Against the rival with the compiled energy, from the search alone: UFD removes and reinserts a few turbines and
+repairs the layout, while TopFarm improves each start until it settles and then starts again. The gap to TopFarm as normally used also includes
+speed. PyWake's gradients take 0.2 to 1.7 seconds here, so TopFarm finished 2 to 3 starts with 16 turbines, 1 with 36, and
+none with 64.
+
+**Limits.**
+
+- UFD's program was written for this problem and TopFarm is a general tool. TopFarm also handles uneven boundaries, terrain, costs and turbine types, and UFD's
+  program does not. This is not a comparison of the tools as a whole.
+- We chose TopFarm's settings from short pilots. An expert user could get more out of it, and with more time the setup with PyWake could catch up.
+- One repetition with four runs per setup. We make no statistical claim.
+- The margins are still below the known errors of these models, which are not measurements. This is evidence of a better optimizer for this objective,
+  not of a better wind farm.
+- UFD's three layouts here are new. With 16 and 36 turbines they are slightly worse than the `multi` layouts of the previous test (by up to 0.17% and
+  0.08%), which had more computing time and earlier layouts to start from. With 64 they are better by 0.01% to 0.06%.
+- With 16 turbines, UFD's layout falls 0.04% behind the best published one in the cumulative model.
+
+## Reproduce
+
+[Scores](windfarm/race.json) · [Layouts](windfarm/) (`race-*.txt`) · [TopFarm runner](windfarm_topfarm.py) · [Search](windfarm/search_multi.c)
+
+~~~sh
+gcc -Ofast -march=native -o search_multi benchmarks/windfarm/search_multi.c -lm
+gcc -Ofast -march=native -shared -fPIC -o energy.so benchmarks/windfarm/energy.c -lm
+export OMP_NUM_THREADS=1
+./search_multi 64 3000 1800 101 ufd-64-0.txt .75
+python -m benchmarks.windfarm_topfarm fast-64-0.txt 64 1800 101 .75 smart energy.so
+python -m benchmarks.windfarm_topfarm native-64-0.txt 64 1800 101 .5 smart pywake
+~~~
+
+Seeds are 101 to 104. Run limits are in seconds, so a new run gives similar layouts, not identical ones.
