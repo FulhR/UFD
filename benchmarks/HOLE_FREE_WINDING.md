@@ -62,13 +62,13 @@ It would hold ground-state antihydrogen up to about 2.0 K, with at least 0.08 T 
 - Calculated, not built. No joints, current leads, quench, thermal contraction, preload or errors in the position of the wires.
 - The limit of 5 mm is our choice for a cable 0.7 mm wide. The rival's cable is 1 mm wide, so the same limit is kinder to it. We found no published figure for it. ALPHA's octupole implies about 3.5 mm with a round cable of 1.156 mm, by our estimate.
 - The bend is checked within each sheet. Across it, the cable follows a sphere of at least 55 mm. Its twist along the path is not checked.
-- No shape is proved optimal. One author, a Claude model, wrote all the programs, and no person has reviewed them.
+- No shape is proved optimal. A first probe in case A with three layers and more knots is about 6 % deeper in the quick measurement. It is not confirmed, and the rival has not had the same extra freedom. One author, a Claude model, wrote all the programs, and no person has reviewed them.
 
 ## Reproduce
 
 ~~~sh
 python -m benchmarks.holefree_wind A wound_free 5 PATHS.csv    # a few minutes. wound_ioffe for the rival
 python -m benchmarks.holefree_wind draw PATHS.csv FILE.png
-python -m benchmarks.holefree_wind A search FILE.json          # a new search from the first cage
+python -m benchmarks.holefree_wind A search FILE.json          # one short search from the first cage: 0.631. The stored design took more stages
 python -m benchmarks.holefree_forces A wound                   # wire and stresses
 ~~~

@@ -3,7 +3,7 @@
 python -m benchmarks.holefree_wind A free 5 [PATHS.csv]       the first design, which was searched without a limit on the bends
 python -m benchmarks.holefree_wind A wound_free 5 [PATHS.csv]  the design with that limit. Also closed_smooth and wound_ioffe, the rivals
 python -m benchmarks.holefree_wind draw PATHS.csv FILE.png     picture of the wires and of their field. Needs matplotlib
-python -m benchmarks.holefree_wind A search FILE.json          search again from the stored first design, about a minute
+python -m benchmarks.holefree_wind A search FILE.json          search again from the stored first design, a few minutes
 
 A design becomes closed wires along the level lines of psi. Every loop with a tighter bend, in mm, is removed before measuring. If the stored
 design has `bands`, they are the currents of its groups of wires. Needs contourpy. Lengths in metres unless said otherwise.
