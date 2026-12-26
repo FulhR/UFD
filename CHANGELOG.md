@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Tested magnetic field concentrators for tiny sensors with real ferrite. Free shapes gain less than 4% over an ordinary optimized design, so the line is closed.
 - Added tools/ufd_reality.py, which labels an advantage as robust, fragile or only present in a simple model. Tested on the vacuum force with real gold: no free shape found is much better than a plate with a hole.
 - Added tools/ufd_freeform.py, which finds the shape of a field and its sources from a linear physical law, explains each decision and returns a building plan. Tested on a magnetic cage for antimatter: 8% to 10% deeper than the best classical pair of coils.
 - Added computer-assisted proofs that the best known codes for reading any of five or six bits from one qubit are optimal, each checked by a second program.
