@@ -1,0 +1,146 @@
+{
+ "ufd-16-0": {
+  "niayifar_2016_margin_percent": 0.2023,
+  "nygaard_2022_margin_percent": 0.0865
+ },
+ "ufd-16-1": {
+  "niayifar_2016_margin_percent": 0.4467,
+  "nygaard_2022_margin_percent": 0.0808
+ },
+ "ufd-16-2": {
+  "niayifar_2016_margin_percent": 0.3588,
+  "nygaard_2022_margin_percent": 0.0984
+ },
+ "ufd-16-3": {
+  "niayifar_2016_margin_percent": 0.3664,
+  "nygaard_2022_margin_percent": 0.093
+ },
+ "fast-16-0": {
+  "niayifar_2016_margin_percent": 0.3024,
+  "nygaard_2022_margin_percent": 0.0675
+ },
+ "fast-16-1": {
+  "niayifar_2016_margin_percent": 0.3125,
+  "nygaard_2022_margin_percent": 0.0192
+ },
+ "fast-16-2": {
+  "niayifar_2016_margin_percent": 0.2432,
+  "nygaard_2022_margin_percent": 0.0291
+ },
+ "fast-16-3": {
+  "niayifar_2016_margin_percent": 0.2,
+  "nygaard_2022_margin_percent": -0.0424
+ },
+ "native-16-0": {
+  "niayifar_2016_margin_percent": 0.1273,
+  "nygaard_2022_margin_percent": -0.0074
+ },
+ "native-16-1": {
+  "niayifar_2016_margin_percent": 0.1564,
+  "nygaard_2022_margin_percent": -0.0917
+ },
+ "native-16-2": {
+  "niayifar_2016_margin_percent": 0.0474,
+  "nygaard_2022_margin_percent": -0.0425
+ },
+ "native-16-3": {
+  "niayifar_2016_margin_percent": 0.1372,
+  "nygaard_2022_margin_percent": 0.027
+ },
+ "ufd-36-0": {
+  "niayifar_2016_margin_percent": 0.1466,
+  "nygaard_2022_margin_percent": 0.24
+ },
+ "ufd-36-1": {
+  "niayifar_2016_margin_percent": 0.2168,
+  "nygaard_2022_margin_percent": 0.2248
+ },
+ "ufd-36-2": {
+  "niayifar_2016_margin_percent": 0.077,
+  "nygaard_2022_margin_percent": 0.1558
+ },
+ "ufd-36-3": {
+  "niayifar_2016_margin_percent": 0.1365,
+  "nygaard_2022_margin_percent": 0.1952
+ },
+ "fast-36-0": {
+  "niayifar_2016_margin_percent": 0.0179,
+  "nygaard_2022_margin_percent": 0.0775
+ },
+ "fast-36-1": {
+  "niayifar_2016_margin_percent": 0.0816,
+  "nygaard_2022_margin_percent": 0.1366
+ },
+ "fast-36-2": {
+  "niayifar_2016_margin_percent": 0.0757,
+  "nygaard_2022_margin_percent": 0.1073
+ },
+ "fast-36-3": {
+  "niayifar_2016_margin_percent": 0.0492,
+  "nygaard_2022_margin_percent": -0.029
+ },
+ "native-36-0": {
+  "niayifar_2016_margin_percent": -0.3094,
+  "nygaard_2022_margin_percent": -0.1887
+ },
+ "native-36-1": {
+  "niayifar_2016_margin_percent": -0.2115,
+  "nygaard_2022_margin_percent": -0.1696
+ },
+ "native-36-2": {
+  "niayifar_2016_margin_percent": -0.1267,
+  "nygaard_2022_margin_percent": -0.0388
+ },
+ "native-36-3": {
+  "niayifar_2016_margin_percent": -0.2999,
+  "nygaard_2022_margin_percent": -0.4313
+ },
+ "ufd-64-0": {
+  "niayifar_2016_margin_percent": 0.3291,
+  "nygaard_2022_margin_percent": 0.425
+ },
+ "ufd-64-1": {
+  "niayifar_2016_margin_percent": 0.546,
+  "nygaard_2022_margin_percent": 0.4785
+ },
+ "ufd-64-2": {
+  "niayifar_2016_margin_percent": 0.3326,
+  "nygaard_2022_margin_percent": 0.447
+ },
+ "ufd-64-3": {
+  "niayifar_2016_margin_percent": 0.5049,
+  "nygaard_2022_margin_percent": 0.4842
+ },
+ "fast-64-0": {
+  "niayifar_2016_margin_percent": 0.0347,
+  "nygaard_2022_margin_percent": 0.1652
+ },
+ "fast-64-1": {
+  "niayifar_2016_margin_percent": 0.2351,
+  "nygaard_2022_margin_percent": 0.2179
+ },
+ "fast-64-2": {
+  "niayifar_2016_margin_percent": 0.1692,
+  "nygaard_2022_margin_percent": 0.2091
+ },
+ "fast-64-3": {
+  "niayifar_2016_margin_percent": 0.1264,
+  "nygaard_2022_margin_percent": -0.013
+ },
+ "native-64-0": {
+  "niayifar_2016_margin_percent": -0.2645,
+  "nygaard_2022_margin_percent": -0.0408
+ },
+ "native-64-1": {
+  "niayifar_2016_margin_percent": -0.1583,
+  "nygaard_2022_margin_percent": 0.0095
+ },
+ "native-64-2": {
+  "niayifar_2016_margin_percent": -0.2364,
+  "nygaard_2022_margin_percent": -0.011
+ },
+ "native-64-3": {
+  "niayifar_2016_margin_percent": -0.9554,
+  "nygaard_2022_margin_percent": -0.886
+ }
+}

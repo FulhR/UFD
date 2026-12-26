@@ -4,6 +4,7 @@
 
 - Added computer-assisted proofs that the best known codes for reading any of five or six bits from one qubit are optimal, each checked by a second program.
 - Added a computer-assisted proof that the best known code for reading any of four bits from one qubit is optimal, checked by a second program.
+- Compared the wind-farm search with TopFarm on the same wind and computing time. UFD wins with 36 and 64 turbines, and there is no winner with 16.
 - Added wind-farm layouts optimized for two wake models at once. They keep a small lead over the published ones in three reserved models.
 - Tested the wind-farm layouts below, unchanged, with three more realistic wake models. Most of the advantage does not hold.
 - Added a computer-assisted proof of the minimum L2 star discrepancy of up to 10 points in the square, checked by a second program up to 9.
