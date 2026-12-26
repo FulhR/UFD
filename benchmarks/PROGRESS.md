@@ -319,6 +319,6 @@ three reserved models. The published layouts were not tuned for this wind, and t
 947 regions, and a second program with another method agrees. The code is not new, and no person has reviewed the argument.
 
 **What made it possible.** Searching over the linear relation between the vectors, with three numbers, makes the rest of the problem concave.
-A certificate that varies linearly inside each region then covers large regions.
+A certificate that varies linearly inside each region then covers large regions. Others used the same relation in 2026 for a related problem.
 
 **Next priority.** Five bits, which need about $10^{10}$ regions with this version. That is a rough estimate.

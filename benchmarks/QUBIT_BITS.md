@@ -86,9 +86,13 @@ python -m benchmarks.qubitbits local                                            
 
 ## What was known, and limits
 
-- The code is not new. What is new, as far as we found, is the proof that no other is better. The search of 2026-12-26 was limited: we could not read the
-  full text of [arXiv:2606.12700](https://arxiv.org/abs/2606.12700), on codes with several qubits. A related question, the
-  [most incompatible four qubit measurements](https://arxiv.org/abs/2612.36545), was settled in 2026. It has a different objective and a different optimum. We read a summary of it.
+- The code is not new. What is new, as far as we found, is the proof that no other is better. In 2026,
+  [Tan and Jafar](https://arxiv.org/abs/2607.10414) listed the cases with a known exact optimum and four bits in one qubit is not among them, and
+  [Kondo et al.](https://arxiv.org/abs/2604.21274) gave 0.74148 only as achievable. On 2026-12-26 we also searched
+  [Akibue et al.](https://arxiv.org/abs/2606.12700) and [Liu](https://arxiv.org/abs/2607.15617) for this case, and went through the titles of the works that Semantic Scholar lists as
+  citing the 2008 paper. We found no proof. We did not read all those works, so one could still exist.
+- Using the relation $Gw=0$ is not our idea alone. [Nechita and Laurent](https://arxiv.org/abs/2612.36545) used it in December 2026 to find the most
+  incompatible four qubit measurements, a different problem with a different optimum. We read their paper after finishing the proof.
 - The formula for the success probability is taken from the 2008 paper. It assumes shared random numbers, and by its results the average and the worst
   case then coincide.
 - This is a result about theory. It does not improve a device.
