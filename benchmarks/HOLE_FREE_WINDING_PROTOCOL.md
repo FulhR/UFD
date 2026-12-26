@@ -20,3 +20,6 @@ peak field at the wires. It is measured on a cable 0.6 mm thick in the softened 
 - The weights 0.03 to 1 suited the rival worse than the free form. Lighter weights (0.01, and 0.003 for the rival only) and a target radius of 9 mm were added, starting from the lightest designs found.
 - After removing the loops, the wires are grouped in six bands of consecutive lines per layer. The current of each band may be lowered by up to 10 % to restore the floor and gain depth. The rival has three layers, so 18 bands, and the free form has 12. The best four designs of each kind and case are
   measured this way with the full number of wires, and the deepest one that keeps the floor is reported.
+
+**Second amendment, after measuring cases A and B.** In case A no free form recovers the floor by lowering currents: it stays at 0.012 to 0.018. A third stage is added for both kinds and all cases. It searches again from the best design of every starting form with a higher floor, 1.3 or 2 times the required one (1.05 or 1.15 in case D),
+so that it survives the removal of loops. In case A the two-fold start of the free form, which had failed, is replaced by the two-fold design of the first study. The final result is the deepest design of any stage that keeps 0.9 of the floor.
