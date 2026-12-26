@@ -148,6 +148,7 @@ jobs:
           python -m benchmarks.engineering check benchmarks/engineering-certificates spring vessel-discrete-200 himmelblau-0.0006262
           python -m benchmarks.l2disc check benchmarks/l2disc/proofs.json
           python -m benchmarks.l2disc prove 6 --starts 200
+          python -m benchmarks.freeform check benchmarks/freeform
           python -m benchmarks.qubitbits check benchmarks/qubitbits/certificates.json.gz
           python -m benchmarks.qubitbits second
           python -m benchmarks.qubitbits cells 5

@@ -1,0 +1,1092 @@
+{
+ "schema": "ufd.freeform.v1",
+ "spec": {
+  "name": "Magnetic cage for neutral antimatter",
+  "domain": "magnetic trapping",
+  "question": "Which magnetic field holds antihydrogen best without touching it, for the same peak field at the magnet?",
+  "law": "vacuum",
+  "seed": 0,
+  "starts": 4,
+  "min_gain": 0.004,
+  "wall": 1.0,
+  "source": 1.3,
+  "max_degree": 12,
+  "families": [
+   "rings",
+   "two-fold",
+   "three-fold",
+   "free"
+  ],
+  "build": {
+   "inner": 1.3,
+   "outer": 1.9,
+   "layers": 2,
+   "rows": 14,
+   "opening_degrees": 15,
+   "current_limit": 7.539822368615505,
+   "simplify": 0.01,
+   "scale": {
+    "peak_field_tesla": 5,
+    "wall_radius_metre": 0.05,
+    "current_density_A_per_mm2": 600
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": "textbook",
+   "tried": "one pure ring-shaped mode at a time",
+   "decision": "best is degree 2",
+   "score": 0.3846153846153845,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    1.0
+   ]
+  },
+  {
+   "step": "race",
+   "tried": "family 'rings': circular rings around one axis, 3 modes up to degree 4",
+   "decision": "keep: simplest family among the best",
+   "score": 0.5678324088493851,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     3,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.45249636266574644,
+    4.1533068714910597e-10,
+    -0.07722240540487953
+   ]
+  },
+  {
+   "step": "race",
+   "tried": "family 'two-fold': repeats twice around the axis, 7 modes up to degree 4",
+   "decision": "abandon: not better than a simpler family",
+   "score": 0.5678240887285396,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     2,
+     2,
+     false
+    ],
+    [
+     3,
+     0,
+     false
+    ],
+    [
+     3,
+     2,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     4,
+     2,
+     false
+    ],
+    [
+     4,
+     4,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.45341387803448774,
+    -2.0970014835942116e-08,
+    -6.234938111458416e-09,
+    5.870100942142584e-08,
+    -0.0762728999999445,
+    -8.240878078667914e-09,
+    -8.568757878353743e-10
+   ]
+  },
+  {
+   "step": "race",
+   "tried": "family 'three-fold': repeats three times around the axis, 5 modes up to degree 4",
+   "decision": "abandon: not better than a simpler family",
+   "score": 0.5678062958293923,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     3,
+     0,
+     false
+    ],
+    [
+     3,
+     3,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     4,
+     3,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.45342344414224167,
+    6.853374197294155e-07,
+    -7.511834253421068e-06,
+    -0.0762790009962495,
+    0.00013455443455366267
+   ]
+  },
+  {
+   "step": "race",
+   "tried": "family 'free': no symmetry at all, 21 modes up to degree 4",
+   "decision": "abandon: worse",
+   "score": 0.562584826416921,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     2,
+     1,
+     false
+    ],
+    [
+     2,
+     1,
+     true
+    ],
+    [
+     2,
+     2,
+     false
+    ],
+    [
+     2,
+     2,
+     true
+    ],
+    [
+     3,
+     0,
+     false
+    ],
+    [
+     3,
+     1,
+     false
+    ],
+    [
+     3,
+     1,
+     true
+    ],
+    [
+     3,
+     2,
+     false
+    ],
+    [
+     3,
+     2,
+     true
+    ],
+    [
+     3,
+     3,
+     false
+    ],
+    [
+     3,
+     3,
+     true
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     4,
+     1,
+     false
+    ],
+    [
+     4,
+     1,
+     true
+    ],
+    [
+     4,
+     2,
+     false
+    ],
+    [
+     4,
+     2,
+     true
+    ],
+    [
+     4,
+     3,
+     false
+    ],
+    [
+     4,
+     3,
+     true
+    ],
+    [
+     4,
+     4,
+     false
+    ],
+    [
+     4,
+     4,
+     true
+    ]
+   ],
+   "coefficients": [
+    -0.09487275521430209,
+    0.5149270751070026,
+    -0.2134748616899978,
+    -0.20645899960102213,
+    0.2091167123258449,
+    -8.84919712053841e-06,
+    -0.0004756668938257599,
+    0.0001976367167951878,
+    -0.0005697455823975427,
+    -0.00012303968749671103,
+    -0.00022237625941746387,
+    0.0006817166793233631,
+    -0.03147461931180845,
+    -0.011468901894291495,
+    0.0057447095634413576,
+    0.051093357471250676,
+    -0.050751949989463974,
+    -0.021554093209420106,
+    0.053775673525397576,
+    -6.371487207253037e-05,
+    -0.02260918314116766
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 2",
+   "decision": "keep: gains 0.3846",
+   "score": 0.3846153846153845,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.3846153846153845
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 3",
+   "decision": "abandon: gains 0.0000, less than 0.004",
+   "score": 0.3846153846153845,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     3,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.3846153846153845,
+    0.0
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 4",
+   "decision": "keep: gains 0.1831",
+   "score": 0.5676860937638034,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.4490334425358945,
+    -0.07970810489115303
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 5",
+   "decision": "abandon: gains 0.0001, less than 0.004",
+   "score": 0.5678087566995613,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     5,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.45186919416977467,
+    -0.07767497985539737,
+    -2.879026685003523e-12
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 6",
+   "decision": "keep: gains 0.0383",
+   "score": 0.6059362027147371,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     6,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.49139957904979176,
+    -0.06175282064116106,
+    0.011883752579865278
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 7",
+   "decision": "abandon: gains 0.0000, less than 0.004",
+   "score": 0.6058643912154391,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     6,
+     0,
+     false
+    ],
+    [
+     7,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.4886837976610766,
+    -0.06257279935903245,
+    0.012520037662950968,
+    -5.192461410703713e-11
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 8",
+   "decision": "keep: gains 0.0196",
+   "score": 0.6255515140662163,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     6,
+     0,
+     false
+    ],
+    [
+     8,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.510158204471264,
+    -0.060633160365242515,
+    0.009572692846397788,
+    -0.003021571628494514
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 9",
+   "decision": "abandon: gains 0.0000, less than 0.004",
+   "score": 0.6255515140662163,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     6,
+     0,
+     false
+    ],
+    [
+     8,
+     0,
+     false
+    ],
+    [
+     9,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.510158204471264,
+    -0.060633160365242515,
+    0.009572692846397788,
+    -0.003021571628494514,
+    0.0
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 10",
+   "decision": "keep: gains 0.0062",
+   "score": 0.6317314781912676,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     6,
+     0,
+     false
+    ],
+    [
+     8,
+     0,
+     false
+    ],
+    [
+     10,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.5163929939499589,
+    -0.05968279139149799,
+    0.010327057096387097,
+    -0.0022755642694900534,
+    0.0006183081416130128
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 11",
+   "decision": "abandon: gains 0.0000, less than 0.004",
+   "score": 0.6317303093678288,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     6,
+     0,
+     false
+    ],
+    [
+     8,
+     0,
+     false
+    ],
+    [
+     10,
+     0,
+     false
+    ],
+    [
+     11,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.5164555022393293,
+    -0.05964774742499994,
+    0.010329139579716007,
+    -0.0022753803559698903,
+    0.0006135304131986022,
+    -2.2437605386939613e-13
+   ]
+  },
+  {
+   "step": "grow",
+   "tried": "add degree 12",
+   "decision": "abandon: gains 0.0031, less than 0.004",
+   "score": 0.6348490970455599,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     6,
+     0,
+     false
+    ],
+    [
+     8,
+     0,
+     false
+    ],
+    [
+     10,
+     0,
+     false
+    ],
+    [
+     12,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.5197341201851408,
+    -0.059376940139417064,
+    0.010397965461244088,
+    -0.0023044955604210513,
+    0.0004439711743993815,
+    -0.00016230545415352434
+   ]
+  },
+  {
+   "step": "certify",
+   "tried": "bound the field at every point of both spheres",
+   "decision": "holds everywhere, not only at samples",
+   "score": 0.630100244098814,
+   "modes": [
+    [
+     2,
+     0,
+     false
+    ],
+    [
+     4,
+     0,
+     false
+    ],
+    [
+     6,
+     0,
+     false
+    ],
+    [
+     8,
+     0,
+     false
+    ],
+    [
+     10,
+     0,
+     false
+    ]
+   ],
+   "coefficients": [
+    0.5163534749,
+    -0.05967822393,
+    0.01032626678,
+    -0.002275390123,
+    0.0006182608232
+   ]
+  },
+  {
+   "step": "inherit",
+   "tried": "the ideal field only kept even degrees",
+   "decision": "coils come in mirrored pairs with opposite currents",
+   "score": 0.6317314781912676
+  },
+  {
+   "step": "rival",
+   "tried": "two equal coils with opposite currents, with free size and place",
+   "decision": "this is the design to beat",
+   "score": 0.5647912613950781,
+   "coil": {
+    "radius": [
+     1.3,
+     1.9
+    ],
+    "angle_degrees": [
+     39.673548033547284,
+     83.79250646370423
+    ]
+   }
+  },
+  {
+   "step": "coils",
+   "tried": "14 free blocks and their mirror images",
+   "decision": "distrust: a mesh with four times more points gives 0.5701",
+   "score": 0.6223470254197803
+  },
+  {
+   "step": "refine",
+   "tried": "search again with the 96 worst points of the finer mesh",
+   "decision": "both meshes agree",
+   "score": 0.6171271125905587
+  },
+  {
+   "step": "carve",
+   "tried": "remove blocks while losing less than 1 %",
+   "decision": "4 of 14 blocks were not needed",
+   "score": 0.6161092914616737
+  },
+  {
+   "step": "recheck",
+   "tried": "measure once more with 240 degrees and a third mesh",
+   "decision": "reported value, below the ceiling and 0.44 % from the search",
+   "score": 0.6133149365824988
+  },
+  {
+   "step": "tolerance",
+   "tried": "50 trials with every current wrong by up to 1 %",
+   "decision": "worst case",
+   "score": 0.6040879609981689
+  }
+ ],
+ "design": {
+  "law": "vacuum",
+  "family": "rings",
+  "modes": [
+   [
+    2,
+    0,
+    false
+   ],
+   [
+    4,
+    0,
+    false
+   ],
+   [
+    6,
+    0,
+    false
+   ],
+   [
+    8,
+    0,
+    false
+   ],
+   [
+    10,
+    0,
+    false
+   ]
+  ],
+  "coefficients": [
+   0.5163534749,
+   -0.05967822393,
+   0.01032626678,
+   -0.002275390123,
+   0.0006182608232
+  ],
+  "score": 0.6317314781912676,
+  "anatomy": [
+   {
+    "without": "degree 2",
+    "score": 0.3613237367618399,
+    "loss": 0.27040774142942775
+   },
+   {
+    "without": "degree 4",
+    "score": 0.4334151059703026,
+    "loss": 0.19831637222096504
+   },
+   {
+    "without": "degree 6",
+    "score": 0.6097999628858018,
+    "loss": 0.021931515305465776
+   },
+   {
+    "without": "degree 8",
+    "score": 0.6221897366422585,
+    "loss": 0.009541741549009108
+   },
+   {
+    "without": "degree 10",
+    "score": 0.6255410322651909,
+    "loss": 0.00619044592607676
+   }
+  ],
+  "certificate": {
+   "at_least": 0.630100244098814,
+   "strong_at_least": 0.6307305850227845,
+   "limit_at_most": 1.001000381970764,
+   "cells": 1960,
+   "degree": 9
+  },
+  "ceiling": 0.7692307692307692,
+  "coils": {
+   "blocks": [
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      14.999999999999998,
+      25.714285714285715
+     ],
+     "current": 2.1443063,
+     "ampere_turns": 34701.38543526788
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      25.714285714285715,
+      36.42857142857142
+     ],
+     "current": 3.1689603,
+     "ampere_turns": 51283.39771205359
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      36.42857142857142,
+      47.14285714285714
+     ],
+     "current": 3.8638113,
+     "ampere_turns": 62528.196261160745
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      47.14285714285714,
+      57.857142857142854
+     ],
+     "current": 4.0115349,
+     "ampere_turns": 64918.81255580364
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      57.857142857142854,
+      68.57142857142857
+     ],
+     "current": 4.0228088,
+     "ampere_turns": 65101.25848214293
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      68.57142857142857,
+      79.28571428571426
+     ],
+     "current": 3.9601139,
+     "ampere_turns": 64086.664676339205
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      79.28571428571426,
+      89.99999999999999
+     ],
+     "current": 1.0646199,
+     "ampere_turns": 17228.781863839304
+    },
+    {
+     "radius": [
+      1.6,
+      1.9
+     ],
+     "angle_degrees": [
+      47.14285714285714,
+      57.857142857142854
+     ],
+     "current": 1.9928985,
+     "ampere_turns": 38923.798828125
+    },
+    {
+     "radius": [
+      1.6,
+      1.9
+     ],
+     "angle_degrees": [
+      57.857142857142854,
+      68.57142857142857
+     ],
+     "current": 3.0554378,
+     "ampere_turns": 59676.51953125001
+    },
+    {
+     "radius": [
+      1.6,
+      1.9
+     ],
+     "angle_degrees": [
+      68.57142857142857,
+      79.28571428571426
+     ],
+     "current": 4.586575,
+     "ampere_turns": 89581.54296874978
+    },
+    {
+     "radius": [
+      1.6,
+      1.9
+     ],
+     "angle_degrees": [
+      100.71428571428574,
+      111.42857142857143
+     ],
+     "current": -4.586575,
+     "ampere_turns": -89581.54296874978
+    },
+    {
+     "radius": [
+      1.6,
+      1.9
+     ],
+     "angle_degrees": [
+      111.42857142857143,
+      122.14285714285714
+     ],
+     "current": -3.0554378,
+     "ampere_turns": -59676.51953124993
+    },
+    {
+     "radius": [
+      1.6,
+      1.9
+     ],
+     "angle_degrees": [
+      122.14285714285714,
+      132.85714285714286
+     ],
+     "current": -1.9928985,
+     "ampere_turns": -38923.798828125044
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      90.00000000000001,
+      100.71428571428574
+     ],
+     "current": -1.0646199,
+     "ampere_turns": -17228.781863839322
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      100.71428571428574,
+      111.42857142857143
+     ],
+     "current": -3.9601139,
+     "ampere_turns": -64086.664676339205
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      111.42857142857143,
+      122.14285714285714
+     ],
+     "current": -4.0228088,
+     "ampere_turns": -65101.258482142846
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      122.14285714285714,
+      132.85714285714286
+     ],
+     "current": -4.0115349,
+     "ampere_turns": -64918.81255580371
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      132.85714285714286,
+      143.57142857142858
+     ],
+     "current": -3.8638113,
+     "ampere_turns": -62528.19626116071
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      143.57142857142858,
+      154.28571428571428
+     ],
+     "current": -3.1689603,
+     "ampere_turns": -51283.39771205357
+    },
+    {
+     "radius": [
+      1.3,
+      1.6
+     ],
+     "angle_degrees": [
+      154.28571428571428,
+      165.0
+     ],
+     "current": -2.1443063,
+     "ampere_turns": -34701.38543526785
+    }
+   ],
+   "score": 0.6133149365824988,
+   "classical": 0.5647912613950781,
+   "worst_with_current_errors": 0.6040879609981689,
+   "current_error": 0.01,
+   "mirrored": true,
+   "real_units": {
+    "peak_field_tesla": 5,
+    "wall_field_tesla": 3.066574682912494,
+    "wall_radius_metre": 0.05,
+    "largest_current_density_A_per_mm2": 364.9880415558549,
+    "conductor_volume_cm3": 1675.4829108811846,
+    "total_ampere_turns": 1096060.716629464,
+    "magnetic_pressure_MPa": 9.94718394324346,
+    "trap_depth_kelvin_ground_state_antihydrogen": 2.0598488802591515
+   }
+  }
+ },
+ "limits": "Best design found, not a proven optimum. The certificate covers the ideal field. The ceiling holds for every field that is zero at the centre. The values of the coils are calculated, not measured on a device. Heat, forces, quenches, supports and how particles enter are not modelled.",
+ "sha256": "3b89fb800f4445032a86c2781f775b3fa813d320d3f59f3dad34abf9da6c2a1f"
+}

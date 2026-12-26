@@ -1,0 +1,773 @@
+{
+ "seconds": 10,
+ "rows": [
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "new",
+   "seed": 1,
+   "seconds": 10.04,
+   "score": 0.8712215697374839
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "new",
+   "seed": 2,
+   "seconds": 10.1,
+   "score": 0.8712215698305389
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "new",
+   "seed": 3,
+   "seconds": 10.02,
+   "score": 0.8712215693500925
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "previous",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.7099702036384168
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "previous",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.7052252283502585
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "previous",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.6670529088860372
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "cmaes",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.871068229357444
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "cmaes",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.871068229367288
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "cmaes",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.8710682293561778
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "slsqp",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.8710682293535045
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "slsqp",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.871068229353989
+  },
+  {
+   "problem": "rings",
+   "source": 1.07,
+   "method": "slsqp",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.8710682293540957
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "new",
+   "seed": 1,
+   "seconds": 10.05,
+   "score": 0.7442163181375288
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "new",
+   "seed": 2,
+   "seconds": 10.03,
+   "score": 0.7442163209181846
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "new",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.7442163210803844
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "previous",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.6136563239376782
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "previous",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.6135124271781435
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "previous",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.7441655332214331
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "cmaes",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.7441655332088875
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "cmaes",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.7441655332235959
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "cmaes",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.744165533256429
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "slsqp",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.7441655332033661
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "slsqp",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.744165533203409
+  },
+  {
+   "problem": "rings",
+   "source": 1.17,
+   "method": "slsqp",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.7441655332033471
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "new",
+   "seed": 1,
+   "seconds": 10.03,
+   "score": 0.6110868678596516
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "new",
+   "seed": 2,
+   "seconds": 10.03,
+   "score": 0.6110868675415164
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "new",
+   "seed": 3,
+   "seconds": 10.03,
+   "score": 0.6110868674171169
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "previous",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.6110846650621033
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "previous",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.6080925863386554
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "previous",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.6083052998403189
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "cmaes",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.611084665061788
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "cmaes",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.6110846650614297
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "cmaes",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.6110846650611693
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "slsqp",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.6110846650612378
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "slsqp",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.6110846650612357
+  },
+  {
+   "problem": "rings",
+   "source": 1.33,
+   "method": "slsqp",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.6110846650612325
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "new",
+   "seed": 1,
+   "seconds": 10.03,
+   "score": 0.4762715390161964
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "new",
+   "seed": 2,
+   "seconds": 10.01,
+   "score": 0.47627153901957553
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "new",
+   "seed": 3,
+   "seconds": 10.01,
+   "score": 0.4762715390166882
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "previous",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.476289050371951
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "previous",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.4762890505089809
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "previous",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.4762890505122528
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "cmaes",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.476289050512062
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "cmaes",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.4762890505118983
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "cmaes",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.4762890505117745
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "slsqp",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.47628905051251375
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "slsqp",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.47628905051251175
+  },
+  {
+   "problem": "rings",
+   "source": 1.6,
+   "method": "slsqp",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.4762890505125119
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "new",
+   "seed": 1,
+   "seconds": 10.41,
+   "score": 0.7303965424244541
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "new",
+   "seed": 2,
+   "seconds": 10.11,
+   "score": 0.7245389306353196
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "new",
+   "seed": 3,
+   "seconds": 10.44,
+   "score": 0.7309822388009708
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "previous",
+   "seed": 1,
+   "seconds": 10.02,
+   "score": 0.6347456509768776
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "previous",
+   "seed": 2,
+   "seconds": 10.01,
+   "score": 0.5122869296858944
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "previous",
+   "seed": 3,
+   "seconds": 10.01,
+   "score": 0.4241700102383176
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "cmaes",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.6381506382894084
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "cmaes",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.728328581127648
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "cmaes",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.7292963263504316
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "slsqp",
+   "seed": 1,
+   "seconds": 10.01,
+   "score": 0.7264196113741829
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "slsqp",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.7298081002647622
+  },
+  {
+   "problem": "free",
+   "source": 1.07,
+   "method": "slsqp",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.7281510418535411
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "new",
+   "seed": 1,
+   "seconds": 10.38,
+   "score": 0.6475674078714472
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "new",
+   "seed": 2,
+   "seconds": 10.26,
+   "score": 0.650548531718381
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "new",
+   "seed": 3,
+   "seconds": 10.13,
+   "score": 0.6487728523295431
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "previous",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.5265197241732832
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "previous",
+   "seed": 2,
+   "seconds": 10.01,
+   "score": 0.478979819718555
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "previous",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.4736343867231654
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "cmaes",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.6489924984593871
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "cmaes",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.5291122094406008
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "cmaes",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.5334498395533387
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "slsqp",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.6480604626581729
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "slsqp",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.6480604618184497
+  },
+  {
+   "problem": "free",
+   "source": 1.17,
+   "method": "slsqp",
+   "seed": 3,
+   "seconds": 10.01,
+   "score": 0.651390010188753
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "new",
+   "seed": 1,
+   "seconds": 10.41,
+   "score": 0.5444889486550614
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "new",
+   "seed": 2,
+   "seconds": 10.04,
+   "score": 0.5454456202001273
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "new",
+   "seed": 3,
+   "seconds": 10.31,
+   "score": 0.5442217748012234
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "previous",
+   "seed": 1,
+   "seconds": 10.01,
+   "score": 0.545724357475979
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "previous",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.41227231422603944
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "previous",
+   "seed": 3,
+   "seconds": 10.01,
+   "score": 0.5402494378301719
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "cmaes",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.5451708068732214
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "cmaes",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.41335158096791047
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "cmaes",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.5461961111450254
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "slsqp",
+   "seed": 1,
+   "seconds": 10.01,
+   "score": 0.541076704702753
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "slsqp",
+   "seed": 2,
+   "seconds": 10.01,
+   "score": 0.5442913059780902
+  },
+  {
+   "problem": "free",
+   "source": 1.33,
+   "method": "slsqp",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.5419186393955527
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "new",
+   "seed": 1,
+   "seconds": 10.09,
+   "score": 0.42986883320316815
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "new",
+   "seed": 2,
+   "seconds": 10.44,
+   "score": 0.429868981286037
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "new",
+   "seed": 3,
+   "seconds": 10.47,
+   "score": 0.42970405061015365
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "previous",
+   "seed": 1,
+   "seconds": 10.01,
+   "score": 0.29375418197866465
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "previous",
+   "seed": 2,
+   "seconds": 10.03,
+   "score": 0.429572235171625
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "previous",
+   "seed": 3,
+   "seconds": 10.02,
+   "score": 0.4315548490574661
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "cmaes",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.4302583293816279
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "cmaes",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.2948124606320976
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "cmaes",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.4306273834021242
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "slsqp",
+   "seed": 1,
+   "seconds": 10.0,
+   "score": 0.43207903241157236
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "slsqp",
+   "seed": 2,
+   "seconds": 10.0,
+   "score": 0.4298761726910527
+  },
+  {
+   "problem": "free",
+   "source": 1.6,
+   "method": "slsqp",
+   "seed": 3,
+   "seconds": 10.0,
+   "score": 0.4296796963671785
+  }
+ ]
+}

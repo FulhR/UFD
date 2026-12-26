@@ -462,23 +462,35 @@ def coil_goal(blocks: list, build: dict[str, Any], wall: float, mirrored: bool, 
     return Goal(join(winding.field(wall, angles)), limits, centre)
 
 
-def two_coils(goal: Goal, fine: Goal, build: dict[str, Any], mirrored: bool) -> tuple[float, list[int]]:
-    """The classical trap: two equal coils with opposite currents. Every size and place on the grid is tried."""
-    layers, rows = build["layers"], build["rows"]
-    width, half, found = rows // 2 if mirrored else rows, rows // 2, []
-    for a in range(layers):
-        for b in range(a, layers):
-            for i in range(half):
-                for j in range(i, half):
-                    c = [0.0] * goal.size
-                    for layer in range(a, b + 1):
-                        for row in range(i, j + 1):
-                            c[layer * width + row] = 1.0
-                            if not mirrored:
-                                c[layer * width + rows - 1 - row] = -1.0
-                    found.append((goal.score(c), c))
-    score, c = max((fine.score(c), c) for _, c in sorted(found, reverse=True)[:20])
-    return score, [k for k, v in enumerate(c) if v]
+def two_coils(build: dict[str, Any], wall: float, rng: random.Random) -> tuple[float, dict[str, list[float]]]:
+    """The classical trap: two equal coils with opposite currents. Its four dimensions are free, not tied to the grid."""
+    low = math.radians(build["opening_degrees"])
+
+    def pair(x, top, fine):
+        a, b = sorted(build["inner"] + (build["outer"] - build["inner"]) * v for v in x[:2])
+        t, u = sorted(low + (math.pi / 2 - low) * v for v in x[2:])
+        if b - a < 0.02 * wall or u - t < 0.02:
+            return 0.0, {}
+        goal = coil_goal([(a, b, t, u)], build | {"layers": 2, "rows": 14, "current_limit": None}, wall, True, top, fine)
+        weakest = math.sqrt(min(goal.squares(*goal.strong, [1.0])[1]))
+        largest = math.sqrt(max(goal.squares(*goal.limits[0], [1.0])[1]))
+        limit = 1 / build["current_limit"] if build["current_limit"] else 0.0
+        return weakest / max(largest, limit), {"radius": [a, b], "angle_degrees": [math.degrees(t), math.degrees(u)]}
+
+    # Differential evolution on a light model, then the best members are measured like any other coil.
+    crowd = [[rng.random() for _ in range(4)] for _ in range(24)]
+    values = [pair(x, 60, 1)[0] for x in crowd]
+    for _ in range(30):
+        for i, x in enumerate(crowd):
+            p, q, r = rng.sample(crowd, 3)
+            top = crowd[max(range(len(crowd)), key=values.__getitem__)]
+            base = top if rng.random() < 0.5 else p
+            y = [min(1.0, max(0.0, b + 0.7 * (c - d))) if rng.random() < 0.8 else a for a, b, c, d in zip(x, base, q, r)]
+            value = pair(y, 60, 1)[0]
+            if value >= values[i]:
+                crowd[i], values[i] = y, value
+    best = sorted(range(len(crowd)), key=values.__getitem__, reverse=True)[:8]
+    return max((pair(crowd[i], FINE_SERIES + 40, 3) for i in best), key=lambda found: found[0])
 
 
 def tolerance(goal: Goal, c: list[float], centre: Matrix, rng: random.Random, error: float, trials: int) -> float:
@@ -574,9 +586,9 @@ def explore_coils(spec: dict[str, Any], ideal: dict[str, Any], rng: random.Rando
     blocks = coil_blocks(build, mirrored)
     goal = coil_goal(blocks, build, wall, mirrored, SERIES)
     fine = coil_goal(blocks, build, wall, mirrored, FINE_SERIES, 2)
-    classic, places = two_coils(goal, fine, build, mirrored)
-    note("rival", "two equal coils with opposite currents, every size and place on the grid", "this is the design to beat",
-         classic, blocks=places)
+    classic, shape = two_coils(build, wall, rng)
+    note("rival", "two equal coils with opposite currents, with free size and place", "this is the design to beat",
+         classic, coil=shape)
     score, c = fit(goal, spec["starts"], rng, steps=200)
     real = fine.score(c)
     note("coils", f"{len(blocks)} free blocks" + (" and their mirror images" if mirrored else ""),
@@ -845,7 +857,7 @@ def story(artifact: dict[str, Any]) -> str:
     if coils:
         lines += ["", "## Building plan", "",
                   f"Circular windings around one axis. Score {coils['score']:.4f}, against {coils['classical']:.4f} for the best pair of "
-                  f"opposite coils on the same grid. With every current wrong by up to {100 * coils['current_error']:g} %, at least "
+                  f"opposite coils found in the same space. With every current wrong by up to {100 * coils['current_error']:g} %, at least "
                   f"{coils['worst_with_current_errors']:.4f} in 50 trials.", ""]
         units = coils["real_units"]
         lines += ["| Winding | Radius | Angle from the axis | Relative current density |" + (" Ampere-turns |" if units else ""),

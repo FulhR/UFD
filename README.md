@@ -60,7 +60,7 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 
 ## Explore the toolkit
 
-From that folder, agents can start with `python tools/ufd.py list`, which describes ten tools in JSON and runs or verifies any of them. With `--memory DIR`, it also reuses earlier results. Decisions are checked twice, the second time by a [program that shares no code with the solver](universal-form-discovery/references/DECISION_ENGINE.md#results-and-evidence).
+From that folder, agents can start with `python tools/ufd.py list`, which describes eleven tools in JSON and runs or verifies any of them. With `--memory DIR`, it also reuses earlier results. Decisions are checked twice, the second time by a [program that shares no code with the solver](universal-form-discovery/references/DECISION_ENGINE.md#results-and-evidence).
 
 | Goal | Start here | Evidence produced |
 |---|---|---|
@@ -69,6 +69,7 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 | Check mathematical assumptions | [Regularity, spectral bounds, recoil and stability](universal-form-discovery/references/INQUIRY.md) | Conditional results and counterexamples |
 | Fit a model to observations | [Symbolic discovery](universal-form-discovery/references/SYMBOLIC_DISCOVERY.md) · [NIST fit](benchmarks/README.md) | Candidate equations and fit errors |
 | Search a design space | [Scalar](universal-form-discovery/references/COMPUTATIONAL_SEARCH.md) · [Pareto](universal-form-discovery/references/PARETO_SEARCH.md) · [MAP-Elites](universal-form-discovery/references/QUALITY_DIVERSITY_SEARCH.md) | Candidates under a fixed budget |
+| Find a shape from a physical law | [Free-form design](universal-form-discovery/references/FREE_FORM_DESIGN.md) | Path of decisions, certified bound for vacuum fields and building plan |
 | Recall earlier results | [Discovery memory](universal-form-discovery/references/DISCOVERY_MEMORY.md) | Ranked records and conflicting outcomes |
 | Compare strategies | [Adaptive search](universal-form-discovery/references/AUTONOMOUS_INTEGRATION.md) · [Representations](universal-form-discovery/references/REPRESENTATION_TOURNAMENT.md) · [Transformation discovery](universal-form-discovery/references/TRANSFORM_DISCOVERY.md) | Replayable comparisons |
 | Document an experiment | [Protocols](universal-form-discovery/references/EXPERIMENT_PROTOCOLS.md) · [Evidence canvas](universal-form-discovery/references/EVIDENCE_CANVAS.md) | Run records, sources and claims |
@@ -79,6 +80,7 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 
 | Experiment | Outcome | Interpretation |
 |---|---|---|
+| [Free-form magnetic cage](benchmarks/FREEFORM.md) | 8% to 10% deeper than the best classical pair of opposite coils, for the same peak field at the magnet | The target was 25% and was not met. Calculated, not built. The search ties with SLSQP and beats the previous UFD |
 | [Bits in a qubit](benchmarks/QUBIT_BITS.md) | Proved that the best known codes for reading any of 4, 5 or 6 bits from one qubit are optimal. They are right 74.148%, 71.358% and 69.405% of the time | The question for 4 bits was left open in 2008. The codes are not new, the proofs are. Not reviewed by a person |
 | [L2 discrepancy](benchmarks/L2_DISCREPANCY.md) | Proved minimum for up to 10 points in the square | Settles a case of a public table that had records and no proofs. The point sets were already known numerically. Not reviewed by a person |
 | [Wind-farm layouts](benchmarks/WIND_FARM.md) | 0.32% and 1.06% more energy than the best published layouts found for 36 and 64 turbines, and a tie for 16 | Same official rules and a simplified wake model. These layouts lose 11% to 15% when wind blows from any direction, so a second set is optimized for that. With [more realistic models](benchmarks/WIND_FARM_TRANSFER.md), one of the six layouts keeps its lead in every model. A third set, [optimized for two models at once](benchmarks/WIND_FARM_ROBUST.md), leads in three reserved models by 0.07% to 0.47% with varying speeds and all directions, a wind the published layouts were not tuned for [Against TopFarm](benchmarks/WIND_FARM_TOPFARM.md), an established tool, on the same wind and computing time, UFD wins with 36 and 64 turbines and ties with 16 |

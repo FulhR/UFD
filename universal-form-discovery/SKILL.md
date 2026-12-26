@@ -127,6 +127,8 @@ When the objective is an explicit expression, use tools/ufd_transform.py first. 
 
 When the user needs to know how a result was reached and not only the result, use tools/ufd_evolve.py. It recovers short laws from data by changing the variable of the target, solving the coefficients and breeding what the ordered search does not settle. Use tools/ufd_loading.py for loading boxes into a vehicle. Report the genealogy, the loss without each part and the error on unused rows, and say when the ordered search alone found the answer. A recovered law is not a demonstration of causality or novelty. To add another kind of problem, implement founder, mutate, crossover, score, ablate, describe and encode for the evolve function. See references/EXPLAINABLE_EVOLUTION.md.
 
+When the unknown is a shape and the law is linear in its sources, such as magnetic, electric, gravitational, thermal or ideal flow fields, use tools/ufd_freeform.py. It starts without any shape, races families, abandons what does not pay, removes unneeded parts and reports the path, the mathematics and, for magnets, a building plan. For another linear system, supply the response of each source at each point. Compare with the best classical design after optimizing its dimensions too, never with a textbook one alone, and measure every design on a finer mesh than the one used to search. See references/FREE_FORM_DESIGN.md.
+
 Do not relax G0, essential formal coherence or G6 for risky experiments or real deployments. Separating the phases reduces exploratory friction. It does not authorize running unsafe hypotheses or presenting scores as evidence.
 
 ### Step 4 — Model before optimizing
