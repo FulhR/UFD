@@ -39,10 +39,10 @@ except ImportError:  # only the search needs it
 
 SCHEMA = "ufd.maxmin.v1"
 COLD = 1e-7  # final temperature, relative to the mean of |A_j x|^2 at the start
-START = (10.0, 0.6)  # temperature and cooling factor of a path from a random shape
+STARTS = ((10.0, 0.8), (3.0, 0.8), (10.0, 0.6), (3.0, 0.6))  # temperature and cooling factor of a path from a random shape
 HEATS, REHEAT_COOLING = (0.3, 1.0, 3.0, 10.0), 0.5
 PUSHES = (0.05, 0.2, 0.5, 1.0)
-FRESH = 3  # random shapes per restart
+FRESH = 8  # random shapes per restart
 PATIENCE = 30  # reheats without progress before a restart
 HOPELESS = 0.97  # a path is dropped when even a generous estimate stays below this part of the current score
 
@@ -182,7 +182,7 @@ def search(p: Problem, seed: int = 0, solves: int | None = None, seconds: float 
     rng, end = np.random.default_rng(seed), None if seconds is None else time.process_time() + seconds
     moves = [(heat, push) for heat in HEATS for push in PUSHES]
     wins, uses = np.ones(len(moves)), np.full(len(moves), 2.0)
-    n, count, best, path = p.size, 0, (0.0, None, None), []
+    n, count, begun, best, path = p.size, 0, 0, (0.0, None, None), []
 
     def left():
         return (solves is None or count < solves) and (end is None or time.process_time() < end)
@@ -194,12 +194,13 @@ def search(p: Problem, seed: int = 0, solves: int | None = None, seconds: float 
         best = max(best, found, key=lambda f: f[0])
 
     def restart():
-        nonlocal count
+        nonlocal count, begun
         top = (-1.0, None, None)
         for _ in range(FRESH):
             if top[1] is None or left():
-                top = max(top, cool(p, p.spread @ rng.normal(size=n), *START, end=end), key=lambda f: f[0])
+                top = max(top, cool(p, p.spread @ rng.normal(size=n), *STARTS[begun % len(STARTS)], end=end), key=lambda f: f[0])
                 count += 1
+                begun += 1
                 record(top, "hot start from a random shape")
         return top
 

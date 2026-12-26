@@ -373,7 +373,7 @@ def _earlier(p, seed, seconds):
     while time.process_time() < end:
         best = max(best, freeform.fit(goal, 1, rng), key=lambda r: r[0])  # a start in progress is allowed to finish
         count += 1
-    return best[1], count
+    return np.array(best[1]), count
 
 
 def solve(strong, limit, method, seed, seconds):

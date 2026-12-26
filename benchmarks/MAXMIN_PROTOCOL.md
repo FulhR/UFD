@@ -7,7 +7,7 @@ This file, the search and the runner are committed before any method is run on t
 **Problem.** Choose the strength of the sources to maximize the smallest field on some points divided by the largest on others.
 It is the problem of the [free-form engine](FREEFORM.md), where the earlier search only tied with SLSQP. It is not convex.
 
-**What was seen.** The search was tuned on random matrices, real and complex, and on the magnetic cage. The rivals were tuned on the same cases.
+**What was seen.** Nothing was run on the fields below. The search was tuned on random matrices, real and complex, and on the magnetic cage. The rivals were tuned on the same cases.
 
 **Fields, not seen.** Seven physical models with six random instances each, so 42 problems: ultrasound heating, coils of a magnetic resonance scanner,
 electric stimulation, shaped antenna beams, levitation magnets, sound in a room and a shaken plate. They have 14 to 50 unknowns and simple physics. They test the search, not the devices.
