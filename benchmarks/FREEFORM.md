@@ -81,7 +81,7 @@ whose trap is long, keeps a strong field at the centre and must also hold the ch
 - Traps with higher multipoles are not new. ALPHA uses an octupole ([design](https://arxiv.org/abs/0704.3320)). [Performance bounds of magnetic traps](https://arxiv.org/abs/2208.13192) gives limits of curvature for a given power in 2022 and names the depth
   without computing it. We found no optimum of the depth for a given peak field, but the search was short. One related record, [a Schwarz constant for source-free fields](https://zenodo.org/records/25243058), could not be opened.
 - The ceiling $1/a$ is a short argument, given in the [reference](../universal-form-discovery/references/FREE_FORM_DESIGN.md#two-facts-behind-the-numbers). It may be known. It is not reached, and no design here is proved optimal.
-- The field is zero at the centre. Atoms can flip their spin there and escape, a known loss of these traps. A first exploration of cages without that hole did not reach a clear result.
+- The field is zero at the centre. Atoms can flip their spin there and escape, a known loss of these traps. [A later cage](HOLE_FREE_CAGE.md) has no hole.
 - The peak field is not the only limit of a superconductor. Heat, a magnetic pressure of about 10 MPa, quenches, supports and the entrance of the atoms are not modelled. The free form also needs more current: 1.28 million ampere-turns in the finer design.
 - One author, a Claude model, wrote all the programs. No person has reviewed them.
 

@@ -343,3 +343,13 @@ different coordinates and arithmetic leave no region undecided. The prediction w
 With them, five bits need 42 and 63 million regions and not the $10^{10}$ estimated before.
 
 **Next priority.** A review by a person who works in quantum information, or a proof assistant for the lemmas. A seventh bit would add less.
+
+## 2026-12-26 · Magnetic cage without a hole
+
+**Question.** Can a free form keep antimatter in a field that never vanishes, and be at least 10% deeper than the best known traps of that kind?
+
+**Result.** [Protocol](HOLE_FREE_CAGE_PROTOCOL.md) · [Results](HOLE_FREE_CAGE.md). Yes, in four cases: 11.8% to 15.1% deeper than the strongest rival. Two programs agree. It is a calculation, and no shape is proved optimal.
+
+**What made it possible.** Starting with a high floor for the field and lowering it. The larger gains of the protocol, 31% to 56%, came mostly from orientation, so they are not the headline.
+
+**Next priority.** Forces and stresses in the windings, which decide whether it could be built.

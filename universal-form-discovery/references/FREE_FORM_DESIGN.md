@@ -61,6 +61,15 @@ Mark each case as `simple`, `realistic`, `mesh` or `variation`. `threshold` is a
 the size of the variations before the search. The label is only as good as the scores, and it says nothing about effects that no case includes. A robust label does not say that
 the advantage is large. The example is a [real case](https://github.com/FulhR/UFD/blob/main/benchmarks/VACUUM_FORCE.md): a shape 48 % better in the ideal model that fails with a real thickness.
 
+## When the field must not vanish
+
+The tool above assumes a zero at the centre. To forbid zeros, as in the [cage without a hole](https://github.com/FulhR/UFD/blob/main/benchmarks/HOLE_FREE_CAGE.md):
+
+- Require a floor for the strength inside. Start the search with a high floor and lower it, because shapes with and without a zero are not connected.
+- Look for the lowest field by descent from many points. Samples miss narrow zeros. Check that the degree of the field direction over the wall is 0.
+- Compare with rivals in every orientation. A rule such as an opening can hurt a classical design only because of how it is placed.
+- Check the field of the design with a second method before the final search, not only after it.
+
 ## Limits
 
 - A result is the best shape found, not a proven optimum. The ceiling is not reached.
