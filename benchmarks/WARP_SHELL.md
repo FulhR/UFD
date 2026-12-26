@@ -23,6 +23,8 @@ proportional to $\beta$ in this model.
 
 ## Result
 
+> **Later work.** [The lead remains in full gravity](WARP_SHELL_FULL.md), against a stronger rival. That rival may have stress. In this model it needs 0.554 instead of 0.571, and the lead is 34 % instead of 35.9 %. The lower bound is now checked with exact fractions.
+
 **The target was met in this model, to leading order in gravity.** A shell with matter spread unevenly and with internal stresses needs 35.9 % less mass than the rival. No other shape can need 40.1 % less, so there is little left to gain here.
 Whether the lead survives in full gravity was not calculated. For that reason the [reality filter](../universal-form-discovery/references/FREE_FORM_DESIGN.md#reality-filter) would call it **undecided**.
 
@@ -74,7 +76,7 @@ The coefficients are in `warpshell/shell.json.gz`. This is not a building plan. 
 - 10,000 random pairs of observers at each of 1,500 points find no violation of the four conditions.
 - Mass with three sets of points: 0.36557, 0.36556 and 0.36555 m.
 - The test functions of the bound, applied to the shell, give $4\times10^{-5}$ of its mass instead of zero. This tests conservation up to the faces.
-- The bound has a margin of $2.5\times10^{-5}$ in ordinary floating-point arithmetic, far above rounding. It is not a formal proof with exact arithmetic.
+- The bound has a margin of $2.5\times10^{-5}$ in floating-point arithmetic. `warpshell.py prove` checks it again with exact fractions and gives at least 0.3425 m.
 - The bound at 20,000 random places and 300 directions of light stays positive.
 
 ## Limits

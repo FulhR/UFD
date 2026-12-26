@@ -1,6 +1,7 @@
 """Lightest warp shell to leading order in gravity. See WARP_SHELL.md.
 
 python -m benchmarks.warpshell check          mass of the stored shell, bound for every shape and spherical rival, about 20 seconds
+python -m benchmarks.warpshell prove          the same bound with exact fractions, about 1 minute
 python -m benchmarks.warpshell design OUT     search for the shell again, about 6 minutes, needs clarabel
 python -m benchmarks.warpshell bound OUT      search for the bound again, about 1 minute, needs clarabel
 
@@ -10,6 +11,7 @@ import gzip
 import json
 import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -302,8 +304,61 @@ def certified(bound):
         c, d = a + (b - a) * 0.4, a + (b - a) * 0.6
         left = margin(c) > margin(d)
         a, b = np.where(left, a, c), np.where(left, d, b)
-    best = np.maximum(margin((a + b) / 2), margin(np.zeros(len(w))))
-    return best.min(), mu * BETA / (1 + 6 * mu * g.radius_error.max())
+    x = np.where(margin((a + b) / 2) > margin(np.zeros(len(w))), (a + b) / 2, 0)
+    return margin(x).min(), mu * BETA / (1 + 6 * mu * g.radius_error.max()), x
+
+
+def proved(bound, spare=Fraction(1, 10 ** 7)):
+    """The same check with exact fractions, so that rounding plays no part. It returns the lower bound for the mass, or raises an error.
+
+    The inner edge moves in and the outer edge out by one part in 10^12, so that the triangles cover the whole shell.
+    """
+    points, corners = mesh(bound["radial"], bound["sectors"])
+    size, last = np.hypot(*points.T), len(points) - bound["sectors"] - 1
+    tiny = Fraction(1, 10 ** 12)
+    p = [[Fraction(float(c)) * (1 - tiny if i <= bound["sectors"] else 1 + tiny if i >= last else 1) for c in v] for i, v in enumerate(points)]
+    ring = range(bound["sectors"] + 1)
+    if any(p[i][0] ** 2 + p[i][1] ** 2 > Fraction(INNER) ** 2 for i in ring) or any(
+            (p[last + i][0] + p[last + i + 1][0]) ** 2 + (p[last + i][1] + p[last + i + 1][1]) ** 2 < 4 * Fraction(OUTER) ** 2 for i in ring if i < bound["sectors"]):
+        raise ValueError("the triangles do not cover the shell")
+    phi, u, mu = [Fraction(v) for v in bound["phi"]], [[Fraction(v) for v in w] for w in bound["u"]], Fraction(bound["mu"])
+    if np.any(np.concatenate([bound["phi"], *np.array(bound["u"]).T])[Triangles(points, corners).pinned()]):
+        raise ValueError("the symmetry conditions are not satisfied")
+    multipliers, case, radius_error = [Fraction(float(v)) for v in certified(bound)[2]], 0, Fraction(0)
+    low = [Fraction(float(v)) * (1 - 2 * tiny) for v in size]  # below the true radius
+    if any(a * a > x * x + y * y for a, (x, y) in zip(low, p)):
+        raise ValueError("a radius is not bounded")
+    for t in corners.tolist():
+        (x0, y0), (x1, y1), (x2, y2) = (p[i] for i in t)
+        det = (x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0)
+        slope = [((y1 - y2) / det, (x2 - x1) / det), ((y2 - y0) / det, (x0 - x2) / det), ((y0 - y1) / det, (x1 - x0) / det)]
+        a, b, side2 = sorted((p[i][0] - p[j][0]) ** 2 + (p[i][1] - p[j][1]) ** 2 for i, j in ((t[0], t[1]), (t[1], t[2]), (t[0], t[2])))
+        # Square of the radius of the smallest circle around the triangle. Straight interpolation errs by at most half of it times the largest second derivative.
+        circle2 = side2 / 4 if a + b <= side2 else a * b * side2 / (4 * det * det)
+        away = [i for i in t if p[i][0] > 0]
+        near = min(p[i][0] for i in away)
+        # The nearest point to the centre can be inside a side: its distance is at least the smallest radius times 1 - side2 / 4 r2.
+        inner = min(low[i] for i in t)
+        radius_error = max(radius_error, circle2 / (inner * (1 - side2 / 4 / inner ** 2)) ** 3)
+        dphi = [sum(phi[i] * g[k] for i, g in zip(t, slope)) for k in (0, 1)]
+        du = [[sum(u[i][k] * g[m] for i, g in zip(t, slope)) for m in (0, 1)] for k in (0, 1)]
+        extra = Fraction(0)
+        if len(away) == 3:
+            extra = circle2 / near ** 3 * max(abs(u[i][0] - p[i][0] * du[0][0]) for i in t) + circle2 / 2 / near ** 2 * abs(du[0][1])
+        elif len(away) == 2:
+            a, b = away
+            extra = (max(p[a][0], p[b][0]) / near - 1) * abs(u[a][0] / p[a][0] - u[b][0] / p[b][0])
+        e11, e22, e12 = -du[0][0], -du[1][1], -(du[0][1] + du[1][0]) / 2
+        for v in t:
+            for o in ([v] if p[v][0] > 0 else away):
+                x, ff = multipliers[case], -u[o][0] / p[o][0]
+                case += 1
+                w1, w2 = -dphi[0] / 2, -(dphi[1] + 6 * mu / low[v]) / 2  # the spare margin covers the error of the radius
+                a, b, c = 1 + x - spare, e11 - x - spare, e22 - x - spare
+                if not (x >= 0 and ff - extra - x >= spare and 1 + 2 * x - e11 - e22 - ff - extra >= spare and a > 0 and a * b - w1 * w1 > 0
+                        and a * (b * c - e12 * e12) - w1 * (w1 * c - e12 * w2) + w2 * (w1 * e12 - b * w2) > 0):
+                    raise ValueError("the inequality fails in a triangle")
+    return mu * Fraction(2, 100) / (1 + 6 * mu * radius_error)
 
 
 # ------------------------------------------------------------------ the rival
@@ -334,10 +389,13 @@ def main():
         with gzip.GzipFile(sys.argv[2], "wb", mtime=0) as handle:
             handle.write(json.dumps(design() if sys.argv[1] == "design" else search_bound(), separators=(",", ":")).encode())
         return
+    if sys.argv[1] == "prove":
+        print(f"every shape: at least {float(proved(load('bound.json.gz'))):.6f} m, checked with exact fractions")
+        return
     stored = load("shell.json.gz")
     shell, y = Shell(stored["radii"], stored["sectors"]), np.array(stored["coefficients"])
     masses = [mass(shell, y, order) for order in (5, 8)]
-    margin, floor = certified(load("bound.json.gz"))
+    margin, floor, _ = certified(load("bound.json.gz"))
     rival = spherical()
     print(f"shell: {masses[0]:.5f} and {masses[1]:.5f} m with two sets of points, {masses[1] * KG_PER_METRE:.3e} kg, "
           f"{masses[1] * KG_PER_METRE / JUPITER:.3f} Jupiter masses")
