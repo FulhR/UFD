@@ -23,3 +23,16 @@ peak field at the wires. It is measured on a cable 0.6 mm thick in the softened 
 
 **Second amendment, after measuring cases A and B.** In case A no free form recovers the floor by lowering currents: it stays at 0.012 to 0.018. A third stage is added for both kinds and all cases. It searches again from the best design of every starting form with a higher floor, 1.3 or 2 times the required one (1.05 or 1.15 in case D),
 so that it survives the removal of loops. In case A the two-fold start of the free form, which had failed, is replaced by the two-fold design of the first study. The final result is the deepest design of any stage that keeps 0.9 of the floor.
+
+## Second round: richer shapes, fixed before its final measurement
+
+**Question.** Does more freedom make the cage deeper, once the rival gets more freedom too?
+
+**Known before.** In case A, quick measurement, the free form goes from 0.647 with two layers and 8 knots to 0.687 with three layers, 10 knots and harmonics up to 8.
+
+**Search.** The same penalty, a target radius of 9 mm, weights of 0.03 and 0.1 and a floor of 1.3 times the required one (1.05 in case D).
+
+- Free form: from the design of the first round, three layers with harmonics and knots (8, 10), (10, 12) and (8, 14).
+- Rival: from the best design of its two best starting forms, 3 layers with 16 knots, 4 layers with 12 and 4 layers with 16.
+
+**Measurement.** The best two of each kind and case in the quick measurement, with the rule of the first round, with and without the currents by groups. The deepest that keeps 0.9 of the floor counts, together with the designs of the first round. The gain is reported whatever it is.
