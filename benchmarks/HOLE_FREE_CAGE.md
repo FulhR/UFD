@@ -87,3 +87,4 @@ python -m benchmarks.holefree_rivals baseball A 300 4000    # needs cma
 ~~~
 
 The stored numbers are in `holefree/designs.json`. The final searches ran with earlier drafts of these programs. The stored designs were measured with the versions here.
+The search is sensitive to rounding: with the version here, seed 102 of case A ended at 0.636, the common result, and not at the stored 0.685. To find the best shape again, run several seeds.
