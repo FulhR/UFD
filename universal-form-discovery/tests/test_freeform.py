@@ -114,6 +114,10 @@ class EngineTests(unittest.TestCase):
         c = dict(zip(artifact["design"]["sources"], artifact["design"]["coefficients"]))
         self.assertAlmostEqual(c.get("a", 0) + c.get("b", 0), 0, places=8)
 
+    def test_limit_that_can_vanish_is_reported(self):
+        with self.assertRaisesRegex(ValueError, "limit points"):
+            free.run({"law": "table", "sources": ["a", "b"], "starts": 1, "strong": [[[1]], [[0.5]]], "limit": [[[1]], [[1]]]})
+
     def test_invalid_specifications_are_rejected(self):
         for change in ({"law": "magic"}, {"source": 0.5}, {"max_degree": 99}, {"families": ["none"]}, {"extra": 1},
                        {"starts": True}, {"build": {"outer": 1.2}}, {"build": {"outer": 2, "rows": 3}}):
