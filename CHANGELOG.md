@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added a computer-assisted proof that the best known code for reading any of four bits from one qubit is optimal, checked by a second program.
 - Added wind-farm layouts optimized for two wake models at once. They keep a small lead over the published ones in three reserved models.
 - Tested the wind-farm layouts below, unchanged, with three more realistic wake models. Most of the advantage does not hold.
 - Added a computer-assisted proof of the minimum L2 star discrepancy of up to 10 points in the square, checked by a second program up to 9.
