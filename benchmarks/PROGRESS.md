@@ -310,3 +310,15 @@ models of three. The official-objective layouts of 36 and 64 turbines lose in al
 three reserved models. The published layouts were not tuned for this wind, and the margins are below the known errors of the models.
 
 **Next priority.** A rival optimized by an established tool for the same wind and turbines, or a flow simulation.
+
+## 2026-12-26 · Reading four bits from one qubit
+
+**Question.** Is the code published in 2008 for storing four bits in one qubit the best possible?
+
+**Result.** [Proof](QUBIT_BITS.md) · [Certificates](qubitbits/certificates.json.gz). Yes: no code is right more than 74.148% of the time. Fractions check
+947 regions, and a second program with another method agrees. The code is not new, and no person has reviewed the argument.
+
+**What made it possible.** Searching over the linear relation between the vectors, with three numbers, makes the rest of the problem concave.
+A certificate that varies linearly inside each region then covers large regions.
+
+**Next priority.** Five bits, which need about $10^{10}$ regions with this version. That is a rough estimate.
