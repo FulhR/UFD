@@ -121,3 +121,22 @@ or outward-rounded arithmetic, and a second program with a different arithmetic 
 **Prediction.** The known code is optimal for $n=4$. The proof is feasible for $n=4$ and doubtful for $n=5$.
 
 **Null hypothesis.** The known codes are already optimal, so a proof gives certainty and not a better code.
+
+## Protocol for five and six bits
+
+Committed on 2026-12-26 before the full search, after a small test.
+
+**Change of method.** The direct search of the second proof, extended to five bits, needs far fewer cells than the estimate above. With targets 0.04, 0.02, 0.01, 0.005, 0.0025 and
+0.001 above the best known $F$, it closed everything with 0.8, 2.5, 5.5, 12, 20 and 30 million cells, in 3 seconds or less. At the best known value itself, 50 million cells left
+only small ones undecided. So the proof should be possible with a local argument around the best code. The estimate of $10^{10}$ boxes was right for the other method only.
+
+**Success for five bits.** Every cell is discarded or lies in the neighbourhood covered by a local lemma checked with fractions, and a second program with integer
+arithmetic and other coordinates confirms it. **Failure.** Any cell left undecided, or programs that disagree.
+
+**Six bits.** The same search at 0.06 above the best known value needs 24 million cells, and 5 bits needed about 150 times more to go from there to the end. This suggests
+$10^9$ to $10^{11}$ cells. A second local maximum only $6\cdot10^{-5}$ below the best one can make it worse. It is attempted only after five bits.
+
+**Stopping rule.** Five bits: stop after one hour of computing on 4 cores. Six bits: stop after three hours in total. If the rule stops a search, the best upper bound proved until
+then is reported.
+
+**Prediction.** The known code is optimal for five bits. For six, the search is doubtful.
