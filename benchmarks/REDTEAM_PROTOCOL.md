@@ -1,0 +1,17 @@
+# Red team, protocol fixed before the blind cases exist
+
+This file and the tool are committed before the program that hides mistakes is written. The tool is not changed after that. Mistakes in the program that hides them may be corrected, and are listed.
+
+**Question.** Does `ufd_redteam` find by itself the mistakes that until now Claude found by hand?
+
+**1. History.** Six real mistakes of this repository, as they were and corrected. Four are computed again: a rival tied to the grid, a coarse mesh, a strip of 0.1 degrees between the tested points and wires that cannot be wound.
+Two use stored values: the simulator of positrons and the openings of the cage. The tool was written with these cases in view, so they only show that it works. Success: the right check flags the six, and passes the six corrected ones.
+
+**2. Blind cases.** Six fields that the tool has not seen: shaped beams, cooling fins, fastest slides, vibration dampers, optical coatings and stock control. Each has its own model, rival and rules, with random numbers.
+Seven kinds of mistake are hidden, one per case: weak rival, coarse mesh, wrong simulator, failure between tested points, impossible to make, unfair rule and lucky run. Every field has four cases per kind and eight clean cases, when the kind makes sense in it.
+A separate, denser calculation confirms that each hidden mistake removes at least 20 % of the claimed gain or breaks a limit, and that a clean claim loses at most 3 %.
+
+**Success.** At least 90 % of the hidden mistakes flagged by the right check, and at most 10 % of the clean cases with any error. Both, over all fields. Results by kind and field are reported.
+
+**What this does not test.** The author of a case must supply the functions: other meshes, known results, limits as functions of a point. The tool reports what is missing as not checked. It cannot notice an effect that nobody wrote down.
+One Claude model wrote the tool and the cases, so real mistakes may be harder than these.

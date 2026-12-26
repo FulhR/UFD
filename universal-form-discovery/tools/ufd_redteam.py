@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+"""Attack a claimed advantage before it is reported: strengthen the rival and look for the usual mistakes.
+
+  ufd_redteam.py CASE.py [--out REPORT] [--budget 2000] [--seed 0]
+
+CASE.py is your own Python file, and it is run. It defines `case`, a dictionary. Higher scores are better.
+
+  name, claim            text, and the claimed gain as a fraction: 0.25 means 25 % better than the rival
+  design, rival          parameters of both, in any form that the functions below accept. The rival is a list of numbers
+  design_score(d, mesh)  the same program that found the design
+  rival_score(r, mesh)   the same measure for the rival
+  meshes                 increasing levels of detail, such as [1, 2, 4]. The first is the one used by the search
+  rival_bounds           [[low, high], ...] for every number of the rival: sizes, position and orientation too
+  published              [{name, compute, value, tolerance}]: known results, or exact cases, that the program must give
+  optimum                [{name, compute, bounds, value, tolerance}]: where a known optimum lies when one parameter varies
+  second_design(d), second_rival(r)   the score from another method that shares no code
+  limits                 [{name, margin, bounds}]: margin(points) gives one number per point, which must not be negative
+                         anywhere in the bounds, not only at the points used by the search
+  build                  [{name, margin, repair}]: margin(d) must not be negative for a design that can be made. repair, optional,
+                         gives the two scores, of the design and of its rival, once what cannot be made is removed
+  rules                  [{name, design_score, rival_score}]: the same scores without one rule that you chose yourself
+  runs                   scores of the same search with other seeds
+
+Checks
+  claim       the claimed gain is what the program gives
+  rival       the rival is optimized in its bounds, from its own values and from random ones
+  mesh        both are measured again with finer meshes
+  simulator   the program reproduces known results, the place of a known optimum and a second method
+  gaps        the limits are attacked between the tested points, with extra effort near the edges of the domain
+  build       the design can be made, and the advantage survives without what cannot
+  rules       the advantage does not come from a rule that hurts only the rival
+  runs        the result does not come from one lucky run
+
+A check without data is reported as "not checked", never as passed. Verdicts: stands, incomplete, overstated, refuted.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import runpy
+import sys
+from pathlib import Path
+from typing import Any, Callable
+
+try:
+    from . import ufd_hybrid as hybrid
+except ImportError:
+    import ufd_hybrid as hybrid
+
+SCHEMA = "ufd.redteam.v1"
+CHECKS = ("claim", "rival", "mesh", "simulator", "gaps", "build", "rules", "runs")
+FIELDS = {"name", "claim", "design", "rival", "design_score", "rival_score", "meshes", "rival_bounds", "published", "optimum",
+          "second_design", "second_rival", "limits", "build", "rules", "runs"}
+SHARE = 0.1  # part of the claimed gain that may be lost before it counts as an error
+
+
+def gain(design: float, rival: float) -> float:
+    if not (math.isfinite(design) and math.isfinite(rival)) or rival == 0:
+        return math.nan
+    return (design - rival) / abs(rival)
+
+
+# ---------------------------------------------------------------- searches
+
+def strengthen(score: Callable[[list[float]], float], bounds: list, start: list[float] | None, budget: int,
+               seed: int) -> tuple[float, list[float]]:
+    """Best parameters in the bounds: a local climb from the given ones, then global searches with other seeds."""
+    def place(u):
+        return [a + (b - a) * v for (a, b), v in zip(bounds, u)]
+
+    def cost(u):
+        try:
+            value = float(score(place(u)))
+        except (ArithmeticError, ValueError):
+            return math.inf
+        return -value if math.isfinite(value) else math.inf
+    best = (math.inf, [0.5] * len(bounds))
+    if start is not None:
+        u = [min(1.0, max(0.0, (v - a) / (b - a) if b > a else 0.0)) for (a, b), v in zip(bounds, start)]
+        best = descend(cost, u, budget // 4, 0.1)
+    for k in range(2):
+        state = hybrid.HybridState(len(bounds), seed + k, cost)
+        state.advance(budget * 3 // 8)
+        if state.best_vector is not None:
+            best = min(best, (state.best_score, state.best_vector), key=lambda v: v[0])
+    return -best[0], place(best[1])
+
+
+def descend(cost: Callable, u: list[float], budget: int, step: float) -> tuple[float, list[float]]:
+    """Pattern search on the unit box. It needs no slopes and does not trust any mesh."""
+    value, used, u = cost(u), 1, list(u)
+    while used < budget and step > 1e-9:
+        better = False
+        for i in range(len(u)):
+            for sign in (1, -1):
+                v = u[:]
+                v[i] = min(1.0, max(0.0, v[i] + sign * step))
+                if v[i] == u[i]:
+                    continue
+                new = cost(v)
+                used += 1
+                if new < value:
+                    value, u, better = new, v, True
+                    break
+        step = step * 1.5 if better else step / 3
+    return value, u
+
+
+def lowest(margin: Callable[[list], list], bounds: list, budget: int, seed: int) -> tuple[float, list[float]]:
+    """The worst point of a continuous domain. Half of the first points crowd the edges at every scale, where thin strips hide."""
+    rng, n = random.Random(seed), len(bounds)
+
+    def place(u):
+        return [a + (b - a) * v for (a, b), v in zip(bounds, u)]
+
+    def draw(edge):
+        u = [rng.random() for _ in range(n)]
+        if edge:
+            for i in rng.sample(range(n), rng.randint(1, n)):
+                near = 10 ** rng.uniform(-7, -0.5)
+                u[i] = rng.choice((near, 1 - near, 0.0, 1.0) if rng.random() < 0.2 else (near, 1 - near))
+        return u
+
+    def measure(points):
+        values = [float(v) for v in margin([place(u) for u in points])]
+        if len(values) != len(points):
+            raise ValueError("margin must give one number per point")
+        return [v if v == v else -math.inf for v in values]  # a margin that cannot be computed is not a pass
+    points = [draw(i % 2) for i in range(budget // 2)]
+    pool = sorted(zip(measure(points), points), key=lambda p: p[0])
+    # Close in on the worst places, many at once: each round tries points around the best ones, at smaller distances.
+    keep, rounds = 40, 25
+    crowd = pool[:keep]
+    for k in range(rounds):
+        near, trial = 0.1 * 0.6 ** k, []
+        for _ in range(max(keep, budget // 2 // rounds)):
+            _, u = crowd[min(int(rng.expovariate(0.1)), len(crowd) - 1)]
+            trial.append([min(1.0, max(0.0, v + rng.gauss(0, near * (min(v, 1 - v) + 1e-4 if rng.random() < 0.5 else 1)))) for v in u])
+        crowd = sorted(crowd + list(zip(measure(trial), trial)), key=lambda p: p[0])[:keep]
+    value, u = crowd[0]
+    return value, place(u)
+
+
+def tightest_bend(points: list[list[float]], closed: bool = True) -> float:
+    """Smallest radius of curvature along a path, from the circle through each point and its neighbours. For `build` margins."""
+    n, best = len(points), math.inf
+    for i in range(n if closed else n - 2):
+        a, b, c = points[i], points[(i + 1) % n], points[(i + 2) % n]
+        x, y, z = math.dist(a, b), math.dist(b, c), math.dist(a, c)
+        s = (x + y + z) / 2
+        area = math.sqrt(max(0.0, s * (s - x) * (s - y) * (s - z)))
+        if area > 1e-12 * max(x, y, z) ** 2:
+            best = min(best, x * y * z / (4 * area))
+        elif z < 0.5 * (x + y):  # the path turns back on itself
+            return 0.0
+    return best
+
+
+# ---------------------------------------------------------------- checks. Each returns (status, what was found, numbers)
+
+def _spread(case):
+    return max(SHARE * abs(case["claim"]), 1e-9)
+
+
+def check_claim(case, budget, seed):
+    mesh = case["meshes"][0]
+    d, r = case["design_score"](case["design"], mesh), case["rival_score"](case["rival"], mesh)
+    found = gain(d, r)
+    numbers = {"design": d, "rival": r, "gain": found}
+    if not found >= case["claim"] - _spread(case):
+        return "error", f"the program gives a gain of {found:.2%}, not {case['claim']:.2%}", numbers
+    return "ok", f"the program gives the claimed gain, {found:.2%}", numbers
+
+
+def check_rival(case, budget, seed):
+    if not case.get("rival_bounds"):
+        return "not checked", "no bounds for the rival, so it could not be optimized", {}
+    mesh = case["meshes"][0]
+    before = case["rival_score"](case["rival"], mesh)
+    after, best = strengthen(lambda r: case["rival_score"](r, mesh), case["rival_bounds"], case["rival"], budget, seed)
+    if after <= before:
+        after, best = before, list(case["rival"])
+    d = case["design_score"](case["design"], mesh)
+    now = gain(d, after)
+    numbers = {"before": before, "after": after, "rival": best, "gain": now}
+    if not now >= case["claim"] - _spread(case):
+        return "error", f"the rival was weak: optimized, it goes from {before:.6g} to {after:.6g} and the gain is {now:.2%}", numbers
+    return "ok", f"optimizing the rival leaves a gain of {now:.2%}", numbers
+
+
+def check_mesh(case, budget, seed):
+    if len(case["meshes"]) < 2:
+        return "not checked", "only one mesh was given", {}
+    rival = case["_rival"]
+    rows = [(m, case["design_score"](case["design"], m), case["rival_score"](rival, m)) for m in case["meshes"]]
+    gains = [gain(d, r) for _, d, r in rows]
+    numbers = {"meshes": [{"mesh": m, "design": d, "rival": r, "gain": g} for (m, d, r), g in zip(rows, gains)]}
+    if not gains[-1] >= gains[0] - _spread(case):
+        return "error", f"the coarse mesh flatters the design: the gain goes from {gains[0]:.2%} to {gains[-1]:.2%} with the finest one", numbers
+    if len(rows) > 2 and abs(gains[-1] - gains[-2]) > max(_spread(case), 0.5 * abs(gains[0] - gains[-2])):
+        return "error", "the gain has not settled with the finest mesh", numbers
+    return "ok", f"the gain is {gains[-1]:.2%} with the finest mesh", numbers
+
+
+def check_simulator(case, budget, seed):
+    wrong, done, numbers = [], [], []
+    for known in case.get("published") or []:
+        value = float(known["compute"]())
+        off = abs(value - known["value"]) / max(abs(known["value"]), 1e-300)
+        numbers.append({"known": known["name"], "expected": known["value"], "computed": value})
+        (done if off <= known["tolerance"] else wrong).append(f"{known['name']}: {value:.6g} instead of {known['value']:.6g}")
+    for known in case.get("optimum") or []:
+        a, b = known["bounds"]
+        grid = [a + (b - a) * i / 60 for i in range(61)]
+        top = max(grid, key=known["compute"])
+        cell = (b - a) / 60
+        _, u = descend(lambda u: -known["compute"](a + (b - a) * u[0]), [(top - a) / (b - a)], 60, cell / (b - a) / 2)
+        place = a + (b - a) * u[0]
+        numbers.append({"known": known["name"], "expected": known["value"], "computed": place})
+        (done if abs(place - known["value"]) <= known["tolerance"] else wrong).append(
+            f"{known['name']}: the optimum is at {place:.6g} instead of {known['value']:.6g}")
+    if case.get("second_design") and case.get("second_rival"):
+        mesh, rival = case["meshes"][-1], case["_rival"]
+        d, r = case["second_design"](case["design"]), case["second_rival"](rival)
+        ours, theirs = gain(case["design_score"](case["design"], mesh), case["rival_score"](rival, mesh)), gain(d, r)
+        numbers.append({"known": "second method", "design": d, "rival": r, "gain": theirs})
+        (done if theirs >= ours - _spread(case) else wrong).append(f"a second method gives a gain of {theirs:.2%} instead of {ours:.2%}")
+    if wrong:
+        return "error", "; ".join(wrong), {"comparisons": numbers}
+    if not done:
+        return "not checked", "no published result, exact case or second method was given", {}
+    return "ok", f"{len(done)} known results or methods agree", {"comparisons": numbers}
+
+
+def check_gaps(case, budget, seed):
+    if not case.get("limits"):
+        return "not checked", "no limits were given that must hold at every point", {}
+    wrong, numbers = [], []
+    for limit in case["limits"]:
+        value, point = lowest(limit["margin"], limit["bounds"], 20 * budget, seed)
+        numbers.append({"limit": limit["name"], "margin": value, "at": point})
+        if value < 0:
+            wrong.append(f"{limit['name']} fails by {-value:.3g} at {[round(v, 6) for v in point]}")
+    if wrong:
+        return "error", "; ".join(wrong), {"limits": numbers}
+    return "ok", "no point was found that breaks a limit, which is not a proof", {"limits": numbers}
+
+
+def check_build(case, budget, seed):
+    if not case.get("build"):
+        return "not checked", "no rule was given about what can be made", {}
+    wrong, numbers = [], []
+    for rule in case["build"]:
+        value = float(rule["margin"](case["design"]))
+        row = {"rule": rule["name"], "margin": value}
+        if not value >= 0:
+            text = f"{rule['name']} fails by {-value:.3g}"
+            if rule.get("repair"):
+                d, r = rule["repair"]()
+                row |= {"design": d, "rival": r, "gain": gain(d, r)}
+                text += f", and without what cannot be made the gain is {gain(d, r):.2%}"
+            wrong.append(text)
+        numbers.append(row)
+    if wrong:
+        return "error", "; ".join(wrong), {"rules": numbers}
+    return "ok", "the design meets the rules about what can be made", {"rules": numbers}
+
+
+def check_rules(case, budget, seed):
+    if case.get("rules") is None:
+        return "not checked", "it was not said which rules of the comparison were chosen by the author", {}
+    wrong, numbers = [], []
+    for rule in case["rules"]:
+        mesh = case["meshes"][0]
+        d, r = rule["design_score"](case["design"], mesh), rule["rival_score"](case["_rival"], mesh)
+        if case.get("rival_bounds"):
+            r = max(r, strengthen(lambda v: rule["rival_score"](v, mesh), case["rival_bounds"], case["_rival"], budget, seed)[0])
+        numbers.append({"without": rule["name"], "design": d, "rival": r, "gain": gain(d, r)})
+        if not gain(d, r) >= case["claim"] - _spread(case):
+            wrong.append(f"without the rule '{rule['name']}' the gain is {gain(d, r):.2%}")
+    return ("error", "; ".join(wrong), {"rules": numbers}) if wrong else ("ok", "the gain does not depend on the rules chosen by the author", {"rules": numbers})
+
+
+def check_runs(case, budget, seed):
+    runs = case.get("runs")
+    if not runs or len(runs) < 2:
+        return "not checked", "the search was not repeated with other seeds", {}
+    r = case["rival_score"](case["_rival"], case["meshes"][0])
+    gains = sorted(gain(v, r) for v in runs)
+    middle = gains[len(gains) // 2] if len(gains) % 2 else (gains[len(gains) // 2 - 1] + gains[len(gains) // 2]) / 2
+    if middle <= 0:
+        return "error", f"it is a lucky run: the usual run has a gain of {middle:.2%}", {"gains": gains}
+    return "ok", f"the usual run has a gain of {middle:.2%}, and the worst {gains[0]:.2%}", {"gains": gains}
+
+
+# ---------------------------------------------------------------- report
+
+def normalize(raw: Any) -> dict[str, Any]:
+    if not isinstance(raw, dict) or set(raw) - FIELDS:
+        raise ValueError("the case accepts " + ", ".join(sorted(FIELDS)))
+    missing = {"name", "claim", "design", "rival", "design_score", "rival_score"} - set(raw)
+    if missing:
+        raise ValueError("the case needs " + ", ".join(sorted(missing)))
+    case = dict(raw)
+    if isinstance(case["claim"], bool) or not isinstance(case["claim"], (int, float)) or not 0 < case["claim"] < math.inf:
+        raise ValueError("claim must be a gain above 0, such as 0.25")
+    case["meshes"] = list(case.get("meshes") or [1])
+    bounds = case.get("rival_bounds")
+    if bounds and (len(bounds) != len(case["rival"]) or not all(a <= b for a, b in bounds)):
+        raise ValueError("rival_bounds needs one [low, high] for each number of the rival")
+    return case
+
+
+def audit(raw: Any, budget: int = 2000, seed: int = 0) -> dict[str, Any]:
+    case = normalize(raw)
+    case["_rival"], checks = case["rival"], []
+    for name in CHECKS:
+        try:
+            status, found, numbers = globals()["check_" + name](case, budget, seed)
+        except Exception as error:  # noqa: BLE001  the functions of the case are the user's
+            status, found, numbers = "error", f"the check could not finish: {type(error).__name__}: {error}", {}
+        if name == "rival" and "rival" in numbers:
+            case["_rival"] = numbers["rival"]  # later checks face the strongest rival
+        checks.append({"check": name, "status": status, "found": found, "numbers": numbers})
+    errors = [c["check"] for c in checks if c["status"] == "error"]
+    skipped = [c["check"] for c in checks if c["status"] == "not checked"]
+    left = _corrected(case, checks)
+    verdict = ("refuted" if not left > 0 or {"gaps", "simulator"} & set(errors) else "overstated") if errors else \
+        "incomplete" if skipped else "stands"
+    return {"schema": SCHEMA, "name": case["name"], "claim": case["claim"], "verdict": verdict, "gain_left": left, "errors": errors,
+            "not_checked": skipped, "checks": checks,
+            "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."}
+
+
+def _corrected(case, checks) -> float:
+    """The smallest gain seen: strongest rival, finest mesh, without the author's rules and without what cannot be made."""
+    gains = []
+
+    def collect(value):
+        if isinstance(value, dict):
+            for key, v in value.items():
+                if key == "gain":
+                    gains.append(v if v == v else -math.inf)
+                else:
+                    collect(v)
+        elif isinstance(value, list):
+            for v in value:
+                collect(v)
+    for check in checks:
+        if check["check"] != "mesh":
+            collect(check["numbers"])
+    meshes = next(c["numbers"] for c in checks if c["check"] == "mesh").get("meshes")
+    if meshes:
+        collect(meshes[-1])
+    return min(gains) if gains else -math.inf
+
+
+def explain(report: dict[str, Any]) -> str:
+    mark = {"ok": "passed", "error": "ERROR", "not checked": "not checked"}
+    lines = [f"{report['name']}: {report['verdict']}. Claimed gain {report['claim']:.2%}, smallest gain left {report['gain_left']:.2%}"]
+    lines += [f"  {c['check']:9} {mark[c['status']]:11} {c['found']}" for c in report["checks"]]
+    return "\n".join(lines + [report["limits"]])
+
+
+def _plain(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {str(k): _plain(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_plain(v) for v in value]
+    if value is None or isinstance(value, (bool, int, str)):
+        return value
+    number = float(value)
+    return number if math.isfinite(number) else str(number)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("case", help="your own Python file. It is executed")
+    parser.add_argument("--out")
+    parser.add_argument("--budget", type=int, default=2000, help="evaluations of the rival, and a twentieth of the points for each limit")
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args(argv)
+    try:
+        report = audit(runpy.run_path(args.case)["case"], args.budget, args.seed)
+        if args.out:
+            with open(args.out, "x", encoding="utf-8") as handle:
+                json.dump(_plain(report), handle, indent=1, allow_nan=False)
+                handle.write("\n")
+        print(explain(report))
+        return 0 if report["verdict"] == "stands" else 1
+    except (OSError, ValueError, KeyError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,158 @@
+"""Does tools/ufd_redteam.py find mistakes by itself? See REDTEAM_PROTOCOL.md.
+
+python -m benchmarks.redteam history [NAME ...]          mistakes that a person or Claude found by hand in this repository
+python -m benchmarks.redteam blind --out FILE            mistakes hidden at random in fields that the tool has not seen
+python -m benchmarks.redteam report FILE
+"""
+import argparse
+import bisect
+import json
+import math
+import random
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / "universal-form-discovery" / "tools"))
+import ufd_freeform as free  # noqa: E402
+import ufd_redteam as redteam  # noqa: E402
+
+
+# ---------------------------------------------------------------- 1. history: each case as it was and as it was corrected
+
+def _cage():
+    return json.loads((ROOT / "freeform" / "cage-a.json").read_text(encoding="utf-8"))
+
+
+def _coils(build, blocks, currents, mesh):
+    goal = free.coil_goal(blocks, build, 1.0, True, 60 * mesh, mesh)
+    return goal.score(currents)
+
+
+def _pair(build, r, mesh):
+    """The classical trap: inner and outer radius and first and last angle of two opposite coils."""
+    (a, b), (t, u) = sorted(r[:2]), sorted(map(math.radians, r[2:]))
+    if b - a < 0.02 or u - t < 0.02:
+        return 0.0
+    goal = free.coil_goal([(a, b, t, u)], build | {"current_limit": None}, 1.0, True, 60 * mesh, mesh)
+    peak = math.sqrt(max(goal.squares(*goal.limits[0], [1.0])[1]))
+    return math.sqrt(min(goal.squares(*goal.strong, [1.0])[1])) / max(peak, 1 / build["current_limit"])
+
+
+def weak_rival(corrected):
+    """The rival could only use the blocks of the grid, which gave a false lead of 25 % (FREEFORM.md)."""
+    artifact = _cage()
+    build, table = artifact["spec"]["build"], artifact["design"]["coils"]["blocks"]
+    half = [e for e in table if e["angle_degrees"][1] <= 90.001]
+    blocks = [(*e["radius"], *map(math.radians, e["angle_degrees"])) for e in half]
+    grid = [e * 150 / 14 + 15 for e in range(8)]
+    pairs = [[a, b, t, u] for a, b in ((1.1, 1.35), (1.35, 1.6), (1.1, 1.6)) for i, t in enumerate(grid) for u in grid[i + 1:]]
+    old = max(pairs, key=lambda r: _pair(build, r, 1))
+    rival = [1.1048, 1.6, 29.978, 86.615] if corrected else old
+    design = _coils(build, blocks, [e["current"] for e in half], 2)
+    return {"name": "cage against a rival tied to the grid", "claim": redteam.gain(design, _pair(build, rival, 2)) * 0.99,
+            "design": None, "rival": rival, "design_score": lambda d, mesh: _coils(build, blocks, [e["current"] for e in half], 2),
+            "rival_score": lambda r, mesh: _pair(build, r, 2), "rival_bounds": [[1.1, 1.6]] * 2 + [[15, 90]] * 2}
+
+
+def coarse_mesh(corrected):
+    """The peaks of the field fell between the points of the mesh: 0.80 was really 0.74 (FREEFORM.md)."""
+    artifact = _cage()
+    build = artifact["spec"]["build"]
+    if corrected:
+        half = [e for e in artifact["design"]["coils"]["blocks"] if e["angle_degrees"][1] <= 90.001]
+        blocks, c = [(*e["radius"], *map(math.radians, e["angle_degrees"])) for e in half], [e["current"] for e in half]
+    else:
+        blocks = free.coil_blocks(build, True)
+        _, c = free.fit(free.coil_goal(blocks, build, 1.0, True, 60, 1), 3, random.Random(0), steps=200)
+    rival = [1.1048, 1.6, 29.978, 86.615]
+    claim = redteam.gain(_coils(build, blocks, c, 1), _pair(build, rival, 1))
+    return {"name": "coils designed on a coarse mesh", "claim": claim * 0.99, "design": c, "rival": rival, "meshes": [1, 2, 3],
+            "design_score": lambda d, mesh: _coils(build, blocks, d, mesh), "rival_score": lambda r, mesh: _pair(build, r, mesh)}
+
+
+def simulator(corrected):
+    """A quick tracker put the best place of the target at 76 mm, and a published study at 41 mm (POSITRON_SOURCE.md). Stored values."""
+    place = [30, 41, 50, 60, 76, 105]
+    yields = [14.95, 15.82, 15.58, 15.3, 15.02, 12.45] if corrected else [12.46, 12.88, 13.36, 13.44, 13.56, 11.15]
+
+    def curve(x):
+        i = min(max(bisect.bisect(place, x), 1), len(place) - 1)
+        a, b = place[i - 1], place[i]
+        return yields[i - 1] + (yields[i] - yields[i - 1]) * (x - a) / (b - a)
+    scores = (16.07, 15.60) if corrected else (14.40, 13.72)  # the design in use against the reversed coil, or the opposite
+    second = (16.07, 15.60) if corrected else (15.60, 16.07)
+    return {"name": "positron magnet with a quick tracker", "claim": redteam.gain(*scores) * 0.99, "design": None, "rival": [0.0],
+            "design_score": lambda d, mesh: scores[0], "rival_score": lambda r, mesh: scores[1],
+            "optimum": [{"name": "distance from the magnet to the target, mm", "compute": curve, "bounds": [30, 105], "value": 41, "tolerance": 10}],
+            "second_design": lambda d: second[0], "second_rival": lambda r: second[1]}
+
+
+def gaps(corrected):
+    """The energy conditions failed in a strip of less than 0.1 degrees that 200,000 random places had missed (WARP_SHELL_FULL.md)."""
+    import gzip
+    import numpy as np
+    from benchmarks import warpshell_full as full
+    path = ROOT / ("warpshell/full.json.gz" if corrected else "redteam/shell-before-repair.json.gz")
+    with gzip.open(path, "rt") as handle:
+        data = json.load(handle)
+    shell, x = full.Full(np.array(data["radii"]), data["sectors"], False), full.read(path)
+
+    def margin(points):
+        p = np.array(points)
+        # Closer to the axis than 1e-4 the program divides by almost zero. The proof in warpshell_proof.py covers that part.
+        fit = 40 * -(-len(p) // 40)  # the compiled program wants equal parts
+        p = np.concatenate([p, np.repeat(p[-1:], fit - len(p), 0)])
+        return (-full.lack(shell, x, p[:, 0], np.maximum(p[:, 1], 1e-4)))[:len(points)].tolist()
+    return {"name": "warp shell", "claim": 0.336, "design": None, "rival": [0.538], "design_score": lambda d, mesh: -0.357,
+            "rival_score": lambda r, mesh: -r[0],
+            "limits": [{"name": "energy conditions", "margin": margin, "bounds": [[10 + 1e-3, 20 - 1e-3], [0, math.pi / 2]]}]}
+
+
+def build(corrected):
+    """366 of 950 loops of wire were too tight to wind (HOLE_FREE_FORCES.md). The corrected case keeps only the others."""
+    import numpy as np
+    from benchmarks import holefree as h, holefree_wind as wind
+    from benchmarks.holefree import CASES
+    form = json.loads((ROOT / "holefree" / "designs.json").read_text(encoding="utf-8"))["free"]["A"]
+    cage, c, _ = h.fine_score(CASES["A"], form["form"], np.array(form["numbers"]))
+    top = np.linalg.norm(cage.limit @ c, axis=1).max()
+    loops, _ = wind.loops(CASES["A"], form["form"], np.array(form["numbers"]), top, 0.0055 if corrected else 0.0)
+    scores = (0.6847, 0.5992)
+    return {"name": "cage without a hole", "claim": 0.14, "design": [loop[2][::2].tolist() for loop in loops], "rival": [0.0],
+            "design_score": lambda d, mesh: scores[0], "rival_score": lambda r, mesh: scores[1],
+            "build": [{"name": "bend of at least 5 mm", "margin": lambda d: min(map(redteam.tightest_bend, d)) - 0.005,
+                       "repair": lambda: (0.320, 0.436)}]}
+
+
+def rules(corrected):
+    """Two openings chosen by the author hurt only the classical trap (HOLE_FREE_CAGE.md). Stored values."""
+    with_openings = (0.6847, 0.5992) if corrected else (0.6847, 0.4400)
+    return {"name": "cage with openings", "claim": redteam.gain(*with_openings) * 0.99, "design": None, "rival": [0.0],
+            "design_score": lambda d, mesh: with_openings[0], "rival_score": lambda r, mesh: with_openings[1],
+            "rules": [{"name": "openings along one axis for the rival", "design_score": lambda d, mesh: 0.6847, "rival_score": lambda r, mesh: 0.5992}]}
+
+
+HISTORY = {"rival": weak_rival, "mesh": coarse_mesh, "simulator": simulator, "gaps": gaps, "build": build, "rules": rules}
+
+
+def _replay(job):
+    name, corrected = job
+    report = redteam.audit(HISTORY[name](corrected), budget=400 if name == "rival" else 2000)
+    row = next(c for c in report["checks"] if c["check"] == name)
+    return name, corrected, row["status"], report["claim"], report["gain_left"], row["found"]
+
+
+def history(names):
+    good = True
+    with Pool(4) as pool:
+        for name, corrected, status, claim, left, found in pool.imap(_replay, [(n, c) for n in names or HISTORY for c in (False, True)], 1):
+            ok = status == ("ok" if corrected else "error")
+            good &= ok
+            print(f"{'as expected' if ok else 'UNEXPECTED '} {name:9} {'corrected' if corrected else 'as it was':9} claim {claim:7.2%}, left {left:7.2%}: {found}", flush=True)
+    return int(not good)
+
+
+if __name__ == "__main__":
+    raise SystemExit(history(sys.argv[2:]))
