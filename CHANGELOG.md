@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added the same warp shell with Einstein's equations in full: 33.6% less mass than the best spherical shell found. The lower bound to leading order is now checked with exact fractions.
 - Added the lightest warp shell found to leading order in gravity, with all energy conditions, and a lower bound for every shape.
 - Tested magnetic field concentrators for tiny sensors with real ferrite. Free shapes gain less than 4% over an ordinary optimized design, so the line is closed.
 - Added tools/ufd_reality.py, which labels an advantage as robust, fragile or only present in a simple model. Tested on the vacuum force with real gold: no free shape found is much better than a plate with a hole.
