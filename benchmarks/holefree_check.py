@@ -1,7 +1,6 @@
 """Second program for the cage without a hole: no spherical harmonics in the reference. See HOLE_FREE_CAGE.md.
 
 python -m benchmarks.holefree_check            every stored free form, or only the cases given, 2 minutes each. Needs NumPy and SciPy.
-python -m benchmarks.holefree_check wires [FILE.csv | rival]    case A with separate wires of 1000 A, and their paths. Needs contourpy
 python -m benchmarks.holefree_check alpha      the published ALPHA design of 2006, from straight and circular wires
 
 It integrates the current of every design with the law of Biot and Savart, and compares the field at the wall and inside. In the
@@ -113,58 +112,6 @@ def check(case, form, numbers, seed=0):
     return {k: float(v) for k, v in got.items()}
 
 
-def wires(case, form, numbers, path=None, amps=1000.0, tesla=5.0, metre=0.05, sheets=5, shortest=0.06):
-    """Replace the smooth current by separate closed wires along the level lines of psi. Needs contourpy.
-
-    Loops with less than `shortest` metres of wire are left out, because they cannot be wound. `path` receives every wire in mm."""
-    from contourpy import contour_generator
-    a, b, _ = case
-    opening = np.radians(form[4]) if len(form) > 4 else OPENING
-    t, f = np.meshgrid(np.linspace(opening, np.pi - opening, 361), np.linspace(0, 2 * np.pi, 721), indexing="ij")
-    shapes, edges = psi(form, numbers, t.ravel(), f.ravel())[:, 0].reshape(form[3], *t.shape), np.linspace(a, b, form[3] + 1)
-    cage, c, got = h.fine_score(case, form, numbers)
-    top = np.linalg.norm(cage.limit @ c, axis=1).max()
-    x, low = cage.lowest(c, h.ball(20000, form[0]), keep=200, steps=40)
-    points = np.r_[h.frame(*h.spiral(600, form[0]))[0], x[np.argsort(low)[:20]], h.ball(300, form[0])]
-    field, length, turns, dropped, bends, listing = np.zeros_like(points), 0.0, 0, 0, [], []
-    unit = tesla / top * metre / (4e-7 * np.pi)  # amperes for one unit of psi times radius
-    for k in range(form[3]):
-        thick = (edges[k + 1] - edges[k]) / sheets
-        step = amps / unit / thick
-        lines = contour_generator(f, t, shapes[k])
-        for level in np.arange(np.floor(shapes[k].min() / step) + .5, shapes[k].max() / step) * step:
-            for line in lines.lines(level):
-                way = h.frame(line[:, 1], line[:, 0])[0]
-                for i in range(sheets):
-                    place = way * (edges[k] + (i + .5) * thick)
-                    start, end = place[:-1], place[1:]
-                    pieces = np.linalg.norm(end - start, axis=1) * metre
-                    if pieces.sum() < shortest:
-                        dropped += 1
-                        continue
-                    length, turns = length + pieces.sum(), turns + 1
-                    even = np.arange(0, pieces.sum(), 2e-3)  # points every 2 mm, for the bends and the list
-                    run = np.r_[0, np.cumsum(pieces)]
-                    smooth_way = np.stack([np.interp(even, run, place[:, q] * metre) for q in range(3)], 1)
-                    u, v = smooth_way[2:-2] - smooth_way[:-4], smooth_way[4:] - smooth_way[2:-2]
-                    turn = np.arccos(np.clip((u * v).sum(1) / np.linalg.norm(u, axis=1) / np.linalg.norm(v, axis=1), -1, 1))
-                    bends.append(4e-3 / turn.max())
-                    listing += [f"{k + 1},{i + 1},{turns},{x_:.2f},{y_:.2f},{z_:.2f}" for x_, y_, z_ in smooth_way * 1e3]
-                    for j, point in enumerate(points):
-                        u, v = start - point, end - point
-                        nu, nv = np.linalg.norm(u, axis=1), np.linalg.norm(v, axis=1)
-                        factor = (nu + nv) / (nu * nv * (nu * nv + (u * v).sum(1)))
-                        field[j] += (np.cross(u, v) * factor[:, None]).sum(0) * step * thick / 4 / np.pi
-    smooth = cage.rows(points) @ c
-    sign = np.sign((field * smooth).sum())  # the direction in which the level lines are drawn
-    size = np.linalg.norm(field, axis=1) / top
-    if path:
-        with open(path, "w", encoding="utf-8") as file:
-            file.write("layer,sheet,wire,x_mm,y_mm,z_mm\n" + "\n".join(listing) + "\n")
-    return {"loops": turns, "left_out": dropped, "metres": length, "tightest_bend_mm": min(bends) * 1e3, "bend_below_5mm": int((np.array(bends) < 5e-3).sum()), "wall": size[:602].min(), "lowest": size[602:].min(), "depth": size[:602].min() - size[602:].min(),
-            "smooth_depth": got["depth"], "difference": np.linalg.norm(sign * field - smooth, axis=1).max() / top}
-
-
 def alpha():
     """ALPHA, 2006: 8 layers of octupole wires at 1100 A, two mirror coils of 4 x 30 turns at 750 A, 1 T along the axis."""
     wire, start, end, amps = 1.156e-3, [], [], []
@@ -204,9 +151,6 @@ def alpha():
 if __name__ == "__main__":
     if sys.argv[1:] == ["alpha"]:
         alpha()
-    elif sys.argv[1:2] == ["wires"]:
-        design = json.loads(h.DATA.read_text())["closed_smooth" if sys.argv[2:3] == ["rival"] else "free"]["A"]
-        print({k: float(f"{v:.5g}") for k, v in wires(h.CASES["A"], design["form"], design["numbers"], *[q for q in sys.argv[2:3] if q != "rival"]).items()})
     else:
         for name, design in json.loads(h.DATA.read_text())["free"].items():
             if sys.argv[1:] and name not in sys.argv[1:]:

@@ -58,7 +58,7 @@ Without openings, bars and baseball coils reach at most 0.4163, 0.4407, 0.3763 a
 | 4. Lowest field by descent, and degree | **Met**: at least 0.0199 and 0.0996, and degree 0 |
 
 - **Errors in manufacture.** With every number of the design wrong by up to 1 %, in 50 trials, the depth stays above 0.671, 0.611, 0.475 and 0.626, and the field never reaches zero.
-- **Separate wires.** Case A built from closed wires of 1000 A along those lines keeps a depth of 0.684, or 0.662 without the loops that are too small to wind. The field at the wires themselves was not computed for this version.
+- **Separate wires.** Case A built from closed wires of 1000 A along those lines keeps a depth of 0.684, with a peak field at the wires of 0.99. Many of those wires [bend too tightly](HOLE_FREE_FORCES.md#building-plan-case-a) to be wound.
 
 ## Mistakes found on the way
 
@@ -80,7 +80,7 @@ Without openings, bars and baseball coils reach at most 0.4163, 0.4407, 0.3763 a
 ~~~sh
 python -m benchmarks.holefree score             # all depths, about 5 minutes, needs NumPy and SciPy
 python -m benchmarks.holefree_check             # second program, about 2 minutes per case
-python -m benchmarks.holefree_check wires       # separate wires, about 3 minutes, needs contourpy
+python -m benchmarks.holefree_wind A free 0      # separate wires, about 2 minutes, needs contourpy
 python -m benchmarks.holefree_check alpha       # the published ALPHA design
 python -m benchmarks.holefree search A 1 6 102 new.json
 python -m benchmarks.holefree_rivals baseball A 300 4000    # needs cma
