@@ -1,0 +1,47 @@
+{
+ "name": "quiet-profile",
+ "domain": "magnetic sensors",
+ "question": "Does the free profile detect weaker fields than a rod with a disc? Scores are 1 / noise.",
+ "cases": [
+  {
+   "name": "real ferrite",
+   "kind": "realistic",
+   "design": 1.7216437794698165,
+   "rival": 1.6728545878760064,
+   "design_error": 0.008608218897349083,
+   "rival_error": 0.008364272939380033
+  },
+  {
+   "name": "finer mesh",
+   "kind": "mesh",
+   "design": 1.7182436282758529,
+   "rival": 1.6735597041345083,
+   "design_error": 0.008591218141379265,
+   "rival_error": 0.00836779852067254
+  },
+  {
+   "name": "permeability 3000",
+   "kind": "variation",
+   "design": 0.7881964138512154,
+   "rival": 0.7666727596455785,
+   "design_error": 0.003940982069256077,
+   "rival_error": 0.0038333637982278924
+  },
+  {
+   "name": "permeability 15000",
+   "kind": "variation",
+   "design": 3.9856667742715914,
+   "rival": 3.8708249893236175,
+   "design_error": 0.019928333871357957,
+   "rival_error": 0.019354124946618086
+  },
+  {
+   "name": "gap 20 % wider",
+   "kind": "variation",
+   "design": 1.8816867693414707,
+   "rival": 1.822956715833645,
+   "design_error": 0.009408433846707354,
+   "rival_error": 0.009114783579168225
+  }
+ ]
+}

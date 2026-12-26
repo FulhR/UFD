@@ -1,0 +1,31 @@
+{
+ "name": "ideal-needle",
+ "domain": "magnetic sensors",
+ "question": "Does the best shape of the ideal model concentrate more than a cone?",
+ "cases": [
+  {
+   "name": "nearly infinite permeability",
+   "kind": "simple",
+   "design": 9.175015891787762,
+   "rival": 6.4773871019045215,
+   "design_error": 0.27525047675363284,
+   "rival_error": 0.19432161305713563
+  },
+  {
+   "name": "real ferrite",
+   "kind": "realistic",
+   "design": 1.2649078403444927,
+   "rival": 6.476165582714554,
+   "design_error": 0.012649078403444926,
+   "rival_error": 0.06476165582714553
+  },
+  {
+   "name": "finer mesh",
+   "kind": "mesh",
+   "design": 1.251434237342431,
+   "rival": 6.472376501293205,
+   "design_error": 0.01251434237342431,
+   "rival_error": 0.06472376501293205
+  }
+ ]
+}
