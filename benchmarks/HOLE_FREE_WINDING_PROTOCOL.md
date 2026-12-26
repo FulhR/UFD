@@ -1,0 +1,16 @@
+# A cage without a hole that can be wound: protocol, fixed before the final runs
+
+**Question.** The [cage without a hole](HOLE_FREE_CAGE.md) loses its lead when the wires that bend too tightly are removed ([study](HOLE_FREE_FORCES.md)). Does a free form still win if the search respects the bends from the start, with the same rule for the rival?
+
+**Rule.** The design is built from separate closed wires of 1000 A in 5 sheets per layer, 5 T and a wall of 5 cm. Every loop with a bend radius below 5 mm is removed. The depth is what remains: the lowest field at the wall minus the lowest field inside, over the larger of 5 T and the
+peak field at the wires. It is measured on a cable 0.6 mm thick in the softened Biot-Savart law.
+
+**Search.** The same for both kinds, with a penalty on the curvature of the level lines. For each kind and case 24 runs: 3 starting forms, a target radius of 5.5 or 7 mm, and four weights (0.03, 0.1, 0.3, 1). A quick version with fewer wires chooses the best three, and the full rule chooses among them.
+
+- Free form, openings of 15°: the stored design, a new two-fold start and a new start with one mirror plane.
+- Ioffe trap with graded currents: the stored design with openings of 2°, and new starts with 5° and 8°.
+- The baseball coil and the traps with bars count with their depth without this rule, in their favor.
+
+**Success.** The free form is deeper in the four cases, and its lowest field stays above 0.9 of the floor. The gain is reported whatever it is, also below 10 %. For the winner of case A and its rival, the wire margin and stresses are computed again as in the [earlier protocol](HOLE_FREE_FORCES_PROTOCOL.md).
+
+**Known before writing this,** in case A, quick version: 0.589 for the free form and 0.488 for the rival, with 5 and 3 runs.
