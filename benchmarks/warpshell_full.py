@@ -254,8 +254,9 @@ def sample(shell, x, rng, count=200000):
     """Random places, more of them near the ends of the cells and near the axis, and what is missing there."""
     k = rng.integers(0, len(shell.radii) - 1, count)
     r = shell.radii[k] + np.diff(shell.radii)[k] * rng.beta(0.5, 0.5, count)
-    a = np.where(rng.random(count) < 0.5, np.arccos(rng.random(count)), rng.random(count) * math.pi / 2)
-    a = np.maximum(a, 2e-3)
+    kind = rng.integers(0, 3, count)
+    a = np.choose(kind, [np.arccos(rng.random(count)), rng.random(count) * math.pi / 2, 10 ** rng.uniform(-4, -1, count)])
+    a = np.maximum(a, 1e-4)
     return r, a, lack(shell, x, r, a)
 
 
