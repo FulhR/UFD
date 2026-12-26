@@ -64,6 +64,7 @@ ones in Niayifar with 36 and 64 turbines and in Zong with 36. With 16 turbines t
 
 - **The rivals were not optimized for this wind.** The participants worked with 16 directions and one speed. We found no published layout for the
   same turbines, boundary and wind as ours. A specialist using the same objective might match or beat these.
+  The [later comparison with TopFarm](WIND_FARM_TOPFARM.md), tuned for this wind, tests that.
 - **The margin depends on the wind.** With a fixed 9.8 m/s wind, the 36 and 64-turbine layouts fall behind in Blondel's model (-0.14%
   and -0.55%) and stay ahead in the other four. With only the 16 official directions they lose 2.5% to 6.6% everywhere.
 - The reserved models are not independent evidence of reality. All five are engineering models with Gaussian-like wakes, and some share parts.

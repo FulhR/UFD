@@ -102,13 +102,8 @@ static void load(const char *path, double *x, double *y) {
     fclose(f);
 }
 
-int main(int argc, char **argv) {
-    if (argc < 7) { fprintf(stderr, "usage: search_multi N R seconds seed out share [start-file]\n"); return 2; }
-    N = atoi(argv[1]); R = atof(argv[2]); M = 64; share = atof(argv[6]);
-    double limit = atof(argv[3]); int seed = atoi(argv[4]);
-    if (N < 2 || N > MAXN) return 2;
-    state = 88172645463325252ULL ^ ((uint64_t)(seed + 1) * 0x9E3779B97F4A7C15ULL);
-    for (int i = 0; i < 20; i++) rnd();
+/* Wind table and constants. Needs share and M. */
+static void prepare(void) {
     for (int d = 0; d < M; d++) {
         double a = 2 * M_PI * d / M, t = (d % 4) / 4.0;
         W[d] = ((1 - t) * ROSE[d / 4] + t * ROSE[(d / 4 + 1) % 16]) / 4; C[d] = -sin(a); S[d] = -cos(a);
@@ -118,6 +113,16 @@ int main(int argc, char **argv) {
     REST = CDF(25.5) - CDF(13.0);
     unit = 8760 * 3.35; norm[0] = norm[1] = 1; objective = both;
     GAP = 2 * D + 0.05;   /* the penalty is soft, so aim slightly wide to stay legal */
+}
+
+int main(int argc, char **argv) {
+    if (argc < 7) { fprintf(stderr, "usage: search_multi N R seconds seed out share [start-file]\n"); return 2; }
+    N = atoi(argv[1]); R = atof(argv[2]); M = 64; share = atof(argv[6]);
+    double limit = atof(argv[3]); int seed = atoi(argv[4]);
+    if (N < 2 || N > MAXN) return 2;
+    state = 88172645463325252ULL ^ ((uint64_t)(seed + 1) * 0x9E3779B97F4A7C15ULL);
+    for (int i = 0; i < 20; i++) rnd();
+    prepare();
     double x[MAXN], y[MAXN], cx[MAXN], cy[MAXN], bx[MAXN], by[MAXN], gx[MAXN], gy[MAXN], best = 0, start = now();
     if (limit <= 0) {
         load(argv[7], x, y);

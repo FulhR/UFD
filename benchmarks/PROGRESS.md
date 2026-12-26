@@ -322,3 +322,12 @@ three reserved models. The published layouts were not tuned for this wind, and t
 A certificate that varies linearly inside each region then covers large regions. Others used the same relation in 2026 for a related problem.
 
 **Next priority.** Five bits, which need about $10^{10}$ regions with this version. That is a rough estimate.
+
+## 2026-12-26 · Wind-farm search against TopFarm
+
+**Question.** Does UFD's search still win when an established tool optimizes the same objective for the same time?
+
+**Result.** [Protocol and table](WIND_FARM_TOPFARM.md) · [Data](windfarm/race.json). Yes with 36 turbines (0.10% to 0.16%) and 64 (0.35% to 0.62%) in the three
+reserved models. No winner with 16. TopFarm is a general tool and UFD's program was written for this problem.
+
+**Next priority.** None here. The condition fixed in advance to continue was not met, so the wind-farm line is closed.
