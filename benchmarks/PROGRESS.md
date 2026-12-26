@@ -322,3 +322,15 @@ three reserved models. The published layouts were not tuned for this wind, and t
 A certificate that varies linearly inside each region then covers large regions. Others used the same relation in 2026 for a related problem.
 
 **Next priority.** Five bits, which need about $10^{10}$ regions with this version. That is a rough estimate.
+
+## 2026-12-26 · Reading five and six bits from one qubit
+
+**Question.** Are the codes published in 2008 for five and six bits also the best possible?
+
+**Result.** [Protocol and proof](QUBIT_BITS.md#five-and-six-bits). Yes: no code is right more than 71.358% of the time for five bits, or 69.405% for six. Two programs with
+different coordinates and arithmetic leave no region undecided. The prediction was that six bits was doubtful. The codes are not new, and no person has reviewed the argument.
+
+**What made it possible.** A quadratic bound around each region whose curvature mostly cancels, and a local argument that treats one almost flat direction apart.
+With them, five bits need 42 and 63 million regions and not the $10^{10}$ estimated before.
+
+**Next priority.** A review by a person who works in quantum information, or a proof assistant for the lemmas. A seventh bit would add less.
