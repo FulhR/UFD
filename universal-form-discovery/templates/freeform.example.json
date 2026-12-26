@@ -1,0 +1,17 @@
+{
+  "name": "Magnetic cage for neutral antimatter",
+  "domain": "magnetic trapping",
+  "question": "Which magnetic field holds antihydrogen best without touching it, for the same peak field at the magnet?",
+  "law": "vacuum",
+  "wall": 1.0,
+  "source": 1.1,
+  "max_degree": 10,
+  "starts": 4,
+  "build": {
+    "outer": 1.6,
+    "layers": 2,
+    "rows": 14,
+    "opening_degrees": 15,
+    "scale": {"peak_field_tesla": 5, "wall_radius_metre": 0.05, "current_density_A_per_mm2": 600}
+  }
+}
