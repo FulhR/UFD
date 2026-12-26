@@ -92,7 +92,7 @@ python -m benchmarks.qubitbits local                                            
   [Akibue et al.](https://arxiv.org/abs/2606.12700) and [Liu](https://arxiv.org/abs/2607.15617) for this case, and went through the titles of the works that Semantic Scholar lists as
   citing the 2008 paper. We found no proof. We did not read all those works, so one could still exist.
 - Using the relation $Gw=0$ is not our idea alone. [Nechita and Laurent](https://arxiv.org/abs/2612.36545) used it in December 2026 to find the most
-  incompatible four qubit measurements, a different problem with a different optimum. We read their paper after finishing the proof.
+  incompatible four qubit measurements, a different problem with a different optimum. We found their paper after finishing the proof.
 - The formula for the success probability is taken from the 2008 paper. It assumes shared random numbers, and by its results the average and the worst
   case then coincide.
 - This is a result about theory. It does not improve a device.
