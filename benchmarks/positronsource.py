@@ -6,7 +6,7 @@ python -m benchmarks.positronsource quick MAGNET N         accepted positrons wi
 python -m benchmarks.positronsource rftrack MAGNET N       the same with CERN's RF-Track
 python -m benchmarks.positronsource position disk|cone MM   published coils with the target exit at MM from their centre, in both trackers
 python -m benchmarks.positronsource report                 compare the magnets from the stored counts
-python -m benchmarks.positronsource search free|one SEED   repeat one search of the magnet shape (after `uniform`)
+python -m benchmarks.positronsource search free|one SEED   search a magnet with the corrected tracker, after `uniform`; the original search used the first one
 python -m benchmarks.positronsource uniform B              make the particles of the search in a uniform field of B = 3, 6 ... 21 T
 
 Lengths in mm, fields in T, momenta in MeV/c. z = 0 is the exit face of the target, and the beam goes towards positive z.
@@ -592,13 +592,17 @@ def position(target, distance):
 def report():
     results = json.loads((DATA / "results.json").read_text())
     for kind, table in results.items():
-        if "reversed" not in table:
-            continue
-        design = table["reversed"]
-        for name, rival in table.items():
-            error = math.hypot(design["error"], rival["error"])
-            gain = design["mean"] / rival["mean"] - 1
-            print(f"{kind:12} {name:12} {rival['mean']:7.3f} +- {rival['error']:.3f}", "" if name == "reversed" else f"  reversed {gain:+.1%}, {(design['mean'] - rival['mean']) / error:.1f} sigma")
+        targets = {n: v for n, v in table.items() if n == "baseline" or n.startswith("target-")}
+        coils = {n: v for n, v in table.items() if not n.startswith("target-")}
+        for design, rivals in (("reversed", coils), ("target-free", targets)):
+            if design not in rivals:
+                continue
+            new = rivals[design]
+            print(f"\n{kind}: {design} {new['mean']:.3f} +- {new['error']:.3f} accepted positrons per electron")
+            for name, rival in rivals.items():
+                if name != design:
+                    sigma = (new["mean"] - rival["mean"]) / math.hypot(new["error"], rival["error"])
+                    print(f"  against {name:12} {rival['mean']:7.3f} +- {rival['error']:.3f}  {new['mean'] / rival['mean'] - 1:+.1%}, {sigma:.1f} sigma")
 
 
 def main(argv):
