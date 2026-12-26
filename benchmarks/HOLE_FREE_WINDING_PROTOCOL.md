@@ -14,3 +14,9 @@ peak field at the wires. It is measured on a cable 0.6 mm thick in the softened 
 **Success.** The free form is deeper in the four cases, and its lowest field stays above 0.9 of the floor. The gain is reported whatever it is, also below 10 %. For the winner of case A and its rival, the wire margin and stresses are computed again as in the [earlier protocol](HOLE_FREE_FORCES_PROTOCOL.md).
 
 **Known before writing this,** in case A, quick version: 0.589 for the free form and 0.488 for the rival, with 5 and 3 runs.
+
+**Amendment, before the final measurement.** With the rule above, removing loops lowered the floor in case A to 0.013 and 0.009, so the criterion of the floor failed, for both kinds. Two changes, the same for both:
+
+- The weights 0.03 to 1 suited the rival worse than the free form. Lighter weights (0.01, and 0.003 for the rival only) and a target radius of 9 mm were added, starting from the lightest designs found.
+- After removing the loops, the wires are grouped in six bands of consecutive lines per layer. The current of each band may be lowered by up to 10 % to restore the floor and gain depth. The rival has three layers, so 18 bands, and the free form has 12. The best four designs of each kind and case are
+  measured this way with the full number of wires, and the deepest one that keeps the floor is reported.

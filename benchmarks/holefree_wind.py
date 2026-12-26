@@ -18,7 +18,7 @@ BEND, AMPS, SHEETS, STEP = 5e-3, 1000.0, 5, 2e-3
 
 
 def loops(case, form, numbers, top, bend=BEND):
-    """Closed level lines of psi, with a point every 2 mm: (layer, sheet, points in metres, tightest bend). top: peak field of the smooth design."""
+    """Closed level lines of psi, with a point every 2 mm: (layer, sheet, points in metres, tightest bend, level). top: peak field of the smooth design."""
     from contourpy import contour_generator
     opening = np.radians(form[4]) if len(form) > 4 else h.OPENING
     t, f = np.meshgrid(np.linspace(opening, np.pi - opening, 361), np.linspace(0, 2 * np.pi, 721), indexing="ij")
@@ -43,7 +43,7 @@ def loops(case, form, numbers, top, bend=BEND):
                     if tight < bend:
                         lost += 1
                     else:
-                        kept.append((k, i, even, tight))
+                        kept.append((k, i, even, tight, float(level)))
     return kept, lost
 
 
@@ -85,8 +85,8 @@ def measure(case, form, numbers, bend=BEND, path=None):
     cage, c, got = h.fine_score(case, form, numbers)
     top = np.linalg.norm(cage.limit @ c, axis=1).max()
     kept, lost = loops(case, form, numbers, top, bend)
-    start = np.concatenate([q for _, _, q, _ in kept])
-    end = np.concatenate([np.roll(q, -1, 0) for _, _, q, _ in kept])
+    start = np.concatenate([q for _, _, q, _, _ in kept])
+    end = np.concatenate([np.roll(q, -1, 0) for _, _, q, _, _ in kept])
     amps = np.full(len(start), AMPS)
     wall = h.frame(*h.spiral(500, form[0]))[0] * METRE
     x, low = cage.lowest(c, h.ball(20000, form[0]), keep=200, steps=40)
@@ -106,7 +106,7 @@ def measure(case, form, numbers, bend=BEND, path=None):
     if path:
         with open(path, "w", encoding="utf-8") as file:
             file.write("layer,sheet,wire,x_mm,y_mm,z_mm\n")
-            for number, (k, i, q, _) in enumerate(kept, 1):
+            for number, (k, i, q, _, _) in enumerate(kept, 1):
                 file.writelines(f"{k + 1},{i + 1},{number},{a:.2f},{b:.2f},{c_:.2f}\n" for a, b, c_ in q * 1e3)
     return {"smooth": got["depth"], "loops": len(kept), "removed": lost, "metres": float(np.linalg.norm(end - start, axis=1).sum()),
             "tightest_mm": min(q[3] for q in kept) * 1e3, "wall": at_wall / TESLA, "lowest": lowest / TESLA, "peak": peak / TESLA,
