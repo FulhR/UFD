@@ -40,3 +40,19 @@ and otherwise there is no winner. Below 0.01% is a tie, because of numerical dif
 
 **Afterwards.** This line of work continues only if UFD wins all three sizes by at least 0.1% in every reserved model. Otherwise it is closed.
 The result is reported in either case.
+
+## Choice, written before scoring the reserved models
+
+Margins over the best published layout in the selection models:
+
+| Turbines | Setup | Niayifar | Nygaard | Layout |
+|---:|---|---:|---:|---|
+| 16 | UFD | +0.359% | +0.098% | `race-ufd-16` |
+| 16 | TopFarm, compiled energy | +0.302% | +0.068% | `race-topfarm-16` (rival) |
+| 16 | TopFarm, as normally used | +0.137% | +0.027% | `race-topfarm-pywake-16` |
+| 36 | UFD | +0.217% | +0.225% | `race-ufd-36` |
+| 36 | TopFarm, compiled energy | +0.082% | +0.137% | `race-topfarm-36` (rival) |
+| 36 | TopFarm, as normally used | -0.127% | -0.039% | `race-topfarm-pywake-36` |
+| 64 | UFD | +0.505% | +0.484% | `race-ufd-64` |
+| 64 | TopFarm, compiled energy | +0.235% | +0.218% | `race-topfarm-64` (rival) |
+| 64 | TopFarm, as normally used | -0.158% | +0.010% | `race-topfarm-pywake-64` |
