@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Proved by computer that the warp shell satisfies the energy conditions at every point. The first published version did not, in a thin strip at the axis, and was repaired without a change in mass.
 - Added the same warp shell with Einstein's equations in full: 33.6% less mass than the best spherical shell found. The lower bound to leading order is now checked with exact fractions.
 - The skill now requires checking a simulator against published results, including the position of the optimum, before searching with it.
 - Tested free targets and magnets for a positron source with two simulators. None beats the published design, and an apparent 13% lead was a mistake of our first accelerator model.

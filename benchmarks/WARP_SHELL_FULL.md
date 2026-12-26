@@ -24,6 +24,8 @@ The matter follows from the full Einstein tensor, so conservation holds by const
 
 ## Result
 
+> **Correction, 2026-12-26.** The proof below was attempted on the first published shell and failed. That shell broke the conditions in a strip less than 0.1 degrees wide around the axis, where no random place had fallen. It was repaired with a little more density there. Mass, shift and size are the same to five figures. The stored shell is the repaired one, and it is the one proved.
+
 **The target was met: the lead remains in full gravity.** For the same shift, cabin and outer size, the free shape needs 33.6 % less mass than the best shell of the usual spherical class.
 
 | Shift of 2 % of the speed of light, cabin 10 m in radius, outer area of a sphere of 20 m | Mass (m) | Mass (kg) | Jupiter masses |
@@ -41,7 +43,7 @@ The matter follows from the full Einstein tensor, so conservation holds by const
 
 1. **Write the metric and not the matter.** The matter follows from Einstein's equations, so it is conserved without approximation.
 2. **Solve a chain of convex problems.** Each one replaces the equations by their slope at the last metric. Starting from empty space, the first problem is the leading-order one. The mass settles after about six.
-3. **Distrust the points.** The first shells satisfied the conditions at the points used by the search, but the second program found failures between them, at up to a quarter of the places tested. They were discarded. The search now uses more points, and a last step adds a little matter where the conditions fail until 200,000 random places pass twice. The stored shell went through several versions of the search and then this step. A repeat from empty space with the final program reaches the same mass, 0.3571, before the last step.
+3. **Distrust the points.** The first shells satisfied the conditions at the points used by the search, but the second program found failures between them, at up to a quarter of the places tested. They were discarded. The search now uses more points, and a last step adds a little matter where the conditions fail until 200,000 random places pass twice. Even so, only the proof found the strip at the axis. The stored shell went through several versions of the search and then this step. A repeat from empty space with the final program reaches the same mass, 0.3571, before the last step.
 4. **Repeat with a finer description.** A finer grid, 26 by 16 cells instead of 20 by 14, gave 0.3527, or 34 % less. It still failed at a few of 40,000 places, so it is not the result.
 
 ## Mathematics
@@ -56,6 +58,21 @@ The field $w$ vanishes at the faces. It is the only one that shifts the cabin. A
 **Shift.** Find $\psi$, with $\psi\to0$ far away, so that $t+\psi$ satisfies the wave equation: $\nabla\cdot(N(w\,dr+\nabla\psi))=0$. In the cabin $\psi$ has a uniform slope at the centre. The shift is $\tfrac32N\partial_z\psi$ there.
 
 **Conditions.** With $\rho$, $q$ and $S$ measured by an observer at rest, they are the same convex conditions as in the earlier study, for the exact matter.
+
+## Proof that the conditions hold everywhere
+
+`warpshell_proof.py` proves by computer that both shells satisfy the null, weak, strong and dominant conditions at every point.
+
+1. **Outside and in the cabin** the metric is an exact vacuum and exactly flat, so there is no matter. At the faces the metric and its slope are continuous by construction, so there are no layers.
+2. **In the shell**, each cell of the grid is divided into rectangles. On each one, every function is replaced by a polynomial of degree 7 and a bound of its error, which includes rounding. Einstein's tensor is calculated with these. The factors that vanish on the axis are cancelled by hand first, so the axis is included.
+3. **Dominant energy** says that the flow of energy $V$ seen by any observer $(1,v)$ is not faster than light. It holds if, for some number $m\ge0$,
+   $(\rho-q\cdot v)^2-|q-Sv|^2-m(1-v^2)>0$ for all $v$. That is a positive matrix. It includes the null and weak conditions.
+4. **Strong energy** holds in the same way if $\begin{pmatrix}\rho-x&-q\\-q&S+x\end{pmatrix}$ is positive and $2x+\operatorname{tr}S\ge\rho$ for some $x$.
+5. On each rectangle the program tries a linear $m$ and $x$, and bounds the matrices from below. If that fails, it divides the rectangle in four.
+
+It needed 113,281 rectangles for the free shape and 210,315 for the rival, and none was left. It agrees with the first program at random points, within its own error bounds. It rejects the free shape with 1 % more shift or 1 % less mass, and it rejected the first published shell.
+
+The proof trusts NumPy's sine, exponential and eigenvalues within a few units of the last digit, and the program itself. No person has reviewed it, and it is not a formal proof in a proof assistant.
 
 ## Is the lower limit of the earlier study proved?
 
@@ -83,7 +100,8 @@ So this may be the first calculated shell of its kind, but a short search cannot
 
 ## Limits
 
-- The conditions were tested at many places, not proved at every place. The search was not stopped at the lightest shell possible: small margins were kept so that they hold.
+- The proof covers the energy conditions. Shift and mass comparisons are ordinary calculations by two programs.
+- The search was not stopped at the lightest shell possible: small margins were kept so that the conditions hold.
 - "The same shift" has no unique meaning in full gravity. The measure was fixed before the search, and the other one above gives a smaller lead for these shells.
 - The rival is the best one found in its class. A chain of convex problems does not prove that it is the best.
 - Stability, formation, quantum effects, steering and a material with these stresses are not studied. Only one ratio of sizes and one shift were studied.
@@ -92,6 +110,8 @@ So this may be the first calculated shell of its kind, but a short search cannot
 ## Reproduce
 
 ~~~sh
+python -m benchmarks.warpshell_proof                         # proof for the free shape, about 5 minutes
+python -m benchmarks.warpshell_proof full_rival.json.gz      # proof for the rival, about 5 minutes
 python -m benchmarks.warpshell_full_check                    # second program, less than a minute
 python -m benchmarks.warpshell prove                         # lower limit to leading order, seconds
 python -m benchmarks.warpshell_full rival rival.gz           # search again, needs clarabel and jax, about 2 minutes
