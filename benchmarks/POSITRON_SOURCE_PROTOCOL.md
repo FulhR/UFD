@@ -5,7 +5,8 @@ appeared in a second round, decided after seeing the first, and one simulator me
 
 **Known when these rules were written.** With 4000 electrons and an earlier version of the tracker: published coils 12.50, the same at 40 mm 12.96, moved 14.01, plain solenoid 14.17, reversed coil 14.68 accepted positrons
 per electron. That tracker went on moving particles behind the wave up to 1.54 GeV. The present one, like the published studies, freezes the phase after the capture linac, near 200 MeV. The new value is known
-only for the published coils on the 1000 tuning electrons: 13.18. RF-Track has not been run on any of these magnets except the published coils, to set it up.
+only for the published coils on the 1000 tuning electrons: 13.18. RF-Track has been run on the published coils, to set it up, and on the same coils at five
+positions (15.0 and 15.8 at 30 and 41 mm with 750 electrons, the others still running), to explain the best position. It has not been run on the plain or reversed magnets.
 
 ## Fixed
 
