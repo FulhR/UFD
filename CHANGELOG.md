@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added a cage without a hole that can be wound: the search limits the bends of the wire. Made of separate loops with no bend below 5 mm it is 15.5% to 18.4% deeper than the best rival found under the same rule, and 5.8% to 9.8% deeper than the ideal rival that ignores the bends.
 - Added superconductor limits, stresses and a building plan for the cage without a hole. The smooth design keeps an 11.5% to 13.8% lead, but many bends are too tight to wind and it loses without those wires.
 - Added a magnetic cage for antimatter whose field never vanishes: 11.8% to 15.1% deeper than the strongest rival, checked by a second program.
 - Proved by computer that the warp shell satisfies the energy conditions at every point. The first published version did not, in a thin strip at the axis, and was repaired without a change in mass.

@@ -1,6 +1,7 @@
 """Superconductor margin and stresses of the cages without a hole. See HOLE_FREE_FORCES.md.
 
 python -m benchmarks.holefree_forces A         one case, both designs. Needs NumPy and SciPy.
+python -m benchmarks.holefree_forces A wound   the same for the designs of HOLE_FREE_WINDING.md
 python -m benchmarks.holefree_forces sphere    the elastic program against the exact thick sphere
 
 Lengths in units of the wall radius (5 cm) and fields in units of the peak field. Stresses for 5 T scale with the square of the field.
@@ -147,10 +148,10 @@ def sphere(n=8, m=32):
     return np.abs(mises[:, m // 4:-m // 4].mean((1, 2)) / exact - 1).max()
 
 
-def study(name):
+def study(name, kinds=("free", "closed_smooth")):
     case, data = h.CASES[name], json.loads(h.DATA.read_text())
     out = {}
-    for kind in ("free", "closed_smooth"):
+    for kind in kinds:
         design = data[kind][name]
         cage, c, got = h.fine_score(case, design["form"], design["numbers"])
         c = c / cage.size / np.linalg.norm(cage.limit @ c, axis=1).max()
@@ -164,12 +165,13 @@ def study(name):
         row["depth_tesla"] = row["depth"] * TESLA * row["scale"]
         out[kind] = row
         print(name, kind, json.dumps(row, default=float), flush=True)
-    print(f"{name}: real gain {100 * (out['free']['depth_tesla'] / out['closed_smooth']['depth_tesla'] - 1):.1f} %")
+    print(f"{name}: real gain of the smooth current {100 * (out[kinds[0]]['depth_tesla'] / out[kinds[1]]['depth_tesla'] - 1):.1f} %")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["sphere"]:
         print(f"largest error against the exact sphere: {100 * sphere():.2f} %")
     else:
-        for case_name in sys.argv[1:] or h.CASES:
-            study(case_name)
+        chosen = (("wound_free", "wound_ioffe"),) if "wound" in sys.argv else ()
+        for case_name in [q for q in sys.argv[1:] if q != "wound"] or h.CASES:
+            study(case_name, *chosen)

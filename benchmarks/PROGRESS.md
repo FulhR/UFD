@@ -361,3 +361,13 @@ With them, five bits need 42 and 63 million regions and not the $10^{10}$ estima
 **Result.** [Protocol](HOLE_FREE_FORCES_PROTOCOL.md) · [Results and building plan](HOLE_FREE_FORCES.md). For the smooth current, yes: 11.5% to 13.8%. The wire limits the field, not the force. As separate wires, no: without the loops that bend too tightly it loses to the rival.
 
 **Next priority.** A limit on the bends of the wire inside the search. 366 of 950 loops bend too tightly.
+
+## 2026-12-26 · A cage without a hole that can be wound
+
+**Question.** Does the lead survive if the search respects the bends of a real cable, for the free form and its rival?
+
+**Result.** [Protocol](HOLE_FREE_WINDING_PROTOCOL.md) · [Results and building plan](HOLE_FREE_WINDING.md). Yes, in four cases: 15.5% to 18.4% deeper, made of separate wires with no bend below 5 mm. It also beats the ideal rival without a bend limit by 5.8% to 9.8%. The protocol was amended twice after seeing results. Calculated, not built.
+
+**What made it possible.** A penalty on the curvature of the level lines with an exact gradient, and a higher floor in the search to leave room for the loops that are removed.
+
+**Next priority.** Errors in the position of the wires, joints and quench. They decide whether a prototype makes sense.
