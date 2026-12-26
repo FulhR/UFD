@@ -119,6 +119,10 @@ Use tools/ufd_transform.py when the objective is an explicit expression. It deri
 
 Use tools/ufd_evolve.py to recover a short law from a table of numbers, and tools/ufd_loading.py to fill a vehicle with boxes. Both breed candidates, record the parents and the edit behind each one, and return the genealogy of the winner, what is lost without each of its parts and a replayable artifact. A law describes the supplied rows. A loading plan is proved optimal only when everything fits or no space is left. See references/EXPLAINABLE_EVOLUTION.md.
 
+## Free-form design
+
+Use tools/ufd_freeform.py when the shape itself is unknown and the law is linear in its sources. It explains each decision and, for magnets, returns a building plan. See references/FREE_FORM_DESIGN.md.
+
 ## Evidence appraisal
 
 Evidence graph v2 requires every source to begin as recorded. Run review-evidence with a substantive note before linking it to a claim as support, contradiction or qualification. Previous v1 claim conclusions are kept as legacy metadata and must be reassessed.

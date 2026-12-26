@@ -65,6 +65,9 @@ TOOLS = {
     "representations": Tool("ufd_representations.py", ("ufd.representation-tournament.v1",),
                             "representation-tournament.example.json",
                             "Compare coordinate maps for sampling a box", "measured comparison", word="PASS"),
+    "freeform": Tool("ufd_freeform.py", ("ufd.freeform.v1",), "freeform.example.json",
+                     "Find the shape of a field and its sources from a linear physical law, without giving any shape",
+                     "best shape found, with a certified bound for vacuum fields", word="VERIFIED:"),
 }
 
 
