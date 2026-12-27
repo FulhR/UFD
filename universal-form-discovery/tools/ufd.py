@@ -81,7 +81,9 @@ def catalog() -> dict[str, Any]:
     return {"tools": {name: {"use_when": t.use, "evidence": t.evidence, "independent_check": t.audit and "tools/" + t.audit,
                              "script": "tools/" + t.script,
                              "example": "templates/" + t.example} for name, t in TOOLS.items()},
-            "related": {"redteam": "tools/ufd_redteam.py CASE.py attacks a claimed advantage: optimizes the rival and looks for usual mistakes",
+            "related": {"rivals": "tools/ufd_rivals.py PROBLEM.py finds the kinds of rival that nobody proposed",
+                        "investigate": "tools/ufd_investigate.py FIELD.py --out FOLDER chooses a question, proposes rivals, searches, audits and concludes",
+                        "redteam": "tools/ufd_redteam.py CASE.py attacks a claimed advantage: optimizes the rival and looks for usual mistakes",
                         "memory": "tools/ufd_memory.py stores, searches and compares outcomes",
                         "protocol": "tools/ufd_protocol.py freezes a plan before an experiment",
                         "evidence": "tools/ufd_evidence.py links claims to reviewed sources"}}

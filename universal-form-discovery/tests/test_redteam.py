@@ -20,7 +20,9 @@ def honest(**changes):
             "rival_bounds": [[0, 1]], "meshes": [1, 2, 4], "published": [{"name": "k", "compute": lambda: 2.0, "value": 2.0, "tolerance": 0.01}],
             "second_design": lambda d: 1.5, "second_rival": rival,
             "limits": [{"name": "stress", "margin": lambda points: [1 + p[0] for p in points], "bounds": [[0, 1]]}],
-            "build": [{"name": "size", "margin": lambda d: d[0] - 1}], "rules": [], "runs": [1.49, 1.5, 1.48], "samples": []}
+            "build": [{"name": "size", "margin": lambda d: d[0] - 1}], "rules": [], "runs": [1.49, 1.5, 1.48], "samples": [],
+            "families": {"name": "f", "parts": {"part": {"a": [0, 1]}}, "score": lambda d, mesh: max(rival(v) for _, v in d), "rivals": [[["part", {}]]]},
+            "families_budget": 4000}
     return case | changes
 
 
@@ -60,7 +62,7 @@ class RedTeamTests(unittest.TestCase):
         case = {k: v for k, v in honest().items() if k in ("name", "claim", "design", "rival", "design_score", "rival_score")}
         report = redteam.audit(case, budget=100)
         self.assertEqual(report["verdict"], "incomplete")
-        self.assertEqual(len(report["not_checked"]), 8)
+        self.assertEqual(len(report["not_checked"]), 9)
 
     def test_a_function_that_fails_is_an_error(self):
         self.assertEqual(errors(build=[{"name": "size", "margin": lambda d: 1 / 0}]), ["build"])

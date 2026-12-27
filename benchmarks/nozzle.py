@@ -88,6 +88,9 @@ def layout(kind, x, n):
                  straight(1 + x[0], 3 * x[1], 1 + x[0], 3 * x[1] + 4 * abs(x[2]), x[3], x[3], n * 2 // 3)]
     elif kind == "three":
         parts = [straight(1 + r, 3 * z, 1 + r, 3 * z + abs(w) + .05, k, k, n // 3) for r, z, w, k in np.reshape(x, (3, 4))]
+    elif kind == "parts":  # any number of cones, each with its two ends and its two currents
+        rows = np.reshape(x, (-1, 6))
+        parts = [straight(*row, n // len(rows)) for row in rows]
     else:
         knots = np.linspace(0, 1, len(x) // 3)
         r, z, k = (CubicSpline(knots, q) for q in np.reshape(x, (3, -1)))
