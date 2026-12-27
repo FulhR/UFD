@@ -127,6 +127,10 @@ Use tools/ufd_freeform.py when the shape itself is unknown and the law is linear
 
 Use tools/ufd_redteam.py before reporting an advantage. It strengthens the rival by itself, looks for the usual mistakes and returns the gain that is left. See references/RED_TEAM.md.
 
+## Missing rivals and whole investigations
+
+Use tools/ufd_rivals.py to find the kinds of rival that nobody proposed, and tools/ufd_investigate.py to go from a list of questions to an audited conclusion. See references/AUTONOMY.md.
+
 ## Evidence appraisal
 
 Evidence graph v2 requires every source to begin as recorded. Run review-evidence with a substantive note before linking it to a claim as support, contradiction or qualification. Previous v1 claim conclusions are kept as legacy metadata and must be reassessed.

@@ -1,0 +1,53 @@
+# Missing rivals and whole investigations
+
+Two tools for any agent. Both read your own Python file and run it, so never use a file that you did not write or read. They need only the standard library.
+
+## Which kind of rival is missing?
+
+~~~sh
+python tools/ufd_rivals.py templates/rivals.example.py --out rivals.json
+~~~
+
+An advantage often disappears because nobody thought of a better kind of rival: a cone in two parts instead of one, two dampers instead of one, a first dose larger than the rest.
+Every rival hides assumptions: how many parts it has, which numbers are equal or mirrored and which were left at their usual value. The tool drops them one at a time, optimizes each new family and keeps the best for each count of free numbers.
+
+You declare the parts, their numbers with bounds and a score that accepts any list of parts:
+
+~~~python
+problem = {
+    "name": "Beam in steps", "score": stiffness, "meshes": [1, 4], "ordered": True,
+    "parts": {"segment": {"length": [0.05, 1], "height": [0.2, 1]}},   # a third value is the usual one
+    "rivals": [[["segment", {"length": 1}]]],                          # what you already considered
+    "numbers": 4, "most": 4,                                           # limits of a simple rival
+}
+~~~
+
+If you give a `design`, the tool also simplifies it until it is as simple as a rival. This is often the quickest way to a strong one.
+Give the same dictionary to `ufd_redteam` as `families`, and the audit includes this check. Without it, the audit says that other kinds were not tried and cannot end in `stands`.
+
+- **Read the front.** It gives the best score for each count of free numbers, so you can see how simple a rival can be and still come close to your design.
+- **`closed`** means that every single change of the best families was tried. It is not a proof.
+- **`conclusive: false`** means that nothing was found but too little was tried. Slow programs need this warning: with 12,000 evaluations of a program that takes 0.05 s, only about 40 families fit.
+- **Declare more kinds of part than you need.** A kind that nobody declares is never tried.
+- **The bounds matter.** A part can only do what they allow. Give a usual value to every number that people normally leave alone.
+- **Refuse what is not allowed** with ValueError inside the score, such as a design with fewer doses than prescribed. Otherwise the tool will use the gap.
+
+## A whole investigation
+
+~~~sh
+python tools/ufd_investigate.py templates/investigate.example.py --out study
+~~~
+
+You give a field with several questions. The tool checks each program against known results, chooses the question with most room, looks for rivals, freezes the rules in `protocol.json`, searches for a free design, audits it and concludes. If an audit finds a stronger rival, it is adopted and the audit is repeated.
+
+| Conclusion | Meaning |
+|---|---|
+| `advantage` | The free design beats every rival found within the limit of free numbers, after the audit |
+| `no advantage` | A simple rival does as well |
+| `undecided` | The programs fail their known results, or the audit found an error that a stronger rival does not correct |
+
+`report.md` explains each step. Report the checks that were not made, and supply what they need: a second method, rules about what can be made, new samples.
+With three meshes or more, the last one is kept for the audit.
+
+**The questions are yours.** The tool chooses among them and does not invent physics. The conclusion is about your program, so a wrong program gives a wrong conclusion, and it says nothing about novelty: search the literature before calling a design new.
+

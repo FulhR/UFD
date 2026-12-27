@@ -24,6 +24,9 @@ CASE.py is your own Python file, and it is run. It defines `case`, a dictionary.
                          other random particles, scenarios or measurements. Give at least three, so that their noise is
                          known; five or more is better. [] says that the scores use no sample
   second_budget          evaluations to optimize the rival with the second method, for slow programs. 0 leaves the rival as it is
+  families               a problem for ufd_rivals: what a design can be made of, its score and the families already considered. The
+                         score must be on the same scale as the two above
+  families_budget        evaluations to look for other families, 50 times the budget by default
 
 Checks
   claim       the claimed gain is what the program gives
@@ -36,6 +39,7 @@ Checks
   rules       the advantage does not come from a rule that hurts only the rival
   runs        the result does not come from one lucky run
   samples     the advantage remains with data that the search did not use
+  families    no other kind of rival, with few free numbers, does better: more parts, unequal parts, numbers left at their usual value
 
 A check without data is reported as "not checked", never as passed. Verdicts: stands, incomplete, overstated, refuted.
 With --out, each check is saved in REPORT.partial as soon as it ends. A search expected to take more than a minute is announced.
@@ -53,14 +57,16 @@ from pathlib import Path
 from typing import Any, Callable
 
 try:
-    from . import ufd_hybrid as hybrid
+    from . import ufd_hybrid as hybrid, ufd_rivals as rivals
 except ImportError:
     import ufd_hybrid as hybrid
+    import ufd_rivals as rivals
 
-SCHEMA = "ufd.redteam.v2"
-CHECKS = ("claim", "rival", "mesh", "simulator", "gaps", "build", "rules", "runs", "samples")
+SCHEMA = "ufd.redteam.v3"
+CHECKS = ("claim", "rival", "mesh", "simulator", "gaps", "build", "rules", "runs", "samples", "families")
 FIELDS = {"name", "claim", "design", "rival", "design_score", "rival_score", "meshes", "rival_bounds", "published", "optimum",
-          "second_design", "second_rival", "second_budget", "limits", "build", "rules", "runs", "samples"}
+          "second_design", "second_rival", "second_budget", "limits", "build", "rules", "runs", "samples", "families",
+          "families_budget"}
 SHARE = 0.1  # part of the claimed gain that may be lost before it counts as an error
 
 
@@ -350,6 +356,25 @@ def check_samples(case, budget, seed):
     return "ok", f"with data that the search did not use the gain is {middle:.2%}", numbers
 
 
+def check_families(case, budget, seed):
+    if not case.get("families"):
+        return "not checked", "it was not said what a rival can be made of, so other kinds of rival were not tried", {}
+    found = rivals.hunt(case["families"], case.get("families_budget") or 50 * budget, seed)
+    mesh = case["meshes"][-1]
+    d, r = case["design_score"](case["design"], mesh), max(case["rival_score"](v, mesh) for v in _rivals(case))
+    best = found["strongest"]
+    numbers = {"families": found["families"], "evaluations": found["evaluations"], "closed": found["closed"], "best": best, "front": found["front"]}
+    if not found["conclusive"]:
+        return "not checked", f"only {found['families']} other families fit in the budget and none beats the rival. Set a larger families_budget", numbers
+    if best["score"] <= r:
+        return "ok", f"{found['families']} other families were tried and none beats the rival", numbers
+    numbers["gain"] = gain(d, best["score"])
+    text = f"{best['family']}, with {best['numbers']} free numbers, scores {best['score']:.6g} against {r:.6g}, and the gain is {numbers['gain']:.2%}"
+    if not numbers["gain"] >= case["claim"] - _spread(case):
+        return "error", "a kind of rival was missing: " + text, numbers
+    return "ok", "a better kind of rival exists, but the advantage remains: " + text, numbers
+
+
 # ---------------------------------------------------------------- report
 
 def normalize(raw: Any) -> dict[str, Any]:
@@ -365,9 +390,10 @@ def normalize(raw: Any) -> dict[str, Any]:
     bounds = case.get("rival_bounds")
     if bounds and (len(bounds) != len(case["rival"]) or not all(a <= b for a, b in bounds)):
         raise ValueError("rival_bounds needs one [low, high] for each number of the rival")
-    count = case.get("second_budget", 0)
-    if isinstance(count, bool) or not isinstance(count, int) or count < 0:
-        raise ValueError("second_budget must be a whole number, 0 or more")
+    for name in ("second_budget", "families_budget"):
+        count = case.get(name, 0)
+        if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+            raise ValueError(f"{name} must be a whole number, 0 or more")
     return case
 
 

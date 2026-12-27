@@ -1,0 +1,573 @@
+#!/usr/bin/env python3
+"""Find the kinds of rival that nobody proposed.
+
+  ufd_rivals.py PROBLEM.py [--out REPORT] [--budget 200000] [--seed 0]
+
+Every rival hides assumptions: how many parts it has, of which kind, which numbers were left at their usual value and which
+are equal or mirrored. This tool drops them one at a time, optimizes each new family and keeps the best for each count of
+free numbers. If there is a design, it also simplifies that design until it is as simple as a rival.
+
+PROBLEM.py is your own Python file, and it is run. It defines `problem`, a dictionary. Higher scores are better.
+
+  name             text
+  parts            {kind: {number: [low, high] or [low, high, usual]}}: what a design can be made of
+  score(d, mesh)   d is a list of (kind, [numbers]) with any count of parts. ValueError means that it is not allowed
+  rivals           the families already considered, as lists of [kind, {number: value}]. A number that is not named is free.
+                   "=1" ties it to the same number of part 1, and "~1" to its mirror image in the bounds
+  numbers          free numbers that a simple rival may have. By default, two more than the largest rival
+  most             parts that a design may have, 6 by default
+  ordered          true if the order of the parts matters, as in layers or stages
+  meshes           levels of detail, [1] by default. The search uses the first, and the last one confirms
+  design           optional: the design whose rivals are wanted, as a list of (kind, [numbers])
+  margin           smallest relative improvement that counts, 0.01 by default
+
+Changes tried on a family
+  add     a part of any kind, everywhere if the order matters
+  copy    a part, equal, with one number mirrored or with one number free
+  free    a number that was fixed, equal or mirrored
+  drop    a part
+  swap    a part for another kind
+  tie     two numbers, or fix one at its usual value
+
+`closed` in the report means that every single change of the best families was tried. `conclusive` is false when nothing was found and
+not even the changes of the best family of each size were completed: a larger budget is needed. None of this means that no better
+family exists: some need two changes at once, and a search can miss an optimum. A kind of part that is not declared is never seen.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import runpy
+import sys
+from pathlib import Path
+from typing import Any, Callable, Iterator
+
+try:
+    from . import ufd_hybrid as hybrid
+except ImportError:
+    import ufd_hybrid as hybrid
+
+SCHEMA = "ufd.rivals.v1"
+FIELDS = {"name", "parts", "score", "rivals", "numbers", "most", "ordered", "meshes", "design", "margin"}
+WIDTH = 3  # families of each size whose changes are tried
+SCREEN, FIT = 20, 150  # evaluations per free number to compare families, and to settle the promising ones
+SMALL = 8, 40  # the same with a small budget, so that slow programs also see several families
+LEAPS = 40  # random combinations of changes tried after each family
+
+# A layout is a tuple of (kind, slots). A slot is ("free", id), ("mirror", id) or ("fixed", unit value).
+Layout = tuple
+
+
+def size(layout: Layout) -> int:
+    return len({s[1] for _, slots in layout for s in slots if s[0] != "fixed"})
+
+
+def canonical(layout: Layout, ordered: bool) -> Layout:
+    """Rename the free numbers in order of appearance, so that equal families look equal."""
+    if not ordered:
+        uses: dict = {}
+        for kind, slots in layout:
+            for i, s in enumerate(slots):
+                if s[0] != "fixed":
+                    uses.setdefault(s[1], []).append((kind, i, s[0]))
+        layout = tuple(sorted(layout, key=lambda p: (p[0], [(s[0], sorted(uses[s[1]])) if s[0] != "fixed" else s for s in p[1]].__repr__())))
+    names: dict = {}
+    flip: dict = {}
+    out = []
+    for kind, slots in layout:
+        row = []
+        for s in slots:
+            if s[0] == "fixed":
+                row.append(s)
+                continue
+            if s[1] not in names:
+                names[s[1]], flip[s[1]] = len(names), s[0] == "mirror"
+            row.append(("mirror" if (s[0] == "mirror") != flip[s[1]] else "free", names[s[1]]))
+        out.append((kind, tuple(row)))
+    return tuple(out)
+
+
+class Space:
+    """The declared parts, the score and a memory of every family that was tried."""
+
+    def __init__(self, raw: Any, seed: int = 0):
+        if not isinstance(raw, dict) or set(raw) - FIELDS:
+            raise ValueError("the problem accepts " + ", ".join(sorted(FIELDS)))
+        missing = {"name", "parts", "score", "rivals"} - set(raw)
+        if missing or not raw["parts"] or not raw["rivals"]:
+            raise ValueError("the problem needs " + ", ".join(sorted(missing or {"parts", "rivals"})))
+        self.name, self.function = raw["name"], raw["score"]
+        self.names = {k: list(v) for k, v in raw["parts"].items()}
+        self.bounds = {k: [(float(b[0]), float(b[1])) for b in v.values()] for k, v in raw["parts"].items()}
+        self.usual = {k: [self._unit(b, b[2]) if len(b) > 2 else None for b in v.values()] for k, v in raw["parts"].items()}
+        if any(not a < b for rows in self.bounds.values() for a, b in rows):
+            raise ValueError("every number needs [low, high] with low < high")
+        self.ordered, self.meshes = bool(raw.get("ordered")), list(raw.get("meshes") or [1])
+        self.margin, self.most = float(raw.get("margin", 0.01)), int(raw.get("most", 6))
+        self.rivals = [self.read(r) for r in raw["rivals"]]
+        self.numbers = int(raw.get("numbers") or max(map(size, self.rivals)) + 2)
+        self.design = [(k, [float(x) for x in v]) for k, v in raw["design"]] if raw.get("design") else None
+        self.rng, self.seed, self.used, self.effort = random.Random(seed), seed, 0, 1000  # effort: evaluations to settle on the finest mesh
+        self.screen, self.settling = SCREEN, FIT
+        self.known: dict[Layout, dict] = {}
+
+    @staticmethod
+    def _unit(b, value: float) -> float:
+        u = (value - b[0]) / (b[1] - b[0])
+        if not -1e-12 <= u <= 1 + 1e-12:
+            raise ValueError(f"{value} is outside {b[0]} to {b[1]}")
+        return min(1.0, max(0.0, u))
+
+    def read(self, family: list) -> Layout:
+        rows, count = [], 0
+        for kind, given in family:
+            if kind not in self.names or set(given) - set(self.names[kind]):
+                raise ValueError(f"unknown kind or number in {[kind, given]}")
+            slots = []
+            for i, name in enumerate(self.names[kind]):
+                value = given.get(name)
+                if value is None:
+                    slots.append(("free", count))
+                    count += 1
+                elif isinstance(value, str):
+                    if value[:1] not in "=~" or not value[1:].isdigit() or not 1 <= int(value[1:]) <= len(rows) or rows[int(value[1:]) - 1][0] != kind:
+                        raise ValueError(f"{value!r} must be = or ~ and the place of an earlier part of the same kind")
+                    slots.append(reflect(rows[int(value[1:]) - 1][1][i]) if value[0] == "~" else rows[int(value[1:]) - 1][1][i])
+                else:
+                    slots.append(("fixed", self._unit(self.bounds[kind][i], value)))
+            rows.append((kind, tuple(slots)))
+        return canonical(tuple(rows), self.ordered)
+
+    def place(self, layout: Layout, u: list[float]) -> list:
+        out = []
+        for kind, slots in layout:
+            values = []
+            for s, (a, b) in zip(slots, self.bounds[kind]):
+                v = s[1] if s[0] == "fixed" else u[s[1]] if s[0] == "free" else 1 - u[s[1]]
+                values.append(a + (b - a) * v)
+            out.append((kind, values))
+        return out
+
+    def score(self, design: list, mesh: Any = None) -> float:
+        self.used += 1
+        try:
+            value = float(self.function(design, self.meshes[0] if mesh is None else mesh))
+        except (ArithmeticError, ValueError):
+            return -math.inf
+        return value if math.isfinite(value) else -math.inf
+
+    # ---------------------------------------------------------- optimizing one family
+
+    def fit(self, layout: Layout, starts: list[list[float]], budget: int, wide: bool = True) -> dict:
+        """Improve what is known of a family: from the given starts, then from anywhere."""
+        n, row = size(layout), self.known.setdefault(layout, {"score": -math.inf, "u": None, "spent": 0, "opened": False})
+
+        def cost(u):
+            value = self.score(self.place(layout, u))
+            row["spent"] += 1
+            if value > row["score"]:
+                row["score"], row["u"] = value, list(u)
+            return -value if value > -math.inf else math.inf
+        if n == 0:
+            if row["u"] is None:
+                cost([])
+            return row
+        end = row["spent"] + budget
+        ranked = sorted(((cost(u), i) for i, u in enumerate(starts)), key=lambda p: p[0])
+        for value, i in ranked[:2]:
+            if math.isfinite(value) and row["spent"] < end:
+                climb(cost, starts[i], value, min(budget // 4, end - row["spent"]))
+        if wide and end - row["spent"] > 10:
+            hybrid.HybridState(n, self.rng.randrange(2 ** 31), cost).advance(end - row["spent"])
+        return row
+
+    def settle(self, layout: Layout) -> dict:
+        """Spend on a family until a further search stops helping."""
+        n = max(1, size(layout))
+        for _ in range(4):
+            before = self.known[layout]["score"]
+            row = self.fit(layout, [self.known[layout]["u"]] if self.known[layout]["u"] else [], self.settling * n)
+            if row["score"] - before <= 1e-4 * abs(before) or not size(layout):
+                break
+        row["settled"] = True
+        return row
+
+    def starts(self, layout: Layout, parent: Layout, u: list[float], origin: dict, count: int) -> list[list[float]]:
+        """The parent's values, with new numbers drawn at random or near those of the part they come from."""
+        out = []
+        for k in range(count):
+            row = []
+            for i in range(size(layout)):
+                source = origin.get(i)
+                if source is None:
+                    row.append(self.rng.random())
+                else:
+                    v = u[source[1]] if source[0] == "free" else 1 - u[source[1]] if source[0] == "mirror" else source[1]
+                    row.append(v if k == 0 else min(1.0, max(0.0, v + self.rng.gauss(0, 0.1))) if k % 3 else v)
+            out.append(row)
+        return out
+
+    def polish(self, layout: Layout, u: list[float]) -> tuple[float, list[float]]:
+        """Settle on the finest mesh, so that a family is not judged by the optimum of a coarse one."""
+        fine = self.meshes[-1]
+        value = self.score(self.place(layout, u), fine)
+        if len(self.meshes) == 1 or not u or value == -math.inf:
+            return value, u
+
+        def cost(v):
+            found = self.score(self.place(layout, v), fine)
+            return -found if found > -math.inf else math.inf
+        best = climb(cost, u, -value, min(self.effort, 60 * len(u)))
+        return -best[0], best[1]
+
+    # ---------------------------------------------------------- changing a family
+
+    def changes(self, layout: Layout) -> Iterator[tuple[str, Layout]]:
+        """Every single change. New numbers get ids from 1000 on, with the slot they come from in the id itself."""
+        def new(source=None):
+            self._fresh += 1
+            return ("free", (self._fresh, source))
+        self._fresh = 0
+        parts = list(layout)
+        if len(parts) < self.most:
+            for kind in self.names:
+                spots = range(len(parts) + 1) if self.ordered else [len(parts)]
+                for spot in spots:
+                    yield f"add {kind}", tuple(parts[:spot] + [(kind, tuple(new() for _ in self.names[kind]))] + parts[spot:])
+                    if any(v is not None for v in self.usual[kind]):
+                        plain = tuple(("fixed", v) if v is not None else new() for v in self.usual[kind])
+                        yield f"add {kind}", tuple(parts[:spot] + [(kind, plain)] + parts[spot:])
+            for i, (kind, slots) in enumerate(parts):
+                yield f"copy {kind}", tuple(parts[:i + 1] + [parts[i]] + parts[i + 1:])
+                yield f"split {kind}", tuple(parts[:i + 1] + [(kind, tuple(new(s) for s in slots))] + parts[i + 1:])
+                for j in range(len(slots)):
+                    for s in ((reflect(slots[j]), new(slots[j])) if slots[j][0] != "fixed" else (new(slots[j]),)):
+                        twin = (kind, slots[:j] + (s,) + slots[j + 1:])
+                        name = "mirror" if isinstance(s[1], int) else "copy with free"
+                        yield f"{name} {self.names[kind][j]} of {kind}", tuple(parts[:i + 1] + [twin] + parts[i + 1:])
+        shared = [s[1] for _, slots in parts for s in slots if s[0] != "fixed"]
+        for i, (kind, slots) in enumerate(parts):
+            for j, s in enumerate(slots):
+                if s[0] == "fixed" or shared.count(s[1]) > 1:
+                    yield f"free {self.names[kind][j]} of {kind}", tuple(parts[:i] + [(kind, slots[:j] + (new(s),) + slots[j + 1:])] + parts[i + 1:])
+            for other in self.names:
+                if other != kind:
+                    keep = [next((s for n, s in zip(self.names[kind], slots) if n == name), None) for name in self.names[other]]
+                    yield f"swap {kind} for {other}", tuple(parts[:i] + [(other, tuple(s or new() for s in keep))] + parts[i + 1:])
+        yield from self.simpler(layout)
+
+    def simpler(self, layout: Layout) -> Iterator[tuple[str, Layout]]:
+        parts = list(layout)
+        if len(parts) > 1:
+            for i, (kind, _) in enumerate(parts):
+                yield f"drop {kind}", tuple(parts[:i] + parts[i + 1:])
+
+        def replace(old, slot):
+            """Every use of a free number becomes the given slot."""
+            def turn(s):
+                if s[0] == "fixed" or s[1] != old:
+                    return s
+                return reflect(slot) if s[0] == "mirror" else slot
+            return tuple((k, tuple(turn(s) for s in slots)) for k, slots in parts)
+        for i, (kind, slots) in enumerate(parts):
+            for j, s in enumerate(slots):
+                if s[0] == "fixed":
+                    continue
+                if self.usual[kind][j] is not None:
+                    value = ("fixed", self.usual[kind][j])
+                    yield f"fix {self.names[kind][j]} of {kind}", replace(s[1], reflect(value) if s[0] == "mirror" else value)
+                for k in range(i):
+                    t = parts[k][1][j] if parts[k][0] == kind else ("fixed", 0)
+                    if t[0] != "fixed" and t[1] != s[1]:
+                        same = t if s[0] == "free" else reflect(t)
+                        yield f"tie {self.names[kind][j]} of {kind}", replace(s[1], same)
+                        yield f"mirror {self.names[kind][j]} of {kind}", replace(s[1], reflect(same))
+
+    def tidy(self, layout: Layout) -> tuple[Layout, dict]:
+        """The canonical form, and where each of its numbers comes from: a slot of the parent, or nothing."""
+        first = canonical(layout, self.ordered)
+        origin: dict = {}
+        # The same order of the parts is needed to follow each number, so it is matched by position after sorting.
+        order = _order(layout, first, self.ordered)
+        for (_, old), (_, now) in zip(order, first):
+            for a, b in zip(old, now):
+                if b[0] == "fixed" or b[1] in origin:
+                    continue
+                source = a[1][1] if isinstance(a[1], tuple) else ("free", a[1])
+                origin[b[1]] = source if source is None or a[0] == b[0] else reflect(source)
+        return first, origin
+
+    # ---------------------------------------------------------- reporting
+
+    def tell(self, layout: Layout) -> str:
+        """A family in words."""
+        letters, words = "abcdefghijklmnopqrstuvwxyz", []
+        for kind, slots in layout:
+            row = []
+            for name, s, (a, b) in zip(self.names[kind], slots, self.bounds[kind]):
+                row.append(f"{name}={a + (b - a) * s[1]:.4g}" if s[0] == "fixed" else f"{name}={'mirror of ' if s[0] == 'mirror' else ''}{letters[s[1] % 26]}")
+            words.append(f"{kind}({', '.join(row)})")
+        return " + ".join(words)
+
+
+def reflect(slot: tuple) -> tuple:
+    return ("fixed", 1 - slot[1]) if slot[0] == "fixed" else ("mirror" if slot[0] == "free" else "free", slot[1])
+
+
+def _order(layout, target, ordered):
+    """The parts of the layout in the order that canonical gives them."""
+    if ordered:
+        return list(layout)
+    uses: dict = {}
+    for kind, slots in layout:
+        for i, s in enumerate(slots):
+            if s[0] != "fixed":
+                uses.setdefault(s[1], []).append((kind, i, s[0]))
+    return sorted(layout, key=lambda p: (p[0], [(s[0], sorted(uses[s[1]])) if s[0] != "fixed" else s for s in p[1]].__repr__()))
+
+
+def climb(cost: Callable, u: list[float], value: float, budget: int) -> tuple[float, list[float]]:
+    """Slopes first, then a pattern search, which does not need them."""
+    best, used = (value, list(u)), 0
+    steps = hybrid._refine(list(u), value, 40)
+    try:
+        trial = next(steps)
+        while used < budget // 2:
+            new = cost(trial)
+            used += 1
+            if new < best[0]:
+                best = (new, list(trial))
+            trial = steps.send(new)
+    except StopIteration:
+        pass
+    step, u = 0.05, best[1]
+    while used < budget and step > 1e-7:
+        better = False
+        for i in range(len(u)):
+            for sign in (1, -1):
+                v = u[:]
+                v[i] = min(1.0, max(0.0, v[i] + sign * step))
+                if v[i] == u[i] or used >= budget:
+                    continue
+                new = cost(v)
+                used += 1
+                if new < best[0]:
+                    best, u, better = (new, v), v, True
+                    break
+        step = step * 1.5 if better else step / 3
+    return best
+
+
+# -------------------------------------------------------------- the hunt
+
+def _expand(space: Space, layout: Layout, limit: int, deadline: int) -> None:
+    """Try every change of a family: a short look at each, then more effort for the promising ones."""
+    row = space.known[layout]
+    row["opened"], fresh = True, []
+    for name, changed in space.changes(layout):
+        new, origin = space.tidy(changed)
+        if size(new) > limit or new in space.known:
+            if new in space.known and new != layout and row["u"] is not None:  # another way in may lead to a better optimum
+                start = space.starts(new, layout, row["u"], origin, 1)
+                space.fit(new, start, 1, wide=False)
+            continue
+        if space.used >= deadline:
+            row["opened"] = False
+            return
+        n = max(1, size(new))
+        space.fit(new, space.starts(new, layout, row["u"], origin, 12 if row["u"] else 0), 12 + space.screen * n)
+        space.known[new].update(parent=layout, change=name)
+        fresh.append(new)
+    fresh.sort(key=lambda f: -space.known[f]["score"])
+    for new in fresh[:max(WIDTH, len(fresh) // 4)]:
+        if space.used < deadline:
+            space.settle(new)
+
+
+def _leap(space: Space, limit: int, deadline: int) -> None:
+    """Two or three changes at once, at random, for the families that no single change makes better on the way."""
+    pool, fresh = [f for n in range(limit + 1) for f in best_of(space, n)[:WIDTH]], []
+    for _ in range(LEAPS):
+        layout = space.rng.choice(pool)
+        u, names = space.known[layout]["u"], []
+        parent = layout
+        for _ in range(space.rng.randint(2, 3)):
+            options = [(name, c) for name, c in space.changes(layout)]
+            name, changed = space.rng.choice(options)
+            new, origin = space.tidy(changed)
+            u, layout = space.starts(new, layout, u, origin, 1)[0], new
+            names.append(name)
+        if size(layout) > limit or layout in space.known or not layout:
+            continue
+        if space.used >= deadline:
+            return
+        space.fit(layout, [u] + [[space.rng.random() for _ in u] for _ in range(11)], 12 + space.screen * max(1, size(layout)))
+        space.known[layout].update(parent=parent, change=", then ".join(names))
+        fresh.append(layout)
+    fresh.sort(key=lambda f: -space.known[f]["score"])
+    for new in fresh[:WIDTH]:
+        if space.used < deadline:
+            space.settle(new)
+
+
+def simplify(space: Space, design: list, limit: int, deadline: int) -> list[tuple[int, float, Layout]]:
+    """From a design with many numbers to one as simple as a rival, dropping at each step what costs least."""
+    count, rows = 0, []
+    for kind, values in design:
+        rows.append((kind, tuple(("free", count + i) for i in range(len(values)))))
+        count += len(values)
+    layout, origin = space.tidy(tuple(rows))
+    flat = [Space._unit(b, v) for kind, values in design for b, v in zip(space.bounds[kind], values)]
+    u = [flat[origin[i][1]] for i in range(count)]
+    space.fit(layout, [u], 1, wide=False)
+    path = []
+    while space.used < deadline:
+        row = space.known[layout]
+        path.append((size(layout), row["score"], layout))
+        if size(layout) <= 1:
+            break
+        trials = []
+        for name, changed in space.simpler(layout):
+            new, origin = space.tidy(changed)
+            if size(new) < size(layout):
+                start = space.starts(new, layout, row["u"], origin, 1)[0]
+                trials.append((space.score(space.place(new, start)), len(trials), new, start, name))
+        if not trials:
+            break
+        trials.sort(key=lambda t: (-t[0], t[1]))
+        for _, _, new, start, name in trials[:4]:
+            known = new in space.known
+            space.fit(new, [start], 20 * max(1, size(new)) * 4, wide=False)
+            if not known:
+                space.known[new].update(parent=layout, change="simplify the design: " + name)
+        following = max((t[2] for t in trials[:4]), key=lambda f: space.known[f]["score"])
+        if size(following) <= limit:
+            space.settle(following)
+        layout = following
+    return path
+
+
+def hunt(raw: Any, budget: int = 200_000, seed: int = 0) -> dict[str, Any]:
+    if isinstance(budget, bool) or not isinstance(budget, int) or budget < 1000:
+        raise ValueError("budget must be a whole number, 1000 or more")
+    space = raw if isinstance(raw, Space) else Space(raw, seed)
+    limit, given, space.effort = space.numbers, [], budget // 400
+    space.screen, space.settling = min(SCREEN, max(SMALL[0], budget // 2000)), min(FIT, max(SMALL[1], budget // 600))
+    for layout in space.rivals:
+        space.fit(layout, [], space.settling * max(1, size(layout)))
+        given.append(space.settle(layout)["score"])
+    if max(given) == -math.inf:
+        raise ValueError("no allowed point was found for the given rivals")
+    path = simplify(space, space.design, limit, budget // 3) if space.design else []
+    reserve, done = budget * 7 // 10, 0
+    for width in range(1, WIDTH + 1):  # the best family of each size first, so that a small budget also reaches the larger ones
+        closed = False
+        while not closed and space.used < reserve:
+            closed = True
+            for n in range(limit + 1):
+                for layout in best_of(space, n)[:width]:
+                    if not space.known[layout]["opened"] and space.used < reserve:
+                        closed = False
+                        if not space.known[layout].get("settled"):
+                            space.settle(layout)
+                        _expand(space, layout, limit, reserve)
+                        _leap(space, limit, reserve)
+        done = width if closed and space.used < reserve else done
+    deepen(space, limit, budget - max(space.used, reserve))
+    return report(space, limit, done, path)
+
+
+def deepen(space: Space, limit: int, budget: int) -> None:
+    """A long search in each of the best families, dropping half of them each time. A weak optimum would make them look worse."""
+    rows = [f for n in range(1, limit + 1) for f in best_of(space, n)[:WIDTH]]
+    rounds = max(1, math.ceil(math.log2(max(1, len(rows)))))
+    for _ in range(rounds):
+        for layout in rows:
+            row = space.known[layout]
+            effort = budget // rounds // len(rows)
+            space.fit(layout, [row["u"]], effort // 4, wide=False)
+            space.fit(layout, [], effort * 3 // 4)
+        rows = sorted(rows, key=lambda f: -space.known[f]["score"])[:max(1, len(rows) // 2)]
+
+
+def best_of(space: Space, n: int) -> list[Layout]:
+    rows = [f for f, r in space.known.items() if size(f) == n and r["score"] > -math.inf]
+    return sorted(rows, key=lambda f: (-space.known[f]["score"], len(f)))
+
+
+def report(space: Space, limit: int, done: int, path: list) -> dict[str, Any]:
+    def check(layout, settle=True):
+        row = space.known[layout]
+        value, u = space.polish(layout, row["u"]) if settle else (space.score(space.place(layout, row["u"]), space.meshes[-1]), row["u"])
+        return {"family": space.tell(layout), "numbers": size(layout), "score": value, "search_score": row["score"], "design": space.place(layout, u),
+                "from": row.get("change", "given"), "layout": layout}
+
+    def mirrors(row):
+        return sum(s[0] == "mirror" for _, slots in row["layout"] for s in slots)
+    base = max((check(f) for f in space.rivals if space.known[f]["u"] is not None), key=lambda r: r["score"])
+    if base["score"] == -math.inf:
+        raise ValueError("the given rivals are not allowed on the finest mesh")
+    front, top = [], -math.inf
+    for n in range(limit + 1):
+        rows = [r for r in (check(f, False) for f in best_of(space, n)[:2 * WIDTH]) if r["score"] > -math.inf]
+        if rows:
+            best = max(r["score"] for r in rows)  # among equals, the plainest
+            best = check(min((r for r in rows if r["score"] >= best - 1e-6 * abs(best)), key=lambda r: (len(r["design"]), mirrors(r)))["layout"])
+            if top == -math.inf or best["score"] > top + 1e-6 * abs(top):
+                front.append(best)
+                top = best["score"]
+    strongest = max(front + [base], key=lambda r: r["score"])
+    gain = _gain(strongest["score"], base["score"])
+    missing = gain > space.margin
+    simplest = None
+    if missing:  # the simplest family that already brings nine tenths of what was missing
+        simplest = min((r for r in front if _gain(r["score"], base["score"]) >= 0.9 * gain), key=lambda r: r["numbers"])
+    return {"schema": SCHEMA, "name": space.name, "missing": missing, "improvement": max(0.0, gain), "given": base, "strongest": strongest,
+            "simplest": simplest, "front": front, "simplified": [{"numbers": n, "score": s, "family": space.tell(f)} for n, s, f in path],
+            "numbers": limit, "families": len(space.known), "evaluations": space.used, "closed": done == WIDTH, "conclusive": missing or done > 0,
+            "limits": "A better family can exist: kinds of part that were not declared, more free numbers than allowed, two changes at once or a missed optimum."}
+
+
+def _gain(a: float, b: float) -> float:
+    return (a - b) / abs(b) if b and math.isfinite(b) else math.inf if a > b else 0.0
+
+
+def explain(r: dict[str, Any]) -> str:
+    lines = [f"{r['name']}: " + (f"a kind of rival was missing. It improves the best one given by {r['improvement']:.2%}" if r["missing"] else
+                                 "no better kind of rival was found" if r["conclusive"] else "undecided. No better kind of rival was found, but the budget was too small to try enough")]
+    lines.append(f"  given      {r['given']['score']:.6g}  {r['given']['family']}")
+    if r["missing"]:
+        lines.append(f"  simplest   {r['simplest']['score']:.6g}  {r['simplest']['family']}")
+        lines.append(f"  strongest  {r['strongest']['score']:.6g}  {r['strongest']['family']}")
+    lines.append("  best score for each count of free numbers: " + ", ".join(f"{f['numbers']}: {f['score']:.6g}" for f in r["front"]))
+    lines.append(f"  {r['families']} families, {r['evaluations']} evaluations. " +
+                 ("Every single change of the best ones was tried." if r["closed"] else "The budget ended before every change was tried."))
+    return "\n".join(lines + [r["limits"]])
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("problem", help="your own Python file. It is executed")
+    parser.add_argument("--out")
+    parser.add_argument("--budget", type=int, default=200_000, help="evaluations of the score")
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args(argv)
+    try:
+        if args.out and Path(args.out).exists():
+            raise ValueError(f"{args.out} exists already")
+        found = hunt(runpy.run_path(args.problem)["problem"], args.budget, args.seed)
+        if args.out:
+            with open(args.out, "x", encoding="utf-8") as handle:
+                json.dump(found, handle, indent=1, allow_nan=False)
+                handle.write("\n")
+        print(explain(found))
+        return 1 if found["missing"] else 0
+    except (OSError, ValueError, KeyError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

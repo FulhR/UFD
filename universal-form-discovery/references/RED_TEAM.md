@@ -19,6 +19,7 @@ The example claims a beam 26% stiffer than its rival, and the tool finds that th
 | `build` | What a design needs in order to be made, and its score once repaired | A shape that cannot be made |
 | `rules` | The scores without a rule that you chose | A rule that hurts only the rival |
 | `runs` | Scores with other seeds | One lucky run |
+| `families` | What a rival can be made of, and its score | A kind of rival that nobody proposed |
 | `samples` | Both scores with new particles, scenarios or measurements, in at least three groups | A design adjusted to its own data |
 
 ## Verdicts
@@ -34,7 +35,7 @@ The command returns 0 only for `stands`. Read `not checked` as a gap in the evid
 
 ## Good practice
 
-- Audit against each family of rivals that you can think of. The tool strengthens the numbers of a rival, but it cannot invent another kind.
+- Fill in `families`. Without it the tool only strengthens the numbers of the rival that you gave. With it, [other kinds](AUTONOMY.md) are tried too, among the parts that you declare.
 - If the report says that a number of the rival ends at the edge of its bounds, widen them and run it again.
 - If the second method is slow, set `second_budget`. The tool announces long searches, and with `--out` it saves each check in `REPORT.partial`.
 - Write the case before the final search, so the checks do not depend on the result.

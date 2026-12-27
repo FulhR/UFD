@@ -1,0 +1,168 @@
+import contextlib
+import io
+import json
+import math
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import ufd_investigate as investigate
+from tools import ufd_redteam as redteam
+from tools import ufd_rivals as rivals
+
+TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
+
+
+def prices(d, mesh):
+    """Revenue from falling prices with customers spread evenly from 0 to 1. The best n prices give n / (2n + 2)."""
+    money = sold = 0.0
+    for price in sorted((v[0] for _, v in d), reverse=True):
+        money += price * (1 - price - sold)
+        sold = 1 - price
+    return money
+
+
+def problem(**changes):
+    return {"name": "prices", "parts": {"price": {"level": [0, 1]}}, "score": prices, "rivals": [[["price", {}]]], "most": 3} | changes
+
+
+def lens(d, mesh):
+    """Best with a = 0.9, b = 0.4 and c = 0.7. The usual c = 0 hides it."""
+    if len(d) != 1:
+        raise ValueError("one lens")
+    a, b, c = d[0][1]
+    return 2 - (a - 0.9) ** 2 - (b - 0.4) ** 2 - (c - 0.7) ** 2
+
+
+class RivalTests(unittest.TestCase):
+    def test_a_missing_count_of_parts_is_found(self):
+        found = rivals.hunt(problem(), 20_000)
+        self.assertTrue(found["missing"])
+        self.assertAlmostEqual(found["given"]["score"], 1 / 4, places=6)
+        self.assertAlmostEqual(found["strongest"]["score"], 3 / 8, places=6)
+        self.assertTrue(found["closed"])
+
+    def test_numbers_left_at_their_usual_value_are_freed(self):
+        parts = {"lens": {"a": [0, 1], "b": [0, 1], "c": [-1, 1, 0]}}
+        found = rivals.hunt({"name": "lens", "parts": parts, "score": lens, "rivals": [[["lens", {"c": 0}]]]}, 5000)
+        self.assertTrue(found["missing"])
+        self.assertAlmostEqual(found["strongest"]["score"], 2, places=6)
+        self.assertIn("free c", found["strongest"]["from"])
+
+    def test_nothing_is_reported_when_nothing_is_missing(self):
+        found = rivals.hunt(problem(score=lambda d, mesh: max(prices([p], mesh) for p in d)), 5000)
+        self.assertFalse(found["missing"])
+        self.assertIsNone(found["simplest"])
+
+    def test_the_limit_of_free_numbers_is_kept(self):
+        found = rivals.hunt(problem(most=5, numbers=2), 6000)
+        self.assertTrue(all(row["numbers"] <= 2 for row in found["front"]))
+        self.assertLess(found["strongest"]["score"], 5 / 12 + 1e-9)
+
+    def test_a_design_is_simplified_into_a_rival(self):
+        design = [("price", [v]) for v in (0.8, 0.6, 0.4, 0.2)]
+        found = rivals.hunt(problem(most=4, numbers=2, design=design), 6000)
+        self.assertEqual(found["simplified"][0]["numbers"], 4)
+        self.assertAlmostEqual(found["simplified"][0]["score"], 0.4, places=9)
+        self.assertAlmostEqual(found["strongest"]["score"], 0.4, places=5)  # two pairs of mirrored prices are enough
+
+    def test_an_advantage_of_a_coarse_mesh_is_not_a_better_rival(self):
+        def score(d, mesh):
+            return prices(d[:1], mesh) + (0.5 * (len(d) - 1) if mesh == 1 else 0)
+        self.assertFalse(rivals.hunt(problem(score=score, meshes=[1, 4]), 5000)["missing"])
+
+    def test_equal_families_have_one_form(self):
+        space = rivals.Space({"name": "x", "parts": {"p": {"a": [0, 1], "b": [0, 1]}}, "score": lambda d, m: 1.0, "rivals": [[["p", {}]]]})
+        one = space.read([["p", {}], ["p", {"a": "~1", "b": "=1"}]])
+        other = space.read([["p", {"b": 0.5}], ["p", {}]])
+        self.assertEqual(rivals.canonical(one, False), rivals.canonical(tuple(reversed(one)), False))
+        self.assertEqual((rivals.size(one), rivals.size(other)), (2, 3))
+        parts = space.place(one, [0.2, 0.7])
+        self.assertAlmostEqual(parts[0][1][0] + parts[1][1][0], 1)
+        for layout in (one, other):
+            self.assertEqual(space.read(investigate.space_spec(space, layout)), layout)
+
+    def test_new_numbers_start_from_the_part_that_they_come_from(self):
+        space = rivals.Space(problem(most=4))
+        layout = space.read([["price", {}], ["price", {"level": "~1"}]])
+        for name, changed in space.changes(layout):
+            new, origin = space.tidy(changed)
+            if name == "split price":
+                values = space.place(new, space.starts(new, layout, [0.2], origin, 1)[0])
+                self.assertEqual(sorted(round(v[0], 6) for _, v in values) in ([0.2, 0.2, 0.8], [0.2, 0.8, 0.8]), True)
+
+    def test_wrong_problems_are_rejected(self):
+        for change in ({"extra": 1}, {"rivals": [[["cost", {}]]]}, {"rivals": [[["price", {"level": 7}]]]}, {"rivals": [[["price", {"level": "=1"}]]]},
+                       {"parts": {"price": {"level": [1, 1]}}}, {"score": lambda d, mesh: math.nan}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                rivals.hunt(problem(**change), 2000)
+        with self.assertRaises(ValueError):
+            rivals.hunt(problem(), 10)
+
+    def test_command(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as text, contextlib.redirect_stderr(io.StringIO()):
+            out, path = Path(folder) / "r.json", str(TEMPLATES / "rivals.example.py")
+            self.assertEqual(rivals.main([path, "--out", str(out), "--budget", "20000"]), 1)
+            self.assertTrue(json.loads(out.read_text(encoding="utf-8"))["missing"])
+            self.assertIn("a kind of rival was missing", text.getvalue())
+            self.assertEqual(rivals.main([path, "--out", str(out)]), 2)
+
+
+class RedTeamFamilyTests(unittest.TestCase):
+    def test_the_red_team_reports_a_missing_kind(self):
+        case = {"name": "three prices", "claim": 0.5, "design": [0.75, 0.5, 0.25], "rival": [0.5], "rival_bounds": [[0, 1]],
+                "design_score": lambda d, mesh: prices([("price", [v]) for v in d], mesh), "rival_score": lambda r, mesh: prices([("price", r)], mesh)}
+        self.assertIn("families", redteam.audit(case, budget=400)["not_checked"])
+        report = redteam.audit(case | {"families": problem(), "families_budget": 5000}, budget=400)
+        self.assertEqual((report["errors"], report["verdict"]), (["families"], "refuted"))
+        self.assertAlmostEqual(report["gain_left"], 0, places=5)
+
+
+class InvestigationTests(unittest.TestCase):
+    def field(self, **changes):
+        known = [{"name": "one price", "compute": lambda: prices([("price", [0.5])], 1), "value": 0.25, "tolerance": 1e-9}]
+        return {"name": "shop", "questions": [
+            {"name": "wrong program", "problem": problem(), "published": [known[0] | {"value": 0.3}]},
+            {"name": "nothing to win", "problem": problem(score=lambda d, mesh: max(prices([p], mesh) for p in d)), "published": known},
+            {"name": "five prices", "problem": problem(most=5, numbers=1), "published": known, "samples": [], "rules": []} | changes]}
+
+    def test_it_chooses_searches_audits_and_concludes(self):
+        saved = {}
+        r = investigate.investigate(self.field(), 40_000, 0, lambda name, value: saved.update({name: value}))
+        self.assertEqual((r["question"], r["conclusion"]), ("five prices", "advantage"))
+        # Five prices give 5/12. The best with one free number, two mirrored ones, gives 1/3.
+        self.assertGreater(r["gain"], 0.01)
+        self.assertLessEqual(r["gain"], 0.25 + 1e-6)
+        self.assertEqual(r["protocol"], saved["protocol"])
+        self.assertFalse(next(e for e in r["log"] if e["question"] == "wrong program")["kept"])
+        self.assertIn("Conclusion: advantage", investigate.explain(r))
+
+    def test_no_advantage_when_a_simple_rival_is_as_good(self):
+        r = investigate.investigate({"name": "shop", "questions": self.field()["questions"][1:2]}, 30_000)
+        self.assertEqual((r["conclusion"], r["gain"]), ("no advantage", 0.0))
+
+    def test_an_impossible_design_leaves_the_question_open(self):
+        r = investigate.investigate(self.field(build=[{"name": "two labels", "margin": lambda d: 2 - len(d)}]), 40_000)
+        self.assertEqual(r["conclusion"], "undecided")
+        self.assertIn("build", r["why"])
+
+    def test_wrong_programs_stop_it(self):
+        r = investigate.investigate({"name": "shop", "questions": self.field()["questions"][:1]}, 30_000)
+        self.assertEqual(r["conclusion"], "undecided")
+        self.assertIn("Undecided", investigate.explain(r))
+        for wrong in ({"name": "x"}, {"name": "x", "questions": []}, {"name": "x", "questions": [{"name": "y"}]}):
+            with self.assertRaises(ValueError):
+                investigate.investigate(wrong)
+
+    def test_command(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            out, path = Path(folder) / "study", str(TEMPLATES / "investigate.example.py")
+            self.assertEqual(investigate.main([path, "--out", str(out), "--budget", "40000"]), 0)
+            protocol, report = (json.loads((out / f"{n}.json").read_text(encoding="utf-8")) for n in ("protocol", "report"))
+            self.assertEqual(protocol, report["protocol"])
+            self.assertIn("Conclusion", (out / "report.md").read_text(encoding="utf-8"))
+            self.assertEqual(investigate.main([path, "--out", str(out)]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
