@@ -383,3 +383,11 @@ With them, five bits need 42 and 63 million regions and not the $10^{10}$ estima
 **What we learned.** A larger family of rivals removed most of the first lead. The red team found one more rival by itself.
 
 **Next priority.** Another problem with a larger gap to its best design.
+
+## 2026-12-27 · Plan for a copper model of the cage
+
+**Idea.** The shape of a field does not depend on the current, so a copper wire with 5 A can check the calculated field of the cage without a hole.
+
+**Result.** Calculated, not built. One wire of 34 turns, with its joints, keeps the depth within 1.4 % (target: 5 %). `benchmarks/holefree_model.py` writes the printable shells, the plugs that guide the sensor, the wire path and the table of points to measure. The [plan](HOLE_FREE_MODEL.md) fixes what counts as a success before anything is built.
+
+**Next priority.** Build it, or draw the parts of the classical rival too, so that both can be compared on the desk.

@@ -36,5 +36,7 @@ case = {
     "meshes": [1, 2, 4],
     "published": [{"name": "field near the axis of one loop", "compute": on_axis, "value": 1, "tolerance": 0.001},
                   {"name": "published nozzle, spectrum known to 10 %", "compute": lambda: z.published(place_=.75, beam=10), "value": 0.85, "tolerance": 0.10}],
+    "samples": [{"name": f"pions {k}", "design_score": lambda d, k=k: z.final("free", d, CASE, count=1500, shift=k / 9 + .02),
+                 "rival_score": lambda r, k=k: z.final(RIVAL["kind"], r, CASE, count=1500, shift=k / 9 + .02)} for k in range(8)],
     "build": [{"name": "12 T at the conductor", "margin": lambda d: z.PEAK * 1.001 - z.magnet("free", d, CASE, 168, 336)["peak"]}],
 }

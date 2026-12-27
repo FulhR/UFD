@@ -41,7 +41,7 @@ Our program finds the published place of the source, near 75 % of the length. We
 | Other pions, finer tables and shorter steps | Within 0.003 |
 | Source of 2 to 10 cm instead of a point | Changes at most 0.008. The order holds |
 | Pions with 20 % less or more momentum | The free form stays ahead, by 1.2 to 3.0 %, without a new search |
-| [Red team](../universal-form-discovery/references/RED_TEAM.md) | Verdict "overstated" in the four cases. It found a better rival in case C, now in the table, and the gains left are 1.4 to 2.4 % in the coarse mesh. The checks for gaps, rules and repeated searches had no data |
+| [Red team](../universal-form-discovery/references/RED_TEAM.md) | Verdict "overstated" in the four cases. It found a better rival in case C, now in the table. With a newer version, the gains left are 1.6, 2.5, 2.4 and 1.5 % (A to D): in A, B and D the coarse mesh flatters or has not settled, and in C the coarse mesh gives less than the finest one. In every case the lead remains with eight groups of particles that the search never used. The checks for gaps, rules and repeated searches had no data |
 
 ## What went wrong on the way
 
