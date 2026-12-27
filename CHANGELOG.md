@@ -2,6 +2,8 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added tools/ufd_redteam.py, which attacks a claimed advantage before it is reported. It strengthens the rival by itself and flagged 302 of 304 planted mistakes of seven kinds, with no false alarm in 96 clean cases. Its check for designs adjusted to their own data flags 27 of 36, below the target.
+- Added tools/ufd_maxmin.py, a search for fields that must be strong in some places and weak in others. It beats six standard methods on 72 unseen problems with equal time, with ties in more than half.
 - Added a cage without a hole that can be wound: the search limits the bends of the wire. Made of separate loops with no bend below 5 mm it is 15.5% to 18.4% deeper than the best rival found under the same rule, and 5.8% to 9.8% deeper than the ideal rival that ignores the bends.
 - Added superconductor limits, stresses and a building plan for the cage without a hole. The smooth design keeps an 11.5% to 13.8% lead, but many bends are too tight to wind and it loses without those wires.
 - Added a magnetic cage for antimatter whose field never vanishes: 11.8% to 15.1% deeper than the strongest rival, checked by a second program.
