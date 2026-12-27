@@ -2,6 +2,8 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added tools/ufd_rivals.py, which looks for a kind of rival that nobody proposed. It finds 153 of 157 known better kinds in three rounds, with no false alarm in 81 controls. The red team includes it as a tenth check.
+- Added tools/ufd_investigate.py, which goes from a list of questions to an audited conclusion without help. It is correct in 33 of 36 cases at the third attempt, after failing its 90% target with 31 and 28.
 - Added a plan for a copper model of the cage without a hole, with printable parts and a table of points to measure. One wire of 34 turns keeps the depth within 1.4%. Calculated, not built.
 - Added magnetic nozzles for an antimatter engine. Free coil shapes beat the best classical nozzle by only 1.5% to 2.9% in thrust, so the target was not met.
 - Added tools/ufd_redteam.py, which attacks a claimed advantage before it is reported. It strengthens the rival by itself and flagged 302 of 304 planted mistakes of seven kinds, with no false alarm in 96 clean cases. Its check for designs adjusted to their own data flags 27 of 36, below the target.

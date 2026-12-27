@@ -404,3 +404,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **Result.** Calculated, not built. One wire of 34 turns, with its joints, keeps the depth within 1.4 % (target: 5 %). `benchmarks/holefree_model.py` writes the printable shells, the plugs that guide the sensor, the wire path and the table of points to measure. The [plan](HOLE_FREE_MODEL.md) fixes what counts as a success before anything is built.
 
 **Next priority.** Build it, or draw the parts of the classical rival too, so that both can be compared on the desk.
+
+## 2026-12-27 · Missing rivals and whole investigations
+
+**Question.** Can UFD notice that a kind of rival is missing, and investigate from start to end without correction?
+
+**Result.** [Protocol](AUTONOMY_PROTOCOL.md) · [Results](AUTONOMY.md). Yes to the first in three rounds: 153 of 157 known kinds, no false alarm in 81 controls, more than a genetic algorithm. To the second, 31, 28 and 33 of 36 correct with 90% required, so only the third round passes.
+
+**What went wrong.** Weakly optimized rivals gave false advantages, and a new version crashed in three cases. Pairs of coils still fail.
+
+**Next priority.** Confirm it on subjects chosen by another person, and use it on a real open question.

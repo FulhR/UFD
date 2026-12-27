@@ -51,3 +51,5 @@ With three meshes or more, the last one is kept for the audit. If it changes the
 
 **The questions are yours.** The tool chooses among them and does not invent physics. The conclusion is about your program, so a wrong program gives a wrong conclusion, and it says nothing about novelty: search the literature before calling a design new.
 
+It does not replace a review: in our last test 33 of 36 conclusions were correct, after two rounds below the target. It misses some advantages, above all with coils. That test allowed 3,000,000 evaluations, so use `--budget 3000000` for the same effort. [Results](https://github.com/FulhR/UFD/blob/main/benchmarks/AUTONOMY.md).
+
