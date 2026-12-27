@@ -370,4 +370,6 @@ With them, five bits need 42 and 63 million regions and not the $10^{10}$ estima
 
 **What made it possible.** A penalty on the curvature of the level lines with an exact gradient, and a higher floor in the search to leave room for the loops that are removed.
 
-**Next priority.** Errors in the position of the wires, joints and quench. They decide whether a prototype makes sense.
+**Second round.** With more freedom for both the gain is 15.9% to 21.8%, and 11.3% to 13.8% over the first ideal rival. Shifts of 0.2 mm in the loops hardly change it.
+
+**Next priority.** Joints and quench. They decide whether a prototype makes sense.
