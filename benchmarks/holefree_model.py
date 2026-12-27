@@ -246,7 +246,7 @@ def points():
         for turn in (0, 120, 240):
             rows.append(("middle", pole, 20, turn, 59e-3, along(pole, 20, turn, 59e-3)))
     p, depth = place(-1, 20, 180, METRE)
-    return rows + [("weakest of the wall, small sensor only", -1, 20, 180, depth, p)]
+    return rows + [("weakest of the wall (small sensor only)", -1, 20, 180, depth, p)]
 
 
 def parts(folder):
