@@ -21,7 +21,8 @@ CASE.py is your own Python file, and it is run. It defines `case`, a dictionary.
   rules                  [{name, design_score, rival_score}]: the same scores without one rule that you chose yourself
   runs                   scores of the same search with other seeds
   samples                [{name, design_score(d), rival_score(r)}]: the same scores with data that the search never used, such as
-                         other random particles, scenarios or measurements. [] says that the scores use no sample
+                         other random particles, scenarios or measurements. Give at least three, so that their noise is
+                         known; five or more is better. [] says that the scores use no sample
   second_budget          evaluations to optimize the rival with the second method, for slow programs. 0 leaves the rival as it is
 
 Checks
@@ -336,10 +337,16 @@ def check_samples(case, budget, seed):
     for sample in case["samples"]:
         d, r = sample["design_score"](case["design"]), max(sample["rival_score"](v) for v in _rivals(case))
         rows.append({"sample": sample["name"], "design": d, "rival": r, "sample_gain": gain(d, r)})
-    middle = sum(row["sample_gain"] for row in rows) / len(rows)
-    numbers = {"samples": rows, "gain": middle}
-    if not middle >= case["claim"] - _spread(case):
+    gains, n = [row["sample_gain"] for row in rows], len(rows)
+    middle = gain(sum(row["design"] for row in rows), sum(row["rival"] for row in rows))
+    # New data are noisy too. With three samples or more, a loss inside twice the standard error decides nothing.
+    noise = 2 * math.sqrt(sum((g - sum(gains) / n) ** 2 for g in gains) / (n - 1) / n) if n > 2 else 0.0
+    numbers = {"samples": rows, "gain": middle, "noise": noise}
+    if not middle + noise >= case["claim"] - _spread(case):
         return "error", f"the design is adjusted to its own data: with data that the search did not use the gain is {middle:.2%}", numbers
+    if not middle >= case["claim"] - _spread(case):
+        numbers["undecided_gain"] = numbers.pop("gain")
+        return "not checked", f"the new data give {middle:.2%}, give or take {noise:.2%}, so they cannot decide. More data are needed", numbers
     return "ok", f"with data that the search did not use the gain is {middle:.2%}", numbers
 
 

@@ -338,8 +338,8 @@ def _sampled(name, kind, rng):
     def rival(r, group, mesh=1):
         return sum(f.rival(r, n * mesh) for f in group) / len(group)
     _, design = _climb(lambda x: score(x, seen), box, [rng.uniform(*b) for b in box], rng, 1200)
-    start = max(([rng.uniform(a, b) for a, b in bounds] for _ in range(200)), key=lambda r: rival(r, seen))
-    _, best = _climb(lambda r: rival(r, seen), bounds, start, rng, 400)
+    starts = sorted(([rng.uniform(a, b) for a, b in bounds] for _ in range(300)), key=lambda r: -rival(r, seen))[:4]
+    _, best = max((_climb(lambda r: rival(r, seen), bounds, start, rng, 300) for start in starts), key=lambda v: v[0])
     claim = score(design, seen) / rival(best, seen) - 1
     if claim < 0.03:
         return None
@@ -349,5 +349,6 @@ def _sampled(name, kind, rng):
         return None
     case = {"name": f"{name} with scenarios, blind", "claim": claim * 0.995, "design": design, "rival": best, "rival_bounds": bounds,
             "design_score": lambda d, mesh: score(d, seen, mesh), "rival_score": lambda r, mesh: rival(r, seen, mesh), "meshes": [1, 2, 4],
-            "samples": [{"name": "24 new scenarios", "design_score": lambda d: score(d, new), "rival_score": lambda r: rival(r, new)}]}
+            "samples": [{"name": f"3 new scenarios, group {i + 1}", "design_score": lambda d, g=new[i::8]: score(d, g),
+                         "rival_score": lambda r, g=new[i::8]: rival(r, g)} for i in range(8)]}
     return case, {"claim": claim, "true_gain": true, "scenarios": len(seen)}

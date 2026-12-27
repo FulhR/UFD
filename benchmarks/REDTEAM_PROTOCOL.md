@@ -39,3 +39,14 @@ The program that hides this new mistake is written after this commit. Every case
 **Criterion.** As before, over all the cases: at least 90 % flagged by the right check and at most 10 % of clean cases with any error. The result of `samples` is also given apart, because it is the only new evidence about new abilities.
 
 **Not tested.** The tool still cannot notice that the whole family of rivals is too small. The author must run it with each family.
+
+## Fourth round, only for new data, fixed before running it
+
+The third round met the criterion, but its four false alarms were all in the new check: 4 of the 19 clean cases with scenarios. Two causes were found. The tool took 24 new scenarios as exact, when they are noisy too.
+In one case the program that builds the cases had not optimized its rival well, so that case was not clean.
+
+**Changes.** With three samples or more, the tool estimates their noise. A loss inside twice the standard error is reported as not checked. The generator gives the 24 scenarios in 8 groups and optimizes the rival from four starts.
+
+**Cases.** Numbers from 300 on: only the kinds with scenarios, eight cases of each per field.
+
+**Criterion.** At least 90 % of the adjusted designs flagged by `samples`, and at most 10 % of the clean ones with any error. The share of cases left undecided is reported.

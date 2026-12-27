@@ -165,15 +165,15 @@ def _blind(job):
         return {"field": field, "kind": kind, "number": number, "skipped": True}
     case, truth = made
     report = redteam.audit(case, budget=1000, seed=number)
-    return {"field": field, "kind": kind, "number": number, "errors": report["errors"], "verdict": report["verdict"],
+    return {"field": field, "kind": kind, "number": number, "errors": report["errors"], "not_checked": report["not_checked"], "verdict": report["verdict"],
             "gain_left": report["gain_left"], "truth": truth,
             "found": {c["check"]: c["found"] for c in report["checks"] if c["status"] == "error"}}
 
 
 def blind(out, first=0, workers=4):
     from benchmarks import redteam_cases as cases
-    kinds = (*cases.KINDS, "clean") if first < 200 else (*cases.KINDS, "samples", "clean-samples", "clean")
-    jobs = [(f, k, first + i) for k in kinds for f in cases.FIELDS for i in range(8 if k == "clean" else 4)]
+    kinds = (*cases.KINDS, "clean") if first < 200 else (*cases.KINDS, *cases.SAMPLED, "clean") if first < 300 else tuple(cases.SAMPLED)
+    jobs = [(f, k, first + i) for k in kinds for f in cases.FIELDS for i in range(8 if k == "clean" or first >= 300 else 4)]
     with Pool(workers) as pool:
         rows = pool.map(_blind, jobs, 1)
     Path(out).write_text("[\n" + ",\n".join(json.dumps(redteam._plain(r)) for r in rows) + "\n]\n", encoding="utf-8")
@@ -190,6 +190,8 @@ def report(path):
     hidden, clean = [r for r in made if not r["kind"].startswith("clean")], [r for r in made if r["kind"].startswith("clean")]
     hits, false = sum(r["kind"] in r["errors"] for r in hidden), sum(bool(r["errors"]) for r in clean)
     print(f"  hidden mistakes flagged by the right check: {hits} of {len(hidden)} ({hits / len(hidden):.1%}). Clean cases with an error: {false} of {len(clean)} ({false / len(clean):.1%})")
+    unsure = [sum("samples" in r.get("not_checked", []) for r in some) for some in (hidden, clean)]
+    print(f"  new data too noisy to decide: {unsure[0]} hidden, {unsure[1]} clean")
     for field in dict.fromkeys(r["field"] for r in made):
         some = [r for r in hidden if r["field"] == field]
         print(f"  {field:9} {sum(r['kind'] in r['errors'] for r in some)} of {len(some)}, clean with an error {sum(bool(r['errors']) for r in clean if r['field'] == field)}")
@@ -202,7 +204,7 @@ def main(argv=None):
     commands.add_parser("history").add_argument("names", nargs="*", choices=[*HISTORY, []])
     go = commands.add_parser("blind")
     go.add_argument("--out", required=True)
-    go.add_argument("--first", type=int, default=0, help="number of the first case: 0 in the first round, 100 in the second, 200 in the third")
+    go.add_argument("--first", type=int, default=0, help="number of the first case: 0 in the first round, 100 in the second, 200 in the third, 300 in the fourth")
     commands.add_parser("report").add_argument("file")
     args = parser.parse_args(argv)
     if args.command == "history":

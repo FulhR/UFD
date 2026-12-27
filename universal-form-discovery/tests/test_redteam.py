@@ -66,6 +66,14 @@ class RedTeamTests(unittest.TestCase):
         self.assertEqual(errors(build=[{"name": "size", "margin": lambda d: 1 / 0}]), ["build"])
         self.assertEqual(errors(limits=[{"name": "nan", "margin": lambda points: [math.nan] * len(points), "bounds": [[0, 1]]}]), ["gaps"])
 
+    def test_noisy_samples_do_not_decide(self):
+        def samples(values):
+            return [{"name": str(v), "design_score": lambda d, v=v: v, "rival_score": lambda r: 1.0} for v in values]
+        report = redteam.audit(honest(samples=samples([1.0, 1.9, 1.2, 1.6])), budget=100)
+        self.assertEqual((report["errors"], report["not_checked"], report["verdict"]), ([], ["samples"], "incomplete"))
+        self.assertEqual(errors(samples=samples([1.2, 1.21, 1.19, 1.2])), ["samples"])
+        self.assertEqual(redteam.audit(honest(samples=samples([1.4, 1.6, 1.5])), budget=100)["verdict"], "stands")
+
     def test_a_rival_that_only_exploits_the_coarse_mesh_is_not_used_with_the_fine_one(self):
         def rival(r, mesh):  # the peak at 0.8 is a fault of the first mesh
             return 1 - (r[0] - 0.3) ** 2 + (0.6 * math.exp(-200 * (r[0] - 0.8) ** 2) if mesh == 1 else 0)
