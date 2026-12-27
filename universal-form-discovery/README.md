@@ -121,7 +121,11 @@ Use tools/ufd_evolve.py to recover a short law from a table of numbers, and tool
 
 ## Free-form design
 
-Use tools/ufd_freeform.py when the shape itself is unknown and the law is linear in its sources. It explains each decision and, for magnets, returns a building plan. Then label the advantage with tools/ufd_reality.py, which marks a shape that only wins in a simple model. See references/FREE_FORM_DESIGN.md.
+Use tools/ufd_freeform.py when the shape itself is unknown and the law is linear in its sources. It explains each decision and, for magnets, returns a building plan. Then label the advantage with tools/ufd_reality.py, which marks a shape that only wins in a simple model. Use tools/ufd_maxmin.py when you already have a table of responses. See references/FREE_FORM_DESIGN.md.
+
+## Red team
+
+Use tools/ufd_redteam.py before reporting an advantage. It strengthens the rival by itself, looks for the usual mistakes and returns the gain that is left. See references/RED_TEAM.md.
 
 ## Evidence appraisal
 
