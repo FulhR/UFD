@@ -1,7 +1,8 @@
 """Cages without a hole that can be wound with separate wires. See HOLE_FREE_WINDING.md.
 
 python -m benchmarks.holefree_wind A free 5 [PATHS.csv]       the first design, which was searched without a limit on the bends
-python -m benchmarks.holefree_wind A wound_free 5 [PATHS.csv]  the design with that limit. Also closed_smooth and wound_ioffe, the rivals
+python -m benchmarks.holefree_wind A wound_free 5 [PATHS.csv]  the design with that limit. Also closed_smooth and wound_ioffe, the rivals, and rich_free and rich_ioffe, the second round
+python -m benchmarks.holefree_wind A misplaced 0.2             both designs of the second round with every loop moved at random, standard deviation in mm
 python -m benchmarks.holefree_wind draw PATHS.csv FILE.png     picture of the wires and of their field. Needs matplotlib
 python -m benchmarks.holefree_wind A search FILE.json          search again from the stored first design, a few minutes
 
@@ -148,12 +149,15 @@ def bands(kept, layers):
     return [groups[q[0]][q[4]] for q in kept]
 
 
-def measure(case, form, numbers, bend=BEND, path=None, currents=None):
-    """Depth of the design made of separate wires, over the larger of the peak field at the wires and 5 T."""
+def measure(case, form, numbers, bend=BEND, path=None, currents=None, misplaced=0.0, seed=0):
+    """Depth of the design made of separate wires, over the larger of the peak field at the wires and 5 T.
+
+    misplaced: every loop moves by a random vector with this standard deviation in each direction."""
     cage, c, got = h.fine_score(case, form, numbers)
     top = np.linalg.norm(cage.limit @ c, axis=1).max()
     kept, lost = loops(case, form, numbers, top, bend)
     start, end = np.concatenate([q[2] for q in kept]), np.concatenate([np.roll(q[2], -1, 0) for q in kept])
+    start, end = (q + np.repeat(np.random.default_rng(seed).normal(0, misplaced, (len(kept), 3)), [len(w[2]) for w in kept], 0) for q in (start, end))
     share = [(currents or {}).get(str(g), 1.0) for g in bands(kept, form[3])]
     amps = AMPS * np.concatenate([np.full(len(q[2]), v) for q, v in zip(kept, share)])
 
@@ -190,8 +194,9 @@ def draw(paths, picture):
     wires = np.split(rows, cuts)
     start, end = rows[:, 4:] / 1e3, np.concatenate([np.roll(w[:, 4:], -1, 0) for w in wires]) / 1e3
     figure = plt.figure(figsize=(12.5, 11), facecolor="white")
-    for k, (name, color) in enumerate((("inner layer", "#2a5fa5"), ("outer layer", "#c4572e"))):
-        ax = figure.add_subplot(2, 2, 1 + k, projection="3d")
+    layers = int(rows[:, 0].max())
+    for k, color in enumerate(("#2a5fa5", "#c4572e", "#2f8557", "#7a4fa3")[:layers]):
+        ax = figure.add_subplot(2, layers, 1 + k, projection="3d")
         eye = np.array([np.cos(np.radians(20)) * np.cos(np.radians(-50)), np.cos(np.radians(20)) * np.sin(np.radians(-50)), np.sin(np.radians(20))])
         for w in wires:
             if w[0, 0] == k + 1 and w[0, 1] == SHEETS:
@@ -199,7 +204,7 @@ def draw(paths, picture):
                 front = line @ eye > 0
                 ax.plot(*np.where(front, line.T, np.nan), color=color, lw=1.1)
                 ax.plot(*np.where(front, np.nan, line.T), color=color, lw=.6, alpha=.18)
-        ax.set(title=f"Wires of the {name} (outermost of {SHEETS} sheets)", xlabel="x (mm)", ylabel="y (mm)", zlabel="z (mm)")
+        ax.set(title=f"Wires of layer {k + 1}, outermost of {SHEETS} sheets", xlabel="x (mm)", ylabel="y (mm)", zlabel="z (mm)")
         ax.set_box_aspect((1, 1, 1))
         ax.view_init(20, -50)
     side = np.linspace(-1, 1, 81) + 1e-6
@@ -230,6 +235,12 @@ if __name__ == "__main__":
         with open(last, "w", encoding="utf-8") as out:
             json.dump(design, out)
         print({k: float(f"{v:.4g}") for k, v in measure(h.CASES[name], design["form"], design["numbers"]).items()})
+    elif kind == "misplaced":
+        for kind in ("rich_free", "rich_ioffe"):
+            q = data[kind][name]
+            for seed in range(3):
+                found = measure(h.CASES[name], q["form"], q["numbers"], currents=q.get("bands"), misplaced=float(last) / 1e3, seed=seed)
+                print(kind, seed, {k: float(f"{found[k]:.4g}") for k in ("depth", "lowest", "wall", "peak")}, flush=True)
     else:
         stored = data[kind][name]
         found = measure(h.CASES[name], stored["form"], stored["numbers"], float(last) / 1e3, *sys.argv[4:5], currents=stored.get("bands"))

@@ -1,6 +1,6 @@
 # A cage without a hole that can be wound
 
-The first [cage without a hole](HOLE_FREE_CAGE.md) lost to its rival when the wires that bend too tightly were [removed](HOLE_FREE_FORCES.md). Here the search limits the bends from the start, for both. The [protocol](HOLE_FREE_WINDING_PROTOCOL.md) was fixed before the final runs and amended twice. The criterion is **met**: with no bend below 5 mm, the free form is 15.5 to 18.4 % deeper than the best rival found under the same rule.
+The first [cage without a hole](HOLE_FREE_CAGE.md) lost to its rival when the wires that bend too tightly were [removed](HOLE_FREE_FORCES.md). Here the search limits the bends from the start, for both. The [protocol](HOLE_FREE_WINDING_PROTOCOL.md) was fixed before the final runs and amended twice. The criterion is **met**: with no bend below 5 mm, the free form is 15.5 to 18.4 % deeper than the best rival found under the same rule. A [second round](#second-round-richer-shapes), with more freedom for both, gives 15.9 to 21.8 %. The free form improves in every case, but in case A the rival improves more.
 
 ![Wires of the cage in case A, and their field](holefree/wound.png)
 
@@ -51,6 +51,24 @@ With real wire the gain in case A is **15.4 %**. The wire margin and the stresse
 
 It would hold ground-state antihydrogen up to about 2.0 K, with at least 0.08 T everywhere inside.
 
+## Second round: richer shapes
+
+The free form gets three layers, more knots and more harmonics. The rival gets a fourth layer or 16 knots. The [rules](HOLE_FREE_WINDING_PROTOCOL.md#second-round-richer-shapes-fixed-before-its-final-measurement) were written while the search was already running, before its final measurement.
+
+| Case | Free form | Rival | Gain | Gain over the rival as a smooth current, no bend limit |
+|---|---:|---:|---:|---:|
+| A | 0.667 | 0.576 | **15.9 %** | 11.3 % |
+| B | 0.614 | 0.505 | **21.5 %** | 13.8 % |
+| C | 0.480 | 0.398 | **20.5 %** | 13.1 % |
+| D | 0.640 | 0.526 | **21.8 %** | 12.2 % |
+
+- The last column compares with the smooth rival of the first study, which had three layers and 12 knots.
+- The free form improves by 3 to 6 %, and its bends are softer in cases A, B and D: at least 7.3 mm. In case A it has 560 loops and 329 m of cable.
+- In case B the extra freedom did not help the rival, so its design of the first round counts.
+- **Real wire, case A:** 3.02 T against 2.67 T, so the gain is **13.3 %**. The NbTi allows 0.906 and 0.927 of 5 T, and the stresses in the winding are 27.9 and 23.0 MPa.
+- **Wires out of place, case A:** with every loop moved at random by 0.2 mm in each direction, three times, the depth changes by at most 0.1 % for the free form and 0.2 % for the rival. The lowest field stays above 0.019.
+- The building plan above is for the simpler design of the first round, with two layers. The paths of the new one come from `holefree_wind A rich_free 5 PATHS.csv`.
+
 ## What went wrong on the way
 
 - With the first rule the lowest field fell below 0.9 of the required one in case A, for both kinds. That led to the two amendments, made after seeing results. They apply to both kinds.
@@ -59,16 +77,17 @@ It would hold ground-state antihydrogen up to about 2.0 K, with at least 0.08 T 
 
 ## Limits
 
-- Calculated, not built. No joints, current leads, quench, thermal contraction, preload or errors in the position of the wires.
+- Calculated, not built. No joints, current leads, quench, thermal contraction or preload. Errors in the position of the wires were tested only as small random shifts of whole loops.
 - The limit of 5 mm is our choice for a cable 0.7 mm wide. The rival's cable is 1 mm wide, so the same limit is kinder to it. We found no published figure for it. ALPHA's octupole implies about 3.5 mm with a round cable of 1.156 mm, by our estimate.
 - The bend is checked within each sheet. Across it, the cable follows a sphere of at least 55 mm. Its twist along the path is not checked.
-- No shape is proved optimal. A first probe in case A with three layers and more knots is about 6 % deeper in the quick measurement. It is not confirmed, and the rival has not had the same extra freedom. One author, a Claude model, wrote all the programs, and no person has reviewed them.
+- No shape is proved optimal. One author, a Claude model, wrote all the programs, and no person has reviewed them.
 
 ## Reproduce
 
 ~~~sh
-python -m benchmarks.holefree_wind A wound_free 5 PATHS.csv    # a few minutes. wound_ioffe for the rival
+python -m benchmarks.holefree_wind A wound_free 5 PATHS.csv    # a few minutes. wound_ioffe for the rival, rich_free and rich_ioffe for the second round
 python -m benchmarks.holefree_wind draw PATHS.csv FILE.png
 python -m benchmarks.holefree_wind A search FILE.json          # one short search from the first cage: 0.631. The stored design took more stages
+python -m benchmarks.holefree_wind A misplaced 0.2
 python -m benchmarks.holefree_forces A wound                   # wire and stresses
 ~~~

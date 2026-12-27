@@ -370,7 +370,9 @@ With them, five bits need 42 and 63 million regions and not the $10^{10}$ estima
 
 **What made it possible.** A penalty on the curvature of the level lines with an exact gradient, and a higher floor in the search to leave room for the loops that are removed.
 
-**Next priority.** Errors in the position of the wires, joints and quench. They decide whether a prototype makes sense.
+**Second round.** With more freedom for both the gain is 15.9% to 21.8%, and 11.3% to 13.8% over the first ideal rival. Shifts of 0.2 mm in the loops hardly change it.
+
+**Next priority.** Joints and quench. They decide whether a prototype makes sense.
 
 ## 2026-12-27 · A tool that finds its own mistakes, and a better search
 
@@ -384,3 +386,21 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first test of the search was too kind: a tie was set so small that differences without practical value counted as wins. The second one corrects it. The check for adjusted designs first took noisy new data as exact and accused clean designs.
 
 **Next priority.** Mistakes planted by another person, larger problems, and the red team applied to each new result from its first day.
+
+## 2026-12-27 · Magnetic nozzle for an antimatter engine
+
+**Question.** Does a free coil shape waste at least 20% less thrust than the best classical nozzle with the same stored energy?
+
+**Result.** [Protocol](ANTIMATTER_NOZZLE_PROTOCOL.md) · [Results](ANTIMATTER_NOZZLE.md). No. It is better in the four cases, by 1.5% to 2.9% in thrust, but only one reaches the target. The published 85% depends on a field that ends abruptly. With the true field, the same coil gives 55% in our program.
+
+**What we learned.** A larger family of rivals removed most of the first lead. The red team found one more rival by itself.
+
+**Next priority.** Another problem with a larger gap to its best design.
+
+## 2026-12-27 · Plan for a copper model of the cage
+
+**Idea.** The shape of a field does not depend on the current, so a copper wire with 5 A can check the calculated field of the cage without a hole.
+
+**Result.** Calculated, not built. One wire of 34 turns, with its joints, keeps the depth within 1.4 % (target: 5 %). `benchmarks/holefree_model.py` writes the printable shells, the plugs that guide the sensor, the wire path and the table of points to measure. The [plan](HOLE_FREE_MODEL.md) fixes what counts as a success before anything is built.
+
+**Next priority.** Build it, or draw the parts of the classical rival too, so that both can be compared on the desk.
