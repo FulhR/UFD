@@ -434,3 +434,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What we learned.** A narrow mirror saves mass but stores light. The first study should have included heat before announcing the gain.
 
 **Next priority.** Closed unless a ribbon of nitride or silica with k below 1e-8 is measured near 1200 nm.
+
+## 2026-12-27 · Passive levitation
+
+**Question.** Which fixed magnets leave the most free space around a body that floats without power, and is an unusual arrangement at least 20% better than the best simple one?
+
+**Result.** [Protocol](LEVITATION_PROTOCOL.md) · [Results](LEVITATION.md). No: 4.9% more with 1 g, 19.8 mm against 18.9 mm. Two plain rings leave 16.7 mm and tolerate the largest pushes.
+
+**What went wrong.** `ufd_investigate` was wrong or undecided in its nine runs. It cannot follow the ridge where several rules are just met.
+
+**Next priority.** Let `ufd_investigate` receive the rules as constraints, and repeat it on another subject chosen by a person.
