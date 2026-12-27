@@ -67,6 +67,17 @@ One catalogue per reserved group, with eight questions made of random conditions
 - The first version of `ufd_investigate` was wrong in development: a weakly optimized rival gave false advantages of up to 63 % in one group. The referee and repeated seeds showed it. The search of rivals, the design search and the audit were changed because of that.
 - A lucky run is reported but does not block a conclusion, because the scores here are deterministic.
 
+## Second round, fixed before running it
+
+**First round.** Test 1 passed: 51 of 52 found, no false alarm in 27 controls, 42 for the genetic algorithm. Test 2 failed: 31 of 36 correct, 86.1 %, and the criterion was 90 %.
+
+- Corrections to the test, not to the tool. The referee ignored the rival of the tool, which was sometimes stronger than its own and is as valid; now the strongest of both counts. It searches on the mesh before the finest and settles and measures on the finest, because the finest alone would have taken many hours. It stopped once with an error caused by the simplification of a design at the edge of a rule, and went on without that design.
+- The five errors: two weak searches of the design (coils, sampling), one weak rival that gave a false advantage of 7.3 % (quadrature), one rival slightly weak in a correct advantage (transformer) and one open conclusion because the gain changed with the mesh (coating).
+
+**Changes.** After the first searches, the design and the rivals answer each other until neither improves in three rounds. Families with twice the numbers of a rival are a ladder towards the free design. Both searches also use covariance adaptation from the best known point. If the finest mesh changes the gain, both are settled and measured on it. A design at the edge of a rule no longer stops the tool. The limit goes from 600,000 to 3,000,000 evaluations.
+
+**Cases.** The same 18 groups with new numbers: versions 3 to 5 for test 1 and catalogues 2 and 3 for test 2. The groups have been seen, so this is weaker evidence than the first round. The criteria do not change. The referee keeps its 6,000,000 evaluations, twice the limit of the tool.
+
 ## What this does not test
 
 One Claude model wrote the tools, the list and the problems, and knows the history of these fields. The operations of the tool were designed with that knowledge. The parts are declared by the author of each problem, so a kind of part that nobody declares stays invisible.

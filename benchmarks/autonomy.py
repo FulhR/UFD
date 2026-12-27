@@ -25,7 +25,7 @@ from tools import ufd_hybrid as hybrid, ufd_investigate as investigate, ufd_redt
 
 NAMES = ("coils compressor rocket coating transformer reactor column cantilever pulses dampers achromat antennas tariff doses shaper network "
          "orbits mirror quadrature solar cryogenics slide markdown insulation warehouses sampling").split()
-BUDGET, ALONE = 100_000, 600_000
+BUDGET, ALONE, REFEREE = 100_000, 3_000_000, 6_000_000  # the first round used 600,000 for a whole investigation
 VERSIONS, CATALOGUES, QUESTIONS = 3, 2, 8
 
 
@@ -307,8 +307,8 @@ def one_alone(job):
         problem = next(q["problem"] for q in field["questions"] if q["name"] == r["question"])
         row |= {"numbers": r["protocol"]["free_numbers_of_a_rival"], "rival": fine_score(problem, r["rival"]["design"]), "rival_family": r["rival"]["family"],
                 "given": max((e["given"]["score"] for e in r["log"] if e["step"] == "rivals"), default=None), "design": r.get("design")}
-        row["referee"] = referee(problem, 10 * ALONE, 77 + k, [r["design"]] if r.get("design") else [])
-        row["choice"] = {q["name"]: referee(q["problem"], ALONE // 10, 99 + k, [])["gain"] for q in field["questions"]}
+        row["referee"] = referee(problem, REFEREE, 77 + k, [r["design"]] if r.get("design") else [])
+        row["choice"] = {q["name"]: referee(q["problem"], REFEREE // 100, 99 + k, [])["gain"] for q in field["questions"]}
     return row
 
 
@@ -366,6 +366,7 @@ def main() -> int:
     parser.add_argument("--dev", action="store_true")
     parser.add_argument("--out")
     parser.add_argument("--only", nargs="*")
+    parser.add_argument("--first", type=int, default=0, help="number of the first version or catalogue")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
     if args.command == "split":
@@ -379,7 +380,7 @@ def main() -> int:
         raise SystemExit(f"{args.out} exists already")
     count = VERSIONS if args.command == "rivals" else 1 if args.dev else CATALOGUES
     jobs = [(args.dev, name, control, k) for name, (_, has) in groups(args.dev).items() if not args.only or name in args.only
-            for control in ([False, True] if has and args.command == "rivals" else [False]) for k in range(count)]
+            for control in ([False, True] if has and args.command == "rivals" else [False]) for k in range(args.first, args.first + count)]
     partial = Path(args.out + ".partial") if args.out else None
     rows = json.loads(partial.read_text(encoding="utf-8")) if partial and partial.exists() else []  # an interrupted run goes on
     done = {(r["group"], r["control"], r.get("version", r.get("catalogue"))) for r in rows}

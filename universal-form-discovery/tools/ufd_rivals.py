@@ -183,6 +183,18 @@ class Space:
             hybrid.HybridState(n, self.rng.randrange(2 ** 31), cost).advance(end - row["spent"])
         return row
 
+    def trail(self, layout: Layout, budget: int) -> None:
+        """Follow the valley of the best known point of a family."""
+        row = self.known[layout]
+
+        def cost(u):
+            value = self.score(self.place(layout, u))
+            row["spent"] += 1
+            return -value if value > -math.inf else math.inf
+        value, u = follow(cost, row["u"], -row["score"], budget, self.rng.choice((0.02, 0.1, 0.2)), self.rng)
+        if -value > row["score"]:
+            row["score"], row["u"] = -value, u
+
     def settle(self, layout: Layout) -> dict:
         """Spend on a family until a further search stops helping."""
         n = max(1, size(layout))
@@ -360,6 +372,25 @@ def climb(cost: Callable, u: list[float], value: float, budget: int) -> tuple[fl
     return best
 
 
+def follow(cost: Callable, u: list[float], value: float, budget: int, width: float, rng: random.Random) -> tuple[float, list[float]]:
+    """Evolution with covariance adaptation from a known point. It follows curved valleys with corners, where `climb` stops."""
+    best, used = (value, list(u)), 0
+    if len(u) < 2:
+        return best
+    steps = hybrid._adapt(list(u), width, max(8, 4 + int(3 * math.log(len(u)))), rng)
+    try:
+        trial = next(steps)
+        while used < budget:
+            new = cost(trial)
+            used += 1
+            if new < best[0]:
+                best = (new, list(trial))
+            trial = steps.send(new)
+    except StopIteration:
+        pass
+    return best
+
+
 # -------------------------------------------------------------- the hunt
 
 def _expand(space: Space, layout: Layout, limit: int, deadline: int) -> None:
@@ -423,6 +454,8 @@ def simplify(space: Space, design: list, limit: int, deadline: int) -> list[tupl
     u = [flat[origin[i][1]] for i in range(count)]
     space.fit(layout, [u], 1, wide=False)
     path = []
+    if space.known[layout]["u"] is None:  # not allowed here: rounding, or a rule that depends on the mesh
+        return path
     while space.used < deadline:
         row = space.known[layout]
         path.append((size(layout), row["score"], layout))
@@ -487,8 +520,9 @@ def deepen(space: Space, limit: int, budget: int) -> None:
         for layout in rows:
             row = space.known[layout]
             effort = budget // rounds // len(rows)
-            space.fit(layout, [row["u"]], effort // 4, wide=False)
-            space.fit(layout, [], effort * 3 // 4)
+            space.fit(layout, [row["u"]], effort // 5, wide=False)
+            space.trail(layout, effort * 2 // 5)
+            space.fit(layout, [], effort * 2 // 5)
         rows = sorted(rows, key=lambda f: -space.known[f]["score"])[:max(1, len(rows) // 2)]
 
 

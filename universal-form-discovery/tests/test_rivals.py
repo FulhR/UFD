@@ -66,6 +66,15 @@ class RivalTests(unittest.TestCase):
         self.assertAlmostEqual(found["simplified"][0]["score"], 0.4, places=9)
         self.assertAlmostEqual(found["strongest"]["score"], 0.4, places=5)  # two pairs of mirrored prices are enough
 
+    def test_a_design_that_breaks_a_rule_is_not_simplified(self):
+        def score(d, mesh):
+            if len(d) > 3:
+                raise ValueError("three prices at most")
+            return prices(d, mesh)
+        found = rivals.hunt(problem(score=score, design=[("price", [v]) for v in (0.8, 0.6, 0.4, 0.2)]), 5000)
+        self.assertEqual(found["simplified"], [])
+        self.assertTrue(found["missing"])
+
     def test_an_advantage_of_a_coarse_mesh_is_not_a_better_rival(self):
         def score(d, mesh):
             return prices(d[:1], mesh) + (0.5 * (len(d) - 1) if mesh == 1 else 0)
@@ -145,6 +154,15 @@ class InvestigationTests(unittest.TestCase):
         r = investigate.investigate(self.field(build=[{"name": "two labels", "margin": lambda d: 2 - len(d)}]), 40_000)
         self.assertEqual(r["conclusion"], "undecided")
         self.assertIn("build", r["why"])
+
+    def test_a_gain_that_changes_with_the_mesh_is_measured_on_the_finest(self):
+        def score(d, mesh):  # each different price beyond the second scores more on coarse meshes than on the finest one
+            return prices(d, mesh) + max(0, len({round(v[0], 6) for _, v in d}) - 2) * (0.05 if mesh < 16 else 0.01)
+        r = investigate.investigate(self.field(problem=problem(most=5, numbers=1, score=score, meshes=[1, 4, 16])), 60_000)
+        self.assertTrue(any(e["step"] == "mesh" for e in r["log"]))
+        self.assertNotEqual(r["conclusion"], "undecided")
+        design = [("price", v) for _, v in r["design"]]
+        self.assertAlmostEqual(r["gain"], score(design, 16) / r["rival"]["score"] - 1, places=6)
 
     def test_wrong_programs_stop_it(self):
         r = investigate.investigate({"name": "shop", "questions": self.field()["questions"][:1]}, 30_000)
