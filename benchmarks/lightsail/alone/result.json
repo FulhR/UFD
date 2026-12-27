@@ -1,0 +1,719 @@
+{
+ "schema": "ufd.investigation.v1",
+ "field": "Sails pushed by a laser",
+ "question": "silicon",
+ "protocol": {
+  "schema": "ufd.investigation.v1.protocol",
+  "field": "Sails pushed by a laser",
+  "question": "silicon",
+  "chosen_for": {
+   "rival": 1.0876265255658537,
+   "design": 1.122849466610476,
+   "gain": 0.032385143444618604
+  },
+  "field_sha256": "",
+  "tools_sha256": {
+   "ufd_rivals": "62a69839b0886a95340c3941679e9b99e8802bb2faf30c04cec6cda2776789d1",
+   "ufd_redteam": "e2e29ebca43f9a1289d3976af65b0514480ecc2bc1d60dcceb7ef167e2941d9f",
+   "ufd_investigate": "e0d7f9d6e0de4369973b0dce22a60b85806973558f7be0e9988ce77defe86b3b"
+  },
+  "starting_rivals": [
+   "frame(thickness=a, opening=0, bend=0) + ribbon(width=b, gap=c)"
+  ],
+  "free_numbers_of_a_rival": 4,
+  "parts_of_a_design": 5,
+  "meshes": [
+   1,
+   2,
+   4
+  ],
+  "advantage": "a gain above 1.00% over every rival found, after the audit",
+  "budget": 150000,
+  "seed": 0,
+  "runs": 3,
+  "audits": 3,
+  "sha256": "4f0c550339d9d83b6aa9d9c54e75d5bc7d8f4eea06c26bd7f74be43e0d9a4b02"
+ },
+ "log": [
+  {
+   "step": "check",
+   "question": "silica",
+   "kept": true,
+   "why": "it gives the known results"
+  },
+  {
+   "step": "check",
+   "question": "nitride",
+   "kept": true,
+   "why": "it gives the known results"
+  },
+  {
+   "step": "check",
+   "question": "titania",
+   "kept": true,
+   "why": "it gives the known results"
+  },
+  {
+   "step": "check",
+   "question": "silicon",
+   "kept": true,
+   "why": "it gives the known results"
+  },
+  {
+   "step": "check",
+   "question": "nitride, 1 g",
+   "kept": true,
+   "why": "it gives the known results"
+  },
+  {
+   "step": "check",
+   "question": "silicon, 1 g",
+   "kept": true,
+   "why": "it gives the known results"
+  },
+  {
+   "step": "check",
+   "question": "nitride, 0.1 c",
+   "kept": true,
+   "why": "it gives the known results"
+  },
+  {
+   "step": "check",
+   "question": "silicon, 0.1 c",
+   "kept": true,
+   "why": "it gives the known results"
+  },
+  {
+   "step": "choose",
+   "round": 1,
+   "question": "silica",
+   "rival": 0.011538401335917065,
+   "design": 0.12312527442544494,
+   "gain": 9.670912792934066
+  },
+  {
+   "step": "choose",
+   "round": 1,
+   "question": "nitride",
+   "rival": 0.29839509100976397,
+   "design": 0.29839509100976397,
+   "gain": 0.0
+  },
+  {
+   "step": "choose",
+   "round": 1,
+   "question": "titania",
+   "rival": 0.34599355244196994,
+   "design": 0.34750982510928224,
+   "gain": 0.0043823726095780675
+  },
+  {
+   "step": "choose",
+   "round": 1,
+   "question": "silicon",
+   "rival": 0.5261305783521688,
+   "design": 1.093470568692008,
+   "gain": 1.0783254455894535
+  },
+  {
+   "step": "choose",
+   "round": 1,
+   "question": "nitride, 1 g",
+   "rival": 0.1388023441802196,
+   "design": 0.1390009529564728,
+   "gain": 0.0014308747984494983
+  },
+  {
+   "step": "choose",
+   "round": 1,
+   "question": "silicon, 1 g",
+   "rival": 0.17686696443843053,
+   "design": 0.17906556274254903,
+   "gain": 0.012430802502317283
+  },
+  {
+   "step": "choose",
+   "round": 1,
+   "question": "nitride, 0.1 c",
+   "rival": 1.4622362799480966,
+   "design": 1.4622362802389968,
+   "gain": 1.989419882492585e-10
+  },
+  {
+   "step": "choose",
+   "round": 1,
+   "question": "silicon, 0.1 c",
+   "rival": 5.247484744812033,
+   "design": 5.247484744812033,
+   "gain": 0.0
+  },
+  {
+   "step": "choose",
+   "round": 2,
+   "question": "silica",
+   "rival": 0.01175481546103734,
+   "design": 0.12445917985817345,
+   "gain": 9.587931411659113
+  },
+  {
+   "step": "choose",
+   "round": 2,
+   "question": "silicon",
+   "rival": 1.0880086095194035,
+   "design": 1.1233340972888555,
+   "gain": 0.03246802227516932
+  },
+  {
+   "step": "choose",
+   "round": 2,
+   "question": "silicon, 1 g",
+   "rival": 0.2264156988598387,
+   "design": 0.22867327273162336,
+   "gain": 0.009970924645036187
+  },
+  {
+   "step": "choose",
+   "round": 2,
+   "question": "titania",
+   "rival": 0.34645742607230995,
+   "design": 0.34645742607230995,
+   "gain": 0.0
+  },
+  {
+   "step": "choose",
+   "round": 3,
+   "question": "silica",
+   "rival": 0.12413902977046998,
+   "design": 0.12445917788740783,
+   "gain": 0.002578948115913267
+  },
+  {
+   "step": "choose",
+   "round": 3,
+   "question": "silicon",
+   "rival": 1.0876265255658537,
+   "design": 1.122849466610476,
+   "gain": 0.032385143444618604
+  },
+  {
+   "step": "rivals",
+   "families": 37,
+   "missing": true,
+   "given": {
+    "family": "frame(thickness=a, opening=0, bend=0) + ribbon(width=b, gap=c)",
+    "numbers": 3,
+    "score": 0.5272473822163015,
+    "search_score": 0.5218590469631362,
+    "design": [
+     [
+      "frame",
+      [
+       101.62754201813264,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      "ribbon",
+      [
+       136.09151231891127,
+       950.3437621286973
+      ]
+     ]
+    ],
+    "from": "given",
+    "layout": [
+     [
+      "frame",
+      [
+       [
+        "free",
+        0
+       ],
+       [
+        "fixed",
+        0.0
+       ],
+       [
+        "fixed",
+        0.5
+       ]
+      ]
+     ],
+     [
+      "ribbon",
+      [
+       [
+        "free",
+        1
+       ],
+       [
+        "free",
+        2
+       ]
+      ]
+     ]
+    ]
+   },
+   "strongest": {
+    "family": "frame(thickness=a, opening=b, bend=0) + ribbon(width=c, gap=d)",
+    "numbers": 4,
+    "score": 1.0920190273151773,
+    "search_score": 1.0841176894094007,
+    "design": [
+     [
+      "frame",
+      [
+       70.49464033360454,
+       1.3166058746946345,
+       0.0
+      ]
+     ],
+     [
+      "ribbon",
+      [
+       108.48622047260017,
+       974.8546147549926
+      ]
+     ]
+    ],
+    "from": "drawn at random",
+    "layout": [
+     [
+      "frame",
+      [
+       [
+        "free",
+        0
+       ],
+       [
+        "free",
+        1
+       ],
+       [
+        "fixed",
+        0.5
+       ]
+      ]
+     ],
+     [
+      "ribbon",
+      [
+       [
+        "free",
+        2
+       ],
+       [
+        "free",
+        3
+       ]
+      ]
+     ]
+    ]
+   },
+   "front": [
+    {
+     "family": "frame(thickness=a, opening=0, bend=0) + ribbon(width=b, gap=c)",
+     "numbers": 3,
+     "score": 0.5272473822163015,
+     "search_score": 0.5218590469631362,
+     "design": [
+      [
+       "frame",
+       [
+        101.62754201813264,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "ribbon",
+       [
+        136.09151231891127,
+        950.3437621286973
+       ]
+      ]
+     ],
+     "from": "given",
+     "layout": [
+      [
+       "frame",
+       [
+        [
+         "free",
+         0
+        ],
+        [
+         "fixed",
+         0.0
+        ],
+        [
+         "fixed",
+         0.5
+        ]
+       ]
+      ],
+      [
+       "ribbon",
+       [
+        [
+         "free",
+         1
+        ],
+        [
+         "free",
+         2
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "family": "frame(thickness=a, opening=b, bend=0) + ribbon(width=c, gap=d)",
+     "numbers": 4,
+     "score": 1.0920190273151773,
+     "search_score": 1.0841176894094007,
+     "design": [
+      [
+       "frame",
+       [
+        70.49464033360454,
+        1.3166058746946345,
+        0.0
+       ]
+      ],
+      [
+       "ribbon",
+       [
+        108.48622047260017,
+        974.8546147549926
+       ]
+      ]
+     ],
+     "from": "drawn at random",
+     "layout": [
+      [
+       "frame",
+       [
+        [
+         "free",
+         0
+        ],
+        [
+         "free",
+         1
+        ],
+        [
+         "fixed",
+         0.5
+        ]
+       ]
+      ],
+      [
+       "ribbon",
+       [
+        [
+         "free",
+         2
+        ],
+        [
+         "free",
+         3
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "step": "design",
+   "scores": [
+    1.123333649102641,
+    1.0328646644629718,
+    1.1233337688989637
+   ]
+  },
+  {
+   "step": "simplify",
+   "families": 27,
+   "strongest": {
+    "family": "frame(thickness=a, opening=b, bend=0) + ribbon(width=c, gap=d)",
+    "numbers": 4,
+    "score": 1.0883772748189051,
+    "search_score": 1.0836493698397702,
+    "design": [
+     [
+      "frame",
+      [
+       75.35923397984101,
+       1.3271424401446978,
+       0.0
+      ]
+     ],
+     [
+      "ribbon",
+      [
+       102.0251875311916,
+       979.026084546422
+      ]
+     ]
+    ],
+    "from": "simplify the design: fix bend of frame",
+    "layout": [
+     [
+      "frame",
+      [
+       [
+        "free",
+        0
+       ],
+       [
+        "free",
+        1
+       ],
+       [
+        "fixed",
+        0.5
+       ]
+      ]
+     ],
+     [
+      "ribbon",
+      [
+       [
+        "free",
+        2
+       ],
+       [
+        "free",
+        3
+       ]
+      ]
+     ]
+    ]
+   },
+   "front": [
+    {
+     "family": "frame(thickness=a, opening=0, bend=0) + ribbon(width=b, gap=c)",
+     "numbers": 3,
+     "score": 0.5272473492808321,
+     "search_score": 0.521859046962365,
+     "design": [
+      [
+       "frame",
+       [
+        101.62728449523499,
+        0.0,
+        0.0
+       ]
+      ],
+      [
+       "ribbon",
+       [
+        136.09181573916555,
+        950.3436617751368
+       ]
+      ]
+     ],
+     "from": "given",
+     "layout": [
+      [
+       "frame",
+       [
+        [
+         "free",
+         0
+        ],
+        [
+         "fixed",
+         0.0
+        ],
+        [
+         "fixed",
+         0.5
+        ]
+       ]
+      ],
+      [
+       "ribbon",
+       [
+        [
+         "free",
+         1
+        ],
+        [
+         "free",
+         2
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "family": "frame(thickness=a, opening=b, bend=0) + ribbon(width=c, gap=d)",
+     "numbers": 4,
+     "score": 1.0883772748189051,
+     "search_score": 1.0836493698397702,
+     "design": [
+      [
+       "frame",
+       [
+        75.35923397984101,
+        1.3271424401446978,
+        0.0
+       ]
+      ],
+      [
+       "ribbon",
+       [
+        102.0251875311916,
+        979.026084546422
+       ]
+      ]
+     ],
+     "from": "simplify the design: fix bend of frame",
+     "layout": [
+      [
+       "frame",
+       [
+        [
+         "free",
+         0
+        ],
+        [
+         "free",
+         1
+        ],
+        [
+         "fixed",
+         0.5
+        ]
+       ]
+      ],
+      [
+       "ribbon",
+       [
+        [
+         "free",
+         2
+        ],
+        [
+         "free",
+         3
+        ]
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "step": "duel",
+   "round": 1,
+   "design": 1.1233337688989637,
+   "rival": 1.0946630237741957
+  },
+  {
+   "step": "duel",
+   "round": 2,
+   "design": 1.123338086627732,
+   "rival": 1.0956180345360313
+  },
+  {
+   "step": "duel",
+   "round": 3,
+   "design": 1.123338086627732,
+   "rival": 1.0956180345360313
+  },
+  {
+   "step": "duel",
+   "round": 4,
+   "design": 1.123338086627732,
+   "rival": 1.1187699116968561
+  },
+  {
+   "step": "duel",
+   "round": 5,
+   "design": 1.123338086627732,
+   "rival": 1.1225326422389978
+  }
+ ],
+ "conclusion": "no advantage",
+ "gain": 0.0007175242468919787,
+ "why": "a simple rival does as well as the best free design found",
+ "design": [
+  [
+   "frame",
+   [
+    74.54530925394374,
+    1.3296291645763494,
+    0.05733388744164403
+   ]
+  ],
+  [
+   "ribbon",
+   [
+    96.99605936819147,
+    985.5107926426376
+   ]
+  ]
+ ],
+ "rival": {
+  "family": "ribbon(width=a, gap=b) + frame(thickness=c, opening=d, bend=0)",
+  "numbers": 4,
+  "score": 1.1225326422389978,
+  "search_score": 1.083138391292323,
+  "design": [
+   [
+    "ribbon",
+    [
+     95.2213431217315,
+     989.1927666913418
+    ]
+   ],
+   [
+    "frame",
+    [
+     76.61119742030786,
+     1.320918094337296,
+     0.0
+    ]
+   ]
+  ],
+  "from": "given",
+  "layout": [
+   [
+    "ribbon",
+    [
+     [
+      "free",
+      0
+     ],
+     [
+      "free",
+      1
+     ]
+    ]
+   ],
+   [
+    "frame",
+    [
+     [
+      "free",
+      2
+     ],
+     [
+      "free",
+      3
+     ],
+     [
+      "fixed",
+      0.5
+     ]
+    ]
+   ]
+  ]
+ },
+ "audits": []
+}

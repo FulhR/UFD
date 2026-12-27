@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added a light sail whose ribbons move apart during the flight to follow the colour of the laser. In calculations it needs 25% to 88% less distance than the strongest fixed sail found, in eight cases.
 - Added tools/ufd_rivals.py, which looks for a kind of rival that nobody proposed. It finds 153 of 157 known better kinds in three rounds, with no false alarm in 81 controls. The red team includes it as a tenth check.
 - Added tools/ufd_investigate.py, which goes from a list of questions to an audited conclusion without help. It is correct in 33 of 36 cases at the third attempt, after failing its 90% target with 31 and 28.
 - Added a plan for a copper model of the cage without a hole, with printable parts and a table of points to measure. One wire of 34 turns keeps the depth within 1.4%. Calculated, not built.

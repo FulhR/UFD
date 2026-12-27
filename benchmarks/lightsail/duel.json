@@ -1,0 +1,2533 @@
+[
+ {
+  "case": "silica",
+  "spreading": 7.76781677127495,
+  "design": [
+   [
+    "frame",
+    [
+     293.46377945932994,
+     1.0830897047674304,
+     -0.013860933477080395
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     290.4589483814036,
+     860.1935838738591
+    ]
+   ]
+  ],
+  "runs": [
+   7.76781677127495,
+   7.767969082217083,
+   7.767953526462156
+  ],
+  "fixed": 84.15563297967086,
+  "fixed_design": [
+   [
+    "ribbon",
+    [
+     498.40602664134144,
+     701.5939573009025
+    ]
+   ],
+   [
+    "frame",
+    [
+     309.11317886123715
+    ]
+   ]
+  ],
+  "sheets": 64.10762022730299,
+  "sheets_design": [
+   [
+    "sheet",
+    [
+     67.23036569543802,
+     562.139599261371
+    ]
+   ],
+   [
+    "sheet",
+    [
+     96.92790252252907,
+     537.6295118486207
+    ]
+   ],
+   [
+    "sheet",
+    [
+     96.92790252252907,
+     538.5164484165768
+    ]
+   ],
+   [
+    "sheet",
+    [
+     96.92790252252907,
+     538.5164484165768
+    ]
+   ],
+   [
+    "sheet",
+    [
+     96.92790252252907,
+     587.860400738629
+    ]
+   ]
+  ],
+  "audit": {
+   "schema": "ufd.redteam.v3",
+   "name": "spreading sail of silica",
+   "claim": 9.83388492000413,
+   "verdict": "incomplete",
+   "gain_left": 8.869701831447564,
+   "errors": [],
+   "not_checked": [
+    "gaps",
+    "families"
+   ],
+   "checks": [
+    {
+     "check": "claim",
+     "status": "ok",
+     "found": "the program gives the claimed gain, 983.39%",
+     "numbers": {
+      "design": 0.12873630126008592,
+      "rival": 0.011882745867309513,
+      "gain": 9.83388492000413
+     }
+    },
+    {
+     "check": "rival",
+     "status": "ok",
+     "found": "optimizing the rival leaves a gain of 983.39%",
+     "numbers": {
+      "before": 0.011882745867309513,
+      "after": 0.011882746444057478,
+      "rival": [
+       309.1129351416719,
+       498.40603676025233,
+       701.5939627891254
+      ],
+      "gain": 9.833884394164324,
+      "at_edge": []
+     }
+    },
+    {
+     "check": "mesh",
+     "status": "ok",
+     "found": "the gain is 946.40% with the finest mesh",
+     "numbers": {
+      "meshes": [
+       {
+        "mesh": 4,
+        "design": 0.12873630126008592,
+        "rival": 0.011882746444057478,
+        "gain": 9.833884394164324
+       },
+       {
+        "mesh": 2,
+        "design": 0.12432470958464707,
+        "rival": 0.011881186874593509,
+        "gain": 9.46399748584887
+       }
+      ]
+     }
+    },
+    {
+     "check": "simulator",
+     "status": "ok",
+     "found": "4 known results or methods agree, but the rival was not optimized with the second method",
+     "numbers": {
+      "comparisons": [
+       {
+        "known": "silica sheet of 206 nm (Ilic 2018), Gm",
+        "expected": 60.6,
+        "computed": 60.447662727592565
+       },
+       {
+        "known": "five silica sheets (Ilic 2018), Gm",
+        "expected": 9.4,
+        "computed": 9.369417324316693
+       },
+       {
+        "known": "silicon, gap, silicon and silica (Ilic 2018), Gm",
+        "expected": 9.0,
+        "computed": 8.962787944937954
+       },
+       {
+        "known": "second method",
+        "design": 0.11768258519602548,
+        "rival": 0.011923621119034887,
+        "gain": 8.869701831447564,
+        "rival_optimized": false
+       }
+      ]
+     }
+    },
+    {
+     "check": "gaps",
+     "status": "not checked",
+     "found": "no limits were given that must hold at every point",
+     "numbers": {}
+    },
+    {
+     "check": "build",
+     "status": "ok",
+     "found": "the design meets the rules about what can be made",
+     "numbers": {
+      "rules": [
+       {
+        "rule": "ribbons and gaps of 50 nm or more",
+        "margin": 240.4689483814036
+       },
+       {
+        "rule": "sheet of 20 nm or more",
+        "margin": 273.47377945932993
+       }
+      ]
+     }
+    },
+    {
+     "check": "rules",
+     "status": "ok",
+     "found": "the gain does not depend on the rules chosen by the author",
+     "numbers": {
+      "rules": []
+     }
+    },
+    {
+     "check": "runs",
+     "status": "ok",
+     "found": "the usual run has a gain of 983.37%, and the worst 983.37%",
+     "numbers": {
+      "gains": [
+       9.833671968094965,
+       9.833693663119984,
+       9.833884394164324
+      ]
+     }
+    },
+    {
+     "check": "samples",
+     "status": "ok",
+     "found": "the author says that the scores use no sample",
+     "numbers": {}
+    },
+    {
+     "check": "families",
+     "status": "not checked",
+     "found": "only 97 other families fit in the budget and none beats the rival. Set a larger families_budget",
+     "numbers": {
+      "families": 97,
+      "evaluations": 19419,
+      "closed": false,
+      "best": {
+       "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+       "numbers": 3,
+       "score": 0.011880852105009094,
+       "search_score": 0.011875309346057787,
+       "design": [
+        [
+         "frame",
+         [
+          310.3922435159115
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          492.9600149671479,
+          707.0399848127677
+         ]
+        ]
+       ],
+       "from": "given",
+       "layout": [
+        [
+         "frame",
+         [
+          [
+           "free",
+           0
+          ]
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          [
+           "free",
+           1
+          ],
+          [
+           "free",
+           2
+          ]
+         ]
+        ]
+       ]
+      },
+      "front": [
+       {
+        "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+        "numbers": 3,
+        "score": 0.011880852105009094,
+        "search_score": 0.011875309346057787,
+        "design": [
+         [
+          "frame",
+          [
+           310.3922435159115
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           492.9600149671479,
+           707.0399848127677
+          ]
+         ]
+        ],
+        "from": "given",
+        "layout": [
+         [
+          "frame",
+          [
+           [
+            "free",
+            0
+           ]
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           [
+            "free",
+            1
+           ],
+           [
+            "free",
+            2
+           ]
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+  }
+ },
+ {
+  "case": "nitride",
+  "spreading": 3.2683220260063557,
+  "design": [
+   [
+    "ribbon",
+    [
+     173.91787900114588,
+     953.6380728259866
+    ]
+   ],
+   [
+    "frame",
+    [
+     161.54051040000599,
+     1.1635809386743459,
+     0.0
+    ]
+   ]
+  ],
+  "runs": [
+   3.268345067608571,
+   3.2683220260063557,
+   3.2683519491013056
+  ],
+  "fixed": 12.253768189362225,
+  "fixed_design": [
+   [
+    "frame",
+    [
+     245.6564414208764
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     285.0392207947382,
+     882.8513277110212
+    ]
+   ]
+  ],
+  "sheets": 31.38230606436046,
+  "sheets_design": [
+   [
+    "sheet",
+    [
+     44.82762190923478,
+     579.8316631346007
+    ]
+   ],
+   [
+    "sheet",
+    [
+     44.82762190923478,
+     579.3449183793945
+    ]
+   ],
+   [
+    "sheet",
+    [
+     44.82762190923478,
+     594.0666517821028
+    ]
+   ],
+   [
+    "sheet",
+    [
+     32.795476784477,
+     594.0666517821028
+    ]
+   ]
+  ],
+  "audit": {
+   "schema": "ufd.redteam.v3",
+   "name": "spreading sail of nitride",
+   "claim": 2.749253620621775,
+   "verdict": "incomplete",
+   "gain_left": 2.5292829838089435,
+   "errors": [],
+   "not_checked": [
+    "gaps",
+    "families"
+   ],
+   "checks": [
+    {
+     "check": "claim",
+     "status": "ok",
+     "found": "the program gives the claimed gain, 274.93%",
+     "numbers": {
+      "design": 0.30596740224583224,
+      "rival": 0.08160754998353265,
+      "gain": 2.749253620621775
+     }
+    },
+    {
+     "check": "rival",
+     "status": "ok",
+     "found": "optimizing the rival leaves a gain of 274.93%",
+     "numbers": {
+      "before": 0.08160754998353265,
+      "after": 0.0816075499835349,
+      "rival": [
+       245.65641220262305,
+       285.0392244535535,
+       882.8513240522059
+      ],
+      "gain": 2.749253620621672,
+      "at_edge": []
+     }
+    },
+    {
+     "check": "mesh",
+     "status": "ok",
+     "found": "the gain is 266.62% with the finest mesh",
+     "numbers": {
+      "meshes": [
+       {
+        "mesh": 4,
+        "design": 0.30596740224583224,
+        "rival": 0.0816075499835349,
+        "gain": 2.749253620621672
+       },
+       {
+        "mesh": 2,
+        "design": 0.2990202247279444,
+        "rival": 0.08156130598494113,
+        "gain": 2.6662020196581113
+       }
+      ]
+     }
+    },
+    {
+     "check": "simulator",
+     "status": "ok",
+     "found": "4 known results or methods agree, but the rival was not optimized with the second method",
+     "numbers": {
+      "comparisons": [
+       {
+        "known": "silica sheet of 206 nm (Ilic 2018), Gm",
+        "expected": 60.6,
+        "computed": 60.447662727592565
+       },
+       {
+        "known": "five silica sheets (Ilic 2018), Gm",
+        "expected": 9.4,
+        "computed": 9.369417324316693
+       },
+       {
+        "known": "silicon, gap, silicon and silica (Ilic 2018), Gm",
+        "expected": 9.0,
+        "computed": 8.962787944937954
+       },
+       {
+        "known": "second method",
+        "design": 0.28845688923607943,
+        "rival": 0.08173243419680822,
+        "gain": 2.5292829838089435,
+        "rival_optimized": false
+       }
+      ]
+     }
+    },
+    {
+     "check": "gaps",
+     "status": "not checked",
+     "found": "no limits were given that must hold at every point",
+     "numbers": {}
+    },
+    {
+     "check": "build",
+     "status": "ok",
+     "found": "the design meets the rules about what can be made",
+     "numbers": {
+      "rules": [
+       {
+        "rule": "ribbons and gaps of 50 nm or more",
+        "margin": 123.92787900114587
+       },
+       {
+        "rule": "sheet of 20 nm or more",
+        "margin": 141.55051040000598
+       }
+      ]
+     }
+    },
+    {
+     "check": "rules",
+     "status": "ok",
+     "found": "the gain does not depend on the rules chosen by the author",
+     "numbers": {
+      "rules": []
+     }
+    },
+    {
+     "check": "runs",
+     "status": "ok",
+     "found": "the usual run has a gain of 274.92%, and the worst 274.92%",
+     "numbers": {
+      "gains": [
+       2.7492192946758043,
+       2.7492271886480757,
+       2.749253620621672
+      ]
+     }
+    },
+    {
+     "check": "samples",
+     "status": "ok",
+     "found": "the author says that the scores use no sample",
+     "numbers": {}
+    },
+    {
+     "check": "families",
+     "status": "not checked",
+     "found": "only 94 other families fit in the budget and none beats the rival. Set a larger families_budget",
+     "numbers": {
+      "families": 94,
+      "evaluations": 18947,
+      "closed": false,
+      "best": {
+       "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+       "numbers": 3,
+       "score": 0.08160747150136909,
+       "search_score": 0.08143741437716777,
+       "design": [
+        [
+         "frame",
+         [
+          245.68814513095165
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          284.7710785042019,
+          883.1581302649473
+         ]
+        ]
+       ],
+       "from": "given",
+       "layout": [
+        [
+         "frame",
+         [
+          [
+           "free",
+           0
+          ]
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          [
+           "free",
+           1
+          ],
+          [
+           "free",
+           2
+          ]
+         ]
+        ]
+       ]
+      },
+      "front": [
+       {
+        "family": "ribbon(width=a, gap=b) + frame(thickness=c)",
+        "numbers": 3,
+        "score": 0.08160746925669692,
+        "search_score": 0.08143741437716925,
+        "design": [
+         [
+          "ribbon",
+          [
+           284.7716374598577,
+           883.1660836218656
+          ]
+         ],
+         [
+          "frame",
+          [
+           245.6847611027827
+          ]
+         ]
+        ],
+        "from": "drawn at random",
+        "layout": [
+         [
+          "ribbon",
+          [
+           [
+            "free",
+            0
+           ],
+           [
+            "free",
+            1
+           ]
+          ]
+         ],
+         [
+          "frame",
+          [
+           [
+            "free",
+            2
+           ]
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+  }
+ },
+ {
+  "case": "titania",
+  "spreading": 2.812963875771571,
+  "design": [
+   [
+    "ribbon",
+    [
+     143.36697221047848,
+     981.6867353544363
+    ]
+   ],
+   [
+    "frame",
+    [
+     129.6815582417018,
+     1.1716885218091526,
+     0.0
+    ]
+   ]
+  ],
+  "runs": [
+   2.812970179691039,
+   2.8129750735790755,
+   2.812963875771571
+  ],
+  "fixed": 9.178620468493067,
+  "fixed_design": [
+   [
+    "frame",
+    [
+     194.17420368742103
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     226.17297105581952,
+     920.3417285032316
+    ]
+   ]
+  ],
+  "sheets": 28.109177196602552,
+  "sheets_design": [
+   [
+    "sheet",
+    [
+     20.0,
+     608.4533286504975
+    ]
+   ],
+   [
+    "sheet",
+    [
+     32.49978320050707,
+     589.6157029500932
+    ]
+   ],
+   [
+    "sheet",
+    [
+     32.49978320050707,
+     589.6157029500932
+    ]
+   ],
+   [
+    "sheet",
+    [
+     32.49978320050707,
+     589.6157029500932
+    ]
+   ]
+  ],
+  "audit": {
+   "schema": "ufd.redteam.v3",
+   "name": "spreading sail of titania",
+   "claim": 2.2629713262760807,
+   "verdict": "incomplete",
+   "gain_left": 2.0800048197634515,
+   "errors": [],
+   "not_checked": [
+    "gaps",
+    "families"
+   ],
+   "checks": [
+    {
+     "check": "claim",
+     "status": "ok",
+     "found": "the program gives the claimed gain, 226.30%",
+     "numbers": {
+      "design": 0.3554969221656673,
+      "rival": 0.10894883424286292,
+      "gain": 2.2629713262760807
+     }
+    },
+    {
+     "check": "rival",
+     "status": "ok",
+     "found": "optimizing the rival leaves a gain of 226.30%",
+     "numbers": {
+      "before": 0.10894883424286292,
+      "after": 0.10894883424286336,
+      "rival": [
+       194.1741956336717,
+       226.17297105581952,
+       920.3417321620469
+      ],
+      "gain": 2.2629713262760673,
+      "at_edge": []
+     }
+    },
+    {
+     "check": "mesh",
+     "status": "ok",
+     "found": "the gain is 219.32% with the finest mesh",
+     "numbers": {
+      "meshes": [
+       {
+        "mesh": 4,
+        "design": 0.3554969221656673,
+        "rival": 0.10894883424286336,
+        "gain": 2.2629713262760673
+       },
+       {
+        "mesh": 2,
+        "design": 0.3473645777721941,
+        "rival": 0.10878319643883835,
+        "gain": 2.1931823033669944
+       }
+      ]
+     }
+    },
+    {
+     "check": "simulator",
+     "status": "ok",
+     "found": "4 known results or methods agree, but the rival was not optimized with the second method",
+     "numbers": {
+      "comparisons": [
+       {
+        "known": "silica sheet of 206 nm (Ilic 2018), Gm",
+        "expected": 60.6,
+        "computed": 60.447662727592565
+       },
+       {
+        "known": "five silica sheets (Ilic 2018), Gm",
+        "expected": 9.4,
+        "computed": 9.369417324316693
+       },
+       {
+        "known": "silicon, gap, silicon and silica (Ilic 2018), Gm",
+        "expected": 9.0,
+        "computed": 8.962787944937954
+       },
+       {
+        "known": "second method",
+        "design": 0.3359833526508698,
+        "rival": 0.10908533340433986,
+        "gain": 2.0800048197634515,
+        "rival_optimized": false
+       }
+      ]
+     }
+    },
+    {
+     "check": "gaps",
+     "status": "not checked",
+     "found": "no limits were given that must hold at every point",
+     "numbers": {}
+    },
+    {
+     "check": "build",
+     "status": "ok",
+     "found": "the design meets the rules about what can be made",
+     "numbers": {
+      "rules": [
+       {
+        "rule": "ribbons and gaps of 50 nm or more",
+        "margin": 93.37697221047847
+       },
+       {
+        "rule": "sheet of 20 nm or more",
+        "margin": 109.6915582417018
+       }
+      ]
+     }
+    },
+    {
+     "check": "rules",
+     "status": "ok",
+     "found": "the gain does not depend on the rules chosen by the author",
+     "numbers": {
+      "rules": []
+     }
+    },
+    {
+     "check": "runs",
+     "status": "ok",
+     "found": "the usual run has a gain of 226.30%, and the worst 226.30%",
+     "numbers": {
+      "gains": [
+       2.2629583371368645,
+       2.262964013895504,
+       2.2629713262760673
+      ]
+     }
+    },
+    {
+     "check": "samples",
+     "status": "ok",
+     "found": "the author says that the scores use no sample",
+     "numbers": {}
+    },
+    {
+     "check": "families",
+     "status": "not checked",
+     "found": "only 107 other families fit in the budget and none beats the rival. Set a larger families_budget",
+     "numbers": {
+      "families": 107,
+      "evaluations": 19052,
+      "closed": false,
+      "best": {
+       "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+       "numbers": 3,
+       "score": 0.10894874278636026,
+       "search_score": 0.10874309001888767,
+       "design": [
+        [
+         "frame",
+         [
+          193.93931805832025
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          226.33314267521607,
+          920.2255364050002
+         ]
+        ]
+       ],
+       "from": "given",
+       "layout": [
+        [
+         "frame",
+         [
+          [
+           "free",
+           0
+          ]
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          [
+           "free",
+           1
+          ],
+          [
+           "free",
+           2
+          ]
+         ]
+        ]
+       ]
+      },
+      "front": [
+       {
+        "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+        "numbers": 3,
+        "score": 0.10894874278636026,
+        "search_score": 0.10874309001888767,
+        "design": [
+         [
+          "frame",
+          [
+           193.93931805832025
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           226.33314267521607,
+           920.2255364050002
+          ]
+         ]
+        ],
+        "from": "given",
+        "layout": [
+         [
+          "frame",
+          [
+           [
+            "free",
+            0
+           ]
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           [
+            "free",
+            1
+           ],
+           [
+            "free",
+            2
+           ]
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+  }
+ },
+ {
+  "case": "silicon",
+  "spreading": 0.8754882886234245,
+  "design": [
+   [
+    "frame",
+    [
+     68.43611636336149,
+     1.3372516607500218,
+     0.07315635612312343
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     104.18639251259094,
+     977.0434152988956
+    ]
+   ]
+  ],
+  "runs": [
+   0.8754882886234245,
+   0.8762366389519396,
+   0.8754883284565951
+  ],
+  "fixed": 1.891878638020956,
+  "fixed_design": [
+   [
+    "frame",
+    [
+     111.24201515990696
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     122.81289405257166,
+     965.0546252730535
+    ]
+   ]
+  ],
+  "sheets": 6.767540919851915,
+  "sheets_design": [
+   [
+    "sheet",
+    [
+     22.295238696755096,
+     556.0938309901915
+    ]
+   ],
+   [
+    "sheet",
+    [
+     22.295238696755096,
+     556.0938309901915
+    ]
+   ]
+  ],
+  "audit": {
+   "schema": "ufd.redteam.v3",
+   "name": "spreading sail of silicon",
+   "claim": 1.1609411143530597,
+   "verdict": "incomplete",
+   "gain_left": 1.0976922979045212,
+   "errors": [],
+   "not_checked": [
+    "gaps",
+    "families"
+   ],
+   "checks": [
+    {
+     "check": "claim",
+     "status": "ok",
+     "found": "the program gives the claimed gain, 116.09%",
+     "numbers": {
+      "design": 1.1422197338268816,
+      "rival": 0.5285751315666175,
+      "gain": 1.1609411143530597
+     }
+    },
+    {
+     "check": "rival",
+     "status": "ok",
+     "found": "optimizing the rival leaves a gain of 116.09%",
+     "numbers": {
+      "before": 0.5285751315666175,
+      "after": 0.5285751328218801,
+      "rival": [
+       111.23595159812372,
+       122.8193564379762,
+       965.0562457731555
+      ],
+      "gain": 1.1609411092212472,
+      "at_edge": []
+     }
+    },
+    {
+     "check": "mesh",
+     "status": "ok",
+     "found": "the gain is 111.72% with the finest mesh",
+     "numbers": {
+      "meshes": [
+       {
+        "mesh": 4,
+        "design": 1.1422197338268816,
+        "rival": 0.5285751328218801,
+        "gain": 1.1609411092212472
+       },
+       {
+        "mesh": 2,
+        "design": 1.1173475896489495,
+        "rival": 0.5277546801047016,
+        "gain": 1.117172299499605
+       }
+      ]
+     }
+    },
+    {
+     "check": "simulator",
+     "status": "ok",
+     "found": "4 known results or methods agree, but the rival was not optimized with the second method",
+     "numbers": {
+      "comparisons": [
+       {
+        "known": "silica sheet of 206 nm (Ilic 2018), Gm",
+        "expected": 60.6,
+        "computed": 60.447662727592565
+       },
+       {
+        "known": "five silica sheets (Ilic 2018), Gm",
+        "expected": 9.4,
+        "computed": 9.369417324316693
+       },
+       {
+        "known": "silicon, gap, silicon and silica (Ilic 2018), Gm",
+        "expected": 9.0,
+        "computed": 8.962787944937954
+       },
+       {
+        "known": "second method",
+        "design": 1.1105822034105344,
+        "rival": 0.5294304624753329,
+        "gain": 1.0976922979045212,
+        "rival_optimized": false
+       }
+      ]
+     }
+    },
+    {
+     "check": "gaps",
+     "status": "not checked",
+     "found": "no limits were given that must hold at every point",
+     "numbers": {}
+    },
+    {
+     "check": "build",
+     "status": "ok",
+     "found": "the design meets the rules about what can be made",
+     "numbers": {
+      "rules": [
+       {
+        "rule": "ribbons and gaps of 50 nm or more",
+        "margin": 54.19639251259094
+       },
+       {
+        "rule": "sheet of 20 nm or more",
+        "margin": 48.4461163633615
+       }
+      ]
+     }
+    },
+    {
+     "check": "rules",
+     "status": "ok",
+     "found": "the gain does not depend on the rules chosen by the author",
+     "numbers": {
+      "rules": []
+     }
+    },
+    {
+     "check": "runs",
+     "status": "ok",
+     "found": "the usual run has a gain of 116.09%, and the worst 115.91%",
+     "numbers": {
+      "gains": [
+       1.159095556413821,
+       1.1609410109022484,
+       1.1609411092212472
+      ]
+     }
+    },
+    {
+     "check": "samples",
+     "status": "ok",
+     "found": "the author says that the scores use no sample",
+     "numbers": {}
+    },
+    {
+     "check": "families",
+     "status": "not checked",
+     "found": "only 103 other families fit in the budget and none beats the rival. Set a larger families_budget",
+     "numbers": {
+      "families": 103,
+      "evaluations": 19168,
+      "closed": false,
+      "best": {
+       "family": "ribbon(width=a, gap=b) + frame(thickness=c)",
+       "numbers": 3,
+       "score": 0.5284122076874971,
+       "search_score": 0.5218590469631921,
+       "design": [
+        [
+         "ribbon",
+         [
+          127.28749863353939,
+          962.4958385908282
+         ]
+        ],
+        [
+         "frame",
+         [
+          107.26619841625586
+         ]
+        ]
+       ],
+       "from": "drawn at random",
+       "layout": [
+        [
+         "ribbon",
+         [
+          [
+           "free",
+           0
+          ],
+          [
+           "free",
+           1
+          ]
+         ]
+        ],
+        [
+         "frame",
+         [
+          [
+           "free",
+           2
+          ]
+         ]
+        ]
+       ]
+      },
+      "front": [
+       {
+        "family": "ribbon(width=a, gap=b) + frame(thickness=c)",
+        "numbers": 3,
+        "score": 0.5284122076874971,
+        "search_score": 0.5218590469631921,
+        "design": [
+         [
+          "ribbon",
+          [
+           127.28749863353939,
+           962.4958385908282
+          ]
+         ],
+         [
+          "frame",
+          [
+           107.26619841625586
+          ]
+         ]
+        ],
+        "from": "drawn at random",
+        "layout": [
+         [
+          "ribbon",
+          [
+           [
+            "free",
+            0
+           ],
+           [
+            "free",
+            1
+           ]
+          ]
+         ],
+         [
+          "frame",
+          [
+           [
+            "free",
+            2
+           ]
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+  }
+ },
+ {
+  "case": "nitride, 1 g",
+  "spreading": 7.104782849797934,
+  "design": [
+   [
+    "ribbon",
+    [
+     188.49757983262577,
+     920.469248454495
+    ]
+   ],
+   [
+    "frame",
+    [
+     178.23378010277548,
+     1.1955075821656709,
+     0.0
+    ]
+   ]
+  ],
+  "runs": [
+   7.104782849797934,
+   7.104791962307139,
+   7.10478329471301
+  ],
+  "fixed": 17.502248604341528,
+  "fixed_design": [
+   [
+    "frame",
+    [
+     267.7352000257937
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     302.55194105226235,
+     858.8336094899582
+    ]
+   ]
+  ],
+  "sheets": 36.41710420717072,
+  "sheets_design": [
+   [
+    "sheet",
+    [
+     41.09676087571935,
+     576.7225105223029
+    ]
+   ],
+   [
+    "sheet",
+    [
+     51.60072429218165,
+     564.358024834887
+    ]
+   ],
+   [
+    "sheet",
+    [
+     51.60072429218165,
+     576.7225105223029
+    ]
+   ],
+   [
+    "sheet",
+    [
+     41.09676087571935,
+     573.2774894776971
+    ]
+   ]
+  ],
+  "audit": {
+   "schema": "ufd.redteam.v3",
+   "name": "spreading sail of nitride, 1 g",
+   "claim": 1.4634459594833786,
+   "verdict": "incomplete",
+   "gain_left": 1.3790679152995062,
+   "errors": [],
+   "not_checked": [
+    "gaps",
+    "families"
+   ],
+   "checks": [
+    {
+     "check": "claim",
+     "status": "ok",
+     "found": "the program gives the claimed gain, 146.34%",
+     "numbers": {
+      "design": 0.140750255305613,
+      "rival": 0.05713551570464749,
+      "gain": 1.4634459594833789
+     }
+    },
+    {
+     "check": "rival",
+     "status": "ok",
+     "found": "optimizing the rival leaves a gain of 146.34%",
+     "numbers": {
+      "before": 0.05713551570464749,
+      "after": 0.057135515704653014,
+      "rival": [
+       267.73517189043974,
+       302.5520044924209,
+       858.8335240969083
+      ],
+      "gain": 1.4634459594831406,
+      "at_edge": []
+     }
+    },
+    {
+     "check": "mesh",
+     "status": "ok",
+     "found": "the gain is 143.22% with the finest mesh",
+     "numbers": {
+      "meshes": [
+       {
+        "mesh": 4,
+        "design": 0.140750255305613,
+        "rival": 0.057135515704653014,
+        "gain": 1.4634459594831406
+       },
+       {
+        "mesh": 2,
+        "design": 0.1389270075763303,
+        "rival": 0.05711892390321969,
+        "gain": 1.4322413323423842
+       }
+      ]
+     }
+    },
+    {
+     "check": "simulator",
+     "status": "ok",
+     "found": "4 known results or methods agree, but the rival was not optimized with the second method",
+     "numbers": {
+      "comparisons": [
+       {
+        "known": "silica sheet of 206 nm (Ilic 2018), Gm",
+        "expected": 60.6,
+        "computed": 60.447662727592565
+       },
+       {
+        "known": "five silica sheets (Ilic 2018), Gm",
+        "expected": 9.4,
+        "computed": 9.369417324316693
+       },
+       {
+        "known": "silicon, gap, silicon and silica (Ilic 2018), Gm",
+        "expected": 9.0,
+        "computed": 8.962787944937954
+       },
+       {
+        "known": "second method",
+        "design": 0.1360867908519554,
+        "rival": 0.05720172592669476,
+        "gain": 1.3790679152995062,
+        "rival_optimized": false
+       }
+      ]
+     }
+    },
+    {
+     "check": "gaps",
+     "status": "not checked",
+     "found": "no limits were given that must hold at every point",
+     "numbers": {}
+    },
+    {
+     "check": "build",
+     "status": "ok",
+     "found": "the design meets the rules about what can be made",
+     "numbers": {
+      "rules": [
+       {
+        "rule": "ribbons and gaps of 50 nm or more",
+        "margin": 138.50757983262577
+       },
+       {
+        "rule": "sheet of 20 nm or more",
+        "margin": 158.24378010277547
+       }
+      ]
+     }
+    },
+    {
+     "check": "rules",
+     "status": "ok",
+     "found": "the gain does not depend on the rules chosen by the author",
+     "numbers": {
+      "rules": []
+     }
+    },
+    {
+     "check": "runs",
+     "status": "ok",
+     "found": "the usual run has a gain of 146.34%, and the worst 146.34%",
+     "numbers": {
+      "gains": [
+       1.4634427999009743,
+       1.4634458052174582,
+       1.4634459594831406
+      ]
+     }
+    },
+    {
+     "check": "samples",
+     "status": "ok",
+     "found": "the author says that the scores use no sample",
+     "numbers": {}
+    },
+    {
+     "check": "families",
+     "status": "not checked",
+     "found": "only 116 other families fit in the budget and none beats the rival. Set a larger families_budget",
+     "numbers": {
+      "families": 116,
+      "evaluations": 18848,
+      "closed": false,
+      "best": {
+       "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+       "numbers": 3,
+       "score": 0.05713541474867137,
+       "search_score": 0.057034163152618236,
+       "design": [
+        [
+         "frame",
+         [
+          268.2063814474535
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          302.00765228541525,
+          859.4008357721723
+         ]
+        ]
+       ],
+       "from": "given",
+       "layout": [
+        [
+         "frame",
+         [
+          [
+           "free",
+           0
+          ]
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          [
+           "free",
+           1
+          ],
+          [
+           "free",
+           2
+          ]
+         ]
+        ]
+       ]
+      },
+      "front": [
+       {
+        "family": "ribbon(width=a, gap=b) + frame(thickness=c)",
+        "numbers": 3,
+        "score": 0.05713541438903958,
+        "search_score": 0.05703416315263772,
+        "design": [
+         [
+          "ribbon",
+          [
+           302.0058396856566,
+           859.404576099441
+          ]
+         ],
+         [
+          "frame",
+          [
+           268.20511997631127
+          ]
+         ]
+        ],
+        "from": "drawn at random",
+        "layout": [
+         [
+          "ribbon",
+          [
+           [
+            "free",
+            0
+           ],
+           [
+            "free",
+            1
+           ]
+          ]
+         ],
+         [
+          "frame",
+          [
+           [
+            "free",
+            2
+           ]
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+  }
+ },
+ {
+  "case": "silicon, 1 g",
+  "spreading": 4.314255072001677,
+  "design": [
+   [
+    "frame",
+    [
+     82.43061452607819,
+     1.4825864911082458,
+     0.0
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     109.44041834739535,
+     916.2385284880304
+    ]
+   ]
+  ],
+  "runs": [
+   4.315416062252858,
+   4.31567586391233,
+   4.314255072001677
+  ],
+  "fixed": 5.789895455502077,
+  "fixed_design": [
+   [
+    "frame",
+    [
+     123.04436262019912
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     143.26381769575522,
+     867.5707977397759
+    ]
+   ]
+  ],
+  "sheets": 11.041021063028289,
+  "sheets_design": [
+   [
+    "sheet",
+    [
+     20.0,
+     565.6268008843357
+    ]
+   ],
+   [
+    "sheet",
+    [
+     20.888525559248187,
+     565.6268008843357
+    ]
+   ],
+   [
+    "sheet",
+    [
+     20.0,
+     565.6268008843357
+    ]
+   ]
+  ],
+  "audit": {
+   "schema": "ufd.redteam.v3",
+   "name": "spreading sail of silicon, 1 g",
+   "claim": 0.34203827981263757,
+   "verdict": "incomplete",
+   "gain_left": 0.3308897561017313,
+   "errors": [],
+   "not_checked": [
+    "gaps",
+    "families"
+   ],
+   "checks": [
+    {
+     "check": "claim",
+     "status": "ok",
+     "found": "the program gives the claimed gain, 34.20%",
+     "numbers": {
+      "design": 0.23178972576047338,
+      "rival": 0.17271469021944263,
+      "gain": 0.3420382798126376
+     }
+    },
+    {
+     "check": "rival",
+     "status": "ok",
+     "found": "optimizing the rival leaves a gain of 34.20%",
+     "numbers": {
+      "before": 0.17271469021944263,
+      "after": 0.1727146902197699,
+      "rival": [
+       123.04442962552051,
+       143.26381769575522,
+       867.570357824409
+      ],
+      "gain": 0.34203827981009466,
+      "at_edge": []
+     }
+    },
+    {
+     "check": "mesh",
+     "status": "ok",
+     "found": "the gain is 33.34% with the finest mesh",
+     "numbers": {
+      "meshes": [
+       {
+        "mesh": 4,
+        "design": 0.23178972576047338,
+        "rival": 0.1727146902197699,
+        "gain": 0.34203827981009466
+       },
+       {
+        "mesh": 2,
+        "design": 0.23026715819453109,
+        "rival": 0.17269031088042205,
+        "gain": 0.3334109888422034
+       }
+      ]
+     }
+    },
+    {
+     "check": "simulator",
+     "status": "ok",
+     "found": "4 known results or methods agree, but the rival was not optimized with the second method",
+     "numbers": {
+      "comparisons": [
+       {
+        "known": "silica sheet of 206 nm (Ilic 2018), Gm",
+        "expected": 60.6,
+        "computed": 60.447662727592565
+       },
+       {
+        "known": "five silica sheets (Ilic 2018), Gm",
+        "expected": 9.4,
+        "computed": 9.369417324316693
+       },
+       {
+        "known": "silicon, gap, silicon and silica (Ilic 2018), Gm",
+        "expected": 9.0,
+        "computed": 8.962787944937954
+       },
+       {
+        "known": "second method",
+        "design": 0.23000563690393236,
+        "rival": 0.17282095368863223,
+        "gain": 0.3308897561017313,
+        "rival_optimized": false
+       }
+      ]
+     }
+    },
+    {
+     "check": "gaps",
+     "status": "not checked",
+     "found": "no limits were given that must hold at every point",
+     "numbers": {}
+    },
+    {
+     "check": "build",
+     "status": "ok",
+     "found": "the design meets the rules about what can be made",
+     "numbers": {
+      "rules": [
+       {
+        "rule": "ribbons and gaps of 50 nm or more",
+        "margin": 59.45041834739535
+       },
+       {
+        "rule": "sheet of 20 nm or more",
+        "margin": 62.44061452607819
+       }
+      ]
+     }
+    },
+    {
+     "check": "rules",
+     "status": "ok",
+     "found": "the gain does not depend on the rules chosen by the author",
+     "numbers": {
+      "rules": []
+     }
+    },
+    {
+     "check": "runs",
+     "status": "ok",
+     "found": "the usual run has a gain of 34.17%, and the worst 34.16%",
+     "numbers": {
+      "gains": [
+       0.34159645860019217,
+       0.34167722693892427,
+       0.34203827981009466
+      ]
+     }
+    },
+    {
+     "check": "samples",
+     "status": "ok",
+     "found": "the author says that the scores use no sample",
+     "numbers": {}
+    },
+    {
+     "check": "families",
+     "status": "not checked",
+     "found": "only 105 other families fit in the budget and none beats the rival. Set a larger families_budget",
+     "numbers": {
+      "families": 105,
+      "evaluations": 18975,
+      "closed": false,
+      "best": {
+       "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+       "numbers": 3,
+       "score": 0.17271072869776777,
+       "search_score": 0.17239255591837388,
+       "design": [
+        [
+         "frame",
+         [
+          121.78842536866577
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          144.91365569672968,
+          866.6903791482943
+         ]
+        ]
+       ],
+       "from": "given",
+       "layout": [
+        [
+         "frame",
+         [
+          [
+           "free",
+           0
+          ]
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          [
+           "free",
+           1
+          ],
+          [
+           "free",
+           2
+          ]
+         ]
+        ]
+       ]
+      },
+      "front": [
+       {
+        "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+        "numbers": 3,
+        "score": 0.17271072869776777,
+        "search_score": 0.17239255591837388,
+        "design": [
+         [
+          "frame",
+          [
+           121.78842536866577
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           144.91365569672968,
+           866.6903791482943
+          ]
+         ]
+        ],
+        "from": "given",
+        "layout": [
+         [
+          "frame",
+          [
+           [
+            "free",
+            0
+           ]
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           [
+            "free",
+            1
+           ],
+           [
+            "free",
+            2
+           ]
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+  }
+ },
+ {
+  "case": "nitride, 0.1 c",
+  "spreading": 0.6645264153922285,
+  "design": [
+   [
+    "frame",
+    [
+     148.83829684804493,
+     1.1401938761765573,
+     -0.02708001448406172
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     160.69708558298197,
+     982.5652942490199
+    ]
+   ]
+  ],
+  "runs": [
+   0.6645264370915739,
+   0.6645264153922285,
+   0.6645264238679632
+  ],
+  "fixed": 1.4843663591298877,
+  "fixed_design": [
+   [
+    "frame",
+    [
+     201.06674796082734
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     227.2502595471417,
+     922.852476496131
+    ]
+   ]
+  ],
+  "sheets": 5.97431901024552,
+  "sheets_design": [
+   [
+    "sheet",
+    [
+     26.81936587718569,
+     568.453468425555
+    ]
+   ],
+   [
+    "sheet",
+    [
+     32.14664061790969,
+     565.1750679023977
+    ]
+   ],
+   [
+    "sheet",
+    [
+     32.64551490947312,
+     562.6352137362867
+    ]
+   ],
+   [
+    "sheet",
+    [
+     32.14664061790969,
+     565.1750679023977
+    ]
+   ],
+   [
+    "sheet",
+    [
+     28.21251277420186,
+     584.8249320976023
+    ]
+   ]
+  ],
+  "audit": {
+   "schema": "ufd.redteam.v3",
+   "name": "spreading sail of nitride, 0.1 c",
+   "claim": 1.2337206238126126,
+   "verdict": "incomplete",
+   "gain_left": 1.0993681679485983,
+   "errors": [],
+   "not_checked": [
+    "gaps",
+    "families"
+   ],
+   "checks": [
+    {
+     "check": "claim",
+     "status": "ok",
+     "found": "the program gives the claimed gain, 123.37%",
+     "numbers": {
+      "design": 1.5048310749389284,
+      "rival": 0.6736881322116356,
+      "gain": 1.2337206238126126
+     }
+    },
+    {
+     "check": "rival",
+     "status": "ok",
+     "found": "optimizing the rival leaves a gain of 123.37%",
+     "numbers": {
+      "before": 0.6736881322116356,
+      "after": 0.6736881322121795,
+      "rival": [
+       201.06662192665587,
+       227.25026128364973,
+       922.852520640416
+      ],
+      "gain": 1.2337206238108092,
+      "at_edge": []
+     }
+    },
+    {
+     "check": "mesh",
+     "status": "ok",
+     "found": "the gain is 118.43% with the finest mesh",
+     "numbers": {
+      "meshes": [
+       {
+        "mesh": 4,
+        "design": 1.5048310749389284,
+        "rival": 0.6736881322121795,
+        "gain": 1.2337206238108092
+       },
+       {
+        "mesh": 2,
+        "design": 1.4696426769017588,
+        "rival": 0.6728324007384026,
+        "gain": 1.1842626414674644
+       }
+      ]
+     }
+    },
+    {
+     "check": "simulator",
+     "status": "ok",
+     "found": "4 known results or methods agree, but the rival was not optimized with the second method",
+     "numbers": {
+      "comparisons": [
+       {
+        "known": "silica sheet of 206 nm (Ilic 2018), Gm",
+        "expected": 60.6,
+        "computed": 60.447662727592565
+       },
+       {
+        "known": "five silica sheets (Ilic 2018), Gm",
+        "expected": 9.4,
+        "computed": 9.369417324316693
+       },
+       {
+        "known": "silicon, gap, silicon and silica (Ilic 2018), Gm",
+        "expected": 9.0,
+        "computed": 8.962787944937954
+       },
+       {
+        "known": "second method",
+        "design": 1.4159395571278155,
+        "rival": 0.6744598583255664,
+        "gain": 1.0993681679485983,
+        "rival_optimized": false
+       }
+      ]
+     }
+    },
+    {
+     "check": "gaps",
+     "status": "not checked",
+     "found": "no limits were given that must hold at every point",
+     "numbers": {}
+    },
+    {
+     "check": "build",
+     "status": "ok",
+     "found": "the design meets the rules about what can be made",
+     "numbers": {
+      "rules": [
+       {
+        "rule": "ribbons and gaps of 50 nm or more",
+        "margin": 110.70708558298196
+       },
+       {
+        "rule": "sheet of 20 nm or more",
+        "margin": 128.84829684804492
+       }
+      ]
+     }
+    },
+    {
+     "check": "rules",
+     "status": "ok",
+     "found": "the gain does not depend on the rules chosen by the author",
+     "numbers": {
+      "rules": []
+     }
+    },
+    {
+     "check": "runs",
+     "status": "ok",
+     "found": "the usual run has a gain of 123.37%, and the worst 123.37%",
+     "numbers": {
+      "gains": [
+       1.233720550871235,
+       1.2337205953207102,
+       1.2337206238108092
+      ]
+     }
+    },
+    {
+     "check": "samples",
+     "status": "ok",
+     "found": "the author says that the scores use no sample",
+     "numbers": {}
+    },
+    {
+     "check": "families",
+     "status": "not checked",
+     "found": "only 110 other families fit in the budget and none beats the rival. Set a larger families_budget",
+     "numbers": {
+      "families": 110,
+      "evaluations": 19146,
+      "closed": false,
+      "best": {
+       "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+       "numbers": 3,
+       "score": 0.6736874896592889,
+       "search_score": 0.6725930053806213,
+       "design": [
+        [
+         "frame",
+         [
+          200.79260930094256
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          227.55202238091456,
+          922.567391739617
+         ]
+        ]
+       ],
+       "from": "given",
+       "layout": [
+        [
+         "frame",
+         [
+          [
+           "free",
+           0
+          ]
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          [
+           "free",
+           1
+          ],
+          [
+           "free",
+           2
+          ]
+         ]
+        ]
+       ]
+      },
+      "front": [
+       {
+        "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+        "numbers": 3,
+        "score": 0.6736874896592889,
+        "search_score": 0.6725930053806213,
+        "design": [
+         [
+          "frame",
+          [
+           200.79260930094256
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           227.55202238091456,
+           922.567391739617
+          ]
+         ]
+        ],
+        "from": "given",
+        "layout": [
+         [
+          "frame",
+          [
+           [
+            "free",
+            0
+           ]
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           [
+            "free",
+            1
+           ],
+           [
+            "free",
+            2
+           ]
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+  }
+ },
+ {
+  "case": "silicon, 0.1 c",
+  "spreading": 0.1806884463728137,
+  "design": [
+   [
+    "ribbon",
+    [
+     95.83190573687457,
+     1018.9711014674075
+    ]
+   ],
+   [
+    "frame",
+    [
+     63.030399951781106,
+     1.2776018656397718,
+     0.003351822925714787
+    ]
+   ]
+  ],
+  "runs": [
+   0.1806884497258722,
+   0.1806884463728137,
+   0.18069571654353075
+  ],
+  "fixed": 0.28432612270553814,
+  "fixed_design": [
+   [
+    "frame",
+    [
+     94.19238129434105
+    ]
+   ],
+   [
+    "ribbon",
+    [
+     101.12141394713454,
+     1001.3099110370198
+    ]
+   ]
+  ],
+  "sheets": 1.3370365836935647,
+  "sheets_design": [
+   [
+    "sheet",
+    [
+     20.67116191136457,
+     517.7019608022233
+    ]
+   ],
+   [
+    "sheet",
+    [
+     20.67116191136457,
+     517.7019608022233
+    ]
+   ]
+  ],
+  "audit": {
+   "schema": "ufd.redteam.v3",
+   "name": "spreading sail of silicon, 0.1 c",
+   "claim": 0.5735711298269135,
+   "verdict": "incomplete",
+   "gain_left": 0.5258270545911881,
+   "errors": [],
+   "not_checked": [
+    "gaps",
+    "families"
+   ],
+   "checks": [
+    {
+     "check": "claim",
+     "status": "ok",
+     "found": "the program gives the claimed gain, 57.36%",
+     "numbers": {
+      "design": 5.534388169660302,
+      "rival": 3.5170880202085697,
+      "gain": 0.5735711298269136
+     }
+    },
+    {
+     "check": "rival",
+     "status": "ok",
+     "found": "optimizing the rival leaves a gain of 57.36%",
+     "numbers": {
+      "before": 3.5170880202085697,
+      "after": 3.5170997157901094,
+      "rival": [
+       93.78970646523847,
+       101.56121798401358,
+       1000.8561668304659
+      ],
+      "gain": 0.5735658971548415,
+      "at_edge": []
+     }
+    },
+    {
+     "check": "mesh",
+     "status": "ok",
+     "found": "the gain is 54.81% with the finest mesh",
+     "numbers": {
+      "meshes": [
+       {
+        "mesh": 4,
+        "design": 5.534388169660302,
+        "rival": 3.5170997157901094,
+        "gain": 0.5735658971548415
+       },
+       {
+        "mesh": 2,
+        "design": 5.41092421979417,
+        "rival": 3.495311939742164,
+        "gain": 0.5480518800829299
+       }
+      ]
+     }
+    },
+    {
+     "check": "simulator",
+     "status": "ok",
+     "found": "4 known results or methods agree, but the rival was not optimized with the second method",
+     "numbers": {
+      "comparisons": [
+       {
+        "known": "silica sheet of 206 nm (Ilic 2018), Gm",
+        "expected": 60.6,
+        "computed": 60.447662727592565
+       },
+       {
+        "known": "five silica sheets (Ilic 2018), Gm",
+        "expected": 9.4,
+        "computed": 9.369417324316693
+       },
+       {
+        "known": "silicon, gap, silicon and silica (Ilic 2018), Gm",
+        "expected": 9.0,
+        "computed": 8.962787944937954
+       },
+       {
+        "known": "second method",
+        "design": 5.373467168226948,
+        "rival": 3.521675115183123,
+        "gain": 0.5258270545911881,
+        "rival_optimized": false
+       }
+      ]
+     }
+    },
+    {
+     "check": "gaps",
+     "status": "not checked",
+     "found": "no limits were given that must hold at every point",
+     "numbers": {}
+    },
+    {
+     "check": "build",
+     "status": "ok",
+     "found": "the design meets the rules about what can be made",
+     "numbers": {
+      "rules": [
+       {
+        "rule": "ribbons and gaps of 50 nm or more",
+        "margin": 45.84190573687457
+       },
+       {
+        "rule": "sheet of 20 nm or more",
+        "margin": 43.04039995178111
+       }
+      ]
+     }
+    },
+    {
+     "check": "rules",
+     "status": "ok",
+     "found": "the gain does not depend on the rules chosen by the author",
+     "numbers": {
+      "rules": []
+     }
+    },
+    {
+     "check": "runs",
+     "status": "ok",
+     "found": "the usual run has a gain of 57.36%, and the worst 57.35%",
+     "numbers": {
+      "gains": [
+       0.5735025857884978,
+       0.5735658679539796,
+       0.5735658971548415
+      ]
+     }
+    },
+    {
+     "check": "samples",
+     "status": "ok",
+     "found": "the author says that the scores use no sample",
+     "numbers": {}
+    },
+    {
+     "check": "families",
+     "status": "not checked",
+     "found": "only 101 other families fit in the budget and none beats the rival. Set a larger families_budget",
+     "numbers": {
+      "families": 101,
+      "evaluations": 19204,
+      "closed": false,
+      "best": {
+       "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+       "numbers": 3,
+       "score": 3.512181718970594,
+       "search_score": 3.4432916293330043,
+       "design": [
+        [
+         "frame",
+         [
+          85.85632074185203
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          110.23177745215786,
+          995.5842446621367
+         ]
+        ]
+       ],
+       "from": "given",
+       "layout": [
+        [
+         "frame",
+         [
+          [
+           "free",
+           0
+          ]
+         ]
+        ],
+        [
+         "ribbon",
+         [
+          [
+           "free",
+           1
+          ],
+          [
+           "free",
+           2
+          ]
+         ]
+        ]
+       ]
+      },
+      "front": [
+       {
+        "family": "frame(thickness=a) + ribbon(width=b, gap=c)",
+        "numbers": 3,
+        "score": 3.512181718970594,
+        "search_score": 3.4432916293330043,
+        "design": [
+         [
+          "frame",
+          [
+           85.85632074185203
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           110.23177745215786,
+           995.5842446621367
+          ]
+         ]
+        ],
+        "from": "given",
+        "layout": [
+         [
+          "frame",
+          [
+           [
+            "free",
+            0
+           ]
+          ]
+         ],
+         [
+          "ribbon",
+          [
+           [
+            "free",
+            1
+           ],
+           [
+            "free",
+            2
+           ]
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+  }
+ }
+]
