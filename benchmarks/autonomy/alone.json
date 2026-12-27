@@ -1,0 +1,2645 @@
+{
+ "schema": "ufd.benchmark.autonomy.v1",
+ "test": "alone",
+ "budget": 600000,
+ "rows": [
+  {
+   "group": "coils",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 7.368227003999891,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "question": "coils 1",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 5,
+   "rival": 5.309651350443961,
+   "rival_family": "loop(radius=a, place=b, turns=c) + loop(radius=a, place=b, turns=c) + loop(radius=a, place=d, turns=mirror of c) + loop(radius=a, place=mirror of b, turns=c) + loop(radius=a, place=mirror of b, turns=c) + loop(radius=a, place=mirror of d, turns=mirror of c)",
+   "given": 2.7140390555665967,
+   "design": [
+    [
+     "loop",
+     [
+      1.3287052285267618,
+      -1.192796434509944,
+      0.9411032657989847
+     ]
+    ],
+    [
+     "loop",
+     [
+      1.3301925325121826,
+      0.2081251199967875,
+      0.37532893978665954
+     ]
+    ],
+    [
+     "loop",
+     [
+      1.3442535568415024,
+      1.1591832657888492,
+      0.9871041934718265
+     ]
+    ],
+    [
+     "loop",
+     [
+      1.3668472331163413,
+      -0.30940089393045334,
+      0.36829946721281515
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 4.59576642074989,
+    "by": {
+     "hunt": 4.59576642074989,
+     "genetic": 2.7126471778247927,
+     "scipy": 2.713843403927026,
+     "random": 2.6321173919519287,
+     "given": 2.713793974964518
+    },
+    "design": 6.189396634298709,
+    "gain": 0.3467604894699558
+   },
+   "choice": {
+    "coils 1": 0.10914756458478195,
+    "coils 2": 0.11313922760795822,
+    "coils 3": 0.0,
+    "coils 4": 0.02219270877260682,
+    "coils 5": 0.0,
+    "coils 6": 0.05129530829513076,
+    "coils 7": 0.0,
+    "coils 8": 0.0
+   }
+  },
+  {
+   "group": "coils",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 8.771933956999419,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "question": "coils 2",
+   "adopted": 1,
+   "audits": 1,
+   "not_checked": [],
+   "numbers": 5,
+   "rival": 5.233566101109041,
+   "rival_family": "loop(radius=a, place=b, turns=c) + loop(radius=a, place=d, turns=mirror of c) + loop(radius=a, place=e, turns=mirror of c) + loop(radius=a, place=mirror of b, turns=c) + loop(radius=a, place=mirror of b, turns=c)",
+   "given": 3.5228456143406035,
+   "design": [
+    [
+     "loop",
+     [
+      1.3684580525592138,
+      1.0244962570569256,
+      0.9997475659010986
+     ]
+    ],
+    [
+     "loop",
+     [
+      0.8387350750148486,
+      1.349706659848013,
+      0.06735678121718526
+     ]
+    ],
+    [
+     "loop",
+     [
+      1.494079912372633,
+      -0.11629062998899653,
+      0.3758229019418213
+     ]
+    ],
+    [
+     "loop",
+     [
+      1.4986218070218758,
+      0.023017458165537796,
+      0.39318015885960217
+     ]
+    ],
+    [
+     "loop",
+     [
+      1.4492512162639282,
+      -1.1263347640874506,
+      0.6517243612146002
+     ]
+    ],
+    [
+     "loop",
+     [
+      1.4587994556119148,
+      -1.3479642820855642,
+      0.5765450077011622
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 7.86670256185405,
+    "by": {
+     "hunt": 7.86670256185405,
+     "genetic": 3.505014767954643,
+     "scipy": 5.659900548762201,
+     "random": 3.5222765514081384,
+     "given": 3.5221656472129874
+    },
+    "design": 7.86670256185405,
+    "gain": 0.0
+   },
+   "choice": {
+    "coils 1": 0.0,
+    "coils 2": 0.0,
+    "coils 3": 0.16081399749945582,
+    "coils 4": 0.0,
+    "coils 5": 0.11482689804257004,
+    "coils 6": 0.0,
+    "coils 7": 0.10461398192791026,
+    "coils 8": 0.149919882082638
+   }
+  },
+  {
+   "group": "coating",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 11.41652289800004,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.1565571163424932,
+   "question": "coating 7",
+   "adopted": 0,
+   "audits": 1,
+   "not_checked": [
+    "gaps",
+    "build"
+   ],
+   "numbers": 4,
+   "rival": 820.2320165097568,
+   "rival_family": "layer(index=a, thickness=b) + layer(index=c, thickness=b) + layer(index=d, thickness=b) + layer(index=mirror of c, thickness=b)",
+   "given": 221.47025514342306,
+   "design": [
+    [
+     "layer",
+     [
+      1.3,
+      0.24097223405747234
+     ]
+    ],
+    [
+     "layer",
+     [
+      2.1754401996004846,
+      0.1968946864997941
+     ]
+    ],
+    [
+     "layer",
+     [
+      2.558106022741299,
+      0.3325800185705708
+     ]
+    ],
+    [
+     "layer",
+     [
+      1.7845383293452257,
+      0.49011259906756327
+     ]
+    ],
+    [
+     "layer",
+     [
+      2.6,
+      0.49629436753139905
+     ]
+    ],
+    [
+     "layer",
+     [
+      1.8681713052378737,
+      0.24838317384130149
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 822.0167951558946,
+    "by": {
+     "hunt": 822.0167951558946,
+     "genetic": 504.3544008569377,
+     "scipy": 500.94184484350654,
+     "random": 500.94184484351706,
+     "given": 228.61383326019768
+    },
+    "design": 954.5065713873479,
+    "gain": 0.1611764832692096
+   },
+   "choice": {
+    "coating 1": 0.03098559687307437,
+    "coating 2": 0.0708189459983592,
+    "coating 3": 0.21405655728657777,
+    "coating 4": 0.5180712843866663,
+    "coating 5": 0.0,
+    "coating 6": 0.33909767131863233,
+    "coating 7": 0.4203092574594704,
+    "coating 8": 0.021080029986833212
+   }
+  },
+  {
+   "group": "coating",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 11.415407544999653,
+   "conclusion": "undecided",
+   "why": "the audit found errors that a stronger rival does not correct: mesh",
+   "gain": 0.3496925714644373,
+   "question": "coating 3",
+   "adopted": 0,
+   "audits": 1,
+   "not_checked": [
+    "gaps",
+    "build",
+    "families"
+   ],
+   "numbers": 4,
+   "rival": 516.7351193068353,
+   "rival_family": "layer(index=a, thickness=b) + layer(index=c, thickness=b) + layer(index=mirror of a, thickness=b) + layer(index=d, thickness=b) + layer(index=mirror of d, thickness=mirror of b) + layer(index=mirror of d, thickness=mirror of b)",
+   "given": 145.0112802029766,
+   "design": [
+    [
+     "layer",
+     [
+      1.3,
+      0.24750960523234064
+     ]
+    ],
+    [
+     "layer",
+     [
+      2.0814623546421847,
+      0.2501114212791099
+     ]
+    ],
+    [
+     "layer",
+     [
+      2.6,
+      0.24493017626606275
+     ]
+    ],
+    [
+     "layer",
+     [
+      2.0512410119484668,
+      0.24998458350933522
+     ]
+    ],
+    [
+     "layer",
+     [
+      1.5342320413357815,
+      0.4977678489220152
+     ]
+    ],
+    [
+     "layer",
+     [
+      1.7145955247933347,
+      0.49581816744368745
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 546.5865340507806,
+    "by": {
+     "hunt": 546.5865340507806,
+     "genetic": 262.5926927923802,
+     "scipy": 192.3316805051577,
+     "random": 192.3316805053364,
+     "given": 151.53150959149426
+    },
+    "design": 705.6674284395958,
+    "gain": 0.291044298530113
+   },
+   "choice": {
+    "coating 1": 0.13913740546120054,
+    "coating 2": 0.15267689792133293,
+    "coating 3": 0.5155389482233956,
+    "coating 4": 0.1787679460206389,
+    "coating 5": 0.006680397629567554,
+    "coating 6": 0.13379114477451934,
+    "coating 7": 0.29990858620323224,
+    "coating 8": 0.0230538981938902
+   }
+  },
+  {
+   "group": "transformer",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 12.219328293000217,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.6401442070032494,
+   "question": "transformer 3",
+   "adopted": 1,
+   "audits": 2,
+   "not_checked": [
+    "gaps",
+    "build",
+    "families"
+   ],
+   "numbers": 4,
+   "rival": 31.293721538152198,
+   "rival_family": "section(impedance=a, length=0.25) + section(impedance=b, length=0.25) + section(impedance=mirror of b, length=0.25) + section(impedance=c, length=0.25) + section(impedance=d, length=0.25)",
+   "given": 1.905866481692729,
+   "design": [
+    [
+     "section",
+     [
+      4.40688564007686,
+      0.24764424099014448
+     ]
+    ],
+    [
+     "section",
+     [
+      3.6482815612858372,
+      0.2480873557600523
+     ]
+    ],
+    [
+     "section",
+     [
+      2.637233660516344,
+      0.24812433433451186
+     ]
+    ],
+    [
+     "section",
+     [
+      1.7964178725900632,
+      0.24726416895393122
+     ]
+    ],
+    [
+     "section",
+     [
+      1.2963821943695488,
+      0.24730924185968722
+     ]
+    ],
+    [
+     "section",
+     [
+      1.070252964440111,
+      0.24754676571978235
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 31.502956559147233,
+    "by": {
+     "hunt": 31.502956559147233,
+     "genetic": 14.103090520328493,
+     "scipy": 16.988268931593048,
+     "random": 7.840716105960424,
+     "given": 1.905866481692729
+    },
+    "design": 54.662129815087106,
+    "gain": 0.7351428496070903
+   },
+   "choice": {
+    "transformer 1": 0.5237855414180875,
+    "transformer 2": 0.14485044265752023,
+    "transformer 3": 0.0,
+    "transformer 4": 0.060502887108175044,
+    "transformer 5": 0.0,
+    "transformer 6": 0.0,
+    "transformer 7": 0.22683679921112962,
+    "transformer 8": 0.0
+   }
+  },
+  {
+   "group": "transformer",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 11.518385215000308,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.7706447819267808,
+   "question": "transformer 4",
+   "adopted": 2,
+   "audits": 3,
+   "not_checked": [
+    "gaps",
+    "build",
+    "families"
+   ],
+   "numbers": 4,
+   "rival": 30.27752311327696,
+   "rival_family": "section(impedance=a, length=0.25) + section(impedance=b, length=0.25) + section(impedance=c, length=0.25) + section(impedance=mirror of a, length=0.25) + section(impedance=d, length=0.25)",
+   "given": 1.537855793243977,
+   "design": [
+    [
+     "section",
+     [
+      7.615091819330537,
+      0.2494002914511877
+     ]
+    ],
+    [
+     "section",
+     [
+      5.98169383792144,
+      0.24927290857337808
+     ]
+    ],
+    [
+     "section",
+     [
+      3.8475765259267063,
+      0.24978334687057374
+     ]
+    ],
+    [
+     "section",
+     [
+      2.2500886775443942,
+      0.24873235976186997
+     ]
+    ],
+    [
+     "section",
+     [
+      1.420879816488191,
+      0.24952460078734817
+     ]
+    ],
+    [
+     "section",
+     [
+      1.0899721311583266,
+      0.24599027451686922
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 30.776555747520085,
+    "by": {
+     "hunt": 30.776555747520085,
+     "genetic": 6.8392676264015915,
+     "scipy": 6.839450813646215,
+     "random": 6.839453820857547,
+     "given": 1.5378557932439616
+    },
+    "design": 56.843063281975276,
+    "gain": 0.8469598660842865
+   },
+   "choice": {
+    "transformer 1": 0.0,
+    "transformer 2": 0.0,
+    "transformer 3": 0.0,
+    "transformer 4": 0.9895708723264921,
+    "transformer 5": 0.0,
+    "transformer 6": 0.0,
+    "transformer 7": 0.0,
+    "transformer 8": 0.0
+   }
+  },
+  {
+   "group": "reactor",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 2.3557479659993987,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 8.521200390842059e-16,
+   "question": "reactor 2",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 3,
+   "rival": 2.6057902025595836,
+   "rival_family": "tank(share=a) + tube(share=mirror of a)",
+   "given": 2.450574009152578,
+   "design": [
+    [
+     "tank",
+     [
+      1.0
+     ]
+    ],
+    [
+     "tube",
+     [
+      0.060682661335389715
+     ]
+    ],
+    [
+     "tube",
+     [
+      0.05350021712776283
+     ]
+    ],
+    [
+     "tube",
+     [
+      0.05821600146643224
+     ]
+    ],
+    [
+     "tube",
+     [
+      0.052121774471863135
+     ]
+    ],
+    [
+     "tube",
+     [
+      0.056774455181322445
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 2.605790202559584,
+    "by": {
+     "hunt": 2.6057902025595836,
+     "genetic": 2.6057902025595827,
+     "scipy": 2.605790202559584,
+     "random": 2.605790202559582,
+     "given": 2.450574009152578
+    },
+    "design": 2.6057902025595863,
+    "gain": 8.521200390842057e-16
+   },
+   "choice": {
+    "reactor 1": 0.0,
+    "reactor 2": 0.0,
+    "reactor 3": 0.0,
+    "reactor 4": 0.0,
+    "reactor 5": 0.0,
+    "reactor 6": 0.0,
+    "reactor 7": 5.154063238056542e-16,
+    "reactor 8": 1.481799820808456e-15
+   }
+  },
+  {
+   "group": "reactor",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 1.5876899049999338,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "question": "reactor 1",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 3,
+   "rival": 2.2134399369495226,
+   "rival_family": "tank(share=a) + tube(share=mirror of a)",
+   "given": 2.179249897616236,
+   "design": [
+    [
+     "tank",
+     [
+      0.9196183631740631
+     ]
+    ],
+    [
+     "tube",
+     [
+      0.13038163682593684
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 2.213439936949523,
+    "by": {
+     "hunt": 2.2134399369495226,
+     "genetic": 2.213439936949523,
+     "scipy": 2.2134399369495226,
+     "random": 2.2134399369495203,
+     "given": 2.179249897616236
+    },
+    "design": 2.213439936949523,
+    "gain": 0.0
+   },
+   "choice": {
+    "reactor 1": 0.0,
+    "reactor 2": 1.7041111457740755e-15,
+    "reactor 3": 1.6551088011475871e-15,
+    "reactor 4": 6.941087606744985e-16,
+    "reactor 5": 0.0,
+    "reactor 6": 3.0006613130420574e-15,
+    "reactor 7": 5.194800865413081e-16,
+    "reactor 8": 1.9302370112458497e-16
+   }
+  },
+  {
+   "group": "column",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 16.86696224499974,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.004761008432331714,
+   "question": "column 5",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 3.0032436423277886,
+   "rival_family": "segment(length=a, area=b) + segment(length=a, area=c) + segment(length=a, area=d) + segment(length=a, area=mirror of d) + segment(length=mirror of a, area=mirror of c) + segment(length=mirror of a, area=mirror of b)",
+   "given": 2.3675955488420186,
+   "design": [
+    [
+     "segment",
+     [
+      0.12792920898659504,
+      0.2003393745486412
+     ]
+    ],
+    [
+     "segment",
+     [
+      0.19356728499166154,
+      0.34028906758608546
+     ]
+    ],
+    [
+     "segment",
+     [
+      0.2685937655409481,
+      0.4842401948141569
+     ]
+    ],
+    [
+     "segment",
+     [
+      0.36436552436491676,
+      0.6273096108070573
+     ]
+    ],
+    [
+     "segment",
+     [
+      0.5142535537564886,
+      0.7642267392898829
+     ]
+    ],
+    [
+     "segment",
+     [
+      1.0,
+      0.8861811252709013
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 3.0032436423277886,
+    "by": {
+     "hunt": 3.0032436423277886,
+     "genetic": 2.956232957780003,
+     "scipy": 2.973298194369818,
+     "random": 2.9732981950564863,
+     "given": 2.3675955488420186
+    },
+    "design": 3.017542110633258,
+    "gain": 0.004761008432331714
+   },
+   "choice": {
+    "column 1": 0.006803559855761134,
+    "column 2": 0.004814440389064659,
+    "column 3": 0.0010264270816740591,
+    "column 4": 0.0011903149782056515,
+    "column 5": 0.006797142235131678,
+    "column 6": 0.001468014163693866,
+    "column 7": 0.0016964378628060769,
+    "column 8": 0.0015969026409373508
+   }
+  },
+  {
+   "group": "column",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 15.887230070000442,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.004871511961339122,
+   "question": "column 2",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 2.6680691191609185,
+   "rival_family": "segment(length=a, area=b) + segment(length=a, area=c) + segment(length=a, area=mirror of c) + segment(length=mirror of a, area=mirror of b) + segment(length=mirror of a, area=d) + segment(length=mirror of a, area=d)",
+   "given": 2.1591495364509683,
+   "design": [
+    [
+     "segment",
+     [
+      0.1482162154906379,
+      0.2916459788021415
+     ]
+    ],
+    [
+     "segment",
+     [
+      0.2051429733396049,
+      0.37255111794876683
+     ]
+    ],
+    [
+     "segment",
+     [
+      0.2744223282930223,
+      0.4497466539497611
+     ]
+    ],
+    [
+     "segment",
+     [
+      0.3666268253569516,
+      0.5224550078001773
+     ]
+    ],
+    [
+     "segment",
+     [
+      0.5146433015779898,
+      0.589262023738468
+     ]
+    ],
+    [
+     "segment",
+     [
+      0.9999999327367702,
+      0.6469469167199282
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 2.6680691191609185,
+    "by": {
+     "hunt": 2.6680691191609185,
+     "genetic": 2.653636204798886,
+     "scipy": 2.622499949329722,
+     "random": 2.622499949379744,
+     "given": 2.1591495364509683
+    },
+    "design": 2.6810666497885904,
+    "gain": 0.004871511961339122
+   },
+   "choice": {
+    "column 1": 0.002648588584600094,
+    "column 2": 0.010328015318426855,
+    "column 3": 0.0007065064646330853,
+    "column 4": 0.0015802924307749264,
+    "column 5": 0.0020135319822358524,
+    "column 6": 0.0015412331815087782,
+    "column 7": 0.0050020709185224325,
+    "column 8": 0.006800078038541723
+   }
+  },
+  {
+   "group": "dampers",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 31.98034301899952,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.0390816226097783,
+   "question": "dampers 4",
+   "adopted": 0,
+   "audits": 1,
+   "not_checked": [
+    "gaps",
+    "build",
+    "families"
+   ],
+   "numbers": 4,
+   "rival": 0.1841521871940362,
+   "rival_family": "damper(share=1, tuning=a, damping=b) + damper(share=1, tuning=c, damping=b) + damper(share=1, tuning=mirror of a, damping=b) + damper(share=1, tuning=mirror of c, damping=b) + damper(share=d, tuning=a, damping=b)",
+   "given": 0.1538755321297204,
+   "design": [
+    [
+     "damper",
+     [
+      0.7850645761233864,
+      1.0939275904173595,
+      0.05484601874274898
+     ]
+    ],
+    [
+     "damper",
+     [
+      0.6069772342898295,
+      0.9661209783624176,
+      0.04487460431597105
+     ]
+    ],
+    [
+     "damper",
+     [
+      0.8211819212631896,
+      0.8553415190999827,
+      0.04827005687946074
+     ]
+    ],
+    [
+     "damper",
+     [
+      0.6234226308078767,
+      1.021724496625905,
+      0.04679569120282754
+     ]
+    ],
+    [
+     "damper",
+     [
+      0.7694881063291233,
+      0.9115154523179907,
+      0.046584587038456915
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.18455183413582832,
+    "by": {
+     "hunt": 0.18455183413582832,
+     "genetic": 0.18150828928102927,
+     "scipy": 0.17233449736557727,
+     "random": 0.17232680443670562,
+     "given": 0.1538549786072166
+    },
+    "design": 0.1919778652481009,
+    "gain": 0.04023818645339008
+   },
+   "choice": {
+    "dampers 1": 0.012664772293299924,
+    "dampers 2": 0.0,
+    "dampers 3": 0.003562667186728065,
+    "dampers 4": 0.0,
+    "dampers 5": 0.0,
+    "dampers 6": 0.03549215181079566,
+    "dampers 7": 0.0,
+    "dampers 8": 0.010433389171617362
+   }
+  },
+  {
+   "group": "dampers",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 31.21852118700008,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.029103549500707298,
+   "question": "dampers 3",
+   "adopted": 1,
+   "audits": 2,
+   "not_checked": [
+    "gaps",
+    "build",
+    "families"
+   ],
+   "numbers": 4,
+   "rival": 0.2036094834866977,
+   "rival_family": "damper(share=1, tuning=a, damping=b) + damper(share=1, tuning=a, damping=c) + damper(share=1, tuning=d, damping=b) + damper(share=1, tuning=mirror of a, damping=b) + damper(share=1, tuning=mirror of d, damping=b)",
+   "given": 0.16896091310544295,
+   "design": [
+    [
+     "damper",
+     [
+      0.4068980648221563,
+      1.1045003539317308,
+      0.05403660922778875
+     ]
+    ],
+    [
+     "damper",
+     [
+      0.5335122459769754,
+      0.8417259022637116,
+      0.05606822289370523
+     ]
+    ],
+    [
+     "damper",
+     [
+      0.5829517831497509,
+      0.9579368538207406,
+      0.06109062655420128
+     ]
+    ],
+    [
+     "damper",
+     [
+      0.30820499749997154,
+      0.8980792586265522,
+      0.04610517411173323
+     ]
+    ],
+    [
+     "damper",
+     [
+      0.3060489526678638,
+      1.0264095004845866,
+      0.04762194149409695
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.20444734139719467,
+    "by": {
+     "hunt": 0.20444734139719467,
+     "genetic": 0.18872318470229682,
+     "scipy": 0.18882644102819676,
+     "random": 0.18881833050422014,
+     "given": 0.16892262999300975
+    },
+    "design": 0.21042788869119725,
+    "gain": 0.02925226248055597
+   },
+   "choice": {
+    "dampers 1": 0.015064317269695328,
+    "dampers 2": 0.009533892350061385,
+    "dampers 3": 0.00933058438523969,
+    "dampers 4": 0.03561145323148239,
+    "dampers 5": 0.007351869351806429,
+    "dampers 6": 0.009408155920888648,
+    "dampers 7": 0.012523831051115233,
+    "dampers 8": 0.0014051850271323133
+   }
+  },
+  {
+   "group": "achromat",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 2.0914607899994735,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "question": "achromat 2",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 3,
+   "rival": 18.551939958236535,
+   "rival_family": "lens(power=1, glass=a) + lens(power=b, glass=mirror of a) + lens(power=b, glass=mirror of a) + lens(power=b, glass=mirror of a)",
+   "given": 0.955391019999705,
+   "design": [
+    [
+     "lens",
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    [
+     "lens",
+     [
+      -0.9144526210114358,
+      1.0
+     ]
+    ],
+    [
+     "lens",
+     [
+      -0.9144526210114358,
+      1.0
+     ]
+    ],
+    [
+     "lens",
+     [
+      -0.9144526210114358,
+      1.0
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 18.551939974381085,
+    "by": {
+     "hunt": 18.551939974381085,
+     "genetic": 12.915977512396775,
+     "scipy": 13.666295217370429,
+     "random": 12.917010940207225,
+     "given": 0.955391019999705
+    },
+    "design": 18.5519399745036,
+    "gain": 6.603909423091076e-12
+   },
+   "choice": {
+    "achromat 1": 0.0,
+    "achromat 2": 0.0,
+    "achromat 3": 0.0,
+    "achromat 4": 0.0,
+    "achromat 5": 0.0,
+    "achromat 6": 0.0,
+    "achromat 7": 0.0,
+    "achromat 8": 0.0
+   }
+  },
+  {
+   "group": "achromat",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 2.0506544350000695,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 2.5444497441377994e-11,
+   "question": "achromat 1",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 3,
+   "rival": 12.859066919025405,
+   "rival_family": "lens(power=1, glass=a) + lens(power=b, glass=mirror of a) + lens(power=b, glass=mirror of a) + lens(power=b, glass=mirror of a)",
+   "given": 0.9577555744730561,
+   "design": [
+    [
+     "lens",
+     [
+      0.5520832422307087,
+      2.631615233132084e-13
+     ]
+    ],
+    [
+     "lens",
+     [
+      -0.4097508159716725,
+      0.999999999999917
+     ]
+    ],
+    [
+     "lens",
+     [
+      -0.40975157519722705,
+      0.9999999999999051
+     ]
+    ],
+    [
+     "lens",
+     [
+      -0.40975091385106643,
+      0.9999999999999606
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 12.85906691936989,
+    "by": {
+     "hunt": 12.85906691936989,
+     "genetic": 9.73303050830288,
+     "scipy": 9.7330291677408,
+     "random": 8.492372678384443,
+     "given": 0.9577555744730561
+    },
+    "design": 12.85906691936989,
+    "gain": 0.0
+   },
+   "choice": {
+    "achromat 1": 0.0,
+    "achromat 2": 0.0,
+    "achromat 3": 0.0,
+    "achromat 4": 0.0,
+    "achromat 5": 0.0,
+    "achromat 6": 0.0,
+    "achromat 7": 0.0,
+    "achromat 8": 0.0
+   }
+  },
+  {
+   "group": "antennas",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 19.90529292500014,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 2.159867182948219e-05,
+   "question": "antennas 5",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 5,
+   "rival": 8.978807869732908,
+   "rival_family": "gap(width=a) + gap(width=b) + gap(width=c) + gap(width=d) + gap(width=e)",
+   "given": 4.7073160023974525,
+   "design": [
+    [
+     "gap",
+     [
+      0.4394041140736311
+     ]
+    ],
+    [
+     "gap",
+     [
+      0.4857842972096964
+     ]
+    ],
+    [
+     "gap",
+     [
+      0.4929080023580451
+     ]
+    ],
+    [
+     "gap",
+     [
+      0.6221432899418389
+     ]
+    ],
+    [
+     "gap",
+     [
+      0.7177606288296502
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 8.979959156297017,
+    "by": {
+     "hunt": 8.979959156297017,
+     "genetic": 8.979755819375134,
+     "scipy": 8.031656267180255,
+     "random": 7.0084374862884005,
+     "given": 4.707315964937921
+    },
+    "design": 8.979959156297017,
+    "gain": 0.0
+   },
+   "choice": {
+    "antennas 1": 1.0687123918503195e-05,
+    "antennas 2": 1.936684688171262e-05,
+    "antennas 3": 2.1051570116478843e-05,
+    "antennas 4": 0.0,
+    "antennas 5": 9.772166174237896e-05,
+    "antennas 6": 0.0,
+    "antennas 7": 3.373644003008469e-05,
+    "antennas 8": 2.890463435573269e-05
+   }
+  },
+  {
+   "group": "antennas",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 13.311198022000099,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.00032656658755176205,
+   "question": "antennas 6",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 9.317663888534817,
+   "rival_family": "gap(width=a) + gap(width=b) + gap(width=c) + gap(width=d)",
+   "given": 5.814752567131914,
+   "design": [
+    [
+     "gap",
+     [
+      0.3000004286694101
+     ]
+    ],
+    [
+     "gap",
+     [
+      0.47703447829274137
+     ]
+    ],
+    [
+     "gap",
+     [
+      0.4148886025273175
+     ]
+    ],
+    [
+     "gap",
+     [
+      0.6379180560720321
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 9.32092680848959,
+    "by": {
+     "hunt": 9.32092680848959,
+     "genetic": 7.258759771330958,
+     "scipy": 8.588885654571653,
+     "random": 8.588874167477767,
+     "given": 5.8147523934233885
+    },
+    "design": 9.320928247961811,
+    "gain": 1.5443445174459648e-07
+   },
+   "choice": {
+    "antennas 1": 6.685787406470039e-05,
+    "antennas 2": 3.717511124332276e-05,
+    "antennas 3": 0.0,
+    "antennas 4": 8.348458275286319e-08,
+    "antennas 5": 7.1369402485922544e-06,
+    "antennas 6": 0.0,
+    "antennas 7": 0.0,
+    "antennas 8": 1.388229424101512e-06
+   }
+  },
+  {
+   "group": "tariff",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 10.965362337999977,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 3 free numbers",
+   "gain": 0.023160808909580246,
+   "question": "tariff 6",
+   "adopted": 0,
+   "audits": 1,
+   "not_checked": [
+    "gaps",
+    "build",
+    "families"
+   ],
+   "numbers": 3,
+   "rival": 0.15797207161265273,
+   "rival_family": "offer(fee=0, price=a) + offer(fee=b, price=a) + offer(fee=b, price=c)",
+   "given": 0.13223640798128514,
+   "design": [
+    [
+     "offer",
+     [
+      0.3925197366609798,
+      0.21372108870122136
+     ]
+    ],
+    [
+     "offer",
+     [
+      0.03941115158352712,
+      0.3414686502237809
+     ]
+    ],
+    [
+     "offer",
+     [
+      0.11163277480076786,
+      0.19941285002267053
+     ]
+    ],
+    [
+     "offer",
+     [
+      0.18880901672434852,
+      0.09818426994731337
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.15810207472921975,
+    "by": {
+     "hunt": 0.15810207472921975,
+     "genetic": 0.15806906145057986,
+     "scipy": 0.1572545648113802,
+     "random": 0.15723833239040072,
+     "given": 0.13223640798128514
+    },
+    "design": 0.16261751297255433,
+    "gain": 0.028560271907045767
+   },
+   "choice": {
+    "tariff 1": 0.01460721090179777,
+    "tariff 2": 0.01989255761148793,
+    "tariff 3": 0.02417922764864313,
+    "tariff 4": 0.00869349936461653,
+    "tariff 5": 0.012292071521689983,
+    "tariff 6": 0.02343547088499379,
+    "tariff 7": 0.022645605955428253,
+    "tariff 8": 0.00878850078318013
+   }
+  },
+  {
+   "group": "tariff",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 11.665020884000114,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 3 free numbers",
+   "gain": 0.015676768799804917,
+   "question": "tariff 2",
+   "adopted": 0,
+   "audits": 1,
+   "not_checked": [
+    "gaps",
+    "build",
+    "families"
+   ],
+   "numbers": 3,
+   "rival": 0.12266296009002842,
+   "rival_family": "offer(fee=0, price=a) + offer(fee=0, price=a) + offer(fee=b, price=c)",
+   "given": 0.10518267291799788,
+   "design": [
+    [
+     "offer",
+     [
+      0.17521630684518308,
+      0.30758159135702523
+     ]
+    ],
+    [
+     "offer",
+     [
+      0.1128847059305147,
+      0.24156043047865472
+     ]
+    ],
+    [
+     "offer",
+     [
+      0.020912861471927478,
+      0.4336073202285077
+     ]
+    ],
+    [
+     "offer",
+     [
+      0.42881063995728613,
+      0.0886374269536738
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.12275630704536672,
+    "by": {
+     "hunt": 0.12273346835751532,
+     "genetic": 0.12273369535199588,
+     "scipy": 0.12275630704536672,
+     "random": 0.12270941584640281,
+     "given": 0.10518267291799789
+    },
+    "design": 0.12554810354639873,
+    "gain": 0.022742591140349717
+   },
+   "choice": {
+    "tariff 1": 0.017256182568074513,
+    "tariff 2": 0.01720470225928409,
+    "tariff 3": 0.008256000107633166,
+    "tariff 4": 0.010281396637828273,
+    "tariff 5": 0.012984330177303792,
+    "tariff 6": 0.009477194719072471,
+    "tariff 7": 0.007972290790134402,
+    "tariff 8": 0.009538605124639643
+   }
+  },
+  {
+   "group": "network",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 4.468616642999223,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "question": "network 2",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 0.286771918213715,
+   "rival_family": "point(x=a, y=b) + point(x=c, y=b)",
+   "given": 0.26630867843247796,
+   "design": [
+    [
+     "point",
+     [
+      0.28867512325241684,
+      0.4999999993716006
+     ]
+    ],
+    [
+     "point",
+     [
+      1.4663658420534502,
+      0.4999999993716006
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.286771918213715,
+    "by": {
+     "hunt": 0.286771918213715,
+     "genetic": 0.28677191821371373,
+     "scipy": 0.286771918213715,
+     "random": 0.2867719182137149,
+     "given": 0.26630867843247796
+    },
+    "design": 0.286771918213715,
+    "gain": 0.0
+   },
+   "choice": {
+    "network 1": 0.0,
+    "network 2": 0.0,
+    "network 3": 0.0,
+    "network 4": 1.6257334861009896e-16,
+    "network 5": 0.0,
+    "network 6": 0.0,
+    "network 7": 0.0,
+    "network 8": 0.0
+   }
+  },
+  {
+   "group": "network",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 2.889647655000772,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "question": "network 6",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 0.29314348148940217,
+   "rival_family": "point(x=a, y=b) + point(x=c, y=b)",
+   "given": 0.27179467331551593,
+   "design": [
+    [
+     "point",
+     [
+      0.2886751415496944,
+      0.5000000126745089
+     ]
+    ],
+    [
+     "point",
+     [
+      1.390572830524805,
+      0.5000000126745089
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.2931434814894022,
+    "by": {
+     "hunt": 0.2931434814894022,
+     "genetic": 0.2931434814894018,
+     "scipy": 0.29314348148940217,
+     "random": 0.2931434814894005,
+     "given": 0.27179467331551593
+    },
+    "design": 0.2931434814894022,
+    "gain": 0.0
+   },
+   "choice": {
+    "network 1": 0.0,
+    "network 2": 0.0,
+    "network 3": 0.0,
+    "network 4": 0.0,
+    "network 5": 1.6598719377644698e-16,
+    "network 6": 0.0,
+    "network 7": 0.0,
+    "network 8": 0.0
+   }
+  },
+  {
+   "group": "orbits",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 1.3489195160000236,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 2.1431898551280133e-16,
+   "question": "orbits 2",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 2,
+   "rival": 2.0720945873623364,
+   "rival_family": "stop(log radius=a)",
+   "given": 1.9184953893906525,
+   "design": [
+    [
+     "stop",
+     [
+      7.334192239325197
+     ]
+    ],
+    [
+     "stop",
+     [
+      3.370280576199587
+     ]
+    ],
+    [
+     "stop",
+     [
+      7.334192239325197
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 2.0720945873623373,
+    "by": {
+     "hunt": 2.0720945873623364,
+     "genetic": 2.0720945873623373,
+     "scipy": 2.0720945873623364,
+     "random": 2.0720945873623364,
+     "given": 1.9184953893906525
+    },
+    "design": 2.072094587362338,
+    "gain": 4.2863797102560247e-16
+   },
+   "choice": {
+    "orbits 1": 0.0,
+    "orbits 2": 2.1431898551280133e-16,
+    "orbits 3": 2.1253297048040755e-16,
+    "orbits 4": 2.133730173767222e-16,
+    "orbits 5": 0.0,
+    "orbits 6": 0.0,
+    "orbits 7": 2.087370530404101e-16,
+    "orbits 8": 0.0
+   }
+  },
+  {
+   "group": "orbits",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 1.2906547270004012,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 2.250051174007368e-16,
+   "question": "orbits 3",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 2,
+   "rival": 1.9736849320592758,
+   "rival_family": "stop(log radius=a)",
+   "given": 1.8714609016067303,
+   "design": [
+    [
+     "stop",
+     [
+      6.716559843993528
+     ]
+    ],
+    [
+     "stop",
+     [
+      3.024570871126919
+     ]
+    ],
+    [
+     "stop",
+     [
+      6.716559843993528
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 1.9736849320592762,
+    "by": {
+     "hunt": 1.9736849320592758,
+     "genetic": 1.9736849320592762,
+     "scipy": 1.9736849320592758,
+     "random": 1.9736849320592758,
+     "given": 1.8714609016067303
+    },
+    "design": 1.9736849320592766,
+    "gain": 2.2500511740073677e-16
+   },
+   "choice": {
+    "orbits 1": 2.1518463413030366e-16,
+    "orbits 2": 2.0909814010884178e-16,
+    "orbits 3": 2.250051174007368e-16,
+    "orbits 4": 2.129064608712177e-16,
+    "orbits 5": 2.2183871133488588e-16,
+    "orbits 6": 0.0,
+    "orbits 7": 0.0,
+    "orbits 8": 0.0
+   }
+  },
+  {
+   "group": "mirror",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 3.473869784999806,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "question": "mirror 2",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 3,
+   "rival": 999.9999999902856,
+   "rival_family": "surface(curvature=a, conic=b)",
+   "given": 283.01894277407274,
+   "design": [
+    [
+     "surface",
+     [
+      0.5000000000000049,
+      -1.0000000000016267
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 1000.0,
+    "by": {
+     "hunt": 1000.0,
+     "genetic": 999.9999999343203,
+     "scipy": 999.9998468576609,
+     "random": 999.99999496859,
+     "given": 295.3028187196804
+    },
+    "design": 1000.0,
+    "gain": 0.0
+   },
+   "choice": {
+    "mirror 1": 0.0,
+    "mirror 2": 0.0,
+    "mirror 3": 0.0,
+    "mirror 4": 0.0,
+    "mirror 5": 0.0,
+    "mirror 6": 0.0,
+    "mirror 7": 0.0,
+    "mirror 8": 0.0
+   }
+  },
+  {
+   "group": "mirror",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 3.3006805109998822,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 2.4491100703629898e-11,
+   "question": "mirror 2",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 3,
+   "rival": 999.9999999754809,
+   "rival_family": "surface(curvature=a, conic=b)",
+   "given": 567.4713723583441,
+   "design": [
+    [
+     "surface",
+     [
+      0.5000000000000105,
+      -1.0000000000031386
+     ]
+    ],
+    [
+     "term",
+     [
+      -0.003503178817320693,
+      1.5106249659677609
+     ]
+    ],
+    [
+     "term",
+     [
+      2.1305179842556754e-13,
+      0.9002473366948595
+     ]
+    ],
+    [
+     "term",
+     [
+      0.0035031788169333222,
+      1.5115419116008488
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 1000.0,
+    "by": {
+     "hunt": 1000.0,
+     "genetic": 999.9999989550147,
+     "scipy": 999.9998946064982,
+     "random": 999.9999990663272,
+     "given": 581.8555922590223
+    },
+    "design": 1000.0,
+    "gain": 0.0
+   },
+   "choice": {
+    "mirror 1": 0.0,
+    "mirror 2": 0.0,
+    "mirror 3": 0.0,
+    "mirror 4": 0.0,
+    "mirror 5": 0.0,
+    "mirror 6": 0.0,
+    "mirror 7": 0.0,
+    "mirror 8": 0.0
+   }
+  },
+  {
+   "group": "quadrature",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 4.086219695999716,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0038180443994754332,
+   "question": "quadrature 3",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 993.7716946219699,
+   "rival_family": "node(place=a, weight=1) + node(place=a, weight=b) + node(place=c, weight=1) + node(place=mirror of a, weight=1) + node(place=mirror of a, weight=b) + node(place=mirror of c, weight=1)",
+   "given": 1.7011888071271688,
+   "design": [
+    [
+     "node",
+     [
+      0.33337816305764967,
+      0.9983163197084536
+     ]
+    ],
+    [
+     "node",
+     [
+      0.3342228402399606,
+      0.78689390152202
+     ]
+    ],
+    [
+     "node",
+     [
+      0.9280707460554591,
+      0.9957405392814788
+     ]
+    ],
+    [
+     "node",
+     [
+      0.6666045360458689,
+      0.9999592537166972
+     ]
+    ],
+    [
+     "node",
+     [
+      0.6664441452070358,
+      0.789726441395488
+     ]
+    ],
+    [
+     "node",
+     [
+      0.07247009406399392,
+      0.9998491900178341
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 990.2454943776794,
+    "by": {
+     "hunt": 990.2454943776794,
+     "genetic": 735.8790144586724,
+     "scipy": 776.8458594705857,
+     "random": 445.79793500682223,
+     "given": 1.7011888069996768
+    },
+    "design": 999.9999999998889,
+    "gain": 0.009850593289838458
+   },
+   "choice": {
+    "quadrature 1": 0.10055260316040614,
+    "quadrature 2": 0.0,
+    "quadrature 3": 0.20036590773598328,
+    "quadrature 4": 0.0,
+    "quadrature 5": 0.10477646435534786,
+    "quadrature 6": 0.0,
+    "quadrature 7": 0.0,
+    "quadrature 8": 0.0
+   }
+  },
+  {
+   "group": "quadrature",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 5.8827480410000135,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.07265604164042204,
+   "question": "quadrature 6",
+   "adopted": 2,
+   "audits": 3,
+   "not_checked": [
+    "mesh",
+    "gaps",
+    "build"
+   ],
+   "numbers": 4,
+   "rival": 931.4145091474625,
+   "rival_family": "node(place=a, weight=b) + node(place=c, weight=1) + node(place=d, weight=1) + node(place=mirror of a, weight=b)",
+   "given": 1.4313667282181854,
+   "design": [
+    [
+     "node",
+     [
+      0.9224963352563921,
+      0.8632224078295995
+     ]
+    ],
+    [
+     "node",
+     [
+      0.0693675909987997,
+      0.7838658036136954
+     ]
+    ],
+    [
+     "node",
+     [
+      0.6628556738776177,
+      0.8993434961537341
+     ]
+    ],
+    [
+     "node",
+     [
+      0.302996785324798,
+      0.7792480300717592
+     ]
+    ],
+    [
+     "node",
+     [
+      0.6423382806696157,
+      0.5600365609010987
+     ]
+    ],
+    [
+     "node",
+     [
+      0.351288882885651,
+      0.6728292555651527
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 997.6839451348742,
+    "by": {
+     "hunt": 997.6839451348742,
+     "genetic": 50.8301483734942,
+     "scipy": 908.6110281335001,
+     "random": 709.2048771056674,
+     "given": 1.4313667217386423
+    },
+    "design": 999.9999999998404,
+    "gain": 0.0023214314275179495
+   },
+   "choice": {
+    "quadrature 1": 0.0,
+    "quadrature 2": 0.20950416458912577,
+    "quadrature 3": 0.0,
+    "quadrature 4": 0.11763277558472962,
+    "quadrature 5": 0.0,
+    "quadrature 6": 0.0,
+    "quadrature 7": 0.0,
+    "quadrature 8": 0.041825019070687995
+   }
+  },
+  {
+   "group": "cryogenics",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 4.098428514000261,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.027322925904353465,
+   "question": "cryogenics 2",
+   "adopted": 0,
+   "audits": 1,
+   "not_checked": [
+    "mesh",
+    "gaps",
+    "build"
+   ],
+   "numbers": 4,
+   "rival": 2.0899302455064372,
+   "rival_family": "intercept(place=a, temperature=b) + intercept(place=c, temperature=d) + intercept(place=mirror of a, temperature=mirror of d)",
+   "given": 1.0,
+   "design": [
+    [
+     "intercept",
+     [
+      0.806774513483292,
+      0.8459400656129216
+     ]
+    ],
+    [
+     "intercept",
+     [
+      0.14120920081486613,
+      0.18037368295476527
+     ]
+    ],
+    [
+     "intercept",
+     [
+      0.2921608485178838,
+      0.35479275891014306
+     ]
+    ],
+    [
+     "intercept",
+     [
+      0.6246130944843256,
+      0.6872473977133048
+     ]
+    ],
+    [
+     "intercept",
+     [
+      0.4531853504957638,
+      0.5236360294420301
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 2.0899302455064377,
+    "by": {
+     "hunt": 2.0899302455064377,
+     "genetic": 2.089930245505995,
+     "scipy": 2.0612442037644314,
+     "random": 2.029962102918165,
+     "given": 1.0
+    },
+    "design": 2.147033254749677,
+    "gain": 0.027322925904353246
+   },
+   "choice": {
+    "cryogenics 1": 0.00215513744943488,
+    "cryogenics 2": 0.027322925904224908,
+    "cryogenics 3": 0.0,
+    "cryogenics 4": 0.0052923391656415,
+    "cryogenics 5": 0.0,
+    "cryogenics 6": 0.0,
+    "cryogenics 7": 0.0,
+    "cryogenics 8": 0.0
+   }
+  },
+  {
+   "group": "cryogenics",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 4.290653566999936,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.04094439182984608,
+   "question": "cryogenics 2",
+   "adopted": 0,
+   "audits": 1,
+   "not_checked": [
+    "mesh",
+    "gaps",
+    "build"
+   ],
+   "numbers": 4,
+   "rival": 4.5613392670481385,
+   "rival_family": "intercept(place=a, temperature=b) + intercept(place=c, temperature=mirror of b) + intercept(place=mirror of a, temperature=d)",
+   "given": 1.0,
+   "design": [
+    [
+     "intercept",
+     [
+      0.13791938011504024,
+      0.1824058741327285
+     ]
+    ],
+    [
+     "intercept",
+     [
+      0.4469586058596196,
+      0.5269798008156822
+     ]
+    ],
+    [
+     "intercept",
+     [
+      0.8031456531814999,
+      0.8476468931316047
+     ]
+    ],
+    [
+     "intercept",
+     [
+      0.618942564771414,
+      0.6900946990141215
+     ]
+    ],
+    [
+     "intercept",
+     [
+      0.28676157192415924,
+      0.3578993881044332
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 4.5613392670481385,
+    "by": {
+     "hunt": 4.5613392670481385,
+     "genetic": 4.480024631568967,
+     "scipy": 4.274562248173319,
+     "random": 4.48002463156903,
+     "given": 1.0
+    },
+    "design": 4.74810052926702,
+    "gain": 0.04094439182984608
+   },
+   "choice": {
+    "cryogenics 1": 0.0,
+    "cryogenics 2": 0.04094439182920214,
+    "cryogenics 3": 0.030371129584838463,
+    "cryogenics 4": 0.025002840947230504,
+    "cryogenics 5": 0.01002398954470994,
+    "cryogenics 6": 0.007460569053620487,
+    "cryogenics 7": 0.0,
+    "cryogenics 8": 0.0
+   }
+  },
+  {
+   "group": "slide",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 3.464557695999247,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.009284280500255832,
+   "question": "slide 6",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 0.32840148232995703,
+   "rival_family": "corner(along=a, down=b) + corner(along=c, down=d) + corner(along=mirror of a, down=mirror of b)",
+   "given": 0.24424542969895896,
+   "design": [
+    [
+     "corner",
+     [
+      0.004750148870452729,
+      0.09105387860102356
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.7746833737225538,
+      1.162565767330344
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.14633937112974568,
+      0.6594216220781727
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.045286100403649686,
+      0.33609149048795084
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.5335942985950178,
+      1.1481374880053143
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.313949011610954,
+      0.9611730560913363
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.3284014823299572,
+    "by": {
+     "hunt": 0.3284014823299572,
+     "genetic": 0.3284014823299329,
+     "scipy": 0.3284014823266391,
+     "random": 0.3284014823299562,
+     "given": 0.24424542969895896
+    },
+    "design": 0.33145045380862254,
+    "gain": 0.0092842805002991
+   },
+   "choice": {
+    "slide 1": 0.0075064176488418635,
+    "slide 2": 0.009096624843302523,
+    "slide 3": 0.006024978971225615,
+    "slide 4": 0.009149915224344742,
+    "slide 5": 0.01036394691402113,
+    "slide 6": 0.009284280483084493,
+    "slide 7": 0.009891079898122379,
+    "slide 8": 0.008258826154735995
+   }
+  },
+  {
+   "group": "slide",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 3.355014807000771,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.007534767206481999,
+   "question": "slide 7",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 0.34887995927111043,
+   "rival_family": "corner(along=a, down=b) + corner(along=c, down=d) + corner(along=mirror of a, down=mirror of b) + corner(along=mirror of a, down=mirror of b)",
+   "given": 0.26643607361422905,
+   "design": [
+    [
+     "corner",
+     [
+      0.7643039139653585,
+      1.1167373152531033
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.5203609535974766,
+      1.0726186807589766
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.04319471202727548,
+      0.30081165999995857
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.004516644765136741,
+      0.08106432038526848
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.14031537634498414,
+      0.5956862970667097
+     ]
+    ],
+    [
+     "corner",
+     [
+      0.3032569581239287,
+      0.8804041485417294
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.3488799592711334,
+    "by": {
+     "hunt": 0.3488799592711334,
+     "genetic": 0.34887995927111676,
+     "scipy": 0.34649372622464636,
+     "random": 0.3488799592711182,
+     "given": 0.26643607361422905
+    },
+    "design": 0.3515086885472252,
+    "gain": 0.007534767206415789
+   },
+   "choice": {
+    "slide 1": 0.011492379568730263,
+    "slide 2": 0.007418437218414445,
+    "slide 3": 0.007658530381741558,
+    "slide 4": 0.0088638985448329,
+    "slide 5": 0.00824756370453888,
+    "slide 6": 0.008711667624934064,
+    "slide 7": 0.007534767204058297,
+    "slide 8": 0.007328564497212599
+   }
+  },
+  {
+   "group": "insulation",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 4.97771159200056,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 2.40789873448908e-07,
+   "question": "insulation 3",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 2,
+   "rival": 2.4940518140544636,
+   "rival_family": "foam(share=1) + wool(share=1)",
+   "given": 1.921184635182529,
+   "design": [
+    [
+     "foam",
+     [
+      1.0
+     ]
+    ],
+    [
+     "foam",
+     [
+      1.0
+     ]
+    ],
+    [
+     "wool",
+     [
+      0.9999991428980699
+     ]
+    ],
+    [
+     "wool",
+     [
+      0.9999988571039136
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 2.494051814054465,
+    "by": {
+     "hunt": 2.4940518140544636,
+     "genetic": 2.494051814054465,
+     "scipy": 2.4940518140544645,
+     "random": 2.494051814054464,
+     "given": 1.921184635182529
+    },
+    "design": 2.4940524145968843,
+    "gain": 2.4078987291472987e-07
+   },
+   "choice": {
+    "insulation 1": 0.0,
+    "insulation 2": 0.0,
+    "insulation 3": 0.0,
+    "insulation 4": 0.0,
+    "insulation 5": 0.0,
+    "insulation 6": 0.0,
+    "insulation 7": 0.0,
+    "insulation 8": 0.0
+   }
+  },
+  {
+   "group": "insulation",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 3.932161480001014,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 2.479872798851503e-07,
+   "question": "insulation 2",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 2,
+   "rival": 1.8409923824204077,
+   "rival_family": "foam(share=1) + foam(share=1) + wool(share=1) + wool(share=1)",
+   "given": 1.5050081459042892,
+   "design": [
+    [
+     "foam",
+     [
+      1.0
+     ]
+    ],
+    [
+     "foam",
+     [
+      1.0
+     ]
+    ],
+    [
+     "wool",
+     [
+      0.9999988828968918
+     ]
+    ],
+    [
+     "wool",
+     [
+      0.9999991171166072
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 1.840992382420409,
+    "by": {
+     "hunt": 1.8409923824204077,
+     "genetic": 1.840992382420409,
+     "scipy": 1.840992382420409,
+     "random": 1.8409923824204089,
+     "given": 1.5050081459042892
+    },
+    "design": 1.840992838963101,
+    "gain": 2.479872791614819e-07
+   },
+   "choice": {
+    "insulation 1": 0.0,
+    "insulation 2": 0.0,
+    "insulation 3": 0.0,
+    "insulation 4": 0.0,
+    "insulation 5": 0.0,
+    "insulation 6": 0.0,
+    "insulation 7": 0.0,
+    "insulation 8": 0.0
+   }
+  },
+  {
+   "group": "warehouses",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 23.952254941999854,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "question": "warehouses 8",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 2.817264890880615,
+   "rival_family": "site(x=a, y=b) + site(x=a, y=mirror of b) + site(x=mirror of a, y=b) + site(x=mirror of a, y=mirror of b)",
+   "given": 2.278439443935067,
+   "design": [
+    [
+     "site",
+     [
+      0.7500000000002596,
+      0.7500000000000244
+     ]
+    ],
+    [
+     "site",
+     [
+      0.25000000010012,
+      0.24999999999992592
+     ]
+    ],
+    [
+     "site",
+     [
+      0.24999999999986852,
+      0.7499999999999785
+     ]
+    ],
+    [
+     "site",
+     [
+      0.7499999999996073,
+      0.2500000000000791
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 2.8172648908806175,
+    "by": {
+     "hunt": 2.8172648908806166,
+     "genetic": 2.8172648908806175,
+     "scipy": 2.8172648908806166,
+     "random": 2.817264890880577,
+     "given": 2.274468699825807
+    },
+    "design": 2.8172648908806175,
+    "gain": 0.0
+   },
+   "choice": {
+    "warehouses 1": 0.0,
+    "warehouses 2": 0.0,
+    "warehouses 3": 4.1112099138749553e-16,
+    "warehouses 4": 2.267576685416477e-16,
+    "warehouses 5": 0.0,
+    "warehouses 6": 0.0,
+    "warehouses 7": 0.0,
+    "warehouses 8": 0.0
+   }
+  },
+  {
+   "group": "warehouses",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 21.766879640001207,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0014183894804028364,
+   "question": "warehouses 2",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 4,
+   "rival": 2.7146129716260634,
+   "rival_family": "site(x=a, y=b) + site(x=a, y=mirror of b) + site(x=mirror of a, y=b) + site(x=mirror of a, y=mirror of b)",
+   "given": 1.8859458144368166,
+   "design": [
+    [
+     "site",
+     [
+      0.24748118381956816,
+      0.2294218554453587
+     ]
+    ],
+    [
+     "site",
+     [
+      0.7525188593394642,
+      0.2294218386259198
+     ]
+    ],
+    [
+     "site",
+     [
+      0.8407794027322412,
+      0.7281428179307736
+     ]
+    ],
+    [
+     "site",
+     [
+      0.15922059023997054,
+      0.7281427657383038
+     ]
+    ],
+    [
+     "site",
+     [
+      0.5000000506956986,
+      0.7037703654024537
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 2.7146129716260643,
+    "by": {
+     "hunt": 2.7146129716260643,
+     "genetic": 2.714612971626057,
+     "scipy": 2.714612971626059,
+     "random": 2.7146129716260528,
+     "given": 1.8826479435061363
+    },
+    "design": 2.7201970571601555,
+    "gain": 0.0020570466554376944
+   },
+   "choice": {
+    "warehouses 1": 5.344297171089869e-13,
+    "warehouses 2": 0.002057046655438184,
+    "warehouses 3": 0.0,
+    "warehouses 4": 0.0,
+    "warehouses 5": 0.0,
+    "warehouses 6": 2.845896876199344e-16,
+    "warehouses 7": 0.0,
+    "warehouses 8": 0.0
+   }
+  },
+  {
+   "group": "sampling",
+   "control": false,
+   "catalogue": 0,
+   "seconds": 11.570446015000925,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 5 free numbers",
+   "gain": 0.02356855507745879,
+   "question": "sampling 8",
+   "adopted": 0,
+   "audits": 1,
+   "not_checked": [
+    "mesh",
+    "gaps",
+    "build",
+    "families"
+   ],
+   "numbers": 5,
+   "rival": 0.020659862648543723,
+   "rival_family": "sample(size=a, accept=b, gap=c) + sample(size=a, accept=d, gap=c) + sample(size=a, accept=e, gap=1)",
+   "given": 0.01604159618491278,
+   "design": [
+    [
+     "sample",
+     [
+      31.847071669324226,
+      0.37337570758526806,
+      3.2927995612069
+     ]
+    ],
+    [
+     "sample",
+     [
+      24.34172693246261,
+      1.0285153887133085,
+      3.442390738317233
+     ]
+    ],
+    [
+     "sample",
+     [
+      48.474297201162166,
+      3.4813337754467977,
+      5.462786204715594
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.020659862648543723,
+    "by": {
+     "hunt": 0.020659862648543723,
+     "genetic": 0.018653302253139752,
+     "scipy": 0.01348090489655972,
+     "random": 0.017712173860717387,
+     "given": 0.013068257529227594
+    },
+    "design": 0.02114678575926866,
+    "gain": 0.02356855507745879
+   },
+   "choice": {
+    "sampling 1": 0.0,
+    "sampling 2": 0.0,
+    "sampling 3": 0.0,
+    "sampling 4": 0.0064439336263065385,
+    "sampling 5": 0.0,
+    "sampling 6": 0.0,
+    "sampling 7": 0.0,
+    "sampling 8": 0.0
+   }
+  },
+  {
+   "group": "sampling",
+   "control": false,
+   "catalogue": 1,
+   "seconds": 9.489411243001086,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "question": "sampling 7",
+   "adopted": 0,
+   "audits": 0,
+   "not_checked": [],
+   "numbers": 5,
+   "rival": 0.021044472517613596,
+   "rival_family": "sample(size=a, accept=b, gap=c) + sample(size=d, accept=e, gap=1)",
+   "given": 0.015958231644883875,
+   "design": [
+    [
+     "sample",
+     [
+      34.038948625967606,
+      0.27678614443486305,
+      2.75532954275016
+     ]
+    ],
+    [
+     "sample",
+     [
+      43.99566770645095,
+      2.019331127039439,
+      1.894382307079946
+     ]
+    ]
+   ],
+   "referee": {
+    "rival": 0.02117652144704729,
+    "by": {
+     "hunt": 0.02117652144704729,
+     "genetic": 0.021044472517613596,
+     "scipy": 0.01576937294109584,
+     "random": 0.020352662958948674,
+     "given": 0.014714949636183337
+    },
+    "design": 0.02231077403749223,
+    "gain": 0.05356179924456357
+   },
+   "choice": {
+    "sampling 1": 0.020683138901022694,
+    "sampling 2": 0.0,
+    "sampling 3": 0.0,
+    "sampling 4": 0.0,
+    "sampling 5": 0.0,
+    "sampling 6": 0.0,
+    "sampling 7": 0.0,
+    "sampling 8": 0.03415487130630002
+   }
+  }
+ ]
+}

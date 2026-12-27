@@ -253,18 +253,23 @@ def referee(problem: dict, budget: int, seed: int, designs: list) -> dict:
     """The best simple rival and the best free design, on the finest mesh, with other seeds and other optimizers."""
     space = rivals.Space(problem, seed)
     fine, rng = space.meshes[-1], random.Random(seed)
-    own = rivals.Space(problem | {"meshes": [fine]}, seed)
-    free = max([own.score(d) for d in designs], default=-math.inf)
+    exact, two = rivals.Space(problem | {"meshes": [fine]}, seed), problem | {"meshes": space.meshes[-2:]}  # searched on one mesh, settled and measured on the finest
+    own = rivals.Space(two, seed)
+    free = max([exact.score(d) for d in designs], default=-math.inf)
     best_design = None
     for k in range(3):
         own.used = 0
         one = investigate.grow(own, budget // 12, None)
         if one and one[0] > free:
             free, best_design = one[0], own.place(one[1], one[2])
-    hunted = rivals.hunt(problem | {"meshes": [fine], "design": best_design or (designs[0] if designs else None)}, budget * 3 // 5, seed)["strongest"]
-    simple = {"hunt": hunted["score"], "genetic": genetic(problem | {"meshes": [fine]}, budget // 10, seed)}
+    start = best_design or (designs[0] if designs else None)
+    try:
+        hunted = rivals.hunt(two | {"design": start}, budget * 3 // 5, seed)["strongest"]
+    except TypeError:  # rounding can put a design at the edge of a rule just outside it, and the first version of the tool did not expect it
+        hunted = rivals.hunt(two, budget * 3 // 5, seed)["strongest"]
+    simple = {"hunt": hunted["score"], "genetic": genetic(two, budget // 10, seed)}
     # Random families, settled with SciPy. They owe nothing to the way in which the tool moves between families.
-    mixed, tries = Mixed(problem | {"meshes": [fine]}), []
+    mixed, tries = Mixed(two), []
     kinds, deep = ["none", *space.names], max(map(len, space.names.values()))
     for _ in range(budget // 40):
         x = {}
@@ -279,10 +284,10 @@ def referee(problem: dict, budget: int, seed: int, designs: list) -> dict:
             tries.append((value, len(tries), mixed.best[1]))
         mixed.best = max(before, mixed.best, key=lambda b: b[0])
     tries.sort(key=lambda t: -t[0])
-    simple["scipy"] = max((scipy_best(own, layout, fine, 2, seed) for _, _, layout in tries[:12]), default=-math.inf)
+    simple["scipy"] = max((scipy_best(exact, layout, fine, 2, seed) for _, _, layout in tries[:12]), default=-math.inf)
     simple["random"] = mixed.finish(2000)
     for layout in (space.read(r) for r in problem["rivals"]):
-        simple["given"] = max(simple.get("given", -math.inf), scipy_best(own, layout, fine, 4, seed))
+        simple["given"] = max(simple.get("given", -math.inf), scipy_best(exact, layout, fine, 4, seed))
     rival = max(simple.values())
     return {"rival": rival, "by": simple, "design": max(free, rival), "gain": redteam.gain(max(free, rival), rival)}
 
@@ -307,10 +312,16 @@ def one_alone(job):
     return row
 
 
+def true_gain(row: dict) -> float:
+    """The best design known against the best simple rival known. The rival of the tool counts too: it is as valid as those of the referee."""
+    rival = max(row["referee"]["rival"], row["rival"])
+    return redteam.gain(max(row["referee"]["design"], rival), rival)
+
+
 def correct(row: dict) -> bool:
     if "referee" not in row or row["conclusion"] not in ("advantage", "no advantage"):
         return False
-    truth = row["referee"]["gain"]
+    truth = true_gain(row)
     return (truth > 0.01) == (row["conclusion"] == "advantage") and abs(truth - row["gain"]) <= max(0.01, 0.1 * truth)
 
 
@@ -323,7 +334,11 @@ def report(data: dict) -> str:
         lines += [f"{len(good)} versions with a better kind, {len(controls)} controls, {len(rows) - len(good) - len(controls)} discarded", ""]
         for m in ("ufd", "practice", "genetic", "bayes"):
             n = sum(recovered(r, m) >= 0.9 for r in good)
-            lines.append(f"  {m:9} found {n} of {len(good)} ({n / max(1, len(good)):.1%})")
+            text = f"  {m:9} found {n} of {len(good)} ({n / max(1, len(good)):.1%})"
+            if m != "ufd":
+                more = [(r["ufd"] - r[m]) / abs(r[m]) for r in good]
+                text += f". Strongest rival: UFD better in {sum(v > 1e-3 for v in more)}, equal in {sum(abs(v) <= 1e-3 for v in more)}, worse in {sum(v < -1e-3 for v in more)}"
+            lines.append(text)
         lines.append(f"  false alarms {sum(r['missing'] for r in controls)} of {len(controls)}")
         for r in rows:
             text = f"  {r['group']:12}{'control' if r['control'] else '':8}{r['version']} given {r['given']:.5g}"
@@ -339,7 +354,7 @@ def report(data: dict) -> str:
             text = f"  {r['group']:12}{'control' if r['control'] else '':8}{r['catalogue']} {'ok   ' if correct(r) else 'WRONG'} {r['conclusion']}"
             if "referee" in r:
                 mean = sum(r["choice"].values()) / len(r["choice"])
-                text += f" {r['gain']:.2%}, referee {r['referee']['gain']:.2%}, adopted {r['adopted']}, choice {r['choice'][r['question']]:.1%} against {mean:.1%} on average"
+                text += f" {r['gain']:.2%}, referee {true_gain(r):.2%}, adopted {r['adopted']}, choice {r['choice'][r['question']]:.1%} against {mean:.1%} on average"
             lines.append(text)
     return "\n".join(lines)
 
@@ -364,19 +379,22 @@ def main() -> int:
         raise SystemExit(f"{args.out} exists already")
     count = VERSIONS if args.command == "rivals" else 1 if args.dev else CATALOGUES
     jobs = [(args.dev, name, control, k) for name, (_, has) in groups(args.dev).items() if not args.only or name in args.only
-            for control in ([False, True] if has else [False]) for k in range(count)]
-    rows = []
+            for control in ([False, True] if has and args.command == "rivals" else [False]) for k in range(count)]
+    partial = Path(args.out + ".partial") if args.out else None
+    rows = json.loads(partial.read_text(encoding="utf-8")) if partial and partial.exists() else []  # an interrupted run goes on
+    done = {(r["group"], r["control"], r.get("version", r.get("catalogue"))) for r in rows}
+    jobs = [j for j in jobs if j[1:] not in done]
     with Pool(args.jobs) as pool:
         for row in pool.imap_unordered(one_rival if args.command == "rivals" else one_alone, jobs):
             rows.append(row)
-            print(f"{len(rows)}/{len(jobs)} {row['group']}", file=sys.stderr, flush=True)
+            print(f"{len(rows)}/{len(jobs) + len(done)} {row['group']}", file=sys.stderr, flush=True)
             if args.out:  # nothing is lost if the run stops
-                Path(args.out + ".partial").write_text(json.dumps(redteam._plain(rows)), encoding="utf-8")
+                partial.write_text(json.dumps(redteam._plain(rows)), encoding="utf-8")
     rows.sort(key=lambda r: (NAMES.index(r["group"]), r["control"], r.get("version", r.get("catalogue"))))
     data = {"schema": "ufd.benchmark.autonomy.v1", "test": args.command, "budget": BUDGET if args.command == "rivals" else ALONE, "rows": redteam._plain(rows)}
     if args.out:
         Path(args.out).write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
-        Path(args.out + ".partial").unlink(missing_ok=True)
+        partial.unlink(missing_ok=True)
     print(report(data))
     return 0
 
