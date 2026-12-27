@@ -376,3 +376,25 @@ def question(payload):
         "published": [{"name": "field of a cylindrical magnet on its axis", "compute": on_axis, "value": exact, "tolerance": 1e-5}],
         "rules": [{"name": "without errors in the magnets", "score": lambda d, mesh: score_of(d, mesh, errors=(0.0, 0.0))}],
     }
+
+
+def check():
+    """A known field, and this program against the second one on every stored design."""
+    import json
+    from pathlib import Path
+
+    from . import levitation_second as second
+    for known in question(PAYLOAD)["published"]:
+        assert abs(known["compute"]() / known["value"] - 1) < known["tolerance"], known["name"]
+    worst = 0.0
+    for row in json.loads((Path(__file__).parent / "levitation" / "designs.json").read_text()):
+        body, rings = build(row["design"])
+        s = study(body, rings, 12, payload=row["payload"])
+        weight, kz, kx = second.study(body, rings, s[1], row["payload"])
+        worst = max(worst, abs(weight / s[2] - 1), abs(kz / s[3] - 1), abs(kx / s[4] - 1))
+        assert s[7] < 0.1 and min(kz / weight - STIFF_Z, kx / weight - STIFF_X) > 0
+    print(f"known field: correct. Largest difference between both programs: {worst:.2%}")
+
+
+if __name__ == "__main__":
+    check()

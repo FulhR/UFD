@@ -35,11 +35,13 @@ def _cylinder(radius, height, nr, na, nz):
     return np.stack([R * np.cos(F), R * np.sin(F), Z], -1).reshape(-1, 3) * 1e-3, W.reshape(-1) * 1e-9
 
 
-def study(floater, rings, volume, payload, br=1.45):
-    """Weight that the magnets hold (N) and stiffness in height and sideways with free tilt (N/m), for a given volume of the small magnet."""
+def _energy(floater, rings, volume, payload, br, moved=None, by=0.0):
+    """Energy (J) as a function of the place and tilt of the body. One fixed magnet can be moved sideways."""
     a, t, zm, slim = floater
     r = (volume / (2 * math.pi * slim)) ** (1 / 3)
     source = _source(rings)
+    if moved is not None:
+        source = magpylib.Collection(*[_source([ring]).move((by * 1e-3 * (i == moved), 0, 0)) for i, ring in enumerate(rings)])
     disc, dv = _cylinder(a, t, 6, 12, 6)
     small, sv = _cylinder(r, 2 * r * slim, 6, 12, 6)
     small = small + [0, 0, zm * 1e-3]
@@ -73,6 +75,23 @@ def study(floater, rings, volume, payload, br=1.45):
         field2 = (1e-7 * moment) ** 2 * (3 * (d @ axis) ** 2 / n ** 2 + 1) / n ** 6
         return out - 0.05 / (2 * MU0) * (field2 * blocks[1]).sum()
 
+    return energy
+
+
+def shift(floater, rings, volume, moved, by, payload=1.0):
+    """How far (mm) the body goes sideways when one fixed magnet is `by` mm off the axis. For small shifts."""
+    energy = _energy(floater, rings, volume, payload, 1.45, moved, by)
+    h, q = 3e-4, 5e-3
+    e0 = energy(0, 0, 0)
+    force = np.array([(energy(h, 0, 0) - energy(-h, 0, 0)) / (2 * h), (energy(0, 0, q) - energy(0, 0, -q)) / (2 * q)])
+    mixed = (energy(h, 0, q) - energy(h, 0, -q) - energy(-h, 0, q) + energy(-h, 0, -q)) / (4 * h * q)
+    stiff = np.array([[(energy(h, 0, 0) + energy(-h, 0, 0) - 2 * e0) / h ** 2, mixed], [mixed, (energy(0, 0, q) + energy(0, 0, -q) - 2 * e0) / q ** 2]])
+    return float(-np.linalg.solve(stiff, force)[0] * 1e3)
+
+
+def study(floater, rings, volume, payload, br=1.45):
+    """Weight that the magnets hold (N) and stiffness in height and sideways with free tilt (N/m), for a given volume of the small magnet."""
+    energy = _energy(floater, rings, volume, payload, br)
     h, q = 3e-4, 5e-3
     e0 = energy(0, 0, 0)
     up, down = energy(0, h, 0), energy(0, -h, 0)
@@ -82,3 +101,36 @@ def study(floater, rings, volume, payload, br=1.45):
     turn = 2 * (energy(0, 0, q) - e0) / q ** 2
     mixed = (energy(h, 0, q) - energy(h, 0, -q)) / (2 * h * q)
     return weight, kz, kx - mixed ** 2 / turn
+
+
+def travel(floater, rings, volume, payload=1.0, step=0.25, most=15.0):
+    """How far (mm) the body can be pushed up, down and sideways, with free tilt, and still be pulled back."""
+    energy = _energy(floater, rings, volume, payload, 1.45)
+    h = 1e-4
+    weight = -(energy(0, h, 0) - energy(0, -h, 0)) / (2 * h)
+
+    def tilted(x):  # the tilt that the body takes, by Newton's method
+        t = 0.0
+        for _ in range(8):
+            a, b, c = energy(x, 0, t - 2e-3), energy(x, 0, t), energy(x, 0, t + 2e-3)
+            bend = (a + c - 2 * b) / 4e-6
+            if bend <= 0:
+                return None
+            t -= max(-0.1, min(0.1, (c - a) / 4e-3 / bend))
+        return t
+    out = []
+    for way in ("up", "down", "side"):
+        d = step
+        while d <= most:
+            if way == "side":
+                t = tilted(d * 1e-3)
+                back = t is not None and energy(d * 1e-3 + h, 0, t) > energy(d * 1e-3 - h, 0, t)
+            else:
+                s = 1 if way == "up" else -1
+                push = -(energy(0, s * d * 1e-3 + h, 0) - energy(0, s * d * 1e-3 - h, 0)) / (2 * h) - weight
+                back = push * s < 0
+            if not back:
+                break
+            d += step
+        out.append(d - step)
+    return out
