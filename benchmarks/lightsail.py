@@ -8,6 +8,7 @@ A fixed sail must reflect the whole band. Here the distance between ribbons may 
     python -m benchmarks.lightsail alone                 the whole investigation, without help
     python -m benchmarks.lightsail duel [CASE ...]       best spreading sail, best fixed sail and audit
     python -m benchmarks.lightsail second [CASE ...]     the final designs in the second program, with tilt and other errors
+    python -m benchmarks.lightsail extra [CASE ...]      added after the results: equal averages in both programs, heat, time and free area
 
 Needs NumPy. Protocol and limits: LIGHTSAIL_PROTOCOL.md. Lengths in nm, distances in millions of km (Gm).
 """
@@ -238,11 +239,12 @@ def duel(case):
     flat = rivals.hunt(sheets(case), 40_000, 0)["strongest"]
     found = [rivals.hunt(problem(case, True, 6, 4), 40_000, s)["strongest"] for s in range(3)]
     best = max(found, key=lambda r: r["score"])
-    grid, count = fixed["design"], len(fixed["design"]) - 1
+    (thick, *_), bars = layout(fixed["design"])  # the frame can stand anywhere in the list
+    count = len(bars)
 
     def unpack(u):
         return [("frame", [u[0]])] + [("ribbon", list(u[1 + 2 * i:3 + 2 * i])) for i in range(count)]
-    start = [grid[0][1][0]] + [v for _, r in grid[1:] for v in r]
+    start = [thick] + [v for r in bars for v in r]
     gain = best["score"] / fixed["score"] - 1
 
     def other(design):
@@ -256,7 +258,7 @@ def duel(case):
         "runs": [r["score"] for r in found],
         "build": [{"name": "ribbons and gaps of 50 nm or more", "margin": lambda d: min(min(r) for r in layout(d)[1]) - 49.99},
                   {"name": "sheet of 20 nm or more", "margin": lambda d: layout(d)[0][0] - 19.99}]}, 1000, 0)
-    return {"case": case, "spreading": 1 / best["score"], "design": best["design"], "runs": [1 / r["score"] for r in found], "fixed": 1 / fixed["score"], "fixed_design": grid,
+    return {"case": case, "spreading": 1 / best["score"], "design": best["design"], "runs": [1 / r["score"] for r in found], "fixed": 1 / fixed["score"], "fixed_design": fixed["design"],
             "sheets": 1 / flat["score"], "sheets_design": flat["design"], "audit": redteam._plain(audit)}
 
 
@@ -278,6 +280,48 @@ def second(row):
     material = MATERIAL[CASES[case][0]]
     out["mass"] = {"spreading": material[1] * thickness * 1e-9 * AREA * sum(w for w, _ in ribbons) / sum(w + g for w, g in ribbons)
                    / float(np.max(spread(*layout(design)[0][1:], np.linspace(1, red.max(), 50), math.sqrt((1 + CASES[case][3]) / (1 - CASES[case][3])) - 1)))}
+    return out
+
+
+def extra(row):
+    """Decided after seeing the results of the other steps."""
+    case, out = row["case"], {"case": row["case"]}
+    material, payload, laser, last, _ = CASES[case]
+    index, density = MATERIAL[material]
+    for name, design in (("spreading", row["design"]), ("fixed", row["fixed_design"])):
+        lost = []
+
+        def dark(n, *rest):
+            lost.append(currents(complex(n, 1e-6), *rest, absorbed=True) / 1e-6)
+            return np.ones_like(lost[-1])
+        distance(design, case, 1, program=dark)
+        out[name] = {"first": distance(design, case, 4), "second": distance(design, case, 4, program=lambda *a: currents(*a, cells=(20, 14))),
+                     "absorbed over k, mean and largest": [float(lost[0].mean()), float(lost[0].max())]}
+    (thickness, opening, bend), ribbons = layout(row["design"])
+    b, w, red = speeds(48, last)
+    first, metal = sum(a + g for a, g in ribbons), sum(a for a, _ in ribbons)
+    grown = first * spread(opening, bend, red, red.max() - 1)
+    mirror = reflect(index, grown, [(first / 2, metal)] if len(ribbons) == 1 else [], thickness, laser * red)
+    mass = payload + density * thickness * 1e-9 * AREA * metal / grown.max()
+    out["seconds"] = float((w / b * C ** 2 * mass / (2 * POWER) / mirror).sum())  # as the laser clock sees it; dt = dx / v, without the delay of the light
+    out["growth"] = float(spread(opening, bend, math.sqrt((1 + last) / (1 - last)), math.sqrt((1 + last) / (1 - last)) - 1)) - 1
+    if payload == 1e-4 and last == 0.2:  # the area is free and the laser array has a given width: what counts is sqrt(kg/m2) times the mean of 1/R
+        def scale(rho, score):
+            return score * (payload + rho * AREA) * C ** 3 / (2 * POWER) / 1e9 / math.sqrt(rho)
+
+        def grid(design, mesh):
+            (t, *move), bars = layout(design)
+            wide = sum(a + g for a, g in bars) * float(np.max(spread(*move, np.linspace(1, math.sqrt(1.5), 50), math.sqrt(1.5) - 1)))
+            return scale(density * t * 1e-9 * sum(a for a, _ in bars) / wide, 1 / distance(design, case, mesh))
+        thick = {"thickness": [20, 1200]}
+        flat = sheets(case)
+        pile = flat["score"]
+        tries = {"spreading": problem(case, True, 6, 3), "fixed grid": problem(case, False, 5, 3)}
+        for q in tries.values():
+            q["parts"] = {"frame": q["parts"]["frame"] | thick, "ribbon": RIBBON}
+            q["score"] = grid
+        tries["sheets"] = flat | {"score": lambda d, m: scale(density * sum(v[0] for _, v in d) * 1e-9, pile(d, m))}
+        out["free area"] = {k: {"value": 1 / r["score"], "design": r["design"]} for k, r in ((k, rivals.hunt(q, 20_000, 0)["strongest"]) for k, q in tries.items())}
     return out
 
 
@@ -304,17 +348,17 @@ def main() -> int:
         (folder / "result.json").write_text(json.dumps(redteam._plain(result), indent=1) + "\n", encoding="utf-8")
         print(result["conclusion"], result.get("why"))
         return 0
-    if command not in ("kinds", "duel", "second"):
+    if command not in ("kinds", "duel", "second", "extra"):
         print(__doc__)
         return 2
     path = OUT / f"{command}.json"
     rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     todo = [c for c in names if c not in {r["case"] for r in rows}]
-    if command == "second":
+    if command in ("second", "extra"):
         saved = {r["case"]: r for r in json.loads((OUT / "duel.json").read_text(encoding="utf-8"))}
         todo = [saved[c] for c in todo]
     with Pool(4) as pool:
-        for row in pool.imap_unordered({"kinds": kinds, "duel": duel, "second": second}[command], todo):
+        for row in pool.imap_unordered({"kinds": kinds, "duel": duel, "second": second, "extra": extra}[command], todo):
             rows.append(redteam._plain(row))
             rows.sort(key=lambda r: list(CASES).index(r["case"]))
             path.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")

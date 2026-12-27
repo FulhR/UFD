@@ -414,3 +414,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** Weakly optimized rivals gave false advantages, and a new version crashed in three cases. Pairs of coils still fail.
 
 **Next priority.** Confirm it on subjects chosen by another person, and use it on a real open question.
+
+## 2026-12-27 · A light sail that spreads
+
+**Question.** Does a sail that opens its spacing during the flight need at least 10% less distance than the best fixed one?
+
+**Result.** [Protocol](LIGHTSAIL_PROTOCOL.md) · [Results](LIGHTSAIL.md). Yes in the eight cases, 25% to 88% less, with the spacing known to 1% and a second program that agrees. Calculated, not built.
+
+**What went wrong.** The first idea, flat sheets with growing gaps, gained only 1% to 5%.
+
+**Next priority.** Heat and absorption with real materials, a grid in two directions, and a mechanism. Then a specialist.
