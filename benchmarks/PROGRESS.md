@@ -444,3 +444,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** `ufd_investigate` was wrong or undecided in its nine runs. It cannot follow the ridge where several rules are just met.
 
 **Next priority.** Let `ufd_investigate` receive the rules as constraints, and repeat it on another subject chosen by a person.
+
+## 2026-12-27 · Rules that conflict
+
+**Question.** Does UFD investigate better alone when it receives the rules as constraints?
+
+**Result.** [Protocol](CONFLICTING_RULES_PROTOCOL.md) · [Results](CONFLICTING_RULES.md). Goal not met: 17 of 18 new cases right with them and 18 of 18 without. On levitation, already seen, it goes from 12.3 to 18.2 mm up to 19.8 to 20.8 mm.
+
+**What went wrong.** The new problems were too easy. SciPy 1.16 to 1.18 can crash, which cost one case. In levitation UFD still misses the strongest rival, 20.5 mm, so its gain is wrong in size. The figures of the previous entry were corrected: 21.1 mm against 20.5 mm, 2.8%.
+
+**Next priority.** Look for the rival by making the numbers of the best design equal or mirrored in pairs, and measure it on new problems as hard as levitation.

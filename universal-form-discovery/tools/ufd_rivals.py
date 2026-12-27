@@ -20,6 +20,10 @@ PROBLEM.py is your own Python file, and it is run. It defines `problem`, a dicti
   meshes           levels of detail, [1] by default. The search uses the first, and the last one confirms
   design           optional: the design whose rivals are wanted, as a list of (kind, [numbers])
   margin           smallest relative improvement that counts, 0.01 by default
+  terms(d, mesh)   optional, for a score with rules that conflict. It returns two lists: values whose minimum is the score, and values that
+                   must not be negative. Each list keeps its length and order for the same parts. The score must still be given, with a
+                   steep penalty for each broken rule. Without this, a search stops where several rules are just met. Needs SciPy.
+                   Versions 1.16 to 1.18 can close Python in rare cases: there each trip runs in a copy of the process where the system allows it
 
 Changes tried on a family
   add     a part of any kind, everywhere if the order matters
@@ -40,9 +44,12 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
+import pickle
 import random
 import runpy
 import sys
+import warnings
 from pathlib import Path
 from typing import Any, Callable, Iterator
 
@@ -52,13 +59,14 @@ except ImportError:
     import ufd_hybrid as hybrid
 
 SCHEMA = "ufd.rivals.v1"
-FIELDS = {"name", "parts", "score", "rivals", "numbers", "most", "ordered", "meshes", "design", "margin"}
+FIELDS = {"name", "parts", "score", "rivals", "numbers", "most", "ordered", "meshes", "design", "margin", "terms"}
 WIDTH = 3  # families of each size whose changes are tried
 SCREEN, FIT = 20, 150  # evaluations per free number to compare families, and to settle the promising ones
 SMALL = 8, 40  # the same with a small budget, so that slow programs also see several families
 REUSE = True
 SAME = 1e-4  # families with scores closer than this are not explored twice
 SCATTER = 0.1  # part of the budget for families drawn at random
+NEAR = 16  # changes that are settled at each step when a design with rules as constraints is simplified
 LEAPS = 40  # random combinations of changes tried after each family
 
 # A layout is a tuple of (kind, slots). A slot is ("free", id), ("mirror", id) or ("fixed", unit value).
@@ -94,6 +102,57 @@ def canonical(layout: Layout, ordered: bool) -> Layout:
     return tuple(out)
 
 
+class Crash(RuntimeError):
+    """A compiled library closed the process that was running it."""
+
+
+def guarded(version: str) -> bool:
+    """Whether this SciPy can close Python inside SLSQP. The first C version, 1.16, reads outside its memory when the set of active rules becomes empty."""
+    try:
+        return (1, 16) <= tuple(int(v) for v in version.split(".")[:2]) < (1, 19) and hasattr(os, "fork")
+    except ValueError:
+        return hasattr(os, "fork")
+
+
+def apart(work: Callable[[], Any]) -> Any:
+    """Run in a copy of this process, so that a crash of a compiled library loses only this piece of work. What it raises is raised here."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    read, write = os.pipe()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        child = os.fork()
+    if child == 0:
+        try:
+            os.close(read)
+            try:
+                data = pickle.dumps((work(), None))
+            except BaseException as error:  # noqa: BLE001  it is raised again in the first process
+                try:
+                    data = pickle.dumps((None, error))
+                    pickle.loads(data)
+                except Exception:  # noqa: BLE001
+                    data = pickle.dumps((None, RuntimeError(f"{type(error).__name__}: {error}")))
+            with os.fdopen(write, "wb") as pipe:
+                pipe.write(data)
+        finally:
+            os._exit(0)
+    os.close(write)
+    with os.fdopen(read, "rb") as pipe:
+        data = pipe.read()
+    os.waitpid(child, 0)
+    if not data:
+        raise Crash("a compiled library closed the process")
+    result, error = pickle.loads(data)
+    if error is not None:
+        raise error
+    return result
+
+
+class TermsError(ValueError):
+    """The terms and the score of a problem do not agree. It is an error of the problem, not of a design."""
+
+
 class Space:
     """The declared parts, the score and a memory of every family that was tried."""
 
@@ -117,6 +176,16 @@ class Space:
         self.rng, self.seed, self.used, self.effort = random.Random(seed), seed, 0, 1000  # effort: evaluations to settle on the finest mesh
         self.screen, self.settling = SCREEN, FIT
         self.known: dict[Layout, dict] = {}
+        self.terms = raw.get("terms")
+        self.guard, self.crashes = False, 0
+        if self.terms:
+            try:
+                import scipy
+                from scipy.optimize import minimize
+            except ImportError:
+                raise ValueError("terms need SciPy: pip install scipy") from None
+            self._minimize = minimize
+            self.guard = guarded(scipy.__version__)
 
     @staticmethod
     def _unit(b, value: float) -> float:
@@ -165,6 +234,87 @@ class Space:
             return -math.inf
         return value if math.isfinite(value) else -math.inf
 
+    # ---------------------------------------------------------- rules as constraints
+
+    def ridge(self, layout: Layout, u: list[float], budget: int, mesh: Any = None) -> tuple[float, list[float]]:
+        """Improve a point along the edge of the rules. The score is one more variable, and every rule a constraint."""
+        n, mesh, end = len(u), self.meshes[0] if mesh is None else mesh, self.used + budget
+        best = (self.score(self.place(layout, u), mesh), list(u))
+        first = self._terms(layout, u, mesh)
+        if first is None and best[0] > -math.inf:
+            raise TermsError("terms fail for a design that the score accepts")
+        if first is None or budget < 2 * n + 2:
+            return best
+        if min(first[1], default=0.0) >= 0 and abs(min(first[0]) - best[0]) > 1e-6 * max(1.0, abs(best[0])):
+            raise TermsError(f"terms give {min(first[0]):.9g} for an allowed design, and the score gives {best[0]:.9g}")
+        unit = max(1e-12, abs(min(first[0])), *(abs(v) for v in first[0]))
+        bad = [-1.0] * (len(first[0]) + len(first[1]))
+
+        def limits(x):
+            x = [min(1.0, max(0.0, float(v))) if v == v else 0.5 for v in x[:n]] + [float(x[n])]
+            found = self._terms(layout, x[:n], mesh)
+            if found is None or len(found[0]) + len(found[1]) != len(bad):
+                return bad
+            return [v / unit - x[n] for v in found[0]] + list(found[1])
+
+        slope = [0.0] * n + [-1.0]
+        last = list(u)
+
+        def watch(x):
+            last[:] = [min(1.0, max(0.0, float(v))) if v == v else 0.5 for v in x[:n]]
+            if self.used >= end:
+                raise StopIteration
+        def travel():
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    out = self._minimize(lambda x: -x[n], list(u) + [min(first[0]) / unit], jac=lambda x: slope, method="SLSQP", bounds=[(0, 1)] * n + [(None, None)],
+                                         constraints={"type": "ineq", "fun": limits}, callback=watch, options={"maxiter": max(1, budget // (n + 2)), "ftol": 1e-9})
+                return [min(1.0, max(0.0, float(v))) if v == v else 0.5 for v in out.x[:n]], self.used
+            except StopIteration:
+                return list(last), self.used
+        if self.guard:
+            try:
+                final, self.used = apart(travel)
+            except Crash:  # the evaluations spent are not known, so the whole budget is charged
+                self.crashes, self.used = self.crashes + 1, end
+                return best
+        else:
+            final, _ = travel()
+        value = self.score(self.place(layout, final), mesh)
+        return (value, final) if value > best[0] else best
+
+    def _terms(self, layout, u, mesh):
+        self.used += 1
+        try:
+            values, rules = self.terms(self.place(layout, u), mesh)
+        except (ArithmeticError, ValueError):
+            return None
+        rows = [float(v) for v in values], [float(v) for v in rules]
+        return rows if rows[0] and all(math.isfinite(v) for row in rows for v in row) else None
+
+    def shake(self, u: list[float]) -> list[float]:
+        """A push to some numbers of a point, small or large."""
+        width, part = self.rng.choice((0.005, 0.02, 0.06, 0.15)), self.rng.choice((0.3, 1.0))
+        return [min(1.0, max(0.0, v + self.rng.gauss(0, width))) if self.rng.random() < part else v for v in u]
+
+    def patrol(self, layout: Layout, u: list[float] | None, budget: int, fresh: float = 0.4) -> tuple[float, list[float] | None]:
+        """Many short trips along the edge of the rules, from pushes to the best point and from random points."""
+        n, end, best = size(layout), self.used + budget, (-math.inf, u)
+        if u is not None:
+            best = self.ridge(layout, u, min(budget, 60 * (n + 2)))
+        while end - self.used > 5 * (n + 2):
+            new = best[1] is None or best[0] == -math.inf or self.rng.random() < fresh
+            if new:  # the best of some random points
+                trials = [[self.rng.random() for _ in range(n)] for _ in range(8)]
+                start = max(trials, key=lambda v: self.score(self.place(layout, v)))
+            else:
+                start = self.shake(best[1])
+            found = self.ridge(layout, start, min(end - self.used, 60 * (n + 2)))
+            if found[0] > best[0]:
+                best = found
+        return best
+
     # ---------------------------------------------------------- optimizing one family
 
     def fit(self, layout: Layout, starts: list[list[float]], budget: int, wide: bool = True) -> dict:
@@ -183,6 +333,19 @@ class Space:
             return row
         end = row["spent"] + budget
         ranked = sorted(((cost(u), i) for i, u in enumerate(starts)), key=lambda p: p[0])
+        if self.terms:
+            def trip(found, before):
+                row["spent"] += self.used - before
+                if found[0] > row["score"]:
+                    row["score"], row["u"] = found
+            for value, i in ranked[:2]:
+                if row["spent"] < end and (wide or i == ranked[0][1]):
+                    before = self.used
+                    trip(self.ridge(layout, starts[i], max(20 * (n + 2), min(budget // 3, end - row["spent"]))), before)
+            if wide and end - row["spent"] > 10:
+                before = self.used
+                trip(self.patrol(layout, row["u"], end - row["spent"]), before)
+            return row
         for value, i in ranked[:2]:
             if math.isfinite(value) and row["spent"] < end:
                 climb(cost, starts[i], value, min(budget // 4, end - row["spent"]))
@@ -193,6 +356,11 @@ class Space:
     def trail(self, layout: Layout, budget: int) -> None:
         """Follow the valley of the best known point of a family."""
         row = self.known[layout]
+        if self.terms:
+            value, u = self.patrol(layout, row["u"], budget, 0.1)
+            if value > row["score"]:
+                row["score"], row["u"] = value, u
+            return
 
         def cost(u):
             value = self.score(self.place(layout, u))
@@ -234,6 +402,8 @@ class Space:
         value = self.score(self.place(layout, u), fine)
         if len(self.meshes) == 1 or not u or value == -math.inf:
             return value, u
+        if self.terms:
+            return self.ridge(layout, u, max(60 * len(u), min(self.effort, 200 * len(u))), fine)
 
         def cost(v):
             found = self.score(self.place(layout, v), fine)
@@ -515,6 +685,20 @@ def simplify(space: Space, design: list, limit: int, deadline: int) -> list[tupl
             if size(new) < size(layout):
                 start = space.starts(new, layout, row["u"], origin, 1)[0]
                 trials.append((space.score(space.place(new, start)), len(trials), new, start, name))
+        if space.terms and trials:
+            # A tie almost always breaks a rule, so its score says little. The changes that move the design least are settled and compared
+            here = space.place(layout, row["u"])
+
+            def moved(t):
+                there = space.place(t[2], t[3])
+                if len(there) != len(here):
+                    return 0.0
+                return sum(abs(x - y) / (b[1] - b[0]) for (k, v), (_, w) in zip(here, there) for x, y, b in zip(v, w, space.bounds[k]))
+            tried = []
+            for t in sorted(trials, key=lambda t: (moved(t), t[1]))[:NEAR]:
+                value, start = space.ridge(t[2], t[3], 30 * (size(t[2]) + 2))
+                tried.append((value, t[1], t[2], start, t[4]))
+            trials = tried
         trials = [t for t in trials if t[0] > -math.inf]
         if not trials:
             break
@@ -531,19 +715,51 @@ def simplify(space: Space, design: list, limit: int, deadline: int) -> list[tupl
     return path
 
 
+def smaller(space: Space, design: list, limit: int, budget: int) -> list[tuple[int, float, Layout]]:
+    """Simplify the design, and also the best designs with fewer parts. With conflicting rules, the best simple family often comes from one
+    of these and not from the full design, whose parts work together."""
+    ladder = [design]
+    while len(ladder[-1]) > 1 and sum(len(v) for k, v in ladder[-1]) > limit:
+        tried = []
+        for i in range(len(ladder[-1])):
+            rest = ladder[-1][:i] + ladder[-1][i + 1:]
+            layout = space.read([[k, {}] for k, _ in rest])
+            order, own = {}, list(range(len(rest)))  # the family may have its parts in another order
+            for place, (kind, _) in enumerate(layout):
+                order[place] = own.pop(next(j for j, o in enumerate(own) if rest[o][0] == kind))
+            u = [0.5] * size(layout)
+            for place, (kind, slots) in enumerate(layout):
+                for s, v, b in zip(slots, rest[order[place]][1], space.bounds[kind]):
+                    u[s[1]] = Space._unit(b, min(b[1], max(b[0], v)))
+            value, u = space.patrol(layout, u, budget // (4 * len(design) * len(ladder[-1])), 0.2)
+            tried.append((value, -i, layout, u))
+        value, _, layout, u = max(tried, key=lambda t: t[:2])
+        if value == -math.inf:
+            break
+        value, u = space.patrol(layout, u, budget // (4 * len(design)), 0.3)
+        ladder.append(space.place(layout, u))
+    path, end = [], space.used + budget // 2
+    for k, one in enumerate(reversed(ladder)):  # the smallest first: they are the quickest
+        path += simplify(space, one, limit, space.used + max(1, (end - space.used) // (len(ladder) - k)))
+    return path
+
+
 def hunt(raw: Any, budget: int = 200_000, seed: int = 0) -> dict[str, Any]:
     if isinstance(budget, bool) or not isinstance(budget, int) or budget < 1000:
         raise ValueError("budget must be a whole number, 1000 or more")
     space = raw if isinstance(raw, Space) else Space(raw, seed)
+    space.used = 0  # a space that comes back keeps what it knows
     limit, given, space.effort = space.numbers, [], budget // 400
     space.screen, space.settling = min(SCREEN, max(SMALL[0], budget // 2000)), min(FIT, max(SMALL[1], budget // 600))
+    if space.terms:  # each trip costs more, and says more
+        space.screen, space.settling = 3 * space.screen, 2 * space.settling
     for layout in space.rivals:
         space.fit(layout, [], space.settling * max(1, size(layout)))
         given.append(space.settle(layout)["score"])
     if max(given) == -math.inf:
         raise ValueError("no allowed point was found for the given rivals")
-    path = simplify(space, space.design, limit, budget // 3) if space.design else []
-    reserve, done = budget * 7 // 10, 0
+    path = [] if not space.design else smaller(space, space.design, limit, budget // 2) if space.terms else simplify(space, space.design, limit, budget // 3)
+    reserve, done = budget * 7 // 10, 0  # along the edge of the rules, a family needs many trips
     _scatter(space, limit, int(budget * SCATTER))
     for width in range(1, WIDTH + 1):  # the best family of each size first, so that a small budget also reaches the larger ones
         closed = False
@@ -565,11 +781,17 @@ def hunt(raw: Any, budget: int = 200_000, seed: int = 0) -> dict[str, Any]:
 def deepen(space: Space, limit: int, budget: int) -> None:
     """A long search in each of the best families, dropping half of them each time. A weak optimum would make them look worse."""
     rows = [f for n in range(1, limit + 1) for f in different(space, n, WIDTH)]
+    if space.terms:
+        rows = sorted(rows, key=lambda f: -space.known[f]["score"])[:2 * WIDTH]
+        rows += [f for f in space.rivals if size(f) and f not in rows]
     rounds = max(1, math.ceil(math.log2(max(1, len(rows)))))
     for _ in range(rounds):
         for layout in rows:
             row = space.known[layout]
             effort = budget // rounds // len(rows)
+            if space.terms:
+                space.fit(layout, [row["u"]] if row["u"] else [], effort)
+                continue
             space.fit(layout, [row["u"]], effort // 5, wide=False)
             space.trail(layout, effort * 2 // 5)
             space.fit(layout, [], effort * 2 // 5)
@@ -622,7 +844,7 @@ def report(space: Space, limit: int, done: int, path: list) -> dict[str, Any]:
         simplest = min((r for r in front if _gain(r["score"], base["score"]) >= 0.9 * gain), key=lambda r: r["numbers"])
     return {"schema": SCHEMA, "name": space.name, "missing": missing, "improvement": max(0.0, gain), "given": base, "strongest": strongest,
             "simplest": simplest, "front": front, "simplified": [{"numbers": n, "score": s, "family": space.tell(f)} for n, s, f in path],
-            "numbers": limit, "families": len(space.known), "evaluations": space.used, "closed": done == WIDTH, "conclusive": missing or done > 0,
+            "numbers": limit, "families": len(space.known), "evaluations": space.used, "crashes": space.crashes, "closed": done == WIDTH, "conclusive": missing or done > 0,
             "limits": "A better family can exist: kinds of part that were not declared, more free numbers than allowed, two changes at once or a missed optimum."}
 
 

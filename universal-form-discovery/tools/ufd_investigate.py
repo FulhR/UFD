@@ -14,7 +14,8 @@ FIELD.py is your own Python file, and it is run. It defines `field`, a dictionar
     second_score   the score of a design by another method that shares no code. Optional
     build          [{name, margin}]: margin(design) must not be negative for a design that can be made. Optional
     samples        [{name, score(design)}]: the score with data that the search does not see. Optional, [] if it uses none
-    rules          [{name, score(design, mesh)}]: the score without a rule that you chose. Optional, [] if you chose none
+    rules          [{name, score(design, mesh)}]: the score without a rule that you chose. Optional, [] if you chose none.
+                   If the problem has terms, add the terms without that rule
     ceiling        a proven upper limit of the score. Optional: a rival that reaches it leaves nothing to look for
 
 Steps
@@ -81,7 +82,10 @@ def grow(space: rivals.Space, budget: int, start: tuple | None) -> tuple[float, 
             value = space.score(space.place(layout, x))
             return -value if value > -math.inf else math.inf
         value = cost(u)
-        if math.isfinite(value) and effort > 0:
+        if space.terms and effort > 0 and u:
+            value, u = space.patrol(layout, u, effort, 0.0) if width else space.ridge(layout, u, effort)
+            value = -value
+        elif math.isfinite(value) and effort > 0:
             value, u = (rivals.follow(cost, u, value, effort, width, space.rng) if width else rivals.climb(cost, u, value, effort))
         at, out = 0, []
         for k, values in design:
@@ -126,6 +130,15 @@ def grow(space: rivals.Space, budget: int, start: tuple | None) -> tuple[float, 
         if turn % 2 == 0:
             kinds = tuple(k for k, _ in (best if turn % 4 else current)[1])
             layout = free(kinds)
+            if space.terms:
+                value, u = space.patrol(layout, None, max(200, min(end - space.used, budget // 8)), 1.0)
+                if u is not None and value > best[0]:
+                    at, out = 0, []
+                    for k in kinds:
+                        out.append((k, list(u[at:at + len(space.names[k])])))
+                        at += len(space.names[k])
+                    best = (value, out)
+                continue
             if kinds not in states:
                 states[kinds] = rivals.hybrid.HybridState(rivals.size(layout), space.rng.randrange(2 ** 31),
                                                           lambda x, layout=layout: -v if (v := space.score(space.place(layout, x))) > -math.inf else math.inf)
@@ -269,6 +282,7 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
 
     # 6 duel
     calm, largest = 0, space.most * max(map(len, space.names.values()))
+    pool = rivals.Space(_judged(question["problem"]), seed + 3) if space.terms else None  # it remembers every family between rounds
     for k in range(DUELS if top else 0):
         each, before = int(budget * SHARES["duel"] * 2 ** k / (2 ** DUELS - 1) / 2), (top[0], best["score"])
         own = rivals.Space(_judged(question["problem"]), seed + 5003 * (k + 1))
@@ -281,6 +295,16 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
             if one[0] > top[0]:
                 top = (one[0], own.place(one[1], one[2]))
         hunts = max(1, each // HUNT)  # several short hunts reach more kinds of rival than a long one
+        if pool:
+            hunts, pool.design = 0, [(kind, list(v)) for kind, v in top[1]]
+            for known in (best, ladder):
+                if rivals.size(known["layout"]) <= space.numbers:
+                    if known["layout"] not in pool.rivals:
+                        pool.rivals.append(known["layout"])
+                    pool.fit(known["layout"], [_flat(pool, known)[1]], 1, wide=False)
+            again = rivals.hunt(pool, max(1000, each), seed)["strongest"]
+            if again["score"] > best["score"]:
+                best = again
         for j in range(hunts):
             again = rivals.hunt(_judged(question["problem"]) | {"design": top[1], "numbers": space.numbers, "rivals": question["problem"]["rivals"] + [space_spec(space, best["layout"])]},
                                 max(1000, each // hunts), seed + 5003 * (k + 1) + 97 * j)["strongest"]
@@ -323,6 +347,11 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
     # A lucky run is reported but does not count: the design exists, and its own score was measured again.
     left = min(redteam.gain(top[0], best["score"]), report["gain_left"])
     broken = sorted(set(report["errors"]) & {"simulator", "gaps", "build", "mesh", "samples", "rules"})
+    without = [row["gain"] for c in report["checks"] if c["check"] == "rules" for row in c["numbers"].get("rules", [])]
+    if "rules" in broken and min(without) > space.margin:  # a rule changes the size of the advantage, and not whether there is one
+        broken.remove("rules")
+        result["without_rules"] = min(without)
+        result["with_rules"] = redteam.gain(top[0], best["score"])
     if not left > space.margin:
         conclusion, why = "no advantage", "the audit leaves nothing of the advantage"
     elif broken:
@@ -335,28 +364,37 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
 def _case(question, space, found, design, rival, claim, runs, budget) -> dict[str, Any]:
     """The case for the red team, written by the program from the question."""
     layout, u = _flat(space, rival)
+    shape, w = _open(space, design)
     problem = question["problem"]
     meshes = list(problem.get("meshes") or [1])
 
     def place(v):
         return space.place(layout, v)
 
-    def plain(function):
-        return lambda v, mesh: function(place(v), mesh)
+    def whole(v):
+        return space.place(shape, v)
+
+    def plain(function, parts=place):
+        return lambda v, mesh: function(parts(v), mesh)
 
     def score(d, mesh=None):
         return space.score(d, mesh)
-    case = {"name": question["name"], "claim": claim, "design": design, "rival": u, "design_score": score, "rival_score": plain(score),
-            "meshes": [space.meshes[-1]] + meshes[-1:] * (len(meshes) > 2), "published": question.get("published"), "optimum": question.get("optimum"), "build": question.get("build"),
+    def free(rule, layout, u):  # the best without a rule, when the rule comes with its own terms
+        own = rivals.Space(problem | {"score": rule["score"], "terms": rule["terms"], "meshes": meshes[-1:]}, len(u))
+        return own.patrol(layout, u, max(2000, budget // 4), 0.1)[0]
+    build = question.get("build") and [b | {"margin": lambda v, b=b: b["margin"](whole(v))} for b in question["build"]]
+    case = {"name": question["name"], "claim": claim, "design": w, "design_bounds": [[0, 1]] * len(w), "rival": u, "design_score": plain(score, whole), "rival_score": plain(score),
+            "meshes": [space.meshes[-1]] + meshes[-1:] * (len(meshes) > 2), "published": question.get("published"), "optimum": question.get("optimum"), "build": build,
             "runs": runs, "families_budget": max(1000, budget), "rival_bounds": [[0, 1]] * len(u) if u else None,
             "families": problem | {"design": design, "rivals": problem["rivals"] + [space_spec(space, layout)], "numbers": space.numbers,
                                    "meshes": [meshes[0], meshes[-1]] if len(meshes) > 1 else meshes}}
     if question.get("second_score"):
-        case |= {"second_design": question["second_score"], "second_rival": lambda v: question["second_score"](place(v))}
+        case |= {"second_design": lambda v: question["second_score"](whole(v)), "second_rival": lambda v: question["second_score"](place(v))}
     if question.get("samples") is not None:
-        case["samples"] = [{"name": s["name"], "design_score": s["score"], "rival_score": lambda v, s=s: s["score"](place(v))} for s in question["samples"]]
+        case["samples"] = [{"name": s["name"], "design_score": lambda v, s=s: s["score"](whole(v)), "rival_score": lambda v, s=s: s["score"](place(v))} for s in question["samples"]]
     if question.get("rules") is not None:
-        case["rules"] = [{"name": r["name"], "design_score": r["score"], "rival_score": plain(r["score"])} for r in question["rules"]]
+        case["rules"] = [{"name": r["name"], "design_score": plain(r["score"], whole), "rival_score": plain(r["score"])} |
+                         ({"best": lambda r=r: (free(r, shape, w), free(r, layout, u))} if r.get("terms") else {}) for r in question["rules"]]
     return case
 
 
@@ -423,6 +461,8 @@ def explain(r: dict[str, Any]) -> str:
     mesh = next((e for e in r["log"] if e["step"] == "mesh"), None)
     if mesh:
         lines[-1] += " Both were then settled and measured on the finest mesh" + (", because the gain changed with it." if mesh["changed"] else ".")
+    if "without_rules" in r:
+        lines[-1] += f" The size of the gain depends on a rule: {r['with_rules']:.2%} with every rule and {r['without_rules']:.2%} without one of them. The smallest is reported."
     if r.get("lucky"):
         lines[-1] += " Most of the independent searches did not reach this design, so there may be better ones."
     lines += ["", "## Best rival for each count of free numbers", "", "| Free numbers | Score | Family |", "|---:|---:|---|"]

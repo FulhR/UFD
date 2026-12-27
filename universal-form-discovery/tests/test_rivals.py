@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 import math
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -32,6 +33,68 @@ def lens(d, mesh):
         raise ValueError("one lens")
     a, b, c = d[0][1]
     return 2 - (a - 0.9) ** 2 - (b - 0.4) ** 2 - (c - 0.7) ** 2
+
+
+try:
+    import scipy  # noqa: F401
+except ImportError:
+    scipy = None
+
+
+def corner(d, mesh):
+    """Largest min(x + y, 2 x) inside a disc and below a line: the summit is where three limits meet, at x = y = 0.6."""
+    values, rules = corner_terms(d, mesh)
+    return min(values) / (1 + 1000 * sum(max(0.0, -r) for r in rules))
+
+
+def corner_terms(d, mesh):
+    if len(d) != 1:
+        raise ValueError("one point")
+    x, y = d[0][1]
+    return [x + y, 2 * x], [0.72 - x * x - y * y, 1.8 - 2 * x - y]
+
+
+@unittest.skipUnless(scipy, "needs SciPy")
+class TermsTests(unittest.TestCase):
+    def problem(self, **changes):
+        return {"name": "corner", "parts": {"point": {"x": [0, 1], "y": [0, 1, 0]}}, "score": corner, "terms": corner_terms, "rivals": [[["point", {"y": 0}]]]} | changes
+
+    def test_the_corner_of_the_rules_is_reached(self):
+        found = rivals.hunt(self.problem(), 5000)
+        self.assertAlmostEqual(found["strongest"]["score"], 1.2, places=5)
+
+    def test_terms_that_do_not_match_the_score_are_refused(self):
+        with self.assertRaises(ValueError):
+            rivals.hunt(self.problem(terms=lambda d, mesh: ([1.0], [1.0])), 5000)
+
+    def test_terms_that_fail_are_not_hidden(self):
+        def broken(d, mesh):
+            raise ValueError("a mistake in the terms")
+        with self.assertRaises(ValueError):
+            rivals.hunt(self.problem(terms=broken), 5000)
+
+    @unittest.skipUnless(hasattr(os, "fork"), "a copy of the process needs fork")
+    def test_a_crash_of_the_library_loses_only_one_trip(self):
+        space = rivals.Space(self.problem(), 1)
+        layout = space.rivals[0]
+        space.guard, space._minimize = True, lambda *a, **k: os._exit(139)
+        value, u = space.ridge(layout, [0.5], 50)
+        self.assertEqual((u, space.crashes, space.used), ([0.5], 1, 50))
+        self.assertEqual(value, space.score(space.place(layout, u)))
+
+    @unittest.skipUnless(hasattr(os, "fork"), "a copy of the process needs fork")
+    def test_a_copy_of_the_process_gives_the_same(self):
+        found = []
+        for guard in (False, True):
+            space = rivals.Space(self.problem(), 1)
+            space.guard = guard
+            found.append((*space.ridge(space.rivals[0], [0.5], 200), space.used))
+        self.assertEqual(*found)
+        with self.assertRaises(rivals.TermsError):
+            rivals.apart(lambda: (_ for _ in ()).throw(rivals.TermsError("wrong")))
+
+    def test_the_versions_that_can_crash(self):
+        self.assertEqual([rivals.guarded(v) for v in ("1.15.3", "1.16.0", "1.18.1", "1.19.0")], [False, hasattr(os, "fork"), hasattr(os, "fork"), False])
 
 
 class RivalTests(unittest.TestCase):

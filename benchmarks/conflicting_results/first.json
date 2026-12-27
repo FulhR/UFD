@@ -1,0 +1,1800 @@
+{
+ "schema": "ufd.benchmark.conflicting.v1",
+ "budget": 3000000,
+ "note": "doses 1 closed Python with terms, so its other half and its referee ran apart. Rerun with the protected engine, outside the test: advantage, 8.63%, design 0.879143, rival 0.809294.",
+ "rows": [
+  {
+   "field": "shaft",
+   "case": 0,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 3 free numbers",
+    "gain": 0.10804495122288635,
+    "design": 0.8487058462782697,
+    "rival": 0.7659489313512067,
+    "family": "segment(length=1, height=a) + segment(length=1, height=a) + segment(length=1, height=b) + segment(length=1, height=mirror of b) + segment(length=1, height=c) + segment(length=1, height=mirror of a)",
+    "parts": [
+     [
+      "segment",
+      [
+       0.7408454305751625,
+       0.7599752561664488
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.6984597945739838,
+       0.6777251668471311
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.6499899962954434,
+       0.5897676245062534
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.592580150667768,
+       0.49404136336917404
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.5203149281928755,
+       0.38664121902441606
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.41625267407897226,
+       0.25776093851365545
+      ]
+     ]
+    ],
+    "seconds": 125.59640090500034
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 3 free numbers",
+    "gain": 0.10804494798015088,
+    "design": 0.8487058437944991,
+    "rival": 0.7659489313512059,
+    "family": "segment(length=1, height=a) + segment(length=1, height=a) + segment(length=1, height=b) + segment(length=1, height=mirror of b) + segment(length=1, height=c) + segment(length=1, height=mirror of a)",
+    "parts": [
+     [
+      "segment",
+      [
+       0.6711071811383801,
+       0.7599752550617893
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.6325609281055586,
+       0.6777133099092671
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.5887945235518522,
+       0.5897636430484927
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.5366674286293639,
+       0.4940240798083805
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.4713164927750655,
+       0.38663240715369707
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.3769349357238802,
+       0.25773247792032367
+      ]
+     ]
+    ],
+    "seconds": 65.39735633199962
+   },
+   "referee": {
+    "design": 0.8487058462785652,
+    "rival": 0.7201179461049539,
+    "seconds": 13.364228892000028
+   }
+  },
+  {
+   "field": "shaft",
+   "case": 1,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 3 free numbers",
+    "gain": 0.17890164195777242,
+    "design": 0.32155167557034725,
+    "rival": 0.2727553038575419,
+    "family": "segment(length=1, height=a) + segment(length=1, height=b) + segment(length=1, height=c)",
+    "parts": [
+     [
+      "segment",
+      [
+       0.7355579264450797,
+       0.5264487107156085
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.6934773096346056,
+       0.4694727470239336
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.6453534862363928,
+       0.4085429298855989
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.5883536363145857,
+       0.34223155289411655
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.5166030575828902,
+       0.26783338016120894
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.41328252722333403,
+       0.1785555965139392
+      ]
+     ]
+    ],
+    "seconds": 98.14973726199969
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 3 free numbers",
+    "gain": 0.1789016425237154,
+    "design": 0.3215516755664619,
+    "rival": 0.27275530372330736,
+    "family": "segment(length=1, height=a) + segment(length=1, height=b) + segment(length=1, height=c)",
+    "parts": [
+     [
+      "segment",
+      [
+       0.8185792079786934,
+       0.5264487107125752
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.7717456161174813,
+       0.46947285702534824
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.7182004943632457,
+       0.4085434640156873
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.654770241801176,
+       0.3422316178601223
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.574907823869328,
+       0.2678323176700843
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.4599261769630655,
+       0.17855486959031425
+      ]
+     ]
+    ],
+    "seconds": 55.03185263599971
+   },
+   "referee": {
+    "design": 0.3215516755703426,
+    "rival": 0.2393289722961387,
+    "seconds": 8.343323375999717
+   }
+  },
+  {
+   "field": "shaft",
+   "case": 2,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 3 free numbers",
+    "gain": 0.17890164195774552,
+    "design": 0.3692850685832603,
+    "rival": 0.3132450201443492,
+    "family": "segment(length=1, height=a) + segment(length=1, height=b) + segment(length=1, height=c)",
+    "parts": [
+     [
+      "segment",
+      [
+       0.9980504506800757,
+       0.5142157862565085
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.9409537562420791,
+       0.4585637549246756
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.8756556580353463,
+       0.3990496842457588
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.7983142204968119,
+       0.33427913831574974
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.7009583397215489,
+       0.26160974468110404
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.5607671584517064,
+       0.17440653849925802
+      ]
+     ]
+    ],
+    "seconds": 75.97694274999958
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 3 free numbers",
+    "gain": 0.17890164238048628,
+    "design": 0.3692850685809582,
+    "rival": 0.3132450199417881,
+    "family": "segment(length=1, height=a) + segment(length=1, height=b) + segment(length=1, height=c)",
+    "parts": [
+     [
+      "segment",
+      [
+       0.6649624981796055,
+       0.514215786254926
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.6269184648331422,
+       0.4585634220338476
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.583407450924736,
+       0.3990492174364646
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.5318790459909503,
+       0.3342791692730952
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.4670204116015322,
+       0.26161039276800524
+      ]
+     ],
+     [
+      "segment",
+      [
+       0.3736180192208476,
+       0.17440714764402096
+      ]
+     ]
+    ],
+    "seconds": 36.504528768000455
+   },
+   "referee": {
+    "design": 0.3692850685832697,
+    "rival": 0.27485664875351407,
+    "seconds": 7.136814860999948
+   }
+  },
+  {
+   "field": "antenna",
+   "case": 0,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 4 free numbers",
+    "gain": 0.04218183124430728,
+    "design": 0.9594043803899202,
+    "rival": 0.9205729284729945,
+    "family": "pair(place=a, weight=1) + pair(place=b, weight=c) + pair(place=d, weight=1) + pair(place=mirror of b, weight=c) + pair(place=mirror of a, weight=mirror of c)",
+    "parts": [
+     [
+      "pair",
+      [
+       1.67254171819699,
+       0.828612115161819
+      ]
+     ],
+     [
+      "pair",
+      [
+       3.2791096241470243,
+       0.3489087404992727
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.23051858517313262,
+       0.7429813731438759
+      ]
+     ],
+     [
+      "pair",
+      [
+       2.4727733243671683,
+       0.5596764667971992
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.8943764529591558,
+       0.9791901093827069
+      ]
+     ]
+    ],
+    "seconds": 341.4346031139994
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 4 free numbers",
+    "gain": 0.042155887317765144,
+    "design": 0.9593804970919553,
+    "rival": 0.9205729284523336,
+    "family": "pair(place=a, weight=b) + pair(place=c, weight=mirror of b) + pair(place=d, weight=1) + pair(place=mirror of a, weight=1) + pair(place=mirror of c, weight=mirror of b)",
+    "parts": [
+     [
+      "pair",
+      [
+       3.279097043555353,
+       0.2822226052168644
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.900761444837676,
+       0.787472723949686
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.23830603489719374,
+       0.6113638126199342
+      ]
+     ],
+     [
+      "pair",
+      [
+       1.6757253533830891,
+       0.6681858181651067
+      ]
+     ],
+     [
+      "pair",
+      [
+       2.4741168284229667,
+       0.45196126004636106
+      ]
+     ]
+    ],
+    "seconds": 194.27106717100014
+   },
+   "referee": {
+    "design": 0.95940438038992,
+    "rival": 0.7631227203623858,
+    "seconds": 44.864239879000706
+   }
+  },
+  {
+   "field": "antenna",
+   "case": 1,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 4 free numbers",
+    "gain": 0.02527090918026502,
+    "design": 0.9211565468332485,
+    "rival": 0.8984518516864396,
+    "family": "pair(place=a, weight=b) + pair(place=c, weight=b) + pair(place=d, weight=mirror of b) + pair(place=mirror of c, weight=b) + pair(place=mirror of a, weight=mirror of b)",
+    "parts": [
+     [
+      "pair",
+      [
+       0.805053042204019,
+       0.9991870884799016
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.2,
+       0.702160971741439
+      ]
+     ],
+     [
+      "pair",
+      [
+       1.5438919206256667,
+       0.9317467344653044
+      ]
+     ],
+     [
+      "pair",
+      [
+       2.331733157712439,
+       0.7155294318792785
+      ]
+     ],
+     [
+      "pair",
+      [
+       3.141511403293025,
+       0.6041323171867161
+      ]
+     ]
+    ],
+    "seconds": 209.63309966500037
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 4 free numbers",
+    "gain": 0.015465825017858143,
+    "design": 0.9211477545161062,
+    "rival": 0.9071184197655363,
+    "family": "pair(place=a, weight=1) + pair(place=b, weight=c) + pair(place=d, weight=1) + pair(place=mirror of b, weight=c) + pair(place=mirror of a, weight=mirror of c)",
+    "parts": [
+     [
+      "pair",
+      [
+       2.332025529620963,
+       0.5921444216758505
+      ]
+     ],
+     [
+      "pair",
+      [
+       3.1415114029478244,
+       0.5000223311307076
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.8065289856801301,
+       0.8253822625950489
+      ]
+     ],
+     [
+      "pair",
+      [
+       1.5444656987542245,
+       0.7707511119632233
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.20225421098534888,
+       0.5840949971796199
+      ]
+     ]
+    ],
+    "seconds": 114.64211301799969
+   },
+   "referee": {
+    "design": 0.9211565468332484,
+    "rival": 0.8369299251605312,
+    "seconds": 38.88648066699989
+   }
+  },
+  {
+   "field": "antenna",
+   "case": 2,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 4 free numbers",
+    "gain": 0.01755426708887515,
+    "design": 0.9260383071418024,
+    "rival": 0.9100628213088908,
+    "family": "pair(place=a, weight=1) + pair(place=b, weight=c) + pair(place=d, weight=1) + pair(place=mirror of b, weight=c) + pair(place=mirror of a, weight=mirror of c)",
+    "parts": [
+     [
+      "pair",
+      [
+       3.1764294958758654,
+       0.48323716063221633
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.20000000000000004,
+       0.6074787174492488
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.8317617155368329,
+       0.8665240954784911
+      ]
+     ],
+     [
+      "pair",
+      [
+       2.3732452773988917,
+       0.5846046821279421
+      ]
+     ],
+     [
+      "pair",
+      [
+       1.5865653222441667,
+       0.7780986266033406
+      ]
+     ]
+    ],
+    "seconds": 229.70403276599973
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 4 free numbers",
+    "gain": 0.017496082690438276,
+    "design": 0.9259853555856594,
+    "rival": 0.9100628212122366,
+    "family": "pair(place=a, weight=1) + pair(place=b, weight=c) + pair(place=d, weight=1) + pair(place=mirror of b, weight=c) + pair(place=mirror of a, weight=mirror of c)",
+    "parts": [
+     [
+      "pair",
+      [
+       3.176429495874655,
+       0.5940484499347516
+      ]
+     ],
+     [
+      "pair",
+      [
+       1.209653909430874,
+       0.15397238789982323
+      ]
+     ],
+     [
+      "pair",
+      [
+       2.3776296183956114,
+       0.7120572009631203
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.2000000000663531,
+       0.7388109732594343
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.8096539093977366,
+       0.9985368848392915
+      ]
+     ],
+     [
+      "pair",
+      [
+       1.6096539094848064,
+       0.8917260233377484
+      ]
+     ]
+    ],
+    "seconds": 168.23910353800056
+   },
+   "referee": {
+    "design": 0.9260383071418025,
+    "rival": 0.8460461967026112,
+    "seconds": 49.44457903500006
+   }
+  },
+  {
+   "field": "doses",
+   "case": 0,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.03886867454854239,
+    "design": 1.4611437514144014,
+    "rival": 1.4064758974943254,
+    "family": "dose(time=0, amount=a) + dose(time=b, amount=c) + dose(time=d, amount=c) + dose(time=e, amount=c) + dose(time=mirror of b, amount=c) + dose(time=mirror of d, amount=c)",
+    "parts": [
+     [
+      "dose",
+      [
+       20.38039849575759,
+       0.7883584089396853
+      ]
+     ],
+     [
+      "dose",
+      [
+       9.366839926002495,
+       0.6745313557671417
+      ]
+     ],
+     [
+      "dose",
+      [
+       0.6267389783948034,
+       2.352998164969141
+      ]
+     ],
+     [
+      "dose",
+      [
+       5.861405642581726,
+       0.6865372190070805
+      ]
+     ],
+     [
+      "dose",
+      [
+       12.866839926002497,
+       0.6745313557671363
+      ]
+     ],
+     [
+      "dose",
+      [
+       16.385325339214123,
+       0.7763599688546909
+      ]
+     ]
+    ],
+    "seconds": 367.58106740100084
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.03773579346545673,
+    "design": 1.459550380766471,
+    "rival": 1.4064758968102946,
+    "family": "dose(time=0, amount=a) + dose(time=b, amount=c) + dose(time=d, amount=c) + dose(time=e, amount=c) + dose(time=mirror of b, amount=c) + dose(time=mirror of d, amount=c)",
+    "parts": [
+     [
+      "dose",
+      [
+       0.7463404826373077,
+       2.4460709406158245
+      ]
+     ],
+     [
+      "dose",
+      [
+       6.338843300701046,
+       0.6221674214885593
+      ]
+     ],
+     [
+      "dose",
+      [
+       16.880339947345753,
+       0.6739683139220035
+      ]
+     ],
+     [
+      "dose",
+      [
+       12.887516249717649,
+       0.792276181022972
+      ]
+     ],
+     [
+      "dose",
+      [
+       9.398863723356195,
+       0.6431316248878288
+      ]
+     ],
+     [
+      "dose",
+      [
+       20.38420537154065,
+       0.7756453274839682
+      ]
+     ]
+    ],
+    "seconds": 149.24935909600026
+   },
+   "referee": {
+    "design": 1.4595503807268673,
+    "rival": 0.9894348189436235,
+    "seconds": 24.914792802000193
+   }
+  },
+  {
+   "field": "doses",
+   "case": 1,
+   "with": {
+    "conclusion": "crash: segmentation fault inside SciPy 1.18.1, seen in every attempt of the test"
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.091656069376099,
+    "design": 0.8716677209379583,
+    "rival": 0.7984819994049335,
+    "family": "dose(time=a, amount=b) + dose(time=c, amount=b) + dose(time=d, amount=e) + dose(time=mirror of c, amount=b) + dose(time=mirror of a, amount=b)",
+    "parts": [
+     [
+      "dose",
+      [
+       9.906301255801964,
+       0.6915870454087354
+      ]
+     ],
+     [
+      "dose",
+      [
+       1.0694364277177222,
+       1.481667134494687
+      ]
+     ],
+     [
+      "dose",
+      [
+       5.424294283662532,
+       0.7954287759730418
+      ]
+     ],
+     [
+      "dose",
+      [
+       13.908187435572465,
+       0.6875188730123089
+      ]
+     ],
+     [
+      "dose",
+      [
+       21.841027391659523,
+       0.41506374800301676
+      ]
+     ],
+     [
+      "dose",
+      [
+       17.883705511512858,
+       0.6898520288584188
+      ]
+     ]
+    ],
+    "seconds": 124.88011272099902
+   },
+   "referee": {
+    "design": 0.8791432869393997,
+    "rival": 0.7311332941974725,
+    "seconds": 28.83451320400127
+   }
+  },
+  {
+   "field": "doses",
+   "case": 2,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.14272389230333007,
+    "design": 0.6505039475857038,
+    "rival": 0.5692573262597287,
+    "family": "dose(time=a, amount=b) + dose(time=c, amount=b) + dose(time=d, amount=b) + dose(time=mirror of c, amount=b) + dose(time=mirror of a, amount=b) + dose(time=e, amount=b)",
+    "parts": [
+     [
+      "dose",
+      [
+       1.6786453161668766,
+       1.6494435163994297
+      ]
+     ],
+     [
+      "dose",
+      [
+       12.935578811662118,
+       0.8507322349511421
+      ]
+     ],
+     [
+      "dose",
+      [
+       16.44841688925129,
+       1.0492989336770309
+      ]
+     ],
+     [
+      "dose",
+      [
+       9.435578811662118,
+       0.8507322349511416
+      ]
+     ],
+     [
+      "dose",
+      [
+       5.934790413461661,
+       0.8529796907701183
+      ]
+     ],
+     [
+      "dose",
+      [
+       20.447766258576014,
+       1.0515421213712244
+      ]
+     ]
+    ],
+    "seconds": 233.11041109399957
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.13910125702846934,
+    "design": 0.6484417287242963,
+    "rival": 0.5692571908994284,
+    "family": "dose(time=a, amount=b) + dose(time=c, amount=b) + dose(time=d, amount=b) + dose(time=e, amount=b) + dose(time=mirror of c, amount=b) + dose(time=mirror of a, amount=b)",
+    "parts": [
+     [
+      "dose",
+      [
+       1.6130587720461778,
+       1.455133395127589
+      ]
+     ],
+     [
+      "dose",
+      [
+       9.430587048388832,
+       0.8510515866096022
+      ]
+     ],
+     [
+      "dose",
+      [
+       5.440654855934007,
+       1.0490342699314332
+      ]
+     ],
+     [
+      "dose",
+      [
+       20.930088522051598,
+       0.8515284535659619
+      ]
+     ],
+     [
+      "dose",
+      [
+       12.945787370519202,
+       1.0478980683017345
+      ]
+     ],
+     [
+      "dose",
+      [
+       16.945861951947926,
+       1.0484176155177516
+      ]
+     ]
+    ],
+    "seconds": 174.13116922300014
+   },
+   "referee": {
+    "design": 0.6440446461381547,
+    "rival": 0.44675385877739154,
+    "seconds": 22.47133182200014
+   }
+  },
+  {
+   "field": "coils",
+   "case": 0,
+   "with": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 0.000900525188649913,
+    "design": 8.331484728319897,
+    "rival": 8.323988766765385,
+    "family": "pair(radius=a, place=b, current=c) + pair(radius=a, place=b, current=c) + pair(radius=a, place=d, current=e) + pair(radius=mirror of a, place=mirror of d, current=f)",
+    "parts": [
+     [
+      "pair",
+      [
+       0.40000000000000185,
+       0.5619256982186264,
+       1.2931728244658256
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.4,
+       0.5619256963273112,
+       1.2931728369363356
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.4,
+       0.15238093117532214,
+       1.4593086820686612
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.730432204799434,
+       2.0,
+       -0.059460516800907914
+      ]
+     ]
+    ],
+    "seconds": 184.98546728099973
+   },
+   "without": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 0.001921639405478493,
+    "design": 8.330932296760713,
+    "rival": 8.314953953588757,
+    "family": "pair(radius=a, place=b, current=c) + pair(radius=a, place=b, current=c) + pair(radius=a, place=d, current=e) + pair(radius=mirror of a, place=mirror of d, current=f)",
+    "parts": [
+     [
+      "pair",
+      [
+       0.4,
+       0.5667385300853227,
+       1.2885970076316138
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.4000003064838595,
+       0.5571448272474014,
+       1.2984736029608248
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.40000150482102637,
+       0.15232273571028865,
+       1.4587363055552158
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.7670245199437765,
+       1.9999428882836787,
+       -0.05681628985374099
+      ]
+     ]
+    ],
+    "seconds": 74.10457948000021
+   },
+   "referee": {
+    "design": 8.331484728310292,
+    "rival": 7.545666116384398,
+    "seconds": 32.38220808099959
+   }
+  },
+  {
+   "field": "coils",
+   "case": 1,
+   "with": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 0.0005209093989840959,
+    "design": 9.328668637830242,
+    "rival": 9.323811776641431,
+    "family": "pair(radius=a, place=b, current=c) + pair(radius=a, place=b, current=c) + pair(radius=a, place=d, current=c) + pair(radius=e, place=mirror of d, current=f)",
+    "parts": [
+     [
+      "pair",
+      [
+       0.40000000000000074,
+       0.31927513609445834,
+       1.1592891277760309
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.40000000000000013,
+       0.17978020838174366,
+       1.129756115437588
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.40000000000000063,
+       0.31927513624858517,
+       1.1592891346312575
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.7763220783794992,
+       1.9999999999999998,
+       -0.05224982444461457
+      ]
+     ]
+    ],
+    "seconds": 109.77889927500019
+   },
+   "without": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 0.0009283612624363579,
+    "design": 9.328440801297779,
+    "rival": 9.319788670521973,
+    "family": "pair(radius=a, place=b, current=c) + pair(radius=a, place=b, current=c) + pair(radius=a, place=d, current=e) + pair(radius=mirror of a, place=mirror of d, current=f)",
+    "parts": [
+     [
+      "pair",
+      [
+       0.400000112010111,
+       0.3203885284659789,
+       1.1578563302006941
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.40000028816329514,
+       0.3181791342160637,
+       1.16043514585151
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.4000000145436023,
+       0.17980050875899087,
+       1.1299309762582643
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.7431162050383323,
+       1.9968912618959591,
+       -0.05472239277209123
+      ]
+     ]
+    ],
+    "seconds": 66.70500889399955
+   },
+   "referee": {
+    "design": 9.328668637828848,
+    "rival": 9.31876102727016,
+    "seconds": 18.07379617100014
+   }
+  },
+  {
+   "field": "coils",
+   "case": 2,
+   "with": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 0.0010389318024673923,
+    "design": 9.128968313664446,
+    "rival": 9.119493781552388,
+    "family": "pair(radius=a, place=b, current=c) + pair(radius=a, place=b, current=c) + pair(radius=a, place=d, current=c) + pair(radius=mirror of a, place=e, current=f)",
+    "parts": [
+     [
+      "pair",
+      [
+       0.4,
+       0.2815958789865267,
+       1.0509481504401608
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.4000000000000005,
+       0.1982298129604685,
+       1.04349466078419
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.4,
+       0.2815958856432935,
+       1.0509481569426793
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.8410542581245164,
+       2.0,
+       -0.07190695084886034
+      ]
+     ]
+    ],
+    "seconds": 128.03978033699968
+   },
+   "without": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 0.0010397583130094684,
+    "design": 9.128967954432952,
+    "rival": 9.11948589316516,
+    "family": "pair(radius=a, place=b, current=c) + pair(radius=a, place=b, current=c) + pair(radius=a, place=d, current=c) + pair(radius=mirror of a, place=e, current=f)",
+    "parts": [
+     [
+      "pair",
+      [
+       0.40000000005782316,
+       0.2814726047648354,
+       1.0508078017637175
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.4000000000242286,
+       0.28172405775409176,
+       1.050977812050756
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.40000000035260813,
+       0.19823416743700212,
+       1.0436056983185198
+      ]
+     ],
+     [
+      "pair",
+      [
+       0.8409297229260828,
+       1.9999999978180811,
+       -0.07191524362937907
+      ]
+     ]
+    ],
+    "seconds": 70.3765495030002
+   },
+   "referee": {
+    "design": 9.128968313660787,
+    "rival": 9.119493781542367,
+    "seconds": 24.083954038998854
+   }
+  },
+  {
+   "field": "wall",
+   "case": 0,
+   "with": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 1.7310467563505233e-15,
+    "design": 1.02617496198962,
+    "rival": 1.0261749619896183,
+    "family": "fibre(thickness=a) + brick(thickness=b) + wool(thickness=c)",
+    "parts": [
+     [
+      "fibre",
+      [
+       0.07574649705668159
+      ]
+     ],
+     [
+      "brick",
+      [
+       0.029500031980319877
+      ]
+     ],
+     [
+      "brick",
+      [
+       0.12396383737012331
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.02671814495825147
+      ]
+     ]
+    ],
+    "seconds": 102.01234314399971
+   },
+   "without": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 2.949167049204268e-10,
+    "design": 1.026174961986944,
+    "rival": 1.0261749616843079,
+    "family": "fibre(thickness=a) + brick(thickness=b) + brick(thickness=a) + wool(thickness=c)",
+    "parts": [
+     [
+      "brick",
+      [
+       0.15346386935021525
+      ]
+     ],
+     [
+      "fibre",
+      [
+       0.03299707088878269
+      ]
+     ],
+     [
+      "fibre",
+      [
+       0.005458081592609928
+      ]
+     ],
+     [
+      "fibre",
+      [
+       0.037291344575293234
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.026718144958101278
+      ]
+     ]
+    ],
+    "seconds": 29.69118667100065
+   },
+   "referee": {
+    "design": 1.0261749619896186,
+    "rival": 1.0261749619896166,
+    "seconds": 66.50993618699977
+   }
+  },
+  {
+   "field": "wall",
+   "case": 1,
+   "with": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 0.0,
+    "design": 1.4583510537189939,
+    "rival": 1.4583510537189939,
+    "family": "brick(thickness=a) + fibre(thickness=b) + wool(thickness=c)",
+    "parts": [
+     [
+      "brick",
+      [
+       0.18443779043381353
+      ]
+     ],
+     [
+      "fibre",
+      [
+       0.10371738413321478
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.04438700150947741
+      ]
+     ]
+    ],
+    "seconds": 65.60667521199957
+   },
+   "without": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 3.30574671489348e-10,
+    "design": 1.458351053718656,
+    "rival": 1.458351053236562,
+    "family": "fibre(thickness=a) + brick(thickness=b) + brick(thickness=c) + brick(thickness=c) + wool(thickness=c)",
+    "parts": [
+     [
+      "fibre",
+      [
+       0.10371738413323627
+      ]
+     ],
+     [
+      "brick",
+      [
+       0.07319228653904676
+      ]
+     ],
+     [
+      "brick",
+      [
+       0.04403886929082684
+      ]
+     ],
+     [
+      "brick",
+      [
+       0.06720663460370555
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.03435592222117696
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.010031079288286733
+      ]
+     ]
+    ],
+    "seconds": 19.516638375000184
+   },
+   "referee": {
+    "design": 1.4583510537189928,
+    "rival": 1.4583510537189894,
+    "seconds": 49.343676471000435
+   }
+  },
+  {
+   "field": "wall",
+   "case": 2,
+   "with": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 1.6342257004767038e-16,
+    "design": 1.3587144349783564,
+    "rival": 1.3587144349783562,
+    "family": "brick(thickness=a) + fibre(thickness=b) + wool(thickness=c)",
+    "parts": [
+     [
+      "brick",
+      [
+       0.22820555591393818
+      ]
+     ],
+     [
+      "fibre",
+      [
+       0.10540084114602885
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.029815532616538312
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.0020002951965158223
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.0020002816476168894
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.0020002769672865374
+      ]
+     ]
+    ],
+    "seconds": 82.61752842799979
+   },
+   "without": {
+    "conclusion": "no advantage",
+    "why": "a simple rival does as well as the best free design found",
+    "gain": 3.099760088211626e-10,
+    "design": 1.3587144349768772,
+    "rival": 1.3587144345557083,
+    "family": "brick(thickness=a) + fibre(thickness=b) + brick(thickness=a) + brick(thickness=c) + brick(thickness=c) + wool(thickness=a)",
+    "parts": [
+     [
+      "brick",
+      [
+       0.03917276409464175
+      ]
+     ],
+     [
+      "fibre",
+      [
+       0.10540084114611453
+      ]
+     ],
+     [
+      "brick",
+      [
+       0.043249350417421416
+      ]
+     ],
+     [
+      "brick",
+      [
+       0.05217825401049476
+      ]
+     ],
+     [
+      "brick",
+      [
+       0.09360518739075871
+      ]
+     ],
+     [
+      "wool",
+      [
+       0.035816386427879314
+      ]
+     ]
+    ],
+    "seconds": 19.206687181000234
+   },
+   "referee": {
+    "design": 1.3587144349783549,
+    "rival": 1.3587144349783475,
+    "seconds": 49.99559622800007
+   }
+  },
+  {
+   "field": "dampers",
+   "case": 0,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.022543496788990192,
+    "design": 0.24609912274105633,
+    "rival": 0.24067350045632416,
+    "family": "damper(mass=a, tuning=b, damping=c) + damper(mass=a, tuning=d, damping=c) + damper(mass=a, tuning=e, damping=c) + damper(mass=a, tuning=mirror of b, damping=c)",
+    "parts": [
+     [
+      "damper",
+      [
+       0.019817889385126235,
+       0.9953370156484378,
+       0.07420129949872234
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.014307219997793722,
+       1.100189746651905,
+       0.06957032636315884
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.020134416502814122,
+       0.8220209913205035,
+       0.0624214725005154
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.021383337590386894,
+       0.9044003739448657,
+       0.07225433108468743
+      ]
+     ]
+    ],
+    "seconds": 376.1617097569997
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.022377790332037545,
+    "design": 0.2460592344260706,
+    "rival": 0.24067349345114195,
+    "family": "damper(mass=a, tuning=b, damping=c) + damper(mass=a, tuning=d, damping=c) + damper(mass=a, tuning=e, damping=c) + damper(mass=a, tuning=mirror of b, damping=c)",
+    "parts": [
+     [
+      "damper",
+      [
+       0.0153310675713851,
+       1.0960483041666174,
+       0.07575583484361975
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.020226050512584658,
+       0.8221379087111542,
+       0.062337284649073815
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.01943538347408313,
+       0.9934499000331162,
+       0.0748388879461463
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.020650233883077518,
+       0.9041328857209141,
+       0.07102907611115669
+      ]
+     ]
+    ],
+    "seconds": 245.4719830160002
+   },
+   "referee": {
+    "design": 0.24609912274106022,
+    "rival": 0.2406735004563241,
+    "seconds": 54.461064315999465
+   }
+  },
+  {
+   "field": "dampers",
+   "case": 1,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.014969123097406929,
+    "design": 0.2165603868469077,
+    "rival": 0.2133664777762154,
+    "family": "damper(mass=a, tuning=b, damping=c) + damper(mass=a, tuning=d, damping=c) + damper(mass=a, tuning=e, damping=c) + damper(mass=a, tuning=mirror of b, damping=c)",
+    "parts": [
+     [
+      "damper",
+      [
+       0.015472999774213184,
+       0.9234647488985481,
+       0.06034589731231244
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.011236145324259959,
+       1.093223210101755,
+       0.06051180958825155
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.016439257523411525,
+       0.8494935505529161,
+       0.06187777788603799
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.013901481225002791,
+       1.0040250420149632,
+       0.06168052625318291
+      ]
+     ]
+    ],
+    "seconds": 341.40997679499924
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.014324656990825694,
+    "design": 0.21642287916929223,
+    "rival": 0.2133664773771917,
+    "family": "damper(mass=a, tuning=b, damping=c) + damper(mass=a, tuning=d, damping=c) + damper(mass=a, tuning=e, damping=c) + damper(mass=a, tuning=mirror of b, damping=c)",
+    "parts": [
+     [
+      "damper",
+      [
+       0.015076532512290852,
+       0.9309141607979069,
+       0.06546029596458244
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.012947794059231823,
+       1.0062930106766121,
+       0.06271459039559975
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.01816478969748469,
+       0.853361445251567,
+       0.062323474252075906
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.010860767573881904,
+       1.0928912976175948,
+       0.06099977955676987
+      ]
+     ]
+    ],
+    "seconds": 301.6307123200004
+   },
+   "referee": {
+    "design": 0.2165603868469078,
+    "rival": 0.20924439543667822,
+    "seconds": 61.47500573600064
+   }
+  },
+  {
+   "field": "dampers",
+   "case": 2,
+   "with": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.012252092286267955,
+    "design": 0.2276912400463825,
+    "rival": 0.22493531184719026,
+    "family": "damper(mass=a, tuning=b, damping=c) + damper(mass=a, tuning=d, damping=c) + damper(mass=a, tuning=e, damping=c) + damper(mass=a, tuning=mirror of b, damping=c)",
+    "parts": [
+     [
+      "damper",
+      [
+       0.019095636366864344,
+       0.9200880577882558,
+       0.06650553320525814
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.011662397976738143,
+       1.0975735777927031,
+       0.06048941228312078
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.01722349752297829,
+       0.8385788968573196,
+       0.0554957355070907
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.015207375841701305,
+       1.0048944979033396,
+       0.06603307253747112
+      ]
+     ]
+    ],
+    "seconds": 386.0615356260005
+   },
+   "without": {
+    "conclusion": "advantage",
+    "why": "it beats every rival found with at most 5 free numbers",
+    "gain": 0.012157654232925589,
+    "design": 0.22766999747605415,
+    "rival": 0.22493531173125028,
+    "family": "damper(mass=a, tuning=b, damping=c) + damper(mass=a, tuning=d, damping=c) + damper(mass=a, tuning=e, damping=c) + damper(mass=a, tuning=mirror of b, damping=c)",
+    "parts": [
+     [
+      "damper",
+      [
+       0.011197449260819455,
+       1.0973554413935145,
+       0.059336722395638655
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.019842790709653172,
+       0.9956319610976159,
+       0.0713374869385245
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.012713280701394658,
+       0.8328974680568061,
+       0.05077330342920302
+      ]
+     ],
+     [
+      "damper",
+      [
+       0.019435386829233667,
+       0.904452647605647,
+       0.06633682208680447
+      ]
+     ]
+    ],
+    "seconds": 274.54726492900045
+   },
+   "referee": {
+    "design": 0.22769124004638197,
+    "rival": 0.21952036618624415,
+    "seconds": 55.78563761500118
+   }
+  }
+ ]
+}

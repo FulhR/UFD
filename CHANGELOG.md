@@ -2,7 +2,9 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
-- Studied passive levitation with permanent magnets and graphite, a subject chosen by another person. Free arrangements leave 4.7% to 8.2% more free space than the strongest simple rival, so the 20% target was not met. The nine investigations without help did not reach a correct conclusion.
+- The rival search and the autonomous investigation can now receive the rules of a problem as constraints. On 18 new problems the target was not met: 17 correct with them and 18 without. On levitation, a case already seen, they are what lets UFD find the best arrangement alone.
+- Protected the search against a crash of SciPy 1.16 to 1.18.
+- Studied passive levitation with permanent magnets and graphite, a subject chosen by another person. Free arrangements leave 2.8% to 3.8% more free space than the strongest simple rival, so the 20% target was not met. The nine investigations without help did not reach a correct conclusion.
 - Tested the spreading light sail with heat and a mechanism. The advantage survives in 2 of 8 cases, only with extremely pure silica or nitride, so the target was not met.
 - Added a light sail whose ribbons move apart during the flight to follow the colour of the laser. In calculations it needs 25% to 88% less distance than the strongest fixed sail found, in eight cases.
 - Added tools/ufd_rivals.py, which looks for a kind of rival that nobody proposed. It finds 153 of 157 known better kinds in three rounds, with no false alarm in 81 controls. The red team includes it as a tenth check.
