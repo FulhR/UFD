@@ -374,6 +374,19 @@ With them, five bits need 42 and 63 million regions and not the $10^{10}$ estima
 
 **Next priority.** Joints and quench. They decide whether a prototype makes sense.
 
+## 2026-12-27 · A tool that finds its own mistakes, and a better search
+
+**Question.** Can UFD find by itself the mistakes that were found by hand, and search better than standard methods with the same time?
+
+**Result.** Yes to both, within limits. [Red team](REDTEAM.md): 302 of 304 planted mistakes of seven kinds flagged in two rounds and no false alarm in 96 clean cases. Designs adjusted to their own data are harder: 27 of 36, below the target of 90%. [Reheated search](MAXMIN.md): it beats six standard methods on 72 unseen problems, with ties in more than half.
+Without the shaken plate, its lead over SLSQP is not confirmed.
+
+**What made it possible.** For the search, a hot start in which every point counts, and Newton steps that reuse the few unknowns. For the red team, optimizing the rival with the second method too.
+
+**What went wrong.** The first test of the search was too kind: a tie was set so small that differences without practical value counted as wins. The second one corrects it. The check for adjusted designs first took noisy new data as exact and accused clean designs.
+
+**Next priority.** Mistakes planted by another person, larger problems, and the red team applied to each new result from its first day.
+
 ## 2026-12-27 · Magnetic nozzle for an antimatter engine
 
 **Question.** Does a free coil shape waste at least 20% less thrust than the best classical nozzle with the same stored energy?

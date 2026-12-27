@@ -38,6 +38,22 @@ covered by a margin, not by directed rounding.
 homogeneous harmonic polynomials, and different degrees are orthogonal on a sphere, so the mean of $|F|^2$ on radius $r$ is $\sum_{n\ge1}\beta_nr^{2n}$ with $\beta_n\ge0$. There is no $n=0$ term, because it is the field at the
 centre. The mean on radius 1 is then at most $a^{-2}$ times the mean on radius $a$, which is at most the square of the limit, and the minimum is not above the mean.
 
+## Fields from a table of responses
+
+When the goal is a field that is strong on some points and weak on others, and you already have the response of each source at each point, use `tools/ufd_maxmin.py`. It takes the `table` format of the tool above, and needs NumPy.
+
+~~~sh
+python tools/ufd.py run maxmin templates/maxmin.example.json --out research/sound.json
+python tools/ufd_maxmin.py explain research/sound.json
+python tools/ufd.py verify research/sound.json      # measures the shape again without NumPy
+~~~
+
+It maximizes the smallest strong field divided by the largest one on the limits. It starts hot, when every point counts, cools until only the worst points count, and then pushes the best shape and
+heats it again. It works for antennas, loudspeakers, coils, electrodes or heaters. On 72 unseen problems it beat six standard methods with equal time, with ties in more than half of the problems.
+Almost all of its lead over SLSQP comes from one field, so also run SLSQP when the result matters. [Results and limits](https://github.com/FulhR/UFD/blob/main/benchmarks/MAXMIN.md).
+
+The result is the best shape found, not a proven optimum. Before you report an advantage, attack it with the [red team](RED_TEAM.md).
+
 ## Reality filter
 
 A shape can win only because it exploits what a simple model leaves out. `tools/ufd_reality.py` takes the scores of a design and of its rival, both unchanged, under several models and

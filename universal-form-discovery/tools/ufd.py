@@ -68,6 +68,9 @@ TOOLS = {
     "freeform": Tool("ufd_freeform.py", ("ufd.freeform.v1",), "freeform.example.json",
                      "Find the shape of a field and its sources from a linear physical law, without giving any shape",
                      "best shape found, with a certified bound for vacuum fields", word="VERIFIED:"),
+    "maxmin": Tool("ufd_maxmin.py", ("ufd.maxmin.v1",), "maxmin.example.json",
+                   "Make a field strong everywhere it is wanted while it stays below a limit elsewhere. Needs NumPy",
+                   "best shape found", word="VERIFIED:"),
     "reality": Tool("ufd_reality.py", ("ufd.reality.v1",), "reality.example.json",
                     "Label an advantage: does it survive realistic physics, finer meshes and small changes?",
                     "label that follows from the supplied scores", _PLAIN, ("{spec}", "--verify", "{artifact}")),
@@ -78,7 +81,8 @@ def catalog() -> dict[str, Any]:
     return {"tools": {name: {"use_when": t.use, "evidence": t.evidence, "independent_check": t.audit and "tools/" + t.audit,
                              "script": "tools/" + t.script,
                              "example": "templates/" + t.example} for name, t in TOOLS.items()},
-            "related": {"memory": "tools/ufd_memory.py stores, searches and compares outcomes",
+            "related": {"redteam": "tools/ufd_redteam.py CASE.py attacks a claimed advantage: optimizes the rival and looks for usual mistakes",
+                        "memory": "tools/ufd_memory.py stores, searches and compares outcomes",
                         "protocol": "tools/ufd_protocol.py freezes a plan before an experiment",
                         "evidence": "tools/ufd_evidence.py links claims to reviewed sources"}}
 
