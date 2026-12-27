@@ -1,4 +1,7 @@
-"""The nozzle of case C against `ufd_redteam.py`: python tools/ufd_redteam.py ../benchmarks/nozzle_redteam.py --out report.json"""
+"""The nozzle of case C against `ufd_redteam.py`: python tools/ufd_redteam.py ../benchmarks/nozzle_redteam.py --out report.json
+
+The second program is left out because the tool would optimize the rival in it, and each score takes 15 seconds. Use `nozzle second` for that check.
+"""
 import json
 import os
 import sys
@@ -33,7 +36,5 @@ case = {
     "meshes": [1, 2, 4],
     "published": [{"name": "field near the axis of one loop", "compute": on_axis, "value": 1, "tolerance": 0.001},
                   {"name": "published nozzle, spectrum known to 10 %", "compute": lambda: z.published(place_=.75, beam=10), "value": 0.85, "tolerance": 0.10}],
-    "second_design": lambda d: z.second(z.magnet("free", d, CASE, 168, 252)),
-    "second_rival": lambda r: z.second(z.magnet(RIVAL["kind"], r, CASE, 168, 252)),
     "build": [{"name": "12 T at the conductor", "margin": lambda d: z.PEAK * 1.001 - z.magnet("free", d, CASE, 168, 336)["peak"]}],
 }

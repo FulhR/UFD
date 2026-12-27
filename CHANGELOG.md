@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added magnetic nozzles for an antimatter engine. Free coil shapes beat the best classical nozzle by only 1.5% to 2.9% in thrust, so the target was not met.
 - Added a cage without a hole that can be wound: the search limits the bends of the wire. Made of separate loops with no bend below 5 mm it is 15.9% to 21.8% deeper than the best rival found under the same rule, and 11.3% to 13.8% deeper than the first ideal rival, which ignores the bends.
 - Added superconductor limits, stresses and a building plan for the cage without a hole. The smooth design keeps an 11.5% to 13.8% lead, but many bends are too tight to wind and it loses without those wires.
 - Added a magnetic cage for antimatter whose field never vanishes: 11.8% to 15.1% deeper than the strongest rival, checked by a second program.

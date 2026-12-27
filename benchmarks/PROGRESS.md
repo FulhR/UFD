@@ -373,3 +373,13 @@ With them, five bits need 42 and 63 million regions and not the $10^{10}$ estima
 **Second round.** With more freedom for both the gain is 15.9% to 21.8%, and 11.3% to 13.8% over the first ideal rival. Shifts of 0.2 mm in the loops hardly change it.
 
 **Next priority.** Joints and quench. They decide whether a prototype makes sense.
+
+## 2026-12-27 · Magnetic nozzle for an antimatter engine
+
+**Question.** Does a free coil shape waste at least 20% less thrust than the best classical nozzle with the same stored energy?
+
+**Result.** [Protocol](ANTIMATTER_NOZZLE_PROTOCOL.md) · [Results](ANTIMATTER_NOZZLE.md). No. It is better in the four cases, by 1.5% to 2.9% in thrust, but only one reaches the target. The published 85% depends on a field that ends abruptly. With the true field, the same coil gives 55% in our program.
+
+**What we learned.** A larger family of rivals removed most of the first lead. The red team found one more rival by itself.
+
+**Next priority.** Another problem with a larger gap to its best design.
