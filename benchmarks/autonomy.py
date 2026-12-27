@@ -75,6 +75,8 @@ def reference(case: dict) -> float | None:
     if case["reference"] is None:
         return None
     problem = case["problem"]
+    if callable(case["reference"]):
+        case["reference"] = case["reference"]()
     if not isinstance(case["reference"], str):
         return fine_score(problem, case["reference"])
     space = rivals.Space(problem | {"rivals": [case["family"]]})
