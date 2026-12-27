@@ -20,18 +20,24 @@ CASE.py is your own Python file, and it is run. It defines `case`, a dictionary.
                          gives the two scores, of the design and of its rival, once what cannot be made is removed
   rules                  [{name, design_score, rival_score}]: the same scores without one rule that you chose yourself
   runs                   scores of the same search with other seeds
+  samples                [{name, design_score(d), rival_score(r)}]: the same scores with data that the search never used, such as
+                         other random particles, scenarios or measurements. [] says that the scores use no sample
+  second_budget          evaluations to optimize the rival with the second method, for slow programs. 0 leaves the rival as it is
 
 Checks
   claim       the claimed gain is what the program gives
-  rival       the rival is optimized in its bounds, from its own values and from random ones
+  rival       the rival is optimized in its bounds, from its own values and from random ones. It must also be better with the
+              finest mesh, where the best of both rivals is used
   mesh        both are measured again with finer meshes
   simulator   the program reproduces known results, the place of a known optimum and a second method
   gaps        the limits are attacked between the tested points, with extra effort near the edges of the domain
   build       the design can be made, and the advantage survives without what cannot
   rules       the advantage does not come from a rule that hurts only the rival
   runs        the result does not come from one lucky run
+  samples     the advantage remains with data that the search did not use
 
 A check without data is reported as "not checked", never as passed. Verdicts: stands, incomplete, overstated, refuted.
+With --out, each check is saved in REPORT.partial as soon as it ends. A search expected to take more than a minute is announced.
 """
 from __future__ import annotations
 
@@ -41,6 +47,7 @@ import math
 import random
 import runpy
 import sys
+import time
 from pathlib import Path
 from typing import Any, Callable
 
@@ -49,10 +56,10 @@ try:
 except ImportError:
     import ufd_hybrid as hybrid
 
-SCHEMA = "ufd.redteam.v1"
-CHECKS = ("claim", "rival", "mesh", "simulator", "gaps", "build", "rules", "runs")
+SCHEMA = "ufd.redteam.v2"
+CHECKS = ("claim", "rival", "mesh", "simulator", "gaps", "build", "rules", "runs", "samples")
 FIELDS = {"name", "claim", "design", "rival", "design_score", "rival_score", "meshes", "rival_bounds", "published", "optimum",
-          "second_design", "second_rival", "limits", "build", "rules", "runs"}
+          "second_design", "second_rival", "second_budget", "limits", "build", "rules", "runs", "samples"}
 SHARE = 0.1  # part of the claimed gain that may be lost before it counts as an error
 
 
@@ -183,18 +190,33 @@ def check_rival(case, budget, seed):
     if after <= before:
         after, best = before, list(case["rival"])
     d = case["design_score"](case["design"], mesh)
-    now = gain(d, after)
+    now, claimed = gain(d, after), gain(d, before)
     numbers = {"before": before, "after": after, "rival": best, "gain": now}
-    if not now >= case["claim"] - _spread(case):
-        return "error", f"the rival was weak: optimized, it goes from {before:.6g} to {after:.6g} and the gain is {now:.2%}", numbers
-    return "ok", f"optimizing the rival leaves a gain of {now:.2%}", numbers
+    edge = [i + 1 for i, (v, (a, b)) in enumerate(zip(best, case["rival_bounds"])) if b > a and min(v - a, b - v) <= 1e-6 * (b - a)]
+    note = f". Its numbers {edge} end at the edge of their bounds: wider ones may give a stronger rival" if edge else ""
+    numbers["at_edge"] = edge
+    if now >= case["claim"] - _spread(case):
+        return "ok", f"optimizing the rival leaves a gain of {now:.2%}{note}", numbers
+    if after > before and len(case["meshes"]) > 1 and claimed >= case["claim"] - _spread(case):
+        fine = case["meshes"][-1]
+        old, new = case["rival_score"](case["rival"], fine), case["rival_score"](best, fine)
+        numbers |= {"fine_before": old, "fine_after": new}
+        top = case["design_score"](case["design"], fine)
+        if gain(top, old) - gain(top, max(old, new)) <= _spread(case):  # it only exploits the coarse mesh, as a design could
+            numbers |= {"coarse_gain": numbers.pop("gain"), "coarse_rival": best, "rival": list(case["rival"])}
+            return "ok", f"optimizing the rival leaves a gain of {now:.2%} with the coarse mesh, but with the finest one it is no better than yours{note}", numbers
+    return "error", f"the rival was weak: optimized, it goes from {before:.6g} to {after:.6g} and the gain is {now:.2%}{note}", numbers
+
+
+def _rivals(case):
+    """The rival of the author and the optimized one. A rival found with a coarse mesh can be the worse of the two with a fine one."""
+    return [case["rival"]] + ([case["_rival"]] if case["_rival"] != case["rival"] else [])
 
 
 def check_mesh(case, budget, seed):
     if len(case["meshes"]) < 2:
         return "not checked", "only one mesh was given", {}
-    rival = case["_rival"]
-    rows = [(m, case["design_score"](case["design"], m), case["rival_score"](rival, m)) for m in case["meshes"]]
+    rows = [(m, case["design_score"](case["design"], m), max(case["rival_score"](r, m) for r in _rivals(case))) for m in case["meshes"]]
     gains = [gain(d, r) for _, d, r in rows]
     numbers = {"meshes": [{"mesh": m, "design": d, "rival": r, "gain": g} for (m, d, r), g in zip(rows, gains)]}
     if not gains[-1] >= gains[0] - _spread(case):
@@ -222,15 +244,23 @@ def check_simulator(case, budget, seed):
         (done if abs(place - known["value"]) <= known["tolerance"] else wrong).append(
             f"{known['name']}: the optimum is at {place:.6g} instead of {known['value']:.6g}")
     if case.get("second_design") and case.get("second_rival"):
-        mesh, rival = case["meshes"][-1], case["_rival"]
-        d, r = case["second_design"](case["design"]), case["second_rival"](rival)
-        if case.get("rival_bounds"):  # a wrong program also chooses a wrong rival, so it is optimized with the second method too
-            r = max(r, strengthen(case["second_rival"], case["rival_bounds"], rival, budget // 2, seed)[0])
-        ours, theirs = gain(case["design_score"](case["design"], mesh), case["rival_score"](rival, mesh)), gain(d, r)
-        numbers.append({"known": "second method", "design": d, "rival": r, "gain": theirs})
+        mesh, count = case["meshes"][-1], case.get("second_budget", budget // 2)
+        started = time.perf_counter()
+        r, rival = max(((case["second_rival"](v), v) for v in _rivals(case)), key=lambda v: v[0])
+        each = (time.perf_counter() - started) / len(_rivals(case))
+        d, optimized = case["second_design"](case["design"]), bool(case.get("rival_bounds")) and count > 0
+        if optimized:  # a wrong program also chooses a wrong rival, so it is optimized with the second method too
+            if each * count > 60:
+                print(f"optimizing the rival with the second method: {count} evaluations of {each:.2g} s, about {each * count / 60:.0f} minutes. "
+                      "Set second_budget in the case to change it", file=sys.stderr, flush=True)
+            r = max(r, strengthen(case["second_rival"], case["rival_bounds"], rival, count, seed)[0])
+        ours, theirs = gain(case["design_score"](case["design"], mesh), max(case["rival_score"](v, mesh) for v in _rivals(case))), gain(d, r)
+        numbers.append({"known": "second method", "design": d, "rival": r, "gain": theirs, "rival_optimized": optimized})
         (done if theirs >= ours - _spread(case) else wrong).append(f"a second method gives a gain of {theirs:.2%} instead of {ours:.2%}")
     if wrong:
         return "error", "; ".join(wrong), {"comparisons": numbers}
+    if any(row.get("rival_optimized") is False for row in numbers):
+        return "ok", f"{len(done)} known results or methods agree, but the rival was not optimized with the second method", {"comparisons": numbers}
     if not done:
         return "not checked", "no published result, exact case or second method was given", {}
     return "ok", f"{len(done)} known results or methods agree", {"comparisons": numbers}
@@ -274,8 +304,8 @@ def check_rules(case, budget, seed):
     if case.get("rules") is None:
         return "not checked", "it was not said which rules of the comparison were chosen by the author", {}
     wrong, numbers = [], []
+    mesh = case["meshes"][-1 if case.get("_coarse") else 0]  # where the coarse mesh can be exploited, only the finest one counts
     for rule in case["rules"]:
-        mesh = case["meshes"][0]
         d, r = rule["design_score"](case["design"], mesh), rule["rival_score"](case["_rival"], mesh)
         if case.get("rival_bounds"):
             r = max(r, strengthen(lambda v: rule["rival_score"](v, mesh), case["rival_bounds"], case["_rival"], budget, seed)[0])
@@ -297,6 +327,22 @@ def check_runs(case, budget, seed):
     return "ok", f"the usual run has a gain of {middle:.2%}, and the worst {gains[0]:.2%}", {"gains": gains}
 
 
+def check_samples(case, budget, seed):
+    if case.get("samples") is None:
+        return "not checked", "it was not said whether the scores use a sample that the search could adjust to", {}
+    if not case["samples"]:
+        return "ok", "the author says that the scores use no sample", {}
+    rows = []
+    for sample in case["samples"]:
+        d, r = sample["design_score"](case["design"]), max(sample["rival_score"](v) for v in _rivals(case))
+        rows.append({"sample": sample["name"], "design": d, "rival": r, "sample_gain": gain(d, r)})
+    middle = sum(row["sample_gain"] for row in rows) / len(rows)
+    numbers = {"samples": rows, "gain": middle}
+    if not middle >= case["claim"] - _spread(case):
+        return "error", f"the design is adjusted to its own data: with data that the search did not use the gain is {middle:.2%}", numbers
+    return "ok", f"with data that the search did not use the gain is {middle:.2%}", numbers
+
+
 # ---------------------------------------------------------------- report
 
 def normalize(raw: Any) -> dict[str, Any]:
@@ -312,10 +358,14 @@ def normalize(raw: Any) -> dict[str, Any]:
     bounds = case.get("rival_bounds")
     if bounds and (len(bounds) != len(case["rival"]) or not all(a <= b for a, b in bounds)):
         raise ValueError("rival_bounds needs one [low, high] for each number of the rival")
+    count = case.get("second_budget", 0)
+    if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+        raise ValueError("second_budget must be a whole number, 0 or more")
     return case
 
 
-def audit(raw: Any, budget: int = 2000, seed: int = 0) -> dict[str, Any]:
+def audit(raw: Any, budget: int = 2000, seed: int = 0, save: Callable[[list], None] | None = None) -> dict[str, Any]:
+    """`save` receives the checks made so far, after each one."""
     case = normalize(raw)
     case["_rival"], checks = case["rival"], []
     for name in CHECKS:
@@ -324,8 +374,10 @@ def audit(raw: Any, budget: int = 2000, seed: int = 0) -> dict[str, Any]:
         except Exception as error:  # noqa: BLE001  the functions of the case are the user's
             status, found, numbers = "error", f"the check could not finish: {type(error).__name__}: {error}", {}
         if name == "rival" and "rival" in numbers:
-            case["_rival"] = numbers["rival"]  # later checks face the strongest rival
+            case["_rival"], case["_coarse"] = numbers["rival"], "coarse_rival" in numbers  # later checks face the strongest rival
         checks.append({"check": name, "status": status, "found": found, "numbers": numbers})
+        if save:
+            save(checks)
     errors = [c["check"] for c in checks if c["status"] == "error"]
     skipped = [c["check"] for c in checks if c["status"] == "not checked"]
     left = _corrected(case, checks)
@@ -385,11 +437,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args(argv)
     try:
-        report = audit(runpy.run_path(args.case)["case"], args.budget, args.seed)
-        if args.out:
-            with open(args.out, "x", encoding="utf-8") as handle:
+        out, partial = args.out and Path(args.out), args.out and Path(args.out + ".partial")
+        if out and out.exists():
+            raise ValueError(f"{out} exists already")
+
+        def save(checks):
+            partial.write_text(json.dumps(_plain({"schema": SCHEMA + ".partial", "checks": checks}), indent=1, allow_nan=False) + "\n", encoding="utf-8")
+        report = audit(runpy.run_path(args.case)["case"], args.budget, args.seed, save if out else None)
+        if out:
+            with open(out, "x", encoding="utf-8") as handle:
                 json.dump(_plain(report), handle, indent=1, allow_nan=False)
                 handle.write("\n")
+            partial.unlink(missing_ok=True)
         print(explain(report))
         return 0 if report["verdict"] == "stands" else 1
     except (OSError, ValueError, KeyError) as error:

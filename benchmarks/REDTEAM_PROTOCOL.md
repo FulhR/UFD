@@ -20,3 +20,22 @@ One Claude model wrote the tool and the cases, so real mistakes may be harder th
 
 The first round flagged 148 of 152 mistakes and no clean case. The four that escaped were wrong simulators: the second method measured the rival that the wrong program had chosen, which was a weak one.
 The tool now optimizes the rival with the second method too. Because those cases were seen, the changed tool is measured once on new numbers, from 100 on, with the same criterion.
+
+## Third round, fixed before running it
+
+The tool was used on a real design, a magnetic nozzle, by another session that did not write it. It strengthened the rival in one case, and four defects appeared.
+
+**Changes to the tool.**
+
+- A slow second method is announced and can have its own number of evaluations.
+- Each check is saved as soon as it ends.
+- A rival that is stronger only with the coarse mesh no longer counts, and the finest mesh uses the best of both rivals.
+- A new check, `samples`, measures both designs with data that the search did not use. Without data it is reported as not checked.
+- Numbers of the rival that end at the edge of their bounds are named.
+
+**Cases.** New numbers, from 200 on, for the seven earlier kinds of mistake and the clean cases. In addition, a design adjusted to its own two scenarios, with four cases per field, and clean cases with sixteen scenarios, four per field.
+The program that hides this new mistake is written after this commit. Every case declares the scores without a sample as such.
+
+**Criterion.** As before, over all the cases: at least 90 % flagged by the right check and at most 10 % of clean cases with any error. The result of `samples` is also given apart, because it is the only new evidence about new abilities.
+
+**Not tested.** The tool still cannot notice that the whole family of rivals is too small. The author must run it with each family.
