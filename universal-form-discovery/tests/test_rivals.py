@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 import math
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -71,6 +72,29 @@ class TermsTests(unittest.TestCase):
             raise ValueError("a mistake in the terms")
         with self.assertRaises(ValueError):
             rivals.hunt(self.problem(terms=broken), 5000)
+
+    @unittest.skipUnless(hasattr(os, "fork"), "a copy of the process needs fork")
+    def test_a_crash_of_the_library_loses_only_one_trip(self):
+        space = rivals.Space(self.problem(), 1)
+        layout = space.rivals[0]
+        space.guard, space._minimize = True, lambda *a, **k: os._exit(139)
+        value, u = space.ridge(layout, [0.5], 50)
+        self.assertEqual((u, space.crashes, space.used), ([0.5], 1, 50))
+        self.assertEqual(value, space.score(space.place(layout, u)))
+
+    @unittest.skipUnless(hasattr(os, "fork"), "a copy of the process needs fork")
+    def test_a_copy_of_the_process_gives_the_same(self):
+        found = []
+        for guard in (False, True):
+            space = rivals.Space(self.problem(), 1)
+            space.guard = guard
+            found.append((*space.ridge(space.rivals[0], [0.5], 200), space.used))
+        self.assertEqual(*found)
+        with self.assertRaises(rivals.TermsError):
+            rivals.apart(lambda: (_ for _ in ()).throw(rivals.TermsError("wrong")))
+
+    def test_the_versions_that_can_crash(self):
+        self.assertEqual([rivals.guarded(v) for v in ("1.15.3", "1.16.0", "1.18.1", "1.19.0")], [False, hasattr(os, "fork"), hasattr(os, "fork"), False])
 
 
 class RivalTests(unittest.TestCase):

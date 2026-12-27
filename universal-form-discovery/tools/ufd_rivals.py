@@ -22,7 +22,8 @@ PROBLEM.py is your own Python file, and it is run. It defines `problem`, a dicti
   margin           smallest relative improvement that counts, 0.01 by default
   terms(d, mesh)   optional, for a score with rules that conflict. It returns two lists: values whose minimum is the score, and values that
                    must not be negative. Each list keeps its length and order for the same parts. The score must still be given, with a
-                   steep penalty for each broken rule. Without this, a search stops where several rules are just met. Needs SciPy
+                   steep penalty for each broken rule. Without this, a search stops where several rules are just met. Needs SciPy.
+                   Versions 1.16 to 1.18 can close Python in rare cases: there each trip runs in a copy of the process where the system allows it
 
 Changes tried on a family
   add     a part of any kind, everywhere if the order matters
@@ -43,6 +44,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
+import pickle
 import random
 import runpy
 import sys
@@ -99,6 +102,53 @@ def canonical(layout: Layout, ordered: bool) -> Layout:
     return tuple(out)
 
 
+class Crash(RuntimeError):
+    """A compiled library closed the process that was running it."""
+
+
+def guarded(version: str) -> bool:
+    """Whether this SciPy can close Python inside SLSQP. The first C version, 1.16, reads outside its memory when the set of active rules becomes empty."""
+    try:
+        return (1, 16) <= tuple(int(v) for v in version.split(".")[:2]) < (1, 19) and hasattr(os, "fork")
+    except ValueError:
+        return hasattr(os, "fork")
+
+
+def apart(work: Callable[[], Any]) -> Any:
+    """Run in a copy of this process, so that a crash of a compiled library loses only this piece of work. What it raises is raised here."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    read, write = os.pipe()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        child = os.fork()
+    if child == 0:
+        try:
+            os.close(read)
+            try:
+                data = pickle.dumps((work(), None))
+            except BaseException as error:  # noqa: BLE001  it is raised again in the first process
+                try:
+                    data = pickle.dumps((None, error))
+                    pickle.loads(data)
+                except Exception:  # noqa: BLE001
+                    data = pickle.dumps((None, RuntimeError(f"{type(error).__name__}: {error}")))
+            with os.fdopen(write, "wb") as pipe:
+                pipe.write(data)
+        finally:
+            os._exit(0)
+    os.close(write)
+    with os.fdopen(read, "rb") as pipe:
+        data = pipe.read()
+    os.waitpid(child, 0)
+    if not data:
+        raise Crash("a compiled library closed the process")
+    result, error = pickle.loads(data)
+    if error is not None:
+        raise error
+    return result
+
+
 class TermsError(ValueError):
     """The terms and the score of a problem do not agree. It is an error of the problem, not of a design."""
 
@@ -127,12 +177,15 @@ class Space:
         self.screen, self.settling = SCREEN, FIT
         self.known: dict[Layout, dict] = {}
         self.terms = raw.get("terms")
+        self.guard, self.crashes = False, 0
         if self.terms:
             try:
+                import scipy
                 from scipy.optimize import minimize
             except ImportError:
                 raise ValueError("terms need SciPy: pip install scipy") from None
             self._minimize = minimize
+            self.guard = guarded(scipy.__version__)
 
     @staticmethod
     def _unit(b, value: float) -> float:
@@ -211,14 +264,23 @@ class Space:
             last[:] = [min(1.0, max(0.0, float(v))) if v == v else 0.5 for v in x[:n]]
             if self.used >= end:
                 raise StopIteration
-        try:
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                out = self._minimize(lambda x: -x[n], list(u) + [min(first[0]) / unit], jac=lambda x: slope, method="SLSQP", bounds=[(0, 1)] * n + [(None, None)],
-                                     constraints={"type": "ineq", "fun": limits}, callback=watch, options={"maxiter": max(1, budget // (n + 2)), "ftol": 1e-9})
-            final = [min(1.0, max(0.0, float(v))) if v == v else 0.5 for v in out.x[:n]]
-        except StopIteration:
-            final = list(last)
+        def travel():
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    out = self._minimize(lambda x: -x[n], list(u) + [min(first[0]) / unit], jac=lambda x: slope, method="SLSQP", bounds=[(0, 1)] * n + [(None, None)],
+                                         constraints={"type": "ineq", "fun": limits}, callback=watch, options={"maxiter": max(1, budget // (n + 2)), "ftol": 1e-9})
+                return [min(1.0, max(0.0, float(v))) if v == v else 0.5 for v in out.x[:n]], self.used
+            except StopIteration:
+                return list(last), self.used
+        if self.guard:
+            try:
+                final, self.used = apart(travel)
+            except Crash:  # the evaluations spent are not known, so the whole budget is charged
+                self.crashes, self.used = self.crashes + 1, end
+                return best
+        else:
+            final, _ = travel()
         value = self.score(self.place(layout, final), mesh)
         return (value, final) if value > best[0] else best
 
@@ -782,7 +844,7 @@ def report(space: Space, limit: int, done: int, path: list) -> dict[str, Any]:
         simplest = min((r for r in front if _gain(r["score"], base["score"]) >= 0.9 * gain), key=lambda r: r["numbers"])
     return {"schema": SCHEMA, "name": space.name, "missing": missing, "improvement": max(0.0, gain), "given": base, "strongest": strongest,
             "simplest": simplest, "front": front, "simplified": [{"numbers": n, "score": s, "family": space.tell(f)} for n, s, f in path],
-            "numbers": limit, "families": len(space.known), "evaluations": space.used, "closed": done == WIDTH, "conclusive": missing or done > 0,
+            "numbers": limit, "families": len(space.known), "evaluations": space.used, "crashes": space.crashes, "closed": done == WIDTH, "conclusive": missing or done > 0,
             "limits": "A better family can exist: kinds of part that were not declared, more free numbers than allowed, two changes at once or a missed optimum."}
 
 

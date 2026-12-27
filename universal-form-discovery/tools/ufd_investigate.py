@@ -351,6 +351,7 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
     if "rules" in broken and min(without) > space.margin:  # a rule changes the size of the advantage, and not whether there is one
         broken.remove("rules")
         result["without_rules"] = min(without)
+        result["with_rules"] = redteam.gain(top[0], best["score"])
     if not left > space.margin:
         conclusion, why = "no advantage", "the audit leaves nothing of the advantage"
     elif broken:
@@ -461,7 +462,7 @@ def explain(r: dict[str, Any]) -> str:
     if mesh:
         lines[-1] += " Both were then settled and measured on the finest mesh" + (", because the gain changed with it." if mesh["changed"] else ".")
     if "without_rules" in r:
-        lines[-1] += f" Without one of the rules the gain is {r['without_rules']:.2%}, so part of it depends on that rule."
+        lines[-1] += f" The size of the gain depends on a rule: {r['with_rules']:.2%} with every rule and {r['without_rules']:.2%} without one of them. The smallest is reported."
     if r.get("lucky"):
         lines[-1] += " Most of the independent searches did not reach this design, so there may be better ones."
     lines += ["", "## Best rival for each count of free numbers", "", "| Free numbers | Score | Family |", "|---:|---:|---|"]
