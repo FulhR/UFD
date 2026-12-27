@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Tested the spreading light sail with heat and a mechanism. The advantage survives in 2 of 8 cases, only with extremely pure silica or nitride, so the target was not met.
 - Added a light sail whose ribbons move apart during the flight to follow the colour of the laser. In calculations it needs 25% to 88% less distance than the strongest fixed sail found, in eight cases.
 - Added tools/ufd_rivals.py, which looks for a kind of rival that nobody proposed. It finds 153 of 157 known better kinds in three rounds, with no false alarm in 81 controls. The red team includes it as a tenth check.
 - Added tools/ufd_investigate.py, which goes from a list of questions to an audited conclusion without help. It is correct in 33 of 36 cases at the third attempt, after failing its 90% target with 31 and 28.

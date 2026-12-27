@@ -3,7 +3,8 @@
     python -m benchmarks.lightsail_heat check           published temperatures and limits of the heat model
     python -m benchmarks.lightsail_heat run [CASE ...]  both sails searched again with a limit of temperature
     python -m benchmarks.lightsail_heat second          absorption and distance in the second program
-    python -m benchmarks.lightsail_heat report
+    python -m benchmarks.lightsail_heat purity          added after the results: how pure the material must be, with mechanism
+    python -m benchmarks.lightsail_heat report [purity]
 
 Needs NumPy. Protocol: LIGHTSAIL_HEAT_PROTOCOL.md. Measured indices: public-domain tables of refractiveindex.info, see lightsail/optical.
 """
@@ -27,6 +28,7 @@ CASES = {  # material, laser in nm, k at the laser or None for the table of sili
     "titania, best": ("titania", 1200, 1.0e-6, 1000), "titania, common": ("titania", 1200, 4.5e-6, 1000),
     "silicon, 1200 nm": ("silicon", 1200, None, 500), "silicon, 1550 nm": ("silicon", 1550, None, 500),
 }
+PURITY = {f"{m}, k {k:.0e}": (m, 1200, k, 1000) for m, ks in (("silica", (3e-9, 1e-8, 3e-8, 1e-7)), ("nitride", (1e-8, 2e-8, 4e-8, 8e-8))) for k in ks}
 PAYLOAD, LAST, ERROR = 1e-4, 0.2, 0.01
 STRENGTH, THREAD = 3.2e9, 3170.0  # Pa, half of the published strength of nitride, and kg/m3
 UNEVEN = math.radians(1)  # slope of the sail that the threads across must hold
@@ -211,7 +213,12 @@ def main() -> int:
                 low, high = (mid, high) if glow("nitride", t, 1.0, mid) < taken else (low, mid)
             print(f"nitride membrane of {t} nm at 10 GW/m2: {low:.0f} K, published 700 to 950 K")
         return 0
-    path = z.OUT / ("heat.json" if command != "second" else "heat-second.json")
+    if command == "purity" or names == ["purity"]:
+        CASES.clear()
+        CASES.update(PURITY)
+        names, path, command = list(CASES), z.OUT / "heat-purity.json", "run" if command == "purity" else command
+    else:
+        path = z.OUT / ("heat.json" if command != "second" else "heat-second.json")
     if command == "report":
         report(json.loads(path.read_text(encoding="utf-8")))
         return 0
@@ -220,7 +227,7 @@ def main() -> int:
         return 2
     rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     done = {(r["case"], r["mechanism"]) for r in rows}
-    todo = [(c, m) for m in (0.0, 1.0) for c in names if (c, m) not in done]
+    todo = [(c, m) for m in ((1.0,) if CASES.keys() == PURITY.keys() else (0.0, 1.0)) for c in names if (c, m) not in done]
     if command == "second":
         todo = [r for r in json.loads((z.OUT / "heat.json").read_text(encoding="utf-8")) if (r["case"], r["mechanism"]) not in done]
     with Pool(4) as pool:

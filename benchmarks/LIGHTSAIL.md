@@ -4,6 +4,8 @@
 
 **Answer.** Yes, in our calculations. With the spacing known to 1%, it needs 25% to 88% less distance than the strongest fixed sail found, in the eight cases. The goal was 10%. **It is calculated, not built**, and nothing here shows how to move the ribbons.
 
+**These numbers ignore heat.** [With a limit of temperature and a mechanism](LIGHTSAIL_HEAT.md) the advantage survives only with extremely pure silica or nitride, in 2 of 8 cases. With common purity, titania or silicon, a fixed sail is better.
+
 [Protocol](LIGHTSAIL_PROTOCOL.md) · [Program](lightsail.py)
 
 ## The idea

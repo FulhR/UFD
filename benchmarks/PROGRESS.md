@@ -424,3 +424,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first idea, flat sheets with growing gaps, gained only 1% to 5%.
 
 **Next priority.** Heat and absorption with real materials, a grid in two directions, and a mechanism. Then a specialist.
+
+## 2026-12-27 · Heat of the spreading sail
+
+**Question.** Does its advantage survive a limit of temperature and the weight of a mechanism, with the same freedom for the fixed sail?
+
+**Result.** [Protocol](LIGHTSAIL_HEAT_PROTOCOL.md) · [Results](LIGHTSAIL_HEAT.md). Only in 2 of 8 cases, with the lowest absorption that we found measured in silica and nitride, 76% and 50% less distance. With common materials a fixed sail wins.
+
+**What we learned.** A narrow mirror saves mass but stores light. The first study should have included heat before announcing the gain.
+
+**Next priority.** Closed unless a ribbon of nitride or silica with k below 1e-8 is measured near 1200 nm.
