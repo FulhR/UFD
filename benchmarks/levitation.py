@@ -366,15 +366,29 @@ def question(payload):
 
     def score_of(parts, mesh, **k):
         return score(*build(parts), mesh=int(mesh), payload=payload, **k)
+    def terms(parts, mesh, errors=(0.01, 0.2)):
+        """The same score as distances whose minimum counts, and rules as constraints. Written after the nine runs of LEVITATION.md."""
+        from . import levitation_settle as settle
+        body, rings = build(parts)
+        signs = np.array([1.0 if r[4] > 0 else -1.0 for r in rings])
+        rows = settle.rules(np.array([0.0, *body] + [v for r in rings for v in r[:4]]), signs, payload, int(mesh), errors)
+        gaps, rest, at = [], list(rows[:4]), 4
+        for i in range(len(rings)):
+            rest.extend(rows[at:at + 2])
+            gaps.extend(rows[at + 2:at + 5])
+            rest.extend(rows[at + 5:at + 5 + i])
+            at += 5 + i
+        return gaps, [v / 10 for v in rest]
     return {
         "name": f"payload of {payload:g} g",
-        "problem": {"name": f"free gap with a payload of {payload:g} g", "score": score_of, "meshes": [6, 8, 12],
+        "problem": {"name": f"free gap with a payload of {payload:g} g", "score": score_of, "terms": terms, "meshes": [6, 8, 12],
                     "parts": {"body": {"radius": [2, 48], "thickness": [0.3, 30], "stick": [-HALF, HALF], "slenderness": [0.2, 3, 1]}, "up": ring, "down": ring},
                     "rivals": [[["body", {"slenderness": 1}], ["up", {}]], [["body", {"slenderness": 1}], ["up", {}], ["down", {}]],
                                [["body", {"slenderness": 1}], ["up", {}], ["up", {}]]],
                     "numbers": NUMBERS, "most": 6},
         "published": [{"name": "field of a cylindrical magnet on its axis", "compute": on_axis, "value": exact, "tolerance": 1e-5}],
-        "rules": [{"name": "without errors in the magnets", "score": lambda d, mesh: score_of(d, mesh, errors=(0.0, 0.0))}],
+        "rules": [{"name": "without errors in the magnets", "score": lambda d, mesh: score_of(d, mesh, errors=(0.0, 0.0)),
+                   "terms": lambda d, mesh: terms(d, mesh, (0.0, 0.0))}],
     }
 
 

@@ -10,6 +10,7 @@ CASE.py is your own Python file, and it is run. It defines `case`, a dictionary.
   design_score(d, mesh)  the same program that found the design
   rival_score(r, mesh)   the same measure for the rival
   meshes                 increasing levels of detail, such as [1, 2, 4]. The first is the one used by the search
+  design_bounds          [[low, high], ...] if the design is a list of numbers: without a rule, the design is then optimized like the rival
   rival_bounds           [[low, high], ...] for every number of the rival: sizes, position and orientation too
   published              [{name, compute, value, tolerance}]: known results, or exact cases, that the program must give
   optimum                [{name, compute, bounds, value, tolerance}]: where a known optimum lies when one parameter varies
@@ -18,7 +19,8 @@ CASE.py is your own Python file, and it is run. It defines `case`, a dictionary.
                          anywhere in the bounds, not only at the points used by the search
   build                  [{name, margin, repair}]: margin(d) must not be negative for a design that can be made. repair, optional,
                          gives the two scores, of the design and of its rival, once what cannot be made is removed
-  rules                  [{name, design_score, rival_score}]: the same scores without one rule that you chose yourself
+  rules                  [{name, design_score, rival_score}]: the same scores without one rule that you chose yourself. Optional,
+                         best(): the two scores once both are optimized without the rule
   runs                   scores of the same search with other seeds
   samples                [{name, design_score(d), rival_score(r)}]: the same scores with data that the search never used, such as
                          other random particles, scenarios or measurements. Give at least three, so that their noise is
@@ -64,7 +66,7 @@ except ImportError:
 
 SCHEMA = "ufd.redteam.v3"
 CHECKS = ("claim", "rival", "mesh", "simulator", "gaps", "build", "rules", "runs", "samples", "families")
-FIELDS = {"name", "claim", "design", "rival", "design_score", "rival_score", "meshes", "rival_bounds", "published", "optimum",
+FIELDS = {"name", "claim", "design", "rival", "design_score", "rival_score", "meshes", "rival_bounds", "design_bounds", "published", "optimum",
           "second_design", "second_rival", "second_budget", "limits", "build", "rules", "runs", "samples", "families",
           "families_budget"}
 SHARE = 0.1  # part of the claimed gain that may be lost before it counts as an error
@@ -314,8 +316,12 @@ def check_rules(case, budget, seed):
     mesh = case["meshes"][-1 if case.get("_coarse") else 0]  # where the coarse mesh can be exploited, only the finest one counts
     for rule in case["rules"]:
         d, r = rule["design_score"](case["design"], mesh), rule["rival_score"](case["_rival"], mesh)
-        if case.get("rival_bounds"):
+        if rule.get("best"):  # both optimized by the caller
+            d, r = (max(old, new) for old, new in zip((d, r), rule["best"]()))
+        elif case.get("rival_bounds"):
             r = max(r, strengthen(lambda v: rule["rival_score"](v, mesh), case["rival_bounds"], case["_rival"], budget, seed)[0])
+        if case.get("design_bounds") and not rule.get("best"):  # the rival may use the new freedom, so the design may too
+            d = max(d, strengthen(lambda v: rule["design_score"](v, mesh), case["design_bounds"], case["design"], budget, seed)[0])
         numbers.append({"without": rule["name"], "design": d, "rival": r, "gain": gain(d, r)})
         if not gain(d, r) >= case["claim"] - _spread(case):
             wrong.append(f"without the rule '{rule['name']}' the gain is {gain(d, r):.2%}")

@@ -34,6 +34,45 @@ def lens(d, mesh):
     return 2 - (a - 0.9) ** 2 - (b - 0.4) ** 2 - (c - 0.7) ** 2
 
 
+try:
+    import scipy  # noqa: F401
+except ImportError:
+    scipy = None
+
+
+def corner(d, mesh):
+    """Largest min(x + y, 2 x) inside a disc and below a line: the summit is where three limits meet, at x = y = 0.6."""
+    values, rules = corner_terms(d, mesh)
+    return min(values) / (1 + 1000 * sum(max(0.0, -r) for r in rules))
+
+
+def corner_terms(d, mesh):
+    if len(d) != 1:
+        raise ValueError("one point")
+    x, y = d[0][1]
+    return [x + y, 2 * x], [0.72 - x * x - y * y, 1.8 - 2 * x - y]
+
+
+@unittest.skipUnless(scipy, "needs SciPy")
+class TermsTests(unittest.TestCase):
+    def problem(self, **changes):
+        return {"name": "corner", "parts": {"point": {"x": [0, 1], "y": [0, 1, 0]}}, "score": corner, "terms": corner_terms, "rivals": [[["point", {"y": 0}]]]} | changes
+
+    def test_the_corner_of_the_rules_is_reached(self):
+        found = rivals.hunt(self.problem(), 5000)
+        self.assertAlmostEqual(found["strongest"]["score"], 1.2, places=5)
+
+    def test_terms_that_do_not_match_the_score_are_refused(self):
+        with self.assertRaises(ValueError):
+            rivals.hunt(self.problem(terms=lambda d, mesh: ([1.0], [1.0])), 5000)
+
+    def test_terms_that_fail_are_not_hidden(self):
+        def broken(d, mesh):
+            raise ValueError("a mistake in the terms")
+        with self.assertRaises(ValueError):
+            rivals.hunt(self.problem(terms=broken), 5000)
+
+
 class RivalTests(unittest.TestCase):
     def test_a_missing_count_of_parts_is_found(self):
         found = rivals.hunt(problem(), 20_000)
