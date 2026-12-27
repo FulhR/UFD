@@ -263,10 +263,7 @@ def referee(problem: dict, budget: int, seed: int, designs: list) -> dict:
         if one and one[0] > free:
             free, best_design = one[0], own.place(one[1], one[2])
     start = best_design or (designs[0] if designs else None)
-    try:
-        hunted = rivals.hunt(two | {"design": start}, budget * 3 // 5, seed)["strongest"]
-    except TypeError:  # rounding can put a design at the edge of a rule just outside it, and the first version of the tool did not expect it
-        hunted = rivals.hunt(two, budget * 3 // 5, seed)["strongest"]
+    hunted = max((rivals.hunt(two | {"design": start}, budget // 20, seed + 13 * k)["strongest"] for k in range(12)), key=lambda r: r["score"])
     simple = {"hunt": hunted["score"], "genetic": genetic(two, budget // 10, seed)}
     # Random families, settled with SciPy. They owe nothing to the way in which the tool moves between families.
     mixed, tries = Mixed(two), []

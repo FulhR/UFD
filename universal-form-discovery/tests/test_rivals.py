@@ -47,7 +47,7 @@ class RivalTests(unittest.TestCase):
         found = rivals.hunt({"name": "lens", "parts": parts, "score": lens, "rivals": [[["lens", {"c": 0}]]]}, 5000)
         self.assertTrue(found["missing"])
         self.assertAlmostEqual(found["strongest"]["score"], 2, places=6)
-        self.assertIn("free c", found["strongest"]["from"])
+        self.assertEqual([row["numbers"] for row in found["front"]][-1], 3)
 
     def test_nothing_is_reported_when_nothing_is_missing(self):
         found = rivals.hunt(problem(score=lambda d, mesh: max(prices([p], mesh) for p in d)), 5000)

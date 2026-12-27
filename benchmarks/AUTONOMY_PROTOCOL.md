@@ -78,6 +78,16 @@ One catalogue per reserved group, with eight questions made of random conditions
 
 **Cases.** The same 18 groups with new numbers: versions 3 to 5 for test 1 and catalogues 2 and 3 for test 2. The groups have been seen, so this is weaker evidence than the first round. The criteria do not change. The referee keeps its 6,000,000 evaluations, twice the limit of the tool.
 
+## Third round, fixed before running it
+
+**Second round.** Test 1 passed again: 50 of 52 found, no false alarm in 27 controls, 43 for the genetic algorithm. Test 2 failed again, with 28 of 36 correct, 77.8 %. Three were crashes caused by the changes above. Of the other five, four gave the right conclusion with a wrong size of the gain, and one missed an advantage (coils).
+
+**Changes.** The crashes are corrected. The main cause of weak rivals was a missing change: giving a number of one part the value that another part already has. It was added, together with families drawn at random. Several short hunts replace a long one, the effort doubles in each round of the duel, and both the design and the rival are always settled on the finest mesh before concluding.
+These changes were chosen with the cases of the first two rounds, where coils and one cryogenic case still fail.
+
+**Cases.** New numbers again: versions 6 to 8 for test 1 and catalogues 4 and 5 for test 2. The criteria do not change. The referee makes twelve hunts of 300,000 evaluations instead of one of 3,600,000, which makes it stronger.
+This is the last round. Its result is reported as it comes out, with the two failures before it.
+
 ## What this does not test
 
 One Claude model wrote the tools, the list and the problems, and knows the history of these fields. The operations of the tool were designed with that knowledge. The parts are declared by the author of each problem, so a kind of part that nobody declares stays invisible.

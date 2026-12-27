@@ -28,6 +28,8 @@ Changes tried on a family
   drop    a part
   swap    a part for another kind
   tie     two numbers, or fix one at its usual value
+  reuse   give a number the value that another part already has
+Random combinations of two or three changes and families drawn at random are tried too.
 
 `closed` in the report means that every single change of the best families was tried. `conclusive` is false when nothing was found and
 not even the changes of the best family of each size were completed: a larger budget is needed. None of this means that no better
@@ -54,6 +56,9 @@ FIELDS = {"name", "parts", "score", "rivals", "numbers", "most", "ordered", "mes
 WIDTH = 3  # families of each size whose changes are tried
 SCREEN, FIT = 20, 150  # evaluations per free number to compare families, and to settle the promising ones
 SMALL = 8, 40  # the same with a small budget, so that slow programs also see several families
+REUSE = True
+SAME = 1e-4  # families with scores closer than this are not explored twice
+SCATTER = 0.1  # part of the budget for families drawn at random
 LEAPS = 40  # random combinations of changes tried after each family
 
 # A layout is a tuple of (kind, slots). A slot is ("free", id), ("mirror", id) or ("fixed", unit value).
@@ -132,9 +137,11 @@ class Space:
                     slots.append(("free", count))
                     count += 1
                 elif isinstance(value, str):
-                    if value[:1] not in "=~" or not value[1:].isdigit() or not 1 <= int(value[1:]) <= len(rows) or rows[int(value[1:]) - 1][0] != kind:
-                        raise ValueError(f"{value!r} must be = or ~ and the place of an earlier part of the same kind")
-                    slots.append(reflect(rows[int(value[1:]) - 1][1][i]) if value[0] == "~" else rows[int(value[1:]) - 1][1][i])
+                    other, theirs = rows[int(value[1:]) - 1] if value[:1] in ("=", "~") and value[1:].isdigit() and 1 <= int(value[1:]) <= len(rows) else (None, ())
+                    if other is None or name not in self.names[other]:
+                        raise ValueError(f"{value!r} must be = or ~ and the place of an earlier part with the same number")
+                    slot = theirs[self.names[other].index(name)]
+                    slots.append(reflect(slot) if value[0] == "~" else slot)
                 else:
                     slots.append(("fixed", self._unit(self.bounds[kind][i], value)))
             rows.append((kind, tuple(slots)))
@@ -264,6 +271,11 @@ class Space:
             for j, s in enumerate(slots):
                 if s[0] == "fixed" or shared.count(s[1]) > 1:
                     yield f"free {self.names[kind][j]} of {kind}", tuple(parts[:i] + [(kind, slots[:j] + (new(s),) + slots[j + 1:])] + parts[i + 1:])
+                if REUSE:  # one number of one part takes the value that another part already has
+                    held = {t[j] for k, (own, t) in enumerate(parts) if own == kind and k != i and t[j][0] != "fixed"}
+                    for t in sorted(held | {reflect(t) for t in held}):
+                        if t != s:
+                            yield f"reuse {self.names[kind][j]} of {kind}", tuple(parts[:i] + [(kind, slots[:j] + (t,) + slots[j + 1:])] + parts[i + 1:])
             for other in self.names:
                 if other != kind:
                     keep = [next((s for n, s in zip(self.names[kind], slots) if n == name), None) for name in self.names[other]]
@@ -419,7 +431,7 @@ def _expand(space: Space, layout: Layout, limit: int, deadline: int) -> None:
 
 def _leap(space: Space, limit: int, deadline: int) -> None:
     """Two or three changes at once, at random, for the families that no single change makes better on the way."""
-    pool, fresh = [f for n in range(limit + 1) for f in best_of(space, n)[:WIDTH]], []
+    pool, fresh = [f for n in range(limit + 1) for f in different(space, n, WIDTH)], []
     for _ in range(LEAPS):
         layout = space.rng.choice(pool)
         u, names = space.known[layout]["u"], []
@@ -441,6 +453,42 @@ def _leap(space: Space, limit: int, deadline: int) -> None:
     for new in fresh[:WIDTH]:
         if space.used < deadline:
             space.settle(new)
+
+
+def _scatter(space: Space, limit: int, budget: int) -> None:
+    """Families drawn at random. They owe nothing to the rivals that somebody proposed."""
+    end, fresh, kinds = space.used + budget * 2 // 3, [], list(space.names)
+    for _ in range(budget):
+        if space.used >= end:
+            break
+        rows, count = [], 0
+        for _ in range(space.rng.randint(1, space.most)):
+            kind, slots = space.rng.choice(kinds), []
+            before = [r[1] for r in rows if r[0] == kind]
+            twin = space.rng.choice(before) if before else None
+            for j, usual in enumerate(space.usual[kind]):
+                role = space.rng.random()
+                if usual is not None and role < 0.5:
+                    slots.append(("fixed", usual))
+                elif twin and role < 0.85:
+                    slots.append(twin[j] if role < 0.6 else reflect(twin[j]))
+                else:
+                    slots.append(("free", count))
+                    count += 1
+            rows.append((kind, tuple(slots)))
+        layout = canonical(tuple(rows), space.ordered)
+        n = size(layout)
+        if n > limit or layout in space.known:
+            space.used += 1  # so that a space with few families also ends
+            continue
+        space.fit(layout, [[space.rng.random() for _ in range(n)] for _ in range(12)], 12 + space.screen * max(1, n))
+        space.known[layout]["change"] = "drawn at random"
+        fresh.append(layout)
+    fresh.sort(key=lambda f: -space.known[f]["score"])
+    end += budget // 3
+    for layout in fresh[:2 * WIDTH]:
+        if space.used < end:
+            space.settle(layout)
 
 
 def simplify(space: Space, design: list, limit: int, deadline: int) -> list[tuple[int, float, Layout]]:
@@ -467,6 +515,7 @@ def simplify(space: Space, design: list, limit: int, deadline: int) -> list[tupl
             if size(new) < size(layout):
                 start = space.starts(new, layout, row["u"], origin, 1)[0]
                 trials.append((space.score(space.place(new, start)), len(trials), new, start, name))
+        trials = [t for t in trials if t[0] > -math.inf]
         if not trials:
             break
         trials.sort(key=lambda t: (-t[0], t[1]))
@@ -495,12 +544,13 @@ def hunt(raw: Any, budget: int = 200_000, seed: int = 0) -> dict[str, Any]:
         raise ValueError("no allowed point was found for the given rivals")
     path = simplify(space, space.design, limit, budget // 3) if space.design else []
     reserve, done = budget * 7 // 10, 0
+    _scatter(space, limit, int(budget * SCATTER))
     for width in range(1, WIDTH + 1):  # the best family of each size first, so that a small budget also reaches the larger ones
         closed = False
         while not closed and space.used < reserve:
             closed = True
             for n in range(limit + 1):
-                for layout in best_of(space, n)[:width]:
+                for layout in different(space, n, width):
                     if not space.known[layout]["opened"] and space.used < reserve:
                         closed = False
                         if not space.known[layout].get("settled"):
@@ -514,7 +564,7 @@ def hunt(raw: Any, budget: int = 200_000, seed: int = 0) -> dict[str, Any]:
 
 def deepen(space: Space, limit: int, budget: int) -> None:
     """A long search in each of the best families, dropping half of them each time. A weak optimum would make them look worse."""
-    rows = [f for n in range(1, limit + 1) for f in best_of(space, n)[:WIDTH]]
+    rows = [f for n in range(1, limit + 1) for f in different(space, n, WIDTH)]
     rounds = max(1, math.ceil(math.log2(max(1, len(rows)))))
     for _ in range(rounds):
         for layout in rows:
@@ -524,6 +574,18 @@ def deepen(space: Space, limit: int, budget: int) -> None:
             space.trail(layout, effort * 2 // 5)
             space.fit(layout, [], effort * 2 // 5)
         rows = sorted(rows, key=lambda f: -space.known[f]["score"])[:max(1, len(rows) // 2)]
+
+
+def different(space: Space, n: int, count: int) -> list[Layout]:
+    """The best families of a size without repeating a score: with equal scores they are usually the same design written in two ways."""
+    out: list[Layout] = []
+    for f in best_of(space, n):
+        value = space.known[f]["score"]
+        if all(abs(value - space.known[g]["score"]) > SAME * abs(value) for g in out):
+            out.append(f)
+            if len(out) == count:
+                break
+    return out
 
 
 def best_of(space: Space, n: int) -> list[Layout]:
