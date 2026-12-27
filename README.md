@@ -71,7 +71,9 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 | Search a design space | [Scalar](universal-form-discovery/references/COMPUTATIONAL_SEARCH.md) · [Pareto](universal-form-discovery/references/PARETO_SEARCH.md) · [MAP-Elites](universal-form-discovery/references/QUALITY_DIVERSITY_SEARCH.md) | Candidates under a fixed budget |
 | Find a shape from a physical law | [Free-form design](universal-form-discovery/references/FREE_FORM_DESIGN.md) | Path of decisions, certified bound for vacuum fields and building plan |
 | Check that an advantage is real | [Reality filter](universal-form-discovery/references/FREE_FORM_DESIGN.md#reality-filter) | Label: robust, fragile, simple-only, numerical, undecided or not an advantage |
-| Find the mistakes in a claimed advantage | [Red team](universal-form-discovery/references/RED_TEAM.md) | Gain left after nine attacks, and what was not checked |
+| Find the mistakes in a claimed advantage | [Red team](universal-form-discovery/references/RED_TEAM.md) | Gain left after ten attacks, and what was not checked |
+| Find a kind of rival that nobody proposed | [Missing rivals](universal-form-discovery/references/AUTONOMY.md) | Best score for each count of free numbers |
+| Go from questions to a conclusion without help | [Whole investigation](universal-form-discovery/references/AUTONOMY.md#a-whole-investigation) | Frozen protocol, audited conclusion and a report of each step |
 | Recall earlier results | [Discovery memory](universal-form-discovery/references/DISCOVERY_MEMORY.md) | Ranked records and conflicting outcomes |
 | Compare strategies | [Adaptive search](universal-form-discovery/references/AUTONOMOUS_INTEGRATION.md) · [Representations](universal-form-discovery/references/REPRESENTATION_TOURNAMENT.md) · [Transformation discovery](universal-form-discovery/references/TRANSFORM_DISCOVERY.md) | Replayable comparisons |
 | Document an experiment | [Protocols](universal-form-discovery/references/EXPERIMENT_PROTOCOLS.md) · [Evidence canvas](universal-form-discovery/references/EVIDENCE_CANVAS.md) | Run records, sources and claims |

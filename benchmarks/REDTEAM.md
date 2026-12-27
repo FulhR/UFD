@@ -61,6 +61,7 @@ Counting everything, as its protocol asked, the third round flagged 170 of 170 m
 ## What it does not show
 
 - The author of a case must supply the functions: finer meshes, known results, limits. The tool reports what is missing as not checked. It cannot notice an effect that nobody wrote down, or that the whole family of rivals is too small. In the nozzle, allowing a cone in two parts raised the rival from 0.805 to 0.850, and a person or an agent had to think of it.
+- Since then the tool has a check, `families`, that [looks for other kinds of rival](AUTONOMY.md) among the parts that the author declares.
 - One Claude model wrote the tool and the planted mistakes. No person has reviewed them.
 - Passing the audit is not a proof. It means that these attacks failed.
 

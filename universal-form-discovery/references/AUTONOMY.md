@@ -38,7 +38,7 @@ Give the same dictionary to `ufd_redteam` as `families`, and the audit includes 
 python tools/ufd_investigate.py templates/investigate.example.py --out study
 ~~~
 
-You give a field with several questions. The tool checks each program against known results, chooses the question with most room, looks for rivals, freezes the rules in `protocol.json`, searches for a free design, audits it and concludes. If an audit finds a stronger rival, it is adopted and the audit is repeated.
+You give a field with several questions. The tool checks each program against known results, chooses the question with most room, freezes the rules in `protocol.json`, looks for rivals and for a free design in turns until neither improves, audits the result and concludes. If an audit finds a stronger rival, it is adopted and the audit is repeated.
 
 | Conclusion | Meaning |
 |---|---|
@@ -47,7 +47,7 @@ You give a field with several questions. The tool checks each program against kn
 | `undecided` | The programs fail their known results, or the audit found an error that a stronger rival does not correct |
 
 `report.md` explains each step. Report the checks that were not made, and supply what they need: a second method, rules about what can be made, new samples.
-With three meshes or more, the last one is kept for the audit.
+With three meshes or more, the last one is kept for the audit. If it changes the gain, both are settled and measured on it.
 
 **The questions are yours.** The tool chooses among them and does not invent physics. The conclusion is about your program, so a wrong program gives a wrong conclusion, and it says nothing about novelty: search the literature before calling a design new.
 
