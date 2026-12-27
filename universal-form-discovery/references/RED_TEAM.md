@@ -19,6 +19,7 @@ The example claims a beam 26% stiffer than its rival, and the tool finds that th
 | `build` | What a design needs in order to be made, and its score once repaired | A shape that cannot be made |
 | `rules` | The scores without a rule that you chose | A rule that hurts only the rival |
 | `runs` | Scores with other seeds | One lucky run |
+| `samples` | Both scores with new particles, scenarios or measurements, in at least three groups | A design adjusted to its own data |
 
 ## Verdicts
 
@@ -33,6 +34,9 @@ The command returns 0 only for `stands`. Read `not checked` as a gap in the evid
 
 ## Good practice
 
+- Audit against each family of rivals that you can think of. The tool strengthens the numbers of a rival, but it cannot invent another kind.
+- If the report says that a number of the rival ends at the edge of its bounds, widen them and run it again.
+- If the second method is slow, set `second_budget`. The tool announces long searches, and with `--out` it saves each check in `REPORT.partial`.
 - Write the case before the final search, so the checks do not depend on the result.
 - Give the rival all its freedom: sizes, positions and orientation. An unchanged textbook design is not a rival.
 - The second method must share no code with the first. The same program with another mesh does not count.
@@ -41,4 +45,4 @@ The command returns 0 only for `stands`. Read `not checked` as a gap in the evid
 
 `tools/ufd_reality.py` complements it: it labels an advantage from scores under several physical models.
 
-[Results](https://github.com/FulhR/UFD/blob/main/benchmarks/REDTEAM.md): 150 of 152 planted mistakes were flagged by the right check in the second round, with no false alarm in 48 clean cases. It cannot notice an effect that nobody wrote down, and passing it is not a proof.
+[Results](https://github.com/FulhR/UFD/blob/main/benchmarks/REDTEAM.md): all 152 planted mistakes of seven kinds were flagged by the right check in the third round, and 150 of 152 in the second, with no false alarm in 48 clean cases each. The `samples` check is weaker: it flags 27 of 36 and says that it cannot decide in 8. It cannot notice an effect that nobody wrote down, and passing it is not a proof.

@@ -376,11 +376,11 @@ With them, five bits need 42 and 63 million regions and not the $10^{10}$ estima
 
 **Question.** Can UFD find by itself the mistakes that were found by hand, and search better than standard methods with the same time?
 
-**Result.** Yes to both, within limits. [Red team](REDTEAM.md): 150 of 152 planted mistakes flagged and no false alarm in 48 clean cases. [Reheated search](MAXMIN.md): it beats six standard methods on 72 unseen problems, with ties in more than half.
+**Result.** Yes to both, within limits. [Red team](REDTEAM.md): 302 of 304 planted mistakes of seven kinds flagged in two rounds and no false alarm in 96 clean cases. Designs adjusted to their own data are harder: 27 of 36, below the target of 90%. [Reheated search](MAXMIN.md): it beats six standard methods on 72 unseen problems, with ties in more than half.
 Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **What made it possible.** For the search, a hot start in which every point counts, and Newton steps that reuse the few unknowns. For the red team, optimizing the rival with the second method too.
 
-**What went wrong.** The first test of the search was too kind: a tie was set so small that differences without practical value counted as wins. The second one corrects it.
+**What went wrong.** The first test of the search was too kind: a tie was set so small that differences without practical value counted as wins. The second one corrects it. The check for adjusted designs first took noisy new data as exact and accused clean designs.
 
 **Next priority.** Mistakes planted by another person, larger problems, and the red team applied to each new result from its first day.
