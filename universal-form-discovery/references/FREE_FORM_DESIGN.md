@@ -68,6 +68,7 @@ The tool above assumes a zero at the centre. To forbid zeros, as in the [cage wi
 - Require a floor for the strength inside. Start the search with a high floor and lower it, because shapes with and without a zero are not connected.
 - Look for the lowest field by descent from many points. Samples miss narrow zeros. Check that the degree of the field direction over the wall is 0.
 - Compare with rivals in every orientation. A rule such as an opening can hurt a classical design only because of how it is placed.
+- If it must be wound, limit the curvature of the current lines inside the search, for the rival too, and measure the design made of separate wires. Removing tight loops afterwards can [turn a lead into a loss](https://github.com/FulhR/UFD/blob/main/benchmarks/HOLE_FREE_WINDING.md).
 - Check the field of the design with a second method before the final search, not only after it.
 
 ## Limits

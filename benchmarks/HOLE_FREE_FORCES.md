@@ -1,6 +1,6 @@
 # Would the cage without a hole survive real wire and forces?
 
-The [protocol](HOLE_FREE_FORCES_PROTOCOL.md) was fixed before the runs. The success criterion is **met**: with the limits of a real superconductor and of the forces the [cage without a hole](HOLE_FREE_CAGE.md) stays 11.5 to 13.8 % deeper than its strongest rival. The designs were not changed. But the shape [cannot be wound yet](#building-plan-case-a), and without the wires that bend too tightly it loses.
+The [protocol](HOLE_FREE_FORCES_PROTOCOL.md) was fixed before the runs. The success criterion is **met**: with the limits of a real superconductor and of the forces the [cage without a hole](HOLE_FREE_CAGE.md) stays 11.5 to 13.8 % deeper than its strongest rival. The designs were not changed. But this shape [cannot be wound](#building-plan-case-a), and without the wires that bend too tightly it loses. A [later cage](HOLE_FREE_WINDING.md) can.
 
 ## Result
 
@@ -47,7 +47,7 @@ about 3.5 mm with a round cable of 1.156 mm, estimated from its number of wires 
 | Free form | 0.684 | **0.320** | 366 of 950 |
 | Rival | 0.599 | **0.436** | 504 of 1525 |
 
-If those loops are only removed, the free form **loses its lead**. The 11.5 to 13.8 % above holds for the smooth current, not for a cage that can be wound. The next step is a search that respects the bends from the start, for both designs.
+If those loops are only removed, the free form **loses its lead**. The 11.5 to 13.8 % above holds for the smooth current, not for a cage that can be wound. A [new search that respects the bends](HOLE_FREE_WINDING.md) solves this.
 
 ## Limits
 
