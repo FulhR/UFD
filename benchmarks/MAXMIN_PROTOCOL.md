@@ -38,3 +38,16 @@ Holm correction at 5 % over the nine. **Success: the test passes against all nin
 
 **Known ideas.** Following a path from a smoothed problem is graduated optimization. The link between barriers and annealing is
 [known for convex problems](https://arxiv.org/abs/1507.02528). [Max-min beams](https://arxiv.org/abs/2107.07540) have their own literature. What is tested here is the combination.
+
+## Second round, fixed before running it
+
+The first round passed, but its test was too kind. Most of the 33 wins over `lbfgs-soft/multi` were smaller than 0.0003, because that rival stopped sharpening too early. With ties at 0.001 the count is 9 to 6, which shows nothing. The rival was also ahead in
+the field of the scanner, where the new search never started near the best summit.
+
+**Changes.** Half of the starts of the search now use logarithms, which reach that summit, and restarts have 8 or 16 shapes. The seven fields served to choose this. The rival gets three sharper stages, as `lbfgs-sharp/multi`.
+
+**Problems.** 72 new ones: instances 101 to 108 of the seven fields, and of two fields written now, on which nothing has been run: heaters on a sheet and tweezers of sound.
+
+**Criterion.** As before, against the six strongest rivals, but differences under 0.001 are ties. **Success: the test passes against all six** after Holm's correction.
+
+**Prediction.** A clear lead in the shaken plate, where the wanted movement can point up or down, and ties in most of the other fields. The test against `lbfgs-sharp/multi` may fail.

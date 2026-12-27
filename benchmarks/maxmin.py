@@ -1,6 +1,6 @@
 """Reheated search against standard methods on shape problems from seven fields. See MAXMIN_PROTOCOL.md.
 
-python -m benchmarks.maxmin run --out FILE [--seconds 3] [--seeds 1 2 3] [--methods ...]     needs NumPy, SciPy, casadi, clarabel, cma
+python -m benchmarks.maxmin run --out FILE [--seconds 3] [--seeds 1 2 3] [--round 2]     needs NumPy, SciPy, casadi, clarabel, cma
 python -m benchmarks.maxmin report FILE                                                      standard library only
 python -m benchmarks.maxmin check FILE                                                       scores measured again, needs NumPy
 """
@@ -26,11 +26,13 @@ except ImportError:
 import ufd_freeform as freeform  # noqa: E402
 import ufd_maxmin as maxmin  # noqa: E402
 
-INSTANCES = range(1, 7)
+INSTANCES = {1: range(1, 7), 2: range(101, 109)}
 OURS = "reheated"
 RIVALS = ("lbfgs-soft/multi", "lbfgs-soft/hop", "ipopt/hop", "ipopt-hot/hop", "slsqp-set/hop", "slsqp/multi", "sca/hop", "cmaes",
           "earlier")
-TIE = 1e-4  # relative difference that counts as equal
+SECOND = ("lbfgs-sharp/multi", "lbfgs-soft/multi", "ipopt/hop", "ipopt-hot/hop", "slsqp/multi", "slsqp-set/hop")
+SOFT = (1, 2, 4, 8, 16, 40, 100, 400, 2000, 8000)
+TIE = {1: 1e-4, 2: 1e-3}  # relative difference that counts as equal in each round
 
 
 # ---------------------------------------------------------------- 1. problems: strong points, limit points, unknown sources
@@ -175,11 +177,41 @@ def plate(rng):
     return moves[0][:, None] / unit, np.concatenate([np.eye(n), moves[1] / unit * rng.uniform(0.3, 1)])[:, None]
 
 
+def heaters(rng):
+    """Heaters and coolers on a sheet: flow of heat over a region against flow at the rim, to drive a current of particles."""
+    n = int(rng.integers(10, 31))
+    angle = 2 * math.pi * (np.arange(n + 1) + rng.uniform(-0.3, 0.3, n + 1)) / (n + 1)
+    source = np.stack([np.cos(angle), np.sin(angle)], 1) * rng.uniform(1.0, 1.4, (n + 1, 1))
+
+    def flow(p):
+        d = p[:, None] - source
+        e = np.moveaxis(d / (d ** 2).sum(2)[..., None], 1, 2)
+        return e[..., :-1] - e[..., -1:]  # what enters by the others leaves by the last one
+    r, a = np.sqrt(rng.uniform(rng.uniform(0, 0.4), 0.7, int(rng.integers(40, 121)))), rng.uniform(0, rng.uniform(3, 2 * math.pi), 121)
+    rim = 2 * math.pi * rng.random(int(rng.integers(100, 251)))
+    return flow(np.stack([r * np.cos(a[:len(r)]), r * np.sin(a[:len(r)])], 1)), flow(0.92 * np.stack([np.cos(rim), np.sin(rim)], 1))
+
+
+def tweezers(rng):
+    """Two plates of small loudspeakers that hold particles in air: sound at the particles against sound at a delicate sample and each speaker."""
+    n, wave = int(rng.integers(5, 13)), 2 * math.pi / 8.6  # millimetres, 40 kHz
+    source = np.concatenate([np.concatenate([rng.uniform(-40, 40, (n, 2)), np.full((n, 1), z)], 1) for z in (-50.0, 50.0)])
+    beads = rng.uniform(-1, 1, (int(rng.integers(20, 81)), 3)) * rng.uniform(5, 25)
+    sample = _ball(rng, int(rng.integers(60, 151)), 8, (0, rng.uniform(28, 38), 0))
+    h = []
+    for p in (beads, sample):
+        d, r = _far(p, source)
+        h.append(50 * np.exp(1j * wave * r) / r * (np.abs(d[..., 2]) / r))
+    return _real(h[0]), np.concatenate([_real(np.eye(2 * n) + 0j), _real(h[1] * rng.uniform(0.3, 1))])
+
+
 FIELDS = {f.__name__: f for f in (ultrasound, resonance, electrodes, antenna, levitation, sound, plate)}
+LATER = {f.__name__: f for f in (heaters, tweezers)}  # written for the second round
 
 
 def problem(field, instance):
-    return FIELDS[field](np.random.default_rng([20261226, list(FIELDS).index(field), instance]))
+    models = FIELDS | LATER
+    return models[field](np.random.default_rng([20261226, list(models).index(field), instance]))
 
 
 def measure(strong, limit, c):
@@ -248,11 +280,11 @@ def _slsqp_set(p, x, end, keep):
     return x
 
 
-def _lbfgs(p, x, end, keep):
+def _lbfgs(p, x, end, keep, stages=SOFT):
     """Smoothed score, from soft to sharp, which is the classical form of the same idea."""
     from scipy.optimize import minimize
     k, h = p.a.shape[1], p.b.shape[1]
-    for sharp in (1, 2, 4, 8, 16, 40, 100, 400, 2000, 8000):
+    for sharp in stages:
         def cost(x, s=sharp):
             _clock(end)
             u, v = p.rows_a @ x, p.rows_b @ x
@@ -385,7 +417,8 @@ def solve(strong, limit, method, seed, seconds):
         return r["coefficients"], r["solves"], time.process_time() - start
     name, _, mode = method.partition("/")
     hot = {"ipopt.mu_init": 10.0, "ipopt.mu_linear_decrease_factor": 0.5}
-    local = {"slsqp": lambda: _slsqp, "slsqp-set": lambda: _slsqp_set, "lbfgs-soft": lambda: _lbfgs, "sca": lambda: _sca(p),
+    local = {"slsqp": lambda: _slsqp, "slsqp-set": lambda: _slsqp_set, "lbfgs-soft": lambda: _lbfgs,
+             "lbfgs-sharp": lambda: lambda *a: _lbfgs(*a, SOFT + (40000, 200000, 1000000)), "sca": lambda: _sca(p),
              "ipopt": lambda: _ipopt(p, {}), "ipopt-hot": lambda: _ipopt(p, hot)}.get(name, lambda: None)()
     start = time.process_time()
     x, count = _cmaes(p, seed, start + seconds) if name == "cmaes" else _earlier(p, seed, seconds) if name == "earlier" else \
@@ -405,20 +438,22 @@ def _job(job):
             "solves": count, "seconds": round(used, 2), "c": [float(f"{v:.9g}") for v in c]}
 
 
-def run(out, seconds, seeds, methods, workers):
+def run(out, seconds, seeds, methods, workers, stage):
     import scipy.optimize  # noqa: F401  loaded before the clocks start
     import scipy.special  # noqa: F401
     import casadi  # noqa: F401
     import clarabel  # noqa: F401
     import cma  # noqa: F401
-    jobs = [(f, i, m, s, seconds) for s in seeds for f in FIELDS for i in INSTANCES for m in methods]
+    methods = methods or [OURS, *(RIVALS if stage == 1 else SECOND)]
+    fields = FIELDS if stage == 1 else FIELDS | LATER
+    jobs = [(f, i, m, s, seconds) for s in seeds for f in fields for i in INSTANCES[stage] for m in methods]
     rows = []
     with Pool(workers) as pool:
         for row in pool.imap(_job, jobs):
             rows.append(row)
             if len(rows) % 100 == 0:
                 print(f"{len(rows)} of {len(jobs)}", file=sys.stderr, flush=True)
-    Path(out).write_text('{"seconds": %g, "rows": [\n' % seconds + ",\n".join(json.dumps(r) for r in rows) + "\n]}\n", encoding="utf-8")
+    Path(out).write_text('{"round": %d, "seconds": %g, "rows": [\n' % (stage, seconds) + ",\n".join(json.dumps(r) for r in rows) + "\n]}\n", encoding="utf-8")
 
 
 def _sign_test(better, worse):
@@ -427,7 +462,7 @@ def _sign_test(better, worse):
 
 
 def compare(data):
-    rows = data["rows"]
+    rows, tie = data["rows"], TIE[data.get("round", 1)]
     keys = sorted({(r["field"], r["instance"]) for r in rows})
     methods = sorted({r["method"] for r in rows}, key=lambda m: (m != OURS, m))
     top = {k: max(r["score"] for r in rows if (r["field"], r["instance"]) == k) for k in keys}
@@ -439,8 +474,8 @@ def compare(data):
     fields = [f for f in dict.fromkeys(k[0] for k in keys)]
     table = {}
     for m in methods:
-        better = sum(share[OURS][k] > share[m][k] + TIE for k in keys)
-        worse = sum(share[m][k] > share[OURS][k] + TIE for k in keys)
+        better = sum(share[OURS][k] > share[m][k] + tie for k in keys)
+        worse = sum(share[m][k] > share[OURS][k] + tie for k in keys)
         table[m] = {"mean": mean(m, set(keys)), "fields": {f: mean(m, {k for k in keys if k[0] == f}) for f in fields},
                     "better": better, "equal": len(keys) - better - worse, "worse": worse, "p": _sign_test(better, worse)}
     rivals, floor = sorted((m for m in methods if m != OURS), key=lambda m: table[m]["p"]), 0.0
@@ -475,13 +510,14 @@ def main(argv=None):
     go.add_argument("--out", required=True)
     go.add_argument("--seconds", type=float, default=3)
     go.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
-    go.add_argument("--methods", nargs="+", default=[OURS, *RIVALS])
+    go.add_argument("--methods", nargs="+")
+    go.add_argument("--round", type=int, default=1, choices=(1, 2))
     go.add_argument("--workers", type=int, default=4)
     for name in ("report", "check"):
         commands.add_parser(name).add_argument("file")
     args = parser.parse_args(argv)
     if args.command == "run":
-        return run(args.out, args.seconds, args.seeds, args.methods, args.workers)
+        return run(args.out, args.seconds, args.seeds, args.methods, args.workers, args.round)
     return {"report": report, "check": check}[args.command](args.file)
 
 

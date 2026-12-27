@@ -224,6 +224,8 @@ def check_simulator(case, budget, seed):
     if case.get("second_design") and case.get("second_rival"):
         mesh, rival = case["meshes"][-1], case["_rival"]
         d, r = case["second_design"](case["design"]), case["second_rival"](rival)
+        if case.get("rival_bounds"):  # a wrong program also chooses a wrong rival, so it is optimized with the second method too
+            r = max(r, strengthen(case["second_rival"], case["rival_bounds"], rival, budget // 2, seed)[0])
         ours, theirs = gain(case["design_score"](case["design"], mesh), case["rival_score"](rival, mesh)), gain(d, r)
         numbers.append({"known": "second method", "design": d, "rival": r, "gain": theirs})
         (done if theirs >= ours - _spread(case) else wrong).append(f"a second method gives a gain of {theirs:.2%} instead of {ours:.2%}")

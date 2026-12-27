@@ -170,9 +170,9 @@ def _blind(job):
             "found": {c["check"]: c["found"] for c in report["checks"] if c["status"] == "error"}}
 
 
-def blind(out, workers=4):
+def blind(out, first=0, workers=4):
     from benchmarks import redteam_cases as cases
-    jobs = [(f, k, i) for k in (*cases.KINDS, "clean") for f in cases.FIELDS for i in range(8 if k == "clean" else 4)]
+    jobs = [(f, k, first + i) for k in (*cases.KINDS, "clean") for f in cases.FIELDS for i in range(8 if k == "clean" else 4)]
     with Pool(workers) as pool:
         rows = pool.map(_blind, jobs, 1)
     Path(out).write_text("[\n" + ",\n".join(json.dumps(redteam._plain(r)) for r in rows) + "\n]\n", encoding="utf-8")
@@ -199,12 +199,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("history").add_argument("names", nargs="*", choices=[*HISTORY, []])
-    commands.add_parser("blind").add_argument("--out", required=True)
+    go = commands.add_parser("blind")
+    go.add_argument("--out", required=True)
+    go.add_argument("--first", type=int, default=0, help="number of the first case: 0 in the first round, 100 in the second")
     commands.add_parser("report").add_argument("file")
     args = parser.parse_args(argv)
     if args.command == "history":
         return history(args.names)
-    return blind(args.out) if args.command == "blind" else report(args.file)
+    return blind(args.out, args.first) if args.command == "blind" else report(args.file)
 
 
 if __name__ == "__main__":

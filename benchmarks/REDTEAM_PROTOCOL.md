@@ -15,3 +15,8 @@ A separate, denser calculation confirms that each hidden mistake removes at leas
 
 **What this does not test.** The author of a case must supply the functions: other meshes, known results, limits as functions of a point. The tool reports what is missing as not checked. It cannot notice an effect that nobody wrote down.
 One Claude model wrote the tool and the cases, so real mistakes may be harder than these.
+
+## Second round, fixed before running it
+
+The first round flagged 148 of 152 mistakes and no clean case. The four that escaped were wrong simulators: the second method measured the rival that the wrong program had chosen, which was a weak one.
+The tool now optimizes the rival with the second method too. Because those cases were seen, the changed tool is measured once on new numbers, from 100 on, with the same criterion.

@@ -9,6 +9,7 @@ problem is not convex and has many local summits. Two decisions keep the search 
   hot start  maximize  t + (T/J) sum log(|A_j x|^2 - t) + (T/I) sum log(1 - |B_i x|^2)  and lower the temperature T.
              When T is large every point counts and the landscape has few summits. As T falls only the worst points
              count. Each stage is climbed with Newton steps that reuse the few unknowns, so one path takes milliseconds.
+             Half of the paths use log |A_j x|^2 instead of |A_j x|^2, which leads to other summits.
   reheating  push the best shape, at random or by turning the field over at the points that block it, raise T again
              and cool. The temperatures and pushes that worked before are chosen more often.
 
@@ -39,10 +40,11 @@ except ImportError:  # only the search needs it
 
 SCHEMA = "ufd.maxmin.v1"
 COLD = 1e-7  # final temperature, relative to the mean of |A_j x|^2 at the start
-STARTS = ((10.0, 0.8), (3.0, 0.8), (10.0, 0.6), (3.0, 0.6))  # temperature and cooling factor of a path from a random shape
+# Paths from a random shape: temperature, cooling factor and landscape. The logarithm reaches other summits.
+STARTS = ((10.0, 0.8, False), (10.0, 0.7, True), (3.0, 0.6, False), (30.0, 0.7, True))
 HEATS, REHEAT_COOLING = (0.3, 1.0, 3.0, 10.0), 0.5
 PUSHES = (0.05, 0.2, 0.5, 1.0)
-FRESH = 8  # random shapes per restart
+FRESH = (8, 16)  # random shapes per restart, when each point has one component and when it has more
 PATIENCE = 30  # reheats without progress before a restart
 HOPELESS = 0.97  # a path is dropped when even a generous estimate stays below this part of the current score
 
@@ -97,8 +99,10 @@ def _level(values, weight: float) -> float:
     return t
 
 
-def cool(p: Problem, x, heat: float, cooling: float, target: float = 0.0, end: float | None = None):
-    """Follow one summit from a hot landscape to the real one. Returns its score, shape and the weight of each strong point."""
+def cool(p: Problem, x, heat: float, cooling: float, log: bool = False, target: float = 0.0, end: float | None = None):
+    """Follow one summit from a hot landscape to the real one. Returns its score, shape and the weight of each strong point.
+
+    With log, the first term uses log |A_j x|^2, so that at high temperature the product of the strengths counts and not their sum."""
     a_, b_ = p.a, p.b
     n, (nj, k, _), (ni, h, _) = p.size, a_.shape, b_.shape
     x = 0.9 * x / math.sqrt(max(list(p.squares(x))[1]))
@@ -108,12 +112,16 @@ def cool(p: Problem, x, heat: float, cooling: float, target: float = 0.0, end: f
     sa, sb = (fa.reshape(nj, k) ** 2).sum(1), (fb.reshape(ni, h) ** 2).sum(1)
     wa, wb = heat / nj, heat / ni
 
+    def seen(sa):
+        return np.log(sa + 1e-12) if log else sa
+
     def value(sa, sb):
+        sa = seen(sa)
         t = _level(sa, wa)
         return t + wa * np.log(sa - t).sum() + wb * np.log(1 - sb).sum(), t
 
     now, t = value(sa, sb)
-    ya, yb = wa / (sa - t), wb / (1 - sb)  # multipliers, updated with each step
+    ya, yb = wa / (seen(sa) - t), wb / (1 - sb)  # multipliers, updated with each step
     best, shape, shift, stage = 0.0, x, 0.0, 0
     for _ in range(150):
         score = math.sqrt(sa.min() * unit / sb.max())
@@ -121,17 +129,21 @@ def cool(p: Problem, x, heat: float, cooling: float, target: float = 0.0, end: f
             best, shape = score, x
         if end is not None and time.process_time() > end:
             break
-        gap_a, gap_b = sa - t, 1 - sb
+        gap_a, gap_b = seen(sa) - t, 1 - sb
         pull_a, pull_b = wa / gap_a, wb / gap_b
         ya, yb = np.clip(ya, 1e-3 * pull_a, 1e3 * pull_a), np.clip(yb, 1e-3 * pull_b, 1e3 * pull_b)
         ga = 2 * np.einsum("jk,jkn->jn", fa.reshape(nj, k), a_)
         gb = 2 * np.einsum("ih,ihn->in", fb.reshape(ni, h), b_)
+        rate = 1 / (sa + 1e-12) if log else np.ones(nj)
+        ga *= rate[:, None]
         slope = pull_b @ gb - pull_a @ ga
         da, db = ya / gap_a, yb / gap_b
         middle = da @ ga
         bowl = (rows_b * np.repeat(2 * yb, h)[:, None]).T @ rows_b
-        curve = (bowl - (rows_a * np.repeat(2 * ya, k)[:, None]).T @ rows_a + (gb * db[:, None]).T @ gb
+        curve = (bowl - (rows_a * np.repeat(2 * ya * rate, k)[:, None]).T @ rows_a + (gb * db[:, None]).T @ gb
                  + (ga * da[:, None]).T @ ga - np.outer(middle, middle) / da.sum())
+        if log:
+            curve += (ga * ya[:, None]).T @ ga
         size = np.trace(bowl) / n + 1e-12
         extra, bent = 1e-10 * size, False
         while True:  # a landscape that curves upwards needs a shorter, damped step
@@ -156,7 +168,7 @@ def cool(p: Problem, x, heat: float, cooling: float, target: float = 0.0, end: f
             step *= 0.5
         else:
             moved = False
-        ya = np.maximum(ya + step * (pull_a - ya - da * (la - dt)), 1e-3 * pull_a)
+        ya = np.maximum(ya + step * (pull_a - ya - da * (rate * la - dt)), 1e-3 * pull_a)
         yb = np.maximum(yb + step * (pull_b - yb + db * lb), 1e-3 * pull_b)
         stage += 1
         if moved:
@@ -168,7 +180,7 @@ def cool(p: Problem, x, heat: float, cooling: float, target: float = 0.0, end: f
                 now, t = value(sa, sb)
             elif gain < 1e-3 * heat or not moved or stage >= 4:
                 break
-        if target and heat < 0.03 and math.sqrt((sa.min() + 3 * heat) * unit / sb.max()) < target:
+        if target and heat < 0.03 and math.sqrt((sa.min() * (1 + 3 * heat) if log else sa.min() + 3 * heat) * unit / sb.max()) < target:
             break
     sa, sb = p.squares(x)
     score = math.sqrt(sa.min() / sb.max())
@@ -180,9 +192,10 @@ def search(p: Problem, seed: int = 0, solves: int | None = None, seconds: float 
     if solves is None and seconds is None:
         raise ValueError("give a number of solves or of seconds")
     rng, end = np.random.default_rng(seed), None if seconds is None else time.process_time() + seconds
+    starts = np.ones(len(STARTS))  # how often each kind of start gave the best shape of its group
     moves = [(heat, push) for heat in HEATS for push in PUSHES]
     wins, uses = np.ones(len(moves)), np.full(len(moves), 2.0)
-    n, count, begun, best, path = p.size, 0, 0, (0.0, None, None), []
+    n, count, best, path = p.size, 0, (0.0, None, None), []
 
     def left():
         return (solves is None or count < solves) and (end is None or time.process_time() < end)
@@ -194,14 +207,17 @@ def search(p: Problem, seed: int = 0, solves: int | None = None, seconds: float 
         best = max(best, found, key=lambda f: f[0])
 
     def restart():
-        nonlocal count, begun
-        top = (-1.0, None, None)
-        for _ in range(FRESH):
+        nonlocal count
+        top, first = (-1.0, None, None), 0
+        for i in range(FRESH[p.a.shape[1] > 1]):
             if top[1] is None or left():
-                top = max(top, cool(p, p.spread @ rng.normal(size=n), *STARTS[begun % len(STARTS)], end=end), key=lambda f: f[0])
+                kind = i if i < len(STARTS) else int(rng.choice(len(STARTS), p=starts / starts.sum()))
+                found = cool(p, p.spread @ rng.normal(size=n), *STARTS[kind], end=end)
                 count += 1
-                begun += 1
-                record(top, "hot start from a random shape")
+                record(found, "hot start from a random shape" + (", with logarithms" if STARTS[kind][2] else ""))
+                if found[0] > top[0]:
+                    top, first = found, kind
+        starts[first] += 1
         return top
 
     here, idle = restart(), 0
@@ -221,7 +237,7 @@ def search(p: Problem, seed: int = 0, solves: int | None = None, seconds: float 
             how = f"random push of {push:g}"
             z = p.spread @ rng.normal(size=n)
             y = x / math.sqrt(x @ p.metric @ x) + push * z / math.sqrt(z @ p.metric @ z)
-        found = cool(p, y, heat, REHEAT_COOLING, HOPELESS * here[0], end)
+        found = cool(p, y, heat, REHEAT_COOLING, False, HOPELESS * here[0], end)
         count += 1
         uses[pick] += 1
         record(found, f"{how}, then reheated to {heat:g}")
