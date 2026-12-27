@@ -172,7 +172,8 @@ def _blind(job):
 
 def blind(out, first=0, workers=4):
     from benchmarks import redteam_cases as cases
-    jobs = [(f, k, first + i) for k in (*cases.KINDS, "clean") for f in cases.FIELDS for i in range(8 if k == "clean" else 4)]
+    kinds = (*cases.KINDS, "clean") if first < 200 else (*cases.KINDS, "samples", "clean-samples", "clean")
+    jobs = [(f, k, first + i) for k in kinds for f in cases.FIELDS for i in range(8 if k == "clean" else 4)]
     with Pool(workers) as pool:
         rows = pool.map(_blind, jobs, 1)
     Path(out).write_text("[\n" + ",\n".join(json.dumps(redteam._plain(r)) for r in rows) + "\n]\n", encoding="utf-8")
@@ -183,10 +184,10 @@ def report(path):
     rows = json.loads(Path(path).read_text(encoding="utf-8"))
     made = [r for r in rows if not r.get("skipped")]
     print(f"{len(made)} cases, {len(rows) - len(made)} not possible")
-    for kind in dict.fromkeys(r["kind"] for r in made if r["kind"] != "clean"):
+    for kind in dict.fromkeys(r["kind"] for r in made if not r["kind"].startswith("clean")):
         some = [r for r in made if r["kind"] == kind]
         print(f"  {kind:9} flagged by the right check {sum(kind in r['errors'] for r in some)} of {len(some)}, by any {sum(bool(r['errors']) for r in some)}")
-    hidden, clean = [r for r in made if r["kind"] != "clean"], [r for r in made if r["kind"] == "clean"]
+    hidden, clean = [r for r in made if not r["kind"].startswith("clean")], [r for r in made if r["kind"].startswith("clean")]
     hits, false = sum(r["kind"] in r["errors"] for r in hidden), sum(bool(r["errors"]) for r in clean)
     print(f"  hidden mistakes flagged by the right check: {hits} of {len(hidden)} ({hits / len(hidden):.1%}). Clean cases with an error: {false} of {len(clean)} ({false / len(clean):.1%})")
     for field in dict.fromkeys(r["field"] for r in made):
@@ -201,7 +202,7 @@ def main(argv=None):
     commands.add_parser("history").add_argument("names", nargs="*", choices=[*HISTORY, []])
     go = commands.add_parser("blind")
     go.add_argument("--out", required=True)
-    go.add_argument("--first", type=int, default=0, help="number of the first case: 0 in the first round, 100 in the second")
+    go.add_argument("--first", type=int, default=0, help="number of the first case: 0 in the first round, 100 in the second, 200 in the third")
     commands.add_parser("report").add_argument("file")
     args = parser.parse_args(argv)
     if args.command == "history":

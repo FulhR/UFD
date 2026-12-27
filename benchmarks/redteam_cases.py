@@ -8,6 +8,7 @@ import math
 import random
 
 KINDS = ("rival", "mesh", "simulator", "gaps", "build", "rules", "runs")
+SAMPLED = {"samples": 2, "clean-samples": 16}  # scenarios seen by the search, in the third round
 
 
 def _line(values, x):
@@ -243,7 +244,7 @@ def make(name, kind, number):
     """Returns (case, truth), or None when this kind of mistake does no harm in this field after 40 attempts."""
     for attempt in range(40):
         rng = random.Random(f"{name} {kind} {number} {attempt}")
-        found = _attempt(name, kind, rng)
+        found = _sampled(name, kind, rng) if kind in SAMPLED else _attempt(name, kind, rng)
         if found:
             return found
     return None
@@ -319,5 +320,34 @@ def _attempt(name, kind, rng):
             "limits": [{"name": "limit at every place", "margin": margin, "bounds": [[0, 1], [0, 1]]}],
             "build": [{"name": "smallest size that can be made", "margin": lambda d: min(d) - least, "repair": repair}],
             "rules": [{"name": "size allowed to the rival", "design_score": design_score, "rival_score": lambda r, mesh: field.rival(r, n * mesh, wrong)}],
-            "runs": runs}
+            "runs": runs, "samples": []}
     return case, {"claim": claim, "true_gain": true, "width": width, "at_edge": place in (0.0, 1.0)}
+
+
+def _sampled(name, kind, rng):
+    """A design for uncertain conditions. The search only sees a few scenarios, and a design with many numbers can adjust to them."""
+    def scenarios(count):
+        return [FIELDS[name](rng) for _ in range(count)]
+    seen, new, many = scenarios(SAMPLED[kind]), scenarios(24), scenarios(200)
+    n = max(seen[0].coarse, seen[0].fine // 4)
+    box, bounds = [seen[0].box] * seen[0].size, seen[0].bounds
+
+    def score(x, group, mesh=1):
+        return sum(f.score(x, n * mesh) for f in group) / len(group)
+
+    def rival(r, group, mesh=1):
+        return sum(f.rival(r, n * mesh) for f in group) / len(group)
+    _, design = _climb(lambda x: score(x, seen), box, [rng.uniform(*b) for b in box], rng, 1200)
+    start = max(([rng.uniform(a, b) for a, b in bounds] for _ in range(200)), key=lambda r: rival(r, seen))
+    _, best = _climb(lambda r: rival(r, seen), bounds, start, rng, 400)
+    claim = score(design, seen) / rival(best, seen) - 1
+    if claim < 0.03:
+        return None
+    # The truth, with 200 scenarios that neither the search nor the tool has seen.
+    true = score(design, many) / rival(best, many) - 1
+    if true > 0.8 * claim if kind == "samples" else true < 0.97 * claim:
+        return None
+    case = {"name": f"{name} with scenarios, blind", "claim": claim * 0.995, "design": design, "rival": best, "rival_bounds": bounds,
+            "design_score": lambda d, mesh: score(d, seen, mesh), "rival_score": lambda r, mesh: rival(r, seen, mesh), "meshes": [1, 2, 4],
+            "samples": [{"name": "24 new scenarios", "design_score": lambda d: score(d, new), "rival_score": lambda r: rival(r, new)}]}
+    return case, {"claim": claim, "true_gain": true, "scenarios": len(seen)}
