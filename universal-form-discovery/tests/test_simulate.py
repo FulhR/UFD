@@ -154,6 +154,13 @@ class Tool(unittest.TestCase):
         spec["measured"]["x"] = {"value": 0.5, "error": 0.01}
         self.assertFalse(ufd_simulate.run(spec)["result"]["against_measurements"]["x"]["agrees"])
 
+    def test_the_search_can_use_it(self):
+        with tempfile.TemporaryDirectory() as folder:
+            done = subprocess.run([sys.executable, "tools/ufd_begin.py", "templates/simulate-design.example.py", "--about", "templates/simulate-design.example.txt", "--out", str(Path(folder) / "begun")],
+                                  cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertTrue((Path(folder) / "begun" / "field.py").is_file())
+
     def test_command_line(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "ball.json"
