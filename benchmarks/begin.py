@@ -102,15 +102,7 @@ def measure(folder: Path, result: dict, scratch: Path) -> dict:
     field = begin.load(scratch / "plan.json")
     own = field["questions"][0]["problem"] | {"terms": None, "meshes": [(result["plan"]["mesh"] or {"levels": [1]})["levels"][0]], "numbers": rivals.Space(dict(hand)).numbers}
     found = rivals.hunt(own, EFFORT, 0)["strongest"]
-    sim, plan = begin.Simulator(folder / "simulator.py", result["simulator"]["function"]), result["plan"]
-    design = [(k, list(v)) for k, v in found["design"]]
-    for name, total in plan["shares"].items():
-        at = {k: list(row).index(name) for k, row in plan["parts"].items() if name in row}
-        whole = sum(v[at[k]] for k, v in design if k in at)
-        for k, v in design:
-            if k in at:
-                v[at[k]] *= total / whole
-    del sim
+    design, plan = begin.real_design(scratch / "plan.json", found["design"]), result["plan"]
     kinds, moved = list(hand["parts"]), []
     for k, v in design:
         kind = kinds[0] if len(kinds) == 1 else next((h for h in kinds if same_name(h, k)), None)

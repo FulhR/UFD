@@ -153,13 +153,15 @@ class Simulator:
         return list(asked.values()) + [c for c in own.values() if c not in asked.values() and has(c) & used and (used <= has(c) if not asked else has(c) & rest)]
 
     def _trees(self) -> list[ast.AST]:
-        """The function and the ones that receive its lists with the same names."""
-        rows = [self.tree]
-        for node in ast.walk(self.tree):
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-                other = vars(self.module).get(node.func.id)
-                if inspect.isfunction(other) and other is not self.function and other.__module__ == self.module.__name__:
-                    rows.append(ast.parse(textwrap.dedent(inspect.getsource(other))).body[0])
+        """The function and the ones that receive its lists with the same names, directly or through another one."""
+        rows, seen = [self.tree], {self.function}
+        for tree in rows:
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                    other = vars(self.module).get(node.func.id)
+                    if inspect.isfunction(other) and other not in seen and other.__module__ == self.module.__name__:
+                        seen.add(other)
+                        rows.append(ast.parse(textwrap.dedent(inspect.getsource(other))).body[0])
         return rows
 
     def _loops(self, name: str):
@@ -630,6 +632,8 @@ def edges(sim: Simulator, probe: Probe, key: tuple[str, str], base: list) -> tup
         same = all(abs(r - middle) <= 1e-6 * max(1e-9, abs(middle)) for r in rows)
         return middle, same
     (low, a), (high, b) = agree(lows), agree(highs)
+    if not a and lows and min(lows) >= 0:  # the rest of the design moves the lower end, but no negative value was ever accepted
+        return (0.0, high if b and high is not None else math.inf), zero, True
     return (low if a and low is not None else -math.inf, high if b and high is not None else math.inf), zero, not (a and b)
 
 
@@ -657,26 +661,35 @@ def period(sim, probe, key, base) -> float | None:
 
 # ---------------------------------------------------------------- the score
 
+def placed(sim: Simulator, plan: dict, design: list) -> list:
+    """The design that the numbers of a search stand for. An exact result and an exact total are reached by scaling one number of every part, which is easier to search than a penalty."""
+    way = plan.get("reach")
+    if not plan.get("shares") and not way:
+        return design
+    out = [(k, list(v)) for k, v in design]
+    if way and str(len(out)) in way["power"]:
+        now = sim.run(out)[way["result"]][0]
+        if not now / way["value"] > 0:
+            raise ValueError("the exact result cannot be reached by scaling")
+        by = (way["value"] / now) ** (1 / way["power"][str(len(out))])
+        out = [(k, [v * by if n == way["number"] else v for n, v in zip(sim.kinds[k], values)]) for k, values in out]
+    for name, total in plan["shares"].items():
+        rows = [(v, sim.kinds[k].index(name)) for k, v in out if name in sim.kinds[k]]
+        whole = sum(v[i] for v, i in rows)
+        for v, i in rows:
+            v[i] *= total / whole
+    return out
+
+
 def scorer(sim: Simulator, plan: dict) -> tuple[Callable, Callable]:
     """The score and the terms of a plan, in the form that ufd_rivals needs."""
     goal, mesh_name = plan["goal"], (plan.get("mesh") or {}).get("name")
     steep, unit = plan.get("steep", STEEP), plan.get("unit", 1.0)
 
-    def place(d):
-        if not plan["shares"]:
-            return d
-        out = [(k, list(v)) for k, v in d]
-        for name, total in plan["shares"].items():
-            whole = sum(v[sim.kinds[k].index(name)] for k, v in out if name in sim.kinds[k])
-            for k, v in out:
-                if name in sim.kinds[k]:
-                    v[sim.kinds[k].index(name)] *= total / whole
-        return out
-
     def parts(d, mesh=None):
         if not plan["count"][0] <= len(d) <= plan["count"][1]:
             raise ValueError("the count of parts is not allowed")
-        d = place(d)
+        d = placed(sim, plan, d)
         found = sim.run(d, {mesh_name: mesh} if mesh_name and mesh else None)
         rows = found[goal["name"]]
         if goal["way"] == "min":
@@ -727,8 +740,7 @@ def problem(sim: Simulator, plan: dict, terms: bool = False) -> dict[str, Any]:
     return out
 
 
-def load(path: str | Path) -> dict[str, Any]:
-    """The field for ufd_investigate, from a plan that is ready."""
+def reopen(path: str | Path) -> tuple[Simulator, dict]:
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     if not raw["ready"]:
         raise ValueError("the plan is not ready: " + "; ".join(m["text"] for m in raw["missing"]))
@@ -742,12 +754,23 @@ def load(path: str | Path) -> dict[str, Any]:
     if call["label"]:
         sim.label_by(call["label"], call["labels"])
     sim.kinds, sim.settings = call["kinds"], call["settings"]
+    return sim, raw["plan"]
+
+
+def real_design(path: str | Path, design: list) -> list:
+    """What to build: a design of a search on the plan, with the parts scaled to give the exact totals and results that the text fixes."""
+    return placed(*reopen(path), [(k, list(v)) for k, v in design])
+
+
+def load(path: str | Path) -> dict[str, Any]:
+    """The field for ufd_investigate, from a plan that is ready."""
+    sim, plan = reopen(path)
     try:
         import scipy  # noqa: F401
         terms = True
     except ImportError:
         terms = False
-    return {"name": raw["plan"]["name"], "questions": [{"name": raw["plan"]["question"], "problem": problem(sim, raw["plan"], terms)}]}
+    return {"name": plan["name"], "questions": [{"name": plan["question"], "problem": problem(sim, plan, terms)}]}
 
 
 # ---------------------------------------------------------------- from the text to facts
@@ -1100,8 +1123,10 @@ class Beginning:
             return
         if found:
             probe.ranges = {k: (w["low"], w["high"]) for k, w in found["windows"].items()}
-        same = 0
-        for _ in range(200):
+        same, started = 0, time.perf_counter()
+        for i in range(3000):  # some simulators refuse most designs
+            if i > 200 and time.perf_counter() - started > 5:
+                break
             d = probe.design(probe.rng.choice([n for n in (2, 3, 4, 5) if data["count"][0] <= n <= data["count"][1]] or [data["count"][0]]), 0.5)
             a, b = probe.works(d), probe.works(d[1:] + d[:1])
             if a is None and b is None:
@@ -1238,7 +1263,8 @@ class Beginning:
             bases: dict = {}
             d = [(k, [draw((k, n), bases) for n in sim.kinds[k]]) for k in (rng.choice(list(sim.kinds)) for _ in range(rng.choice(counts)))]
             pool.append((value(d), len(pool), d))
-        pool = sorted((p for p in pool if p[0] > -math.inf), key=lambda p: -p[0])[:6]
+        pool = sorted((p for p in pool if p[0] > -math.inf), key=lambda p: -p[0])
+        pool = [p for i, p in enumerate(pool) if sum(len(q[2]) == len(p[2]) for q in pool[:i]) < max(2, 6 // len(counts))]  # a few of each count, so that one simple design does not hide the rest
         for i, (best, _, d) in enumerate(pool):
             width = 0.5
             for _ in range(max(100, self.budget // 200)):
@@ -1326,6 +1352,12 @@ class Beginning:
         data, sim = self.data, self.sim
         plan = {"name": self.sim.name, "goal": data["goal"], "same": data["same"], "rules": data["rules"], "shares": data["shares"], "count": data["count"], "mesh": data["mesh"], "ordered": data["ordered"], "steep": STEEP}
         rows = [abs(v) for _, r in self.base for v in r[data["goal"]["name"]]]
+        if self.data.get("reach") is None:
+            self.data["reach"] = self.reach() or {}
+            if self.data["reach"]:
+                way = self.data["reach"]
+                self.plan.add("search", f"{way['result']} is a pure power of a common factor of every {way['number']}, so each design is scaled to give exactly {tell(way['value'])}", "measured")
+        plan["reach"] = self.data["reach"]
         plan["unit"] = sorted(rows)[len(rows) // 2] or 1.0
         for r in plan["rules"]:
             if r["of"] == "output":
@@ -1338,13 +1370,19 @@ class Beginning:
                 if key[1] == n:
                     windows[key] = {"low": 1 / SPAN, "high": 1.0, "open_low": True, "open_high": False, "signed": False, "share": True}
         relative = self.idle(score, windows)
+        if plan["reach"] and all(not w["signed"] for k, w in windows.items() if k[1] == plan["reach"]["number"]):
+            relative[plan["reach"]["number"]] = "proportions"
         for key, w in windows.items():
             if key[1] in relative and (w["open_high"] or w["open_low"]) and key[1] not in data["shares"]:
-                top = w["high"] if not w["open_high"] and w["high"] else 1.0
+                top = w["high"] if not w["open_high"] and w["high"] else (w["low"] or 0.01) * 100
                 windows[key] = {"low": top / SPAN if w["open_low"] or not w["low"] else w["low"], "high": top, "open_low": w["open_low"] or not w["low"], "open_high": False, "signed": False, "share": True}
         first = self.scout(windows, score)
         if first is None:
             return {"state": "none"}
+
+        def alike(key, d):
+            """The sizes in a design that have the same unit as a number."""
+            return [abs(v[i]) for k, v in d for i, n in enumerate(sim.kinds[k]) if self.names[n].get("unit") and self.names[n]["unit"] == self.names[key[1]].get("unit")]
 
         def around(key, d):
             w = windows[key]
@@ -1354,9 +1392,10 @@ class Beginning:
             values = [abs(v[sim.kinds[k].index(key[1])]) for k, v in d if key[1] in sim.kinds[k] and (k == key[0] or key[0] not in [q for q, _ in d])]
             values = [v for v in values if v] or [self.probe.centre.get(key, 1.0)]
             if w["signed"]:
-                w["low"], w["high"] = -4 * max(values), 4 * max(values) if w["open_high"] else w["high"]
+                size = 4 * max(values + alike(key, d))
+                w["low"], w["high"] = -size, size if w["open_high"] else w["high"]
                 if w["low"] >= w["high"]:
-                    w["low"] = w["high"] - 8 * max(values)
+                    w["low"] = w["high"] - 2 * size
                 return
             if w["open_high"]:
                 w["high"] = max(10 * max(values), (w["low"] or 0) * 2, 1e-30)
@@ -1420,9 +1459,10 @@ class Beginning:
             # one kind may hardly appear in the best design of a short search, so all kinds with this number decide together
             values = [abs(v[sim.kinds[k].index(key[1])]) for k, v in best["design"] if key[1] in sim.kinds[k]]
             if state == "settled" and w["open_high"] and not w.get("share") and values and max(values) > 0:
-                if w["signed"]:
-                    w["high"] = min(w["high"], 2 * max(values))
-                    w["low"] = max(w["low"], -2 * max(values)) if w["high"] > -2 * max(values) else w["low"]
+                if w["signed"]:  # near zero says nothing about its size, but the other sizes in the same unit do
+                    size = 2 * max(values + alike(key, best["design"]))
+                    w["high"] = min(w["high"], size)
+                    w["low"] = max(w["low"], -size) if w["high"] > -size else w["low"]
                 else:
                     w["high"] = min(w["high"], max(3 * max(values), 2 * w["low"]))
         if limits != windows:
@@ -1457,6 +1497,29 @@ class Beginning:
                 data["tries"] = data.get("tries", 0) + 1
             state = "broken" if state != "growing" else state
         return {"state": state, "plan": plan, "windows": windows, "best": best, "touched": touched, "log": log, "relative": relative}
+
+    def reach(self) -> dict | None:
+        """An exact result that is a pure power of a common factor of one number that nobody limits, for each count of parts."""
+        for rule in self.data["rules"]:
+            if rule["of"] != "output" or rule["low"] is None or rule["high"] is None or not rule["low"] or not 0 <= rule["high"] / rule["low"] - 1 < 0.02 and not 0 <= rule["low"] / rule["high"] - 1 < 0.02:
+                continue
+            for n in dict.fromkeys(n for row in self.sim.kinds.values() for n in row):
+                if any(k[1] == n and (r["low"] is not None or r["high"] is not None) for k, r in self.said.items()) or n in self.data["shares"] or any(q["of"] != "output" and q["name"] == n for q in self.data["rules"]) or not all(n in row for row in self.sim.kinds.values()):
+                    continue
+                powers: dict[str, float] = {}
+                for count in range(self.data["count"][0], self.data["count"][1] + 1):
+                    rows = []
+                    for d, r in self.probe.some(6, count, 60):
+                        for by in (1.3, 0.8):
+                            other = self.probe.works([(k, [v * by if m == n else v for m, v in zip(self.sim.kinds[k], values)]) for k, values in d])
+                            if other and r[rule["name"]][0] and other[rule["name"]][0] / r[rule["name"]][0] > 0:
+                                rows.append(math.log(other[rule["name"]][0] / r[rule["name"]][0]) / math.log(by))
+                    if len(rows) < 5 or max(rows) - min(rows) > 1e-6 or abs(rows[0]) < 1e-3:
+                        break
+                    powers[str(count)] = round(rows[0], 9)
+                else:
+                    return {"result": rule["name"], "value": (rule["low"] + rule["high"]) / 2, "number": n, "power": powers}
+        return None
 
     def saturated(self, best, windows, score) -> dict:
         """Numbers that can grow as much as one likes with almost no change in the goal, although making them small spoils it."""
@@ -1536,13 +1599,15 @@ class Beginning:
     def power(self, name: str) -> tuple[float, str] | None:
         """The exponent that makes the goal free of the amount of another result, if scaling one number changes both as pure powers."""
         goal, inverse, found = self.data["goal"]["name"], self.data["goal"]["way"] == "min", []
-        for n in dict.fromkeys(n for row in self.sim.kinds.values() for n in row):
-            if any(k[1] == n and (r["low"] is not None or r["high"] is not None) for k, r in self.said.items()) or any(r["name"] == n for r in self.data["rules"]) or n in self.data["shares"]:
-                continue
+        free = [n for n in dict.fromkeys(n for row in self.sim.kinds.values() for n in row) if not (any(k[1] == n and (r["low"] is not None or r["high"] is not None) for k, r in self.said.items()) or any(r["name"] == n for r in self.data["rules"]) or n in self.data["shares"])]
+        for group in [g for size in range(1, min(len(free), 5) + 1) for g in itertools.combinations(free, size)]:
+            n = " and ".join(group)
+            if found and len(group) > 1:
+                break
             rows = []
             for d, r in self.base:
                 for s in (1.3, 0.55):
-                    other = self.probe.works([(k, [v * s if m == n else v for m, v in zip(self.sim.kinds[k], values)]) for k, values in d])
+                    other = self.probe.works([(k, [v * s if m in group else v for m, v in zip(self.sim.kinds[k], values)]) for k, values in d])
                     if other is None:
                         continue
                     try:
@@ -1625,8 +1690,8 @@ class Beginning:
                     plan.add("ranges", f"{n}{given} between {tell(w['low'])} and {tell(w['high'])}: {why}", "measured" if not w.get("share") else "proposed", name=n, search=[w["low"], w["high"]])
                 if w["signed"] and any(v[sim.kinds[k].index(n)] < 0 for q, v in found["best"]["design"] if q == k):
                     plan.add("ranges", f"The best design uses a negative {n}. Nobody said whether that is allowed", "proposed", name=n)
-            goal, results = self.data["goal"], self.probe.works(self.placed(found["best"]["design"])) or {}
-            design = self.placed(found["best"]["design"])
+            goal, results = self.data["goal"], self.probe.works(placed(self.sim, found["plan"], found["best"]["design"])) or {}
+            design = placed(self.sim, found["plan"], found["best"]["design"])
             for n in dict.fromkeys(n for (_, n), w in found["windows"].items() if (w["open_low"] or w["open_high"]) and not w["signed"]):
                 if n not in self.data["shares"] and n not in found["relative"] and not any(r["name"] == n for r in self.data["rules"]):
                     values = [v[sim.kinds[k].index(n)] for k, v in design if n in sim.kinds[k]]
@@ -1649,15 +1714,6 @@ class Beginning:
                                                                "call": {"shape": shape, "kind": None if sim.labels or shape["shape"] == "objects" else next(iter(sim.kinds)), "label": label, "labels": sim.labels, "kinds": sim.kinds, "settings": sim.settings}},
                 "facts": plan.facts, "missing": plan.missing, "not_used": self.noted, "plan": body, "runs": sim.calls,
                 "first_look": {"score": found["best"]["score"], "design": found["best"]["design"], "family": found["best"]["family"], "widenings": found["log"]} if ready else None}
-
-    def placed(self, design):
-        out = [(k, list(v)) for k, v in design]
-        for name, total in self.data["shares"].items():
-            rows = [(v, self.sim.kinds[k].index(name)) for k, v in out if name in self.sim.kinds[k]]
-            whole = sum(v[i] for v, i in rows)
-            for v, i in rows:
-                v[i] *= total / whole
-        return out
 
 
 def _same(a: str, b: str) -> bool:
