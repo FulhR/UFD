@@ -494,3 +494,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** Two rivals are still missed by far. In three cases of the crane a value is 1% to 2% too low, two of them because the design now gets less effort.
 
 **Next priority.** Decide how much effort goes to the design and how much to the rival from what each search still gains, and measure it on new cases.
+
+## 2026-12-28 · Begin from a simulator, rounds 4 and 5
+
+**Question.** After correcting the coils and the missing limits, does `ufd_begin` meet its targets on new problems?
+
+**Result.** [Results](BEGIN.md). No. Round 4: 83 of 97 facts, 8 of 12 missing facts named, 3 of 12 good starts, 2 false of 165. Round 5: 90 of 105, 8 of 12, 6 of 12 and 4 false of 174.
+
+**What went wrong.** Every round brings ways of writing a simulator that the tool did not know. The general cause of round 4 was refusing right readings that are not word for word. They are now accepted as `proposed`, for the person to confirm.
+
+**Next priority.** Simulators and descriptions written by people, instead of more rounds written by the same model.

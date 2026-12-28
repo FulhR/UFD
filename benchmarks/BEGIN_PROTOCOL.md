@@ -69,3 +69,42 @@ Written on 2026-12-28, after the second result and before the new problems exist
 - The first claims and the second ones are both kept and measured. **The targets apply to the second ones.** The first ones say how much the correction adds.
 - A limit given with `why` counts as recovered if it is right and as false if it is wrong, although the plan calls it `proposed`.
 - Same targets, effort and comparison.
+
+---
+
+# Fourth round
+
+Written on 2026-12-28, after the third result was published and before the new problems exist. The third round was to be the last one of the first change. This is a new change, aimed at the two failures that were left, and the four rounds are reported together.
+
+**What changed in the tool.**
+
+- It tries a tenth of each size that nobody limits. If the design is better there, it goes on from it. If the goal gets a little worse, by less than 1%, and a larger size is at least as good, it says that a limit is missing. This is for goals that improve a little for ever.
+- The ranges close around each better design, and not only once. This is for the coils, whose first ranges were far too wide.
+- The corrections made after the third round, which were never measured on new problems.
+
+**What is measured now.** The same procedure, measures, targets, effort and seed as in the third round, with 12 new problems instead of 8, by two new agents (6 each) that do not see each other's work, and two new agents for the claims. The second claims count. The fields stopped by the safety filter in the first round stay out, so the result says nothing about them.
+
+The 24 earlier problems were used to correct the tool and do not count.
+
+**Noted before measuring.** Problem 33, a train of compressor stages and coolers, is too close to problem 15 of the second round, because the agent that wrote it was not told about that subject. It stays, and the result is also given without it.
+
+---
+
+# Fifth round
+
+Written on 2026-12-28, after the fourth result and before the new problems exist.
+
+**What happened.** The fourth round met one target of four again: 2 false facts of 165, but 83 of 97 facts recovered, 8 of 12 missing facts named and 3 of 12 good starts. See `begin_results/fourth.json`. The new problems failed mostly for a common reason: the tool refused readings of the agent that were right but not written word for word, such as "4 m on either side".
+
+**What changed in the tool.**
+
+- A claim may give the number that follows from the words, with its reason (`why`). The plan calls it `proposed`.
+- The unit that the agent quotes from the simulator replaces the one that the tool read, and an unknown unit stops the tool. Before, "30 milliohm" passed as 30.
+- It finds a kind of part that only works beside another one.
+- It looks first for a design that keeps the rules, tries two kinds of part in turns, and looks again at the sizes when the best design moves far.
+- It notices that no size is large enough by trying sizes from two to twenty times larger.
+- It uses the search of PR 50.
+
+**What is measured now.** The same as in the fourth round: 12 new problems by two new agents, two new agents for the claims with one correction, the same measures, targets, effort and seed. Every limit or condition given with `why` counts as recovered if it is right and as false if it is wrong. The 36 earlier problems do not count, and the fields that the safety filter stopped stay out.
+
+This is the last round of today, whatever its result. Five rounds are reported together: a target met only in the fifth one is weaker evidence than one met at first.

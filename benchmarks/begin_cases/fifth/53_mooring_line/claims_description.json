@@ -1,0 +1,113 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "cost",
+   "way": "min",
+   "quote": "work out the cheapest mooring"
+  },
+  {
+   "of": "condition",
+   "name": "water_depth",
+   "low": "110 m",
+   "high": "110 m",
+   "quote": "sits in 110 m of water"
+  },
+  {
+   "of": "condition",
+   "name": "pull",
+   "low": "400 kN",
+   "high": "400 kN",
+   "quote": "drags on the line with 400 kN"
+  },
+  {
+   "of": "result",
+   "name": "grounded",
+   "low": "20 m",
+   "quote": "at least 20 m of line stays on the seabed"
+  },
+  {
+   "of": "result",
+   "name": "rope_grounded",
+   "high": "0 m",
+   "why": "none of the rope on the bottom means 0 m of rope grounded",
+   "quote": "none of the rope may touch the bottom"
+  },
+  {
+   "of": "result",
+   "name": "safety",
+   "low": "3",
+   "why": "tension at most 1/3 of the breaking load is breaking load / tension of at least 3",
+   "quote": "Nothing in the line should be loaded beyond a third of its breaking strength"
+  },
+  {
+   "of": "property",
+   "name": "diameter",
+   "low": "30 mm",
+   "high": "90 mm",
+   "kind": "Chain",
+   "quote": "chain from 30 to 90 mm"
+  },
+  {
+   "of": "property",
+   "name": "diameter",
+   "low": "50 mm",
+   "high": "160 mm",
+   "kind": "Rope",
+   "quote": "rope from 50 to 160 mm diameter"
+  },
+  {
+   "of": "none",
+   "quote": "the site is 2 km across"
+  }
+ ],
+ "units": [
+  {
+   "name": "length",
+   "unit": "m",
+   "quote": "lengths and diameters in m, forces in kN"
+  },
+  {
+   "name": "diameter",
+   "unit": "m",
+   "quote": "lengths and diameters in m, forces in kN"
+  },
+  {
+   "name": "water_depth",
+   "unit": "m",
+   "quote": "lengths and diameters in m, forces in kN"
+  },
+  {
+   "name": "pull",
+   "unit": "kN",
+   "quote": "lengths and diameters in m, forces in kN"
+  },
+  {
+   "name": "uplift",
+   "unit": "kN",
+   "quote": "lengths and diameters in m, forces in kN"
+  },
+  {
+   "name": "reach",
+   "unit": "m",
+   "quote": "lengths and diameters in m, forces in kN"
+  },
+  {
+   "name": "cost",
+   "unit": "euro",
+   "quote": "everything, joints included, in euro"
+  },
+  {
+   "name": "grounded",
+   "unit": "m",
+   "quote": "metres of line resting on the seabed",
+   "why": "metres is m"
+  },
+  {
+   "name": "rope_grounded",
+   "unit": "m",
+   "quote": "metres of that which are rope",
+   "why": "metres is m"
+  }
+ ]
+}

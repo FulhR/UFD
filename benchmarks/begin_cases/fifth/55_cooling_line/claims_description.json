@@ -1,0 +1,99 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "running_cost",
+   "way": "min",
+   "quote": "the line that is cheapest to run per hour"
+  },
+  {
+   "of": "condition",
+   "name": "entry_temperature",
+   "low": "500 °C",
+   "high": "500 °C",
+   "quote": "leave the furnace at 500 °C"
+  },
+  {
+   "of": "condition",
+   "name": "conveyor_speed",
+   "low": "0.02 m/s",
+   "high": "0.02 m/s",
+   "quote": "travel at 0.02 m/s"
+  },
+  {
+   "of": "result",
+   "name": "exit_temperature",
+   "high": "80 °C",
+   "quote": "must be at 80 °C or colder"
+  },
+  {
+   "of": "result",
+   "name": "line_length",
+   "high": "10 m",
+   "quote": "We have 10 m of floor for the whole line"
+  },
+  {
+   "of": "result",
+   "name": "peak_rate",
+   "high": "1.5 K/s",
+   "quote": "never cool faster than 1.5 K per second",
+   "why": "1.5 K per second is 1.5 K/s"
+  },
+  {
+   "of": "property",
+   "name": "setting",
+   "low": "5",
+   "high": "30",
+   "kind": "air",
+   "quote": "Air jets can be set between 5 and 30 m/s",
+   "why": "the setting of an air zone is the speed of the jets in m/s, as in the text"
+  },
+  {
+   "of": "property",
+   "name": "setting",
+   "low": "0.2",
+   "high": "5",
+   "kind": "spray",
+   "why": "the setting of a spray zone is the water flux in litre/(m2 s), which is litres per second and square metre",
+   "quote": "water sprays between 0.2 and 5 litres per second and square metre"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "4",
+   "quote": "at most four zones altogether"
+  }
+ ],
+ "units": [
+  {
+   "name": "length",
+   "unit": "m",
+   "quote": "Lengths in m, measured along the conveyor"
+  },
+  {
+   "name": "exit_temperature",
+   "unit": "deg C",
+   "quote": "``exit_temperature`` (deg C)"
+  },
+  {
+   "name": "peak_rate",
+   "unit": "K/s",
+   "quote": "by the plate (K/s)"
+  },
+  {
+   "name": "running_cost",
+   "unit": "EUR/h",
+   "quote": "``running_cost`` (EUR/h)"
+  },
+  {
+   "name": "line_length",
+   "unit": "m",
+   "quote": "``line_length`` (m)"
+  },
+  {
+   "name": "entry_temperature",
+   "unit": "deg C",
+   "quote": "of the plate, deg C"
+  }
+ ]
+}

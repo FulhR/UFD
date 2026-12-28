@@ -1,0 +1,5 @@
+Horn for the new monitor, 1 inch driver (12.7 mm throat radius).
+- Must work from 800 Hz to 8 kHz.
+- The mouth can't be more than 100 mm in radius, the baffle is only 260 mm wide.
+- Up to 4 sections, straight-sided or exponential, whichever suits. The lathe can't hold a section shorter than 15 mm.
+- Subject to that: make the whole thing as short as you possibly can.

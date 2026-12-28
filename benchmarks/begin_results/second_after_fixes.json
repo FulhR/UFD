@@ -9,7 +9,7 @@
    "false": [],
    "missing": [],
    "proposed": [
-    "length between 0.05 and 1: it was widened until the best design no longer leaned on an end that nobody gave",
+    "length between 0.005 and 1: it was widened until the best design no longer leaned on an end that nobody gave",
     "diameter between 0.005 and 1: it was widened until the best design no longer leaned on an end that nobody gave",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
@@ -24,42 +24,42 @@
     }
    ],
    "search": {
-    "hand": 1.2613055093974457,
-    "own": 1.2660411277704982,
+    "hand": 1.2672852948943014,
+    "own": 1.262681356004153,
     "design": [
      [
       "step",
       [
-       0.14673210175080348,
-       0.05
+       0.16152491509785402,
+       0.43208111477391714
       ]
      ],
      [
       "step",
       [
-       0.22606421903516705,
-       0.06852154335818048
+       0.16152491509785402,
+       0.5729188852260828
       ]
      ],
      [
       "step",
       [
-       1.0798167562162215,
-       0.08246984091069673
+       1.1089203308829358,
+       0.6964522271014723
       ]
      ],
      [
       "step",
       [
-       0.21271123501204808,
-       0.06583284449388026
+       0.20650492382350194,
+       0.5808696542149339
       ]
      ],
      [
       "step",
       [
-       0.13467568798575977,
-       0.05
+       0.16152491509785402,
+       0.42413034578506614
       ]
      ]
     ],
@@ -90,7 +90,7 @@
     "false": []
    }
   },
-  "seconds": 17.50516578099996
+  "seconds": 12.366557485999692
  },
  {
   "case": "12_road_pavement",
@@ -108,7 +108,7 @@
    "claims": 8,
    "false": [],
    "missing": [
-    "A claim was refused: 1 is not in the quote. Claim: {\"of\": \"result\", \"name\": \"stress_ratio\", \"high\": \"1\", \"quote\": \"no layer may be stressed beyond what it can carry\"}"
+    "A claim was refused: 1 is not in the quote. If it follows from the words, say how in why. Claim: {\"of\": \"result\", \"name\": \"stress_ratio\", \"high\": \"1\", \"quote\": \"no layer may be stressed beyond what it can carry\"}"
    ],
    "proposed": [],
    "not_used": [
@@ -127,7 +127,7 @@
     "name": "subgrade_modulus"
    },
    "missing": [
-    "A claim was refused: 1 is not in the quote. Claim: {\"of\": \"result\", \"name\": \"stress_ratio\", \"high\": \"1\", \"quote\": \"no layer may be stressed beyond what it can carry\"}",
+    "A claim was refused: 1 is not in the quote. If it follows from the words, say how in why. Claim: {\"of\": \"result\", \"name\": \"stress_ratio\", \"high\": \"1\", \"quote\": \"no layer may be stressed beyond what it can carry\"}",
     "The value of subgrade_modulus is not given and it changes which design is best"
    ],
    "false": [],
@@ -143,7 +143,7 @@
     "false": []
    }
   },
-  "seconds": 0.2732987890003642
+  "seconds": 0.13173836299938557
  },
  {
   "case": "13_antireflection_coating",
@@ -168,31 +168,31 @@
     }
    ],
    "search": {
-    "hand": 5.516010656996642,
-    "own": 5.516010656996642,
+    "hand": 1.6645930413838634,
+    "own": 5.516010656996645,
     "design": [
      [
       "magnesium_fluoride",
       [
-       95.40098908661386
+       95.40098911312445
       ]
      ],
      [
       "titania",
       [
-       118.73852533971967
+       118.7385253023357
       ]
      ],
      [
       "magnesium_fluoride",
       [
-       35.235649818950414
+       35.23564974282728
       ]
      ],
      [
       "titania",
       [
-       12.212908802882229
+       12.212908785082622
       ]
      ]
     ],
@@ -223,7 +223,7 @@
     "false": []
    }
   },
-  "seconds": 10.589858981999896
+  "seconds": 11.15116166899952
  },
  {
   "case": "14_wall_absorber",
@@ -244,34 +244,34 @@
     }
    ],
    "search": {
-    "hand": 0.881374549974692,
-    "own": 0.8767684020373292,
+    "hand": 0.8813679187895382,
+    "own": 0.876768336237,
     "design": [
      [
       "Wool",
       [
-       0.022499999998361934,
+       0.025996834226940387,
        14000.0
       ]
      ],
      [
       "Wool",
       [
-       0.022499999998361934,
+       0.02801807983394026,
        14000.0
       ]
      ],
      [
       "Wool",
       [
-       0.022499999998361934,
+       0.013630632244835126,
        14000.0
       ]
      ],
      [
       "Wool",
       [
-       0.022499999998361934,
+       0.022354453335263813,
        25000.0
       ]
      ]
@@ -303,7 +303,7 @@
     "false": []
    }
   },
-  "seconds": 19.989343794999968
+  "seconds": 18.699420855000426
  },
  {
   "case": "15_air_compressor",
@@ -316,8 +316,8 @@
    "missing": [],
    "proposed": [
     "A design may have up to 6 parts. Nobody gave a limit",
-    "Nobody limits ratio. In the best simple design it goes from 2.28172 to 2.28172 and adds up to 9.12689. Check that this can be made",
-    "Nobody limits area. In the best simple design it goes from 13.6866 to 13.6866 m2 and adds up to 54.7465. Check that this can be made",
+    "Nobody limits ratio. In the best simple design it goes from 2.28171 to 2.28171 and adds up to 9.12684. Check that this can be made",
+    "Nobody limits area. In the best simple design it goes from 5.39827 to 15.1454 m2 and adds up to 48.2994. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
    "not_used": [
@@ -328,34 +328,34 @@
    ],
    "search": {
     "hand": 0.5073918088231946,
-    "own": 0.5073922251763868,
+    "own": 0.5073902137611728,
     "design": [
      [
       "stage",
       [
-       2.2817020524468985,
-       14.870312923813454
+       2.281710914772134,
+       14.862717018430295
       ]
      ],
      [
       "stage",
       [
-       2.2817020524468985,
-       14.659411721403037
+       2.281710914772134,
+       14.699128563538057
       ]
      ],
      [
       "stage",
       [
-       2.2817020524468985,
-       14.659411721403037
+       2.281710914772134,
+       14.699128563538057
       ]
      ],
      [
       "stage",
       [
-       2.2817020524468985,
-       5.389450808856943
+       2.281710914772134,
+       5.386627659447386
       ]
      ]
     ],
@@ -386,7 +386,7 @@
     "false": []
    }
   },
-  "seconds": 4.218454137000208
+  "seconds": 3.342821017999995
  },
  {
   "case": "16_transistor_amplifier",
@@ -398,8 +398,8 @@
    "false": [],
    "missing": [],
    "proposed": [
-    "Nobody limits current. In the best simple design it goes from 0.000128179 to 0.000270247 A and adds up to 0.000548463. Check that this can be made",
-    "Nobody limits resistor. In the best simple design it goes from 1477.38 to 3599.07 ohm and adds up to 6820.43. Check that this can be made",
+    "Nobody limits current. In the best simple design it goes from 8.43477e-05 to 0.000348268 A and adds up to 0.000562471. Check that this can be made",
+    "Nobody limits resistor. In the best simple design it goes from 1821.32 to 2920.16 ohm and adds up to 7032.96. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
    "not_used": [
@@ -410,27 +410,27 @@
    ],
    "search": {
     "hand": 1.8412489007419195,
-    "own": 2.221378072671822,
+    "own": 2.19259902003391,
     "design": [
      [
       "stage",
       [
-       0.0002710938484345432,
-       3432.7548582971076
+       0.0002763648375144803,
+       2853.302280661182
       ]
      ],
      [
       "stage",
       [
-       9.379689457949533e-05,
-       1477.378458817568
+       0.0001151952168612249,
+       1698.1493470642495
       ]
      ],
      [
       "stage",
       [
-       0.00013529926281180112,
-       2858.030209583858
+       0.0001151952168612249,
+       2794.3355824007117
       ]
      ]
     ],
@@ -461,7 +461,7 @@
     "false": []
    }
   },
-  "seconds": 2.7892803699996875
+  "seconds": 2.649370209999688
  },
  {
   "case": "17_heat_sink",
@@ -473,7 +473,7 @@
    "false": [],
    "missing": [],
    "proposed": [
-    "Nobody limits spacing. In the best simple design it goes from 0.00925591 to 0.00925591 m. Check that this can be made",
+    "Nobody limits spacing. In the best simple design it goes from 0.00925589 to 0.00925589 m. Check that this can be made",
     "Nobody limits fin_thickness. In the best simple design it goes from 0.0012 to 0.0012 m. Check that this can be made",
     "Nobody limits fin_height. In the best simple design it goes from 0.045 to 0.045 m. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
@@ -491,7 +491,7 @@
      [
       "heat_sink",
       [
-       0.009255888962409626,
+       0.009255890463399731,
        0.0012,
        0.045
       ]
@@ -524,7 +524,7 @@
     "false": []
    }
   },
-  "seconds": 1.9271911199998613
+  "seconds": 3.4075913689994195
  },
  {
   "case": "18_footbridge_dampers",
@@ -536,8 +536,8 @@
    "false": [],
    "missing": [],
    "proposed": [
-    "Nobody limits frequency. In the best simple design it goes from 1.86087 to 1.86087 Hz. Check that this can be made",
-    "Nobody limits damping_ratio. In the best simple design it goes from 0.0862121 to 0.0862121. Check that this can be made",
+    "Nobody limits frequency. In the best simple design it goes from 1.7218 to 1.90403 Hz and adds up to 5.52986. Check that this can be made",
+    "Nobody limits damping_ratio. In the best simple design it goes from 0.0665914 to 0.0665914 and adds up to 0.199774. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
    "not_used": [
@@ -548,30 +548,30 @@
    ],
    "search": {
     "hand": 1.2038368901630623,
-    "own": 1.1999824943080695,
+    "own": 1.244269010483654,
     "design": [
      [
       "damper",
       [
-       177.18962080154415,
-       1.7867937313935993,
-       0.06145778307239359
+       251.67113439367407,
+       1.8721402860182965,
+       0.040000983814940085
       ]
      ],
      [
       "damper",
       [
-       177.18962080154415,
-       1.7867937313935993,
-       0.057383741738011626
+       251.67113439367407,
+       1.7578038867252976,
+       0.040000983814940085
       ]
      ],
      [
       "damper",
       [
-       404.84497404641945,
-       1.9387429107827925,
-       0.06145778307239359
+       251.67113439367407,
+       1.9908546492066845,
+       0.05310954834478603
       ]
      ]
     ],
@@ -602,6 +602,6 @@
     "false": []
    }
   },
-  "seconds": 15.4690020070002
+  "seconds": 16.02815492300033
  }
 ]

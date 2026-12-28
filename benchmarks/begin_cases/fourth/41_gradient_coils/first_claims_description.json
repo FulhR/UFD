@@ -1,0 +1,107 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "power",
+   "way": "min",
+   "quote": "the arrangement that burns the least power"
+  },
+  {
+   "of": "result",
+   "name": "gradient",
+   "low": "100 mT/m",
+   "quote": "a field gradient of at least 100 mT/m at the sample"
+  },
+  {
+   "of": "condition",
+   "name": "current",
+   "low": "5 A",
+   "high": "5 A",
+   "quote": "The bench supply will be set to 5 A"
+  },
+  {
+   "of": "result",
+   "name": "nonlinearity",
+   "high": "1.5 percent",
+   "quote": "must not stray from a straight line by more than 1.5 percent"
+  },
+  {
+   "of": "result",
+   "name": "offset",
+   "high": "0.05 mT",
+   "quote": "what remains at the centre should be no more than 0.05 mT"
+  },
+  {
+   "of": "property",
+   "name": "radius",
+   "low": "30 mm",
+   "high": "80 mm",
+   "quote": "no winding can have a radius under 30 mm, and above 80 mm it hits the frame"
+  },
+  {
+   "of": "property",
+   "name": "z",
+   "low": "-60 mm",
+   "high": "60 mm",
+   "quote": "windings can sit up to 60 mm to either side"
+  },
+  {
+   "of": "property",
+   "name": "turns",
+   "low": "-60",
+   "high": "60",
+   "quote": "up to 60 turns on each, in either direction"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "4",
+   "quote": "I'd rather not have more than four windings"
+  },
+  {
+   "of": "none",
+   "quote": "The former is 120 mm long"
+  },
+  {
+   "of": "none",
+   "quote": "The old set had two of 45 mm radius and warmed up to 41 degrees"
+  }
+ ],
+ "units": [
+  {
+   "name": "radius",
+   "unit": "mm",
+   "quote": "radius: mean radius, mm"
+  },
+  {
+   "name": "z",
+   "unit": "mm",
+   "quote": "axial position of its middle, measured from the sample, mm"
+  },
+  {
+   "name": "current",
+   "unit": "A",
+   "quote": "carry `current` (A)"
+  },
+  {
+   "name": "gradient",
+   "unit": "mT/m",
+   "quote": "dBz/dz at z = 0, mT/m"
+  },
+  {
+   "name": "nonlinearity",
+   "unit": "percent",
+   "quote": "in percent of the field change"
+  },
+  {
+   "name": "offset",
+   "unit": "mT",
+   "quote": "size of the field left at z = 0, mT"
+  },
+  {
+   "name": "power",
+   "unit": "W",
+   "quote": "dissipation in the copper at 20 degC, W"
+  }
+ ]
+}

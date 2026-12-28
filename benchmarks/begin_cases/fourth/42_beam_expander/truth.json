@@ -1,0 +1,10 @@
+{"goal": {"result": "length", "way": "min"},
+ "limits": [{"of": "result", "name": "radius", "low": 2.45, "high": 2.55},
+            {"of": "result", "name": "curvature", "low": -0.05, "high": 0.05},
+            {"of": "property", "name": "P", "kind": "lens", "low": -40, "high": 40},
+            {"of": "count", "name": "count", "low": null, "high": 3},
+            {"of": "condition", "name": "w0", "low": 0.5, "high": 0.5},
+            {"of": "condition", "name": "wavelength", "low": 1.064e-3, "high": 1.064e-3}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "P"}}

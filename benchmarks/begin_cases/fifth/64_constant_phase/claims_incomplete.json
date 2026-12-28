@@ -1,0 +1,81 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "phase_error",
+   "way": "min",
+   "quote": "the worst deviation in that span: make it as small as it will go"
+  },
+  {
+   "of": "condition",
+   "name": "wanted_phase",
+   "low": "-45 degrees",
+   "high": "-45 degrees",
+   "quote": "as close as possible to -45 degrees"
+  },
+  {
+   "of": "condition",
+   "name": "f_start",
+   "low": "20 Hz",
+   "high": "20 Hz",
+   "quote": "from 20 Hz upwards"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "4",
+   "quote": "No more than four R-C branches"
+  },
+  {
+   "of": "same",
+   "name": "total_capacitance",
+   "quote": "Compare all candidates at the same total capacitance"
+  },
+  {
+   "of": "none",
+   "quote": "there are 30 mm of board left"
+  }
+ ],
+ "units": [
+  {
+   "name": "resistors",
+   "unit": "ohm",
+   "quote": "resistors[i] (ohm)"
+  },
+  {
+   "name": "capacitors",
+   "unit": "farad",
+   "quote": "capacitors[i] (farad)"
+  },
+  {
+   "name": "f_start",
+   "unit": "Hz",
+   "quote": "Sweeps f_start..f_stop (Hz, log spacing)"
+  },
+  {
+   "name": "f_stop",
+   "unit": "Hz",
+   "quote": "Sweeps f_start..f_stop (Hz, log spacing)"
+  },
+  {
+   "name": "wanted_phase",
+   "unit": "degrees",
+   "quote": "wanted_phase (degrees, e.g. -45"
+  },
+  {
+   "name": "phase_error",
+   "unit": "degrees",
+   "quote": "worst deviation, degrees"
+  },
+  {
+   "name": "total_capacitance",
+   "unit": "F",
+   "quote": "total_capacitance  F"
+  },
+  {
+   "name": "impedance",
+   "unit": "ohm",
+   "quote": "magnitude at the geometric mean frequency, ohm"
+  }
+ ]
+}

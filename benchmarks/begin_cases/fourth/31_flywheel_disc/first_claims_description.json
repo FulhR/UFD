@@ -1,0 +1,79 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "energy",
+   "way": "max",
+   "quote": "the shape that stores the most energy"
+  },
+  {
+   "of": "same",
+   "name": "mass",
+   "quote": "for the same mass"
+  },
+  {
+   "of": "condition",
+   "name": "rpm",
+   "low": "9000 rpm",
+   "high": "9000 rpm",
+   "quote": "It turns at 9000 rpm"
+  },
+  {
+   "of": "total",
+   "name": "width",
+   "high": "350 mm",
+   "why": "width is measured along the radius from the axis, so the ring widths add up to the radius: half of the 700 mm diameter",
+   "quote": "a disc of at most 700 mm in diameter"
+  },
+  {
+   "of": "result",
+   "name": "peak_stress",
+   "high": "250 MPa",
+   "quote": "Von Mises stress must stay at or below 250 MPa everywhere"
+  },
+  {
+   "of": "property",
+   "name": "thickness",
+   "low": "10 mm",
+   "high": "150 mm",
+   "quote": "the steps should be between 10 mm and 150 mm thick"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "5",
+   "quote": "does not want to turn more than five steps"
+  },
+  {
+   "of": "none",
+   "quote": "a flat plate from 1998 and weighs 96 kg"
+  }
+ ],
+ "units": [
+  {
+   "name": "width",
+   "unit": "metres",
+   "quote": "rings  : [(width, thickness), ...] in metres"
+  },
+  {
+   "name": "thickness",
+   "unit": "metres",
+   "quote": "rings  : [(width, thickness), ...] in metres"
+  },
+  {
+   "name": "energy",
+   "unit": "J",
+   "quote": "energy [J]"
+  },
+  {
+   "name": "mass",
+   "unit": "kg",
+   "quote": "mass [kg]"
+  },
+  {
+   "name": "peak_stress",
+   "unit": "Pa",
+   "quote": "peak_stress [Pa, von Mises]"
+  }
+ ]
+}

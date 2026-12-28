@@ -1,0 +1,5 @@
+Dust collector for the flour mill, line 3.
+
+The fan moves 0.8 m3/s of air and has 1100 Pa to spare for the cyclone, that is the most it may lose. The flour has a particle density of 1450 kg/m3. Between floor and beam there are 2.4 m, so that is the greatest overall height, cone included. The barrel has to be between 0.4 and 1 m across. Keep the speed in the inlet at or under 22 m/s, otherwise caught flour gets whirled up again.
+
+Catch the finest dust possible: I judge designs by the particle size that is half caught, the smaller the better. Our old unit managed 7 micrometres.

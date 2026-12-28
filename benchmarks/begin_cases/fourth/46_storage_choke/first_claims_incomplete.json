@@ -1,0 +1,111 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "weight",
+   "way": "min",
+   "quote": "every gram counts and the lightest one wins"
+  },
+  {
+   "of": "condition",
+   "name": "i_rms",
+   "low": "8 A",
+   "high": "8 A",
+   "quote": "The winding carries 8 A rms"
+  },
+  {
+   "of": "condition",
+   "name": "i_peak",
+   "low": "10 A",
+   "high": "10 A",
+   "quote": "peaks of 10 A"
+  },
+  {
+   "of": "result",
+   "name": "flux_density",
+   "high": "0.32 tesla",
+   "quote": "the ferrite must stay at or below 0.32 tesla"
+  },
+  {
+   "of": "result",
+   "name": "copper_loss",
+   "high": "2 W",
+   "quote": "Don't let the copper lose more than 2 W"
+  },
+  {
+   "of": "result",
+   "name": "fill",
+   "high": "40 %",
+   "quote": "the copper may fill 40 % of the window at most"
+  },
+  {
+   "of": "none",
+   "quote": "the 48 V to 12 V converter"
+  },
+  {
+   "of": "none",
+   "quote": "switches at 150 kHz"
+  },
+  {
+   "of": "none",
+   "quote": "there will be 25 of them in the first batch"
+  }
+ ],
+ "units": [
+  {
+   "name": "gap",
+   "unit": "mm",
+   "quote": "air gap in the centre leg, mm"
+  },
+  {
+   "name": "leg",
+   "unit": "mm",
+   "quote": "side of the square centre leg, mm"
+  },
+  {
+   "name": "win_w",
+   "unit": "mm",
+   "quote": "width of each window, mm"
+  },
+  {
+   "name": "win_h",
+   "unit": "mm",
+   "quote": "height of the window, mm"
+  },
+  {
+   "name": "wire",
+   "unit": "mm",
+   "quote": "bare copper diameter, mm"
+  },
+  {
+   "name": "i_rms",
+   "unit": "A",
+   "quote": "i_rms, i_peak : winding current, A"
+  },
+  {
+   "name": "i_peak",
+   "unit": "A",
+   "quote": "i_rms, i_peak : winding current, A"
+  },
+  {
+   "name": "inductance",
+   "unit": "uH",
+   "quote": "inductance [uH]"
+  },
+  {
+   "name": "flux_density",
+   "unit": "T",
+   "quote": "flux_density [T]"
+  },
+  {
+   "name": "copper_loss",
+   "unit": "W",
+   "quote": "copper_loss [W]"
+  },
+  {
+   "name": "weight",
+   "unit": "g",
+   "quote": "weight [g]"
+  }
+ ]
+}

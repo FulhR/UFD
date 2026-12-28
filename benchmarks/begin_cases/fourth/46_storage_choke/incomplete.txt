@@ -1,0 +1,3 @@
+This is the choke for the 48 V to 12 V converter on the drone, so every gram counts and the lightest one wins.
+
+The winding carries 8 A rms with peaks of 10 A, and at those peaks the ferrite must stay at or below 0.32 tesla. Don't let the copper lose more than 2 W, and the copper may fill 40 % of the window at most, otherwise nobody can wind it. The converter switches at 150 kHz and there will be 25 of them in the first batch.

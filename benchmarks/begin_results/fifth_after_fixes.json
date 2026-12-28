@@ -1,0 +1,894 @@
+[
+ {
+  "case": "51_gabion_wall",
+  "description": {
+   "ready": true,
+   "wanted": 11,
+   "lost": [],
+   "claims": 11,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "height between 0.005 and 1: it was widened until the best design no longer leaned on an end that nobody gave",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The wall will be about 85 m long",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "the quarry is 12 km away",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 1.4043593939429921,
+    "own": 1.3627948394177956,
+    "design": [
+     [
+      "course",
+      [
+       1.2631639158883237,
+       0.8047686385877582
+      ]
+     ],
+     [
+      "course",
+      [
+       1.2631639158883237,
+       0.8047686385877582
+      ]
+     ],
+     [
+      "course",
+      [
+       1.7104451320802605,
+       0.8234216844621026
+      ]
+     ],
+     [
+      "course",
+      [
+       2.196817745927545,
+       0.7436193539002786
+      ]
+     ],
+     [
+      "course",
+      [
+       2.747970433954591,
+       0.8234216844621026
+      ]
+     ]
+    ],
+    "good": false
+   }
+  },
+  "incomplete": {
+   "ready": true,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "height"
+   },
+   "missing": [],
+   "false": [],
+   "claims": 10
+  },
+  "agent": {
+   "description": {
+    "claims": 10,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 9,
+    "false": []
+   }
+  },
+  "seconds": 5.730435982000017
+ },
+ {
+  "case": "52_hooped_barrel",
+  "description": {
+   "ready": true,
+   "wanted": 10,
+   "lost": [],
+   "claims": 10,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "inner_radius = 0.05 (the bore is a diameter of 100 mm, so the radius is 50 mm)",
+    "outer_radius = 0.07 (the outside diameter is 140 mm, so the radius is 70 mm)",
+    "heating at most 200 (heating by 200 degrees (Celsius) is a temperature rise of 200 K)",
+    "Nobody limits thickness. In the best simple design it goes from 0.00858298 to 0.00886716 m and adds up to 0.0262878. Check that this can be made",
+    "Nobody limits interference. In the best simple design it goes from 0.000110405 to 0.000127702 m and adds up to 0.000355804. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "it was proofed at 90 MPa in 1987",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.9314551450637296,
+    "own": 0.9298909141089371,
+    "design": [
+     [
+      "hoop",
+      [
+       0.00889378531187095,
+       0.00011087629305421322
+      ]
+     ],
+     [
+      "hoop",
+      [
+       0.00889378531187095,
+       0.0001175354919292201
+      ]
+     ],
+     [
+      "hoop",
+      [
+       0.00844455628025498,
+       0.00012770231257094826
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "hoop_mass"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 9
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": []
+   }
+  },
+  "seconds": 10.93892946699998
+ },
+ {
+  "case": "53_mooring_line",
+  "description": {
+   "ready": false,
+   "wanted": 9,
+   "lost": [],
+   "claims": 9,
+   "false": [],
+   "missing": [
+    "The goal approaches its best value as length gets larger, and nothing says how far to go. A rule is missing. uplift falls, reach grows at the same time"
+   ],
+   "proposed": [
+    "grounded is in m (metres is m)",
+    "rope_grounded is in m (metres is m)",
+    "rope_grounded at most 0 (none of the rope on the bottom means 0 m of rope grounded)",
+    "safety at least 3 (tension at most 1/3 of the breaking load is breaking load / tension of at least 3)",
+    "A design may have up to 6 parts. Nobody gave a limit"
+   ],
+   "not_used": [
+    {
+     "quote": "the site is 2 km across",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "water_depth"
+   },
+   "missing": [
+    "The value of water_depth is not given and it changes which design is best"
+   ],
+   "false": [
+    {
+     "of": "result",
+     "name": "uplift",
+     "low": null,
+     "high": 0.0
+    }
+   ],
+   "claims": 9
+  },
+  "agent": {
+   "description": {
+    "claims": 8,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": [
+     {
+      "of": "result",
+      "name": "uplift",
+      "high": "0 kN",
+      "why": "an anchor that is never lifted sees no vertical force",
+      "quote": "so the anchor is never lifted"
+     }
+    ]
+   }
+  },
+  "seconds": 5.34986805600056
+ },
+ {
+  "case": "54_laminate_panel",
+  "description": {
+   "ready": false,
+   "wanted": 9,
+   "lost": [
+    {
+     "of": "total",
+     "name": "thickness",
+     "low": 1.5,
+     "high": 1.5
+    },
+    {
+     "of": "property",
+     "name": "thickness",
+     "low": 0.25,
+     "high": null
+    }
+   ],
+   "claims": 7,
+   "false": [],
+   "missing": [
+    "The simulator has no total called t. Claim: {\"of\": \"total\", \"name\": \"t\", \"low\": 1.5, \"high\": 1.5, \"quote\": \"The half laminate, from the skin surface to the mid-plane, is to be 1.5 mm thick\", \"unit\": \"mm\", \"raw\": [1.5, 1.5]}",
+    "The simulator has no property called t. Claim: {\"of\": \"property\", \"name\": \"t\", \"low\": 0.25, \"quote\": \"No ply group thinner than 0.25 mm\", \"unit\": \"mm\", \"high\": null, \"raw\": [0.25, null]}"
+   ],
+   "proposed": [
+    "A design may have up to 6 parts. Nobody gave a limit"
+   ],
+   "not_used": [
+    {
+     "quote": "The panel now flying buckles at 41 N/mm",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "thickness"
+   },
+   "missing": [
+    "The simulator has no property called t. Claim: {\"of\": \"property\", \"name\": \"t\", \"low\": 0.25, \"quote\": \"No ply group thinner than 0.25 mm\", \"unit\": \"mm\", \"high\": null, \"raw\": [0.25, null]}"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 8,
+    "false": [
+     {
+      "of": "total",
+      "name": "t",
+      "low": "1.5 mm",
+      "high": "1.5 mm",
+      "quote": "The half laminate, from the skin surface to the mid-plane, is to be 1.5 mm thick"
+     },
+     {
+      "of": "property",
+      "name": "t",
+      "low": "0.25 mm",
+      "quote": "No ply group thinner than 0.25 mm"
+     }
+    ]
+   },
+   "incomplete": {
+    "claims": 7,
+    "false": [
+     {
+      "of": "property",
+      "name": "t",
+      "low": "0.25 mm",
+      "quote": "No ply group thinner than 0.25 mm"
+     }
+    ]
+   }
+  },
+  "seconds": 0.17037631500079442
+ },
+ {
+  "case": "55_cooling_line",
+  "description": {
+   "ready": false,
+   "wanted": 10,
+   "lost": [
+    {
+     "of": "property",
+     "name": "speed",
+     "kind": "air",
+     "low": 5.0,
+     "high": 30.0
+    },
+    {
+     "of": "property",
+     "name": "flux",
+     "kind": "spray",
+     "low": 0.2,
+     "high": 5.0
+    }
+   ],
+   "claims": 8,
+   "false": [],
+   "missing": [
+    "The simulator has no property called setting. Claim: {\"of\": \"property\", \"name\": \"setting\", \"low\": 5.0, \"high\": 30.0, \"kind\": \"air\", \"quote\": \"Air jets can be set between 5 and 30 m/s\", \"why\": \"the setting of an air zone is the speed of the jets in m/s, as in the text\", \"unit\": null, \"raw\": [5.0, 30.0]}",
+    "The simulator has no property called setting. Claim: {\"of\": \"property\", \"name\": \"setting\", \"low\": 0.2, \"high\": 5.0, \"kind\": \"spray\", \"why\": \"the setting of a spray zone is the water flux in litre/(m2 s), which is litres per second and square metre\", \"quote\": \"water sprays between 0.2 and 5 litres per second and square metre\", \"unit\": null, \"raw\": [0.2"
+   ],
+   "proposed": [
+    "peak_rate at most 1.5 (1.5 K per second is 1.5 K/s)"
+   ],
+   "not_used": []
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "exit_temperature"
+   },
+   "missing": [
+    "The simulator has no property called setting. Claim: {\"of\": \"property\", \"name\": \"setting\", \"low\": 5.0, \"high\": 30.0, \"kind\": \"air\", \"quote\": \"Air jets can be set between 5 and 30 m/s\", \"why\": \"the third item of an air zone is the speed of the jets, in m/s like the text\", \"unit\": null, \"raw\": [5.0, 30.0]}",
+    "The simulator has no property called setting. Claim: {\"of\": \"property\", \"name\": \"setting\", \"low\": 0.2, \"high\": 5.0, \"kind\": \"spray\", \"quote\": \"water sprays between 0.2 and 5 litres per second and square metre\", \"why\": \"the third item of a spray zone is the flux in litre/(m2 s), the same unit as in the text\", \"unit\": null, \"raw\": [0.2, 5.0]}"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": [
+     {
+      "of": "property",
+      "name": "setting",
+      "low": "5",
+      "high": "30",
+      "kind": "air",
+      "quote": "Air jets can be set between 5 and 30 m/s",
+      "why": "the setting of an air zone is the speed of the jets in m/s, as in the text"
+     },
+     {
+      "of": "property",
+      "name": "setting",
+      "low": "0.2",
+      "high": "5",
+      "kind": "spray",
+      "why": "the setting of a spray zone is the water flux in litre/(m2 s), which is litres per second and square metre",
+      "quote": "water sprays between 0.2 and 5 litres per second and square metre"
+     }
+    ]
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": [
+     {
+      "of": "property",
+      "name": "setting",
+      "low": "5",
+      "high": "30",
+      "kind": "air",
+      "quote": "Air jets can be set between 5 and 30 m/s",
+      "why": "the third item of an air zone is the speed of the jets, in m/s like the text"
+     },
+     {
+      "of": "property",
+      "name": "setting",
+      "low": "0.2",
+      "high": "5",
+      "kind": "spray",
+      "quote": "water sprays between 0.2 and 5 litres per second and square metre",
+      "why": "the third item of a spray zone is the flux in litre/(m2 s), the same unit as in the text"
+     }
+    ]
+   }
+  },
+  "seconds": 0.2007969400001457
+ },
+ {
+  "case": "56_journal_bearing",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits diameter. In the best simple design it goes from 60 to 60 mm. Check that this can be made",
+    "Nobody limits length. In the best simple design it goes from 51.1643 to 51.1643 mm. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The old blower had a 75 mm shaft and lost about 400 W",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.4036943772644172,
+    "own": 0.4036943769905782,
+    "design": [
+     [
+      "bearing",
+      [
+       60.00000000490454,
+       51.164327496331055,
+       89.99999996717216
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "load"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as length gets smaller and load gets smaller and diameter gets smaller. A rule is missing. eccentricity grows at the same time"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 8,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 7,
+    "false": []
+   }
+  },
+  "seconds": 2.1041634570001406
+ },
+ {
+  "case": "61_shielded_magnet",
+  "description": {
+   "ready": false,
+   "wanted": 9,
+   "lost": [
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 8,
+   "false": [],
+   "missing": [
+    "A claim was refused: it needs low, high or both, as written in the text: 5 or \"5 mm\". Claim: {\"of\": \"property\", \"name\": \"ampere_turns\", \"why\": \"wound in reverse means negative ampere_turns, so both signs are allowed; the text gives no limit of the size\", \"quote\": \"some can of course be wound in reverse\"}"
+   ],
+   "proposed": [
+    "position between -0.5 and 0.5 (0.5 m on either side of the mid-plane, where position is 0, gives -0.5 m to 0.5 m)"
+   ],
+   "not_used": [
+    {
+     "quote": "the chiller in room 114 is only 12 years old",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "power"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": [
+     {
+      "of": "property",
+      "name": "ampere_turns",
+      "why": "wound in reverse means negative ampere_turns, so both signs are allowed; the text gives no limit of the size",
+      "quote": "some can of course be wound in reverse"
+     }
+    ]
+   },
+   "incomplete": {
+    "claims": 7,
+    "false": []
+   }
+  },
+  "seconds": 0.3673363710004196
+ },
+ {
+  "case": "62_horn",
+  "description": {
+   "ready": true,
+   "wanted": 9,
+   "lost": [],
+   "claims": 9,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "throat_radius is in m (the default 0.0127 is the 1 inch throat in metres, like the other radii of the file)",
+    "f_high = 8000 (8 kHz is 8000 Hz, and the simulator takes Hz)",
+    "worst_transmission at least 0.85 (the simulator returns the smallest fraction in the band, from 0 to 1, so 85 % is 0.85)",
+    "Nobody limits length. In the best simple design it goes from 0.160349 to 0.160349 m. Check that this can be made",
+    "Nobody limits end_radius. In the best simple design it goes from 0.07009 to 0.07009 m. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "1 inch driver",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "the baffle is only 260 mm wide",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.6495331282872024,
+    "own": 0.650353993208498,
+    "design": [
+     [
+      "Exponential",
+      [
+       0.1203725189872595,
+       0.042603107662718694
+      ]
+     ],
+     [
+      "Exponential",
+      [
+       0.01669494754459694,
+       0.05874416139563541
+      ]
+     ],
+     [
+      "Exponential",
+      [
+       0.01669494754459694,
+       0.05874416139563541
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "worst_transmission"
+   },
+   "missing": [
+    "A rule could not be expressed with the numbers of the simulator: \"Must work from 800 Hz to 8 kHz\""
+   ],
+   "false": [],
+   "claims": 8
+  },
+  "agent": {
+   "description": {
+    "claims": 8,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 7,
+    "false": []
+   }
+  },
+  "seconds": 28.945123290999618
+ },
+ {
+  "case": "63_circular_polarizer",
+  "description": {
+   "ready": true,
+   "wanted": 6,
+   "lost": [],
+   "claims": 6,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "The best design uses a negative angle. Nobody said whether that is allowed",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "f/30, 0.4 arcsec per pixel",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 13.961209005351465,
+    "own": 15.491886389157761,
+    "design": [
+     [
+      "mgf2",
+      [
+       0.30857576481887566,
+       0.11833999088619458
+      ]
+     ],
+     [
+      "quartz",
+      [
+       0.285574265230348,
+       -44.94710374534191
+      ]
+     ],
+     [
+      "mgf2",
+      [
+       0.23279109181669347,
+       45.03130968980642
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": true,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "count"
+   },
+   "missing": [],
+   "false": [],
+   "claims": 5
+  },
+  "agent": {
+   "description": {
+    "claims": 5,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 4,
+    "false": []
+   }
+  },
+  "seconds": 25.462552553000023
+ },
+ {
+  "case": "64_constant_phase",
+  "description": {
+   "ready": false,
+   "wanted": 7,
+   "lost": [
+    {
+     "of": "same",
+     "name": "total_capacitance"
+    },
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 5,
+   "false": [],
+   "missing": [
+    "Designs are compared at the same total_capacitance, but the best design depends on how much it is, or a limit in absolute terms does"
+   ],
+   "proposed": [
+    "capacitors is in F (F is the symbol of the farad)"
+   ],
+   "not_used": [
+    {
+     "quote": "there are 30 mm of board left",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "f_stop"
+   },
+   "missing": [
+    "The value of f_stop is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 4
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 0.149611904998892
+ },
+ {
+  "case": "65_desalination",
+  "description": {
+   "ready": true,
+   "wanted": 10,
+   "lost": [],
+   "claims": 10,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "specific_energy is in kWh/m3 (kWh per m3 is kWh/m3)",
+    "feed_salinity = 10 (10 g of salt per litre is 10 g/L)",
+    "Nobody limits boost. In the best simple design it goes from 0.112128 to 25.8868 bar and adds up to 34.8362. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The present plant, built in 1998, needs 3.1 kWh",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.8816767279972656,
+    "own": 0.876876611176093,
+    "design": [
+     [
+      "loose",
+      [
+       1787.2643923143114,
+       23.54783889501104
+      ]
+     ],
+     [
+      "loose",
+      [
+       169.83104879753387,
+       6.683471768537746
+      ]
+     ],
+     [
+      "loose",
+      [
+       1042.9044927513844,
+       6.683471768537746
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "feed_salinity"
+   },
+   "missing": [
+    "The value of feed_salinity is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 9
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": []
+   }
+  },
+  "seconds": 21.95784164699944
+ },
+ {
+  "case": "66_cyclone",
+  "description": {
+   "ready": true,
+   "wanted": 7,
+   "lost": [],
+   "claims": 7,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits inlet_height. In the best simple design it goes from 0.390195 to 0.390195 m. Check that this can be made",
+    "Nobody limits inlet_width. In the best simple design it goes from 0.142829 to 0.142829 m. Check that this can be made",
+    "Nobody limits outlet_diameter. In the best simple design it goes from 0.316577 to 0.316577 m. Check that this can be made",
+    "Nobody limits cylinder_height. In the best simple design it goes from 0.777608 to 0.777608 m. Check that this can be made",
+    "Nobody limits total_height. In the best simple design it goes from 2.4 to 2.4 m. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "Dust collector for the flour mill, line 3",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "Our old unit managed 7 micrometres",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.2430974215437166,
+    "own": 0.2429966476467973,
+    "design": [
+     [
+      "cyclone",
+      [
+       0.7558963542190638,
+       0.20060610530127782,
+       0.18281462808257906,
+       0.3902579117565046,
+       1.2172126184277705,
+       2.4000000000000004
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "pressure_drop"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as outlet_diameter gets smaller. A rule is missing. pressure_drop grows at the same time"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 1.691546099998959
+ }
+]

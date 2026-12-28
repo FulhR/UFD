@@ -1,0 +1,97 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "length",
+   "way": "min",
+   "quote": "Make the whole thing as short as you can"
+  },
+  {
+   "of": "condition",
+   "name": "wavelength",
+   "low": "1064 nm",
+   "high": "1064 nm",
+   "quote": "Laser: 1064 nm"
+  },
+  {
+   "of": "condition",
+   "name": "w0",
+   "low": "0.5 mm",
+   "high": "0.5 mm",
+   "quote": "incoming beam radius 0.5 mm"
+  },
+  {
+   "of": "result",
+   "name": "radius",
+   "low": "2.45 mm",
+   "high": "2.55 mm",
+   "quote": "Beam radius at the exit: between 2.45 and 2.55 mm"
+  },
+  {
+   "of": "result",
+   "name": "curvature",
+   "low": "-0.05 per metre",
+   "quote": "wavefront curvature at the exit within +/-0.05 per metre"
+  },
+  {
+   "of": "result",
+   "name": "curvature",
+   "high": "0.05 per metre",
+   "why": "+/-0.05 means from -0.05 to +0.05, so this is the upper end",
+   "quote": "wavefront curvature at the exit within +/-0.05 per metre"
+  },
+  {
+   "of": "property",
+   "name": "value",
+   "low": "-40 dioptres",
+   "high": "40 dioptres",
+   "kind": "lens",
+   "quote": "Lenses we can get: anything from -40 to +40 dioptres"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "3",
+   "quote": "No more than three elements in all"
+  },
+  {
+   "of": "none",
+   "quote": "20 W"
+  },
+  {
+   "of": "none",
+   "quote": "(1/e^2)"
+  },
+  {
+   "of": "none",
+   "quote": "The present one is 180 mm"
+  }
+ ],
+ "units": [
+  {
+   "name": "w0",
+   "unit": "mm",
+   "quote": "w0 is the 1/e^2 radius (mm)"
+  },
+  {
+   "name": "wavelength",
+   "unit": "mm",
+   "quote": "wavelength in mm"
+  },
+  {
+   "name": "radius",
+   "unit": "mm",
+   "quote": "1/e^2 radius after the last element (mm)"
+  },
+  {
+   "name": "widest",
+   "unit": "mm",
+   "quote": "largest beam radius met at any element (mm)"
+  },
+  {
+   "name": "length",
+   "unit": "mm",
+   "quote": "total length of the set-up (mm)"
+  }
+ ]
+}

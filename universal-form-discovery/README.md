@@ -133,7 +133,7 @@ Use tools/ufd_rivals.py to find the kinds of rival that nobody proposed, and too
 
 ## Begin from a simulator
 
-Use tools/ufd_begin.py to write the problem from an ordinary simulator and a description. It lists what it cannot know. It missed three of its four targets in the last test, so review the plan. See references/BEGIN.md.
+Use tools/ufd_begin.py to write the problem from an ordinary simulator and a description. It lists what it cannot know. It missed its targets in the last test, so review the plan. See references/BEGIN.md.
 
 ## Evidence appraisal
 

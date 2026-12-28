@@ -1,0 +1,9 @@
+{"goal": {"result": "sidelobe", "way": "min"},
+ "limits": [{"of": "result", "name": "beamwidth", "low": null, "high": 12},
+            {"of": "property", "name": "positions", "low": -0.3, "high": 0.3},
+            {"of": "property", "name": "weights", "low": 0.1, "high": 1},
+            {"of": "count", "name": "count", "low": 8, "high": 8},
+            {"of": "condition", "name": "frequency", "low": 4000, "high": 4000}],
+ "same": [],
+ "ordered": false,
+ "removed": {"topic": "limit", "name": "beamwidth"}}
