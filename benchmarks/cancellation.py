@@ -328,7 +328,7 @@ def main():
     parser.add_argument("--label")
     parser.add_argument("--cases", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--fields", nargs="+", default=list(FIELDS))
-    parser.add_argument("--seconds", type=float, default=240)
+    parser.add_argument("--seconds", type=float, default=120)
     parser.add_argument("--out")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()

@@ -34,3 +34,5 @@ Six new fields, written after the engine is committed. In each one a few parts m
 **Goal,** in the 18 reserved cases 0, 1 and 2: the new version with `errors` is right in at least 15, and in at least 4 more than the published version with the score.
 
 **Limits known now.** One Claude model writes the engine, the fields and the referee. The fields were chosen because an error is cancelled, where the change should help most. The new version with `errors` receives more information than the published one with the score; the comparison with `terms` shows how much of the difference comes from that.
+
+**Trials, before the reserved cases ran.** The new version with `errors` was right in 12 of 12 and the published one with the score in 6 of 12, so the test separates them. Nothing was corrected in the engine. The referee gets 120 seconds for each reserved case, and 60 in the trials.
