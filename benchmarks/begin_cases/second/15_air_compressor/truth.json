@@ -1,0 +1,9 @@
+{"goal": {"result": "yearly_cost", "way": "min"},
+ "limits": [{"of": "result", "name": "delivery_pressure", "low": 2.5e6, "high": null},
+            {"of": "condition", "name": "flow", "low": 0.6, "high": 0.6},
+            {"of": "condition", "name": "inlet_temperature", "low": 293.15, "high": 293.15},
+            {"of": "result", "name": "hottest", "low": null, "high": 433.15},
+            {"of": "result", "name": "delivery_temperature", "low": null, "high": 308.15}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "delivery_pressure"}}

@@ -1,0 +1,2 @@
+I need a bracket arm that bends as little as possible under the 500 N of the motor. It reaches 1 m from the wall, and I do not want more than four steps in it.
+The whole arm may weigh 1.5 kg at most and the aluminium should not see more than 200 MPa. We can mill any height between 5 mm and 10 cm. The old arm sagged 9 mm.

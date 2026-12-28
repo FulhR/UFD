@@ -1,0 +1,8 @@
+[{"of": "goal", "name": "temperature", "way": "min", "quote": "keep the plate as cool as possible"},
+ {"of": "condition", "name": "power", "low": "35 W", "high": "35 W", "quote": "It gives off 35 W"},
+ {"of": "condition", "name": "ambient", "low": "40 °C", "high": "40 °C", "quote": "the cabinet air can reach 40 °C"},
+ {"of": "condition", "name": "width", "low": "12 cm", "high": "12 cm", "quote": "The plate is 12 cm wide"},
+ {"of": "condition", "name": "length", "low": "20 cm", "high": "20 cm", "quote": "20 cm tall, with the fins running vertically"},
+ {"of": "property", "name": "fin_height", "high": "45 mm", "quote": "The fins may stand out 45 mm at most"},
+ {"of": "property", "name": "fin_thickness", "low": "1.2 mm", "quote": "the extruder does not go below 1.2 mm of thickness"},
+ {"of": "none", "quote": "The electronics are rated for 85 °C, but any reasonable design is far from that"}]

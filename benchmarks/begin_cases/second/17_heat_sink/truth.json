@@ -1,0 +1,10 @@
+{"goal": {"result": "temperature", "way": "min"},
+ "limits": [{"of": "condition", "name": "power", "low": 35, "high": 35},
+            {"of": "condition", "name": "ambient", "low": 40, "high": 40},
+            {"of": "condition", "name": "width", "low": 0.12, "high": 0.12},
+            {"of": "condition", "name": "length", "low": 0.2, "high": 0.2},
+            {"of": "property", "name": "fin_height", "low": null, "high": 0.045},
+            {"of": "property", "name": "fin_thickness", "low": 0.0012, "high": null}],
+ "same": [],
+ "ordered": null,
+ "removed": {"topic": "limit", "name": "fin_height"}}

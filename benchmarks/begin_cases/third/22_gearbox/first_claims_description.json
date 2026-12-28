@@ -1,0 +1,79 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "mass",
+   "way": "min",
+   "quote": "We want the gears to weigh as little as possible"
+  },
+  {
+   "of": "result",
+   "name": "ratio",
+   "low": "25",
+   "high": "25",
+   "quote": "Overall reduction: exactly 25 to 1"
+  },
+  {
+   "of": "condition",
+   "name": "input_torque",
+   "low": "40 N m",
+   "high": "40 N m",
+   "quote": "The motor gives 40 N m"
+  },
+  {
+   "of": "none",
+   "quote": "at 1450 rpm"
+  },
+  {
+   "of": "result",
+   "name": "contact_stress",
+   "high": "600 MPa",
+   "quote": "Hertz pressure on the teeth: 600 MPa at most"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "3",
+   "quote": "No more than three stages, the housing has no room for a fourth"
+  },
+  {
+   "of": "property",
+   "name": "face_widths",
+   "low": "20 mm",
+   "high": "60 mm",
+   "quote": "Tooth widths between 20 and 60 mm"
+  }
+ ],
+ "units": [
+  {
+   "name": "pinion_diameters",
+   "unit": "mm",
+   "quote": "pitch diameter of each pinion, mm"
+  },
+  {
+   "name": "face_widths",
+   "unit": "mm",
+   "quote": "tooth width of each stage, mm"
+  },
+  {
+   "name": "input_torque",
+   "unit": "N m",
+   "quote": "torque on the first pinion, N m"
+  },
+  {
+   "name": "mass",
+   "unit": "kg",
+   "quote": "``mass`` (pinions and wheels as solid discs, kg)"
+  },
+  {
+   "name": "contact_stress",
+   "unit": "MPa",
+   "quote": "Hertz pressure of all the stages, MPa"
+  },
+  {
+   "name": "output_torque",
+   "unit": "N m",
+   "quote": "``output_torque`` (N m)"
+  }
+ ]
+}

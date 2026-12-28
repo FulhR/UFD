@@ -1,0 +1,50 @@
+[
+ {
+  "of": "goal",
+  "name": "power",
+  "way": "min",
+  "quote": "draws the least power from the 9 V battery"
+ },
+ {
+  "of": "condition",
+  "name": "source_resistance",
+  "low": "300 ohm",
+  "high": "300 ohm",
+  "quote": "The probe looks like 300 ohm"
+ },
+ {
+  "of": "condition",
+  "name": "supply",
+  "low": "9 V",
+  "high": "9 V",
+  "quote": "from the 9 V battery"
+ },
+ {
+  "of": "result",
+  "name": "gain_db",
+  "low": "66 dB",
+  "quote": "at least 66 dB of voltage gain"
+ },
+ {
+  "of": "result",
+  "name": "bandwidth",
+  "low": "2 MHz",
+  "quote": "It must give at least 66 dB of voltage gain, reach 2 MHz"
+ },
+ {
+  "of": "result",
+  "name": "noise_db",
+  "high": "1.2 dB",
+  "quote": "keep the noise figure at 1.2 dB or below"
+ },
+ {
+  "of": "count",
+  "name": "count",
+  "high": "three",
+  "quote": "three transistors at most"
+ },
+ {
+  "of": "none",
+  "quote": "The probe itself works at 1 MHz"
+ }
+]

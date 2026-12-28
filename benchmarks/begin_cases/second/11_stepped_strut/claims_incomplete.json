@@ -1,0 +1,23 @@
+[
+ {
+  "of": "goal",
+  "name": "buckling_load",
+  "way": "max",
+  "quote": "takes the highest load before it buckles"
+ },
+ {
+  "of": "same",
+  "name": "volume",
+  "quote": "compared for the same volume of steel"
+ },
+ {
+  "of": "count",
+  "name": "count",
+  "high": "five",
+  "quote": "five steps at most"
+ },
+ {
+  "of": "none",
+  "quote": "The rods we sell today are 28 mm thick and cost about 40 euros"
+ }
+]

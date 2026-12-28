@@ -1,0 +1,9 @@
+{"goal": {"result": "peak_amplification", "way": "min"},
+ "limits": [{"of": "condition", "name": "natural_frequency", "low": 1.9, "high": 1.9},
+            {"of": "condition", "name": "modal_mass", "low": 38000, "high": 38000},
+            {"of": "condition", "name": "structural_damping", "low": 0.005, "high": 0.005},
+            {"of": "total", "name": "mass", "low": null, "high": 760},
+            {"of": "count", "name": "count", "low": null, "high": 3}],
+ "same": [],
+ "ordered": false,
+ "removed": {"topic": "limit", "name": "mass"}}

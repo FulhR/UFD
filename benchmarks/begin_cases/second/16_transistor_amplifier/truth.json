@@ -1,0 +1,10 @@
+{"goal": {"result": "power", "way": "min"},
+ "limits": [{"of": "condition", "name": "source_resistance", "low": 300, "high": 300},
+            {"of": "condition", "name": "supply", "low": 9, "high": 9},
+            {"of": "result", "name": "gain_db", "low": 66, "high": null},
+            {"of": "result", "name": "bandwidth", "low": 2e6, "high": null},
+            {"of": "result", "name": "noise_db", "low": null, "high": 1.2},
+            {"of": "count", "name": "count", "low": null, "high": 3}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "condition", "name": "source_resistance"}}

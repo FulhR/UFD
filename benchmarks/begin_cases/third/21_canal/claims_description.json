@@ -1,0 +1,87 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "discharge",
+   "way": "max",
+   "quote": "carry as much water as possible"
+  },
+  {
+   "of": "same",
+   "name": "area",
+   "quote": "for the same water section area"
+  },
+  {
+   "of": "condition",
+   "name": "bed_slope",
+   "low": "0.4 m per kilometre",
+   "high": "0.4 m per kilometre",
+   "quote": "The ground falls 0.4 m per kilometre"
+  },
+  {
+   "of": "property",
+   "name": "side_slope",
+   "low": "1.5",
+   "quote": "the banks cannot be steeper than 1.5 horizontal to 1 vertical"
+  },
+  {
+   "of": "property",
+   "name": "side_slope",
+   "high": "3",
+   "quote": "will not accept anything flatter than 3 to 1"
+  },
+  {
+   "of": "none",
+   "quote": "some 3 km of it"
+  },
+  {
+   "of": "none",
+   "quote": "The old canal next door is about 2 m deep"
+  },
+  {
+   "of": "none",
+   "quote": "to 1 vertical"
+  },
+  {
+   "of": "none",
+   "quote": "to 1. The old canal"
+  }
+ ],
+ "units": [
+  {
+   "name": "bottom_width",
+   "unit": "m",
+   "quote": "`bottom_width` metres across at the bed"
+  },
+  {
+   "name": "depth",
+   "unit": "m",
+   "quote": "`depth` metres deep"
+  },
+  {
+   "name": "bed_slope",
+   "unit": "metres per metre",
+   "quote": "`bed_slope` is the fall of the canal in metres per metre"
+  },
+  {
+   "name": "discharge",
+   "unit": "m3/s",
+   "quote": "the discharge in m3/s"
+  },
+  {
+   "name": "velocity",
+   "unit": "m/s",
+   "quote": "the mean velocity in\n    m/s"
+  },
+  {
+   "name": "area",
+   "unit": "m2",
+   "quote": "the area of the water section in m2"
+  },
+  {
+   "name": "perimeter",
+   "unit": "m",
+   "quote": "the wetted perimeter in m"
+  }
+ ]
+}

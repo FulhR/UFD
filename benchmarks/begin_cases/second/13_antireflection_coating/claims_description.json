@@ -1,0 +1,9 @@
+[{"of": "goal", "name": "mean_reflectance", "way": "min", "quote": "Averaged from 420 to 680 nm, it should reflect as little as possible"},
+ {"of": "condition", "name": "band_start", "low": "420 nm", "high": "420 nm", "quote": "Averaged from 420 to 680 nm"},
+ {"of": "condition", "name": "band_end", "low": "680 nm", "high": "680 nm", "quote": "Averaged from 420 to 680 nm"},
+ {"of": "condition", "name": "glass_index", "low": "1.52", "high": "1.52", "quote": "ordinary crown glass, index 1.52"},
+ {"of": "count", "name": "count", "high": "four", "quote": "four films per run, no more"},
+ {"of": "property", "name": "thickness_nm", "low": "8 nm", "quote": "keep every one at 8 nm or thicker"},
+ {"of": "none", "quote": "below 8 nm a film comes out patchy"},
+ {"of": "total", "name": "thickness_nm", "high": "350 nm", "quote": "keep the whole stack within 350 nm"},
+ {"of": "none", "quote": "The window is a disc of 40 mm, 3 mm thick"}]

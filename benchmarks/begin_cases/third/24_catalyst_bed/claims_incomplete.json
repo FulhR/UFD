@@ -1,0 +1,68 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "pressure_drop",
+   "way": "min",
+   "quote": "the smallest possible pressure drop"
+  },
+  {
+   "of": "condition",
+   "name": "velocity",
+   "low": "0.8 m/s",
+   "high": "0.8 m/s",
+   "quote": "Gas enters at 0.8 m/s, measured on the empty vessel"
+  },
+  {
+   "of": "result",
+   "name": "conversion",
+   "low": "95 %",
+   "quote": "At least 95 % of the feed has to be converted"
+  },
+  {
+   "of": "property",
+   "name": "depth",
+   "low": "30 cm",
+   "quote": "A layer thinner than 30 cm cannot be levelled properly, so do not go below that"
+  },
+  {
+   "of": "none",
+   "quote": "one size per layer"
+  },
+  {
+   "of": "none",
+   "quote": "The present charge is a single layer of 4 mm pellets"
+  },
+  {
+   "of": "none",
+   "quote": "was loaded in 2019"
+  }
+ ],
+ "units": [
+  {
+   "name": "depth",
+   "unit": "m",
+   "quote": "the depth of\n            the layer in m"
+  },
+  {
+   "name": "pellet",
+   "unit": "mm",
+   "quote": "the diameter of its pellets in mm"
+  },
+  {
+   "name": "velocity",
+   "unit": "m/s",
+   "quote": "superficial gas velocity at the inlet, m/s"
+  },
+  {
+   "name": "conversion",
+   "unit": "1",
+   "quote": "\"conversion\" (0 to 1)"
+  },
+  {
+   "name": "pressure_drop",
+   "unit": "kPa",
+   "quote": "\"pressure_drop\" (kPa)"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+[
+ {
+  "of": "goal",
+  "name": "mean_absorption",
+  "way": "max",
+  "quote": "the highest average absorption"
+ },
+ {
+  "of": "condition",
+  "name": "lowest",
+  "low": "250 Hz",
+  "high": "250 Hz",
+  "quote": "average absorption from 250 to 2000 Hz"
+ },
+ {
+  "of": "condition",
+  "name": "highest",
+  "low": "2000 Hz",
+  "high": "2000 Hz",
+  "quote": "average absorption from 250 to 2000 Hz"
+ },
+ {
+  "of": "total",
+  "name": "thickness",
+  "high": "9 cm",
+  "quote": "All of it together cannot stick out more than 9 cm from the wall"
+ },
+ {
+  "of": "property",
+  "name": "thickness",
+  "low": "1 cm",
+  "quote": "Nothing thinner than 1 cm"
+ },
+ {
+  "of": "count",
+  "name": "count",
+  "high": "four",
+  "quote": "at most four layers counting the gaps"
+ },
+ {
+  "of": "property",
+  "name": "resistivity",
+  "kind": "Wool",
+  "low": "14000 Pa s/m2",
+  "high": "25000 Pa s/m2",
+  "quote": "flow resistivity anywhere between 14000 and 25000 Pa s/m2"
+ },
+ {
+  "of": "none",
+  "quote": "The wall itself is 8 m by 3 m"
+ }
+]
