@@ -1,5 +1,7 @@
 # Autonomy, protocol fixed before the unseen problems exist
 
+> The counts of right conclusions and of kinds found below are the ones judged at the time. They were too high. [Corrected figures](AUTONOMY.md).
+
 Two tools are measured. `ufd_rivals` looks for kinds of rival that nobody proposed. `ufd_investigate` goes from a list of questions to an audited conclusion without help.
 
 ## Fields
