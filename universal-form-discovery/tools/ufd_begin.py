@@ -1454,30 +1454,44 @@ class Beginning:
                     w["low"] /= 10
                     if w["open_high"]:
                         w["high"] = min(w["high"], max(values) * 10)
-        limits = {k: dict(w) for k, w in windows.items()}
-        for key, w in windows.items():  # a range much wider than needed makes every later search weaker
-            # one kind may hardly appear in the best design of a short search, so all kinds with this number decide together
-            values = [abs(v[sim.kinds[k].index(key[1])]) for k, v in best["design"] if key[1] in sim.kinds[k]]
-            if state == "settled" and w["open_high"] and not w.get("share") and values and max(values) > 0:
-                if w["signed"]:  # near zero says nothing about its size, but the other sizes in the same unit do
-                    size = 2 * max(values + alike(key, best["design"]))
-                    w["high"] = min(w["high"], size)
-                    w["low"] = max(w["low"], -size) if w["high"] > -size else w["low"]
+        free = {}
+        if state == "settled":
+            best, free = self.smaller(plan, windows, best, each)
+        idle = 0
+        for turn in range(8):  # each better design can narrow the ranges again
+            before = best["score"]
+            limits = {k: dict(w) for k, w in windows.items()}
+            for key, w in windows.items():  # a range much wider than needed makes every later search weaker
+                # one kind may hardly appear in the best design of a short search, so all kinds with this number decide together
+                values = [abs(v[sim.kinds[k].index(key[1])]) for k, v in best["design"] if key[1] in sim.kinds[k]]
+                if state == "settled" and w["open_high"] and not w.get("share") and values and max(values) > 0:
+                    if w["signed"]:  # near zero says nothing about its size, but the other sizes in the same unit do
+                        size = 2 * max(values + alike(key, best["design"]))
+                        w["high"] = min(w["high"], size)
+                        w["low"] = max(w["low"], -size) if w["high"] > -size else w["low"]
+                    else:
+                        w["high"] = min(w["high"], max(3 * max(values), 2 * w["low"]))
+                        if w["open_low"]:
+                            own = [v[sim.kinds[k].index(key[1])] for k, v in best["design"] if key[1] in sim.kinds[k]]
+                            w["low"] = min(w["low"], min(v for v in own if v > 0) / 10)
+            if limits != windows or turn:
+                narrow = {k: {n: [windows[k, n]["low"], windows[k, n]["high"]] + [u for u in plan["parts"][k][n][2:] if windows[k, n]["low"] <= u <= windows[k, n]["high"]] for n in names} for k, names in sim.kinds.items()}
+                try:
+                    rows = [[[k, {n: min(windows[k, n]["high"], max(windows[k, n]["low"], v)) for n, v in zip(sim.kinds[k], values)}] for k, values in best["design"]]]
+                    if all(slot[0] != "fixed" for _, slots in best["layout"] for slot in slots):  # the same family with its numbers free
+                        rows.append(investigate.space_spec(rivals.Space(problem(sim, plan | {"mesh": None}), 0), best["layout"]))
+                    again = rivals.hunt(problem(sim, plan | {"parts": narrow, "rivals": self.families(windows, score) + rows, "mesh": None}), each, self.seed + 99 + turn)["strongest"]
+                except (ValueError, OverflowError):
+                    again = {"score": -math.inf, "design": []}
+                leaning = any(windows[k, n]["open_high"] and not windows[k, n].get("share") and v > windows[k, n]["high"] - 0.02 * (windows[k, n]["high"] - windows[k, n]["low"]) for k, values in again["design"] for n, v in zip(sim.kinds[k], values))
+                if again["score"] > -math.inf and not leaning:
+                    plan["parts"], best = narrow, again if again["score"] > best["score"] else best
+                    plan["rivals"] = self.families(windows, score)
                 else:
-                    w["high"] = min(w["high"], max(3 * max(values), 2 * w["low"]))
-        if limits != windows:
-            narrow = {k: {n: [windows[k, n]["low"], windows[k, n]["high"]] + [u for u in plan["parts"][k][n][2:] if windows[k, n]["low"] <= u <= windows[k, n]["high"]] for n in names} for k, names in sim.kinds.items()}
-            try:
-                rows = [[[k, {n: min(windows[k, n]["high"], max(windows[k, n]["low"], v)) for n, v in zip(sim.kinds[k], values)}] for k, values in best["design"]]]
-                again = rivals.hunt(problem(sim, plan | {"parts": narrow, "rivals": self.families(windows, score) + rows, "mesh": None}), each, self.seed + 99)["strongest"]
-            except (ValueError, OverflowError):
-                again = {"score": -math.inf, "design": []}
-            leaning = any(windows[k, n]["open_high"] and not windows[k, n].get("share") and v > windows[k, n]["high"] - 0.02 * (windows[k, n]["high"] - windows[k, n]["low"]) for k, values in again["design"] for n, v in zip(sim.kinds[k], values))
-            if again["score"] > -math.inf and not leaning:
-                plan["parts"], best = narrow, again if again["score"] > best["score"] else best
-                plan["rivals"] = self.families(windows, score)
-            else:
-                windows = limits
+                    windows = limits
+            idle = 0 if best["score"] - before > 0.01 * abs(before) else idle + 1
+            if state != "settled" or idle == 2 or not any((w["open_high"] or w["open_low"]) and not w.get("share") for w in windows.values()):
+                break
         try:  # the best simple family of the first look is a better start than the plainest one
             space = rivals.Space(problem(sim, plan | {"mesh": None}), 0)
             plan["numbers"] = space.numbers
@@ -1487,7 +1501,7 @@ class Beginning:
                     plan["rivals"] = plan["rivals"] + [mine]
         except (ValueError, KeyError):
             pass
-        stuck = self.saturated(best, windows, score)
+        stuck = self.saturated(best, windows, score) | free
         if state in ("settled", "flat") and stuck:
             touched, state = stuck, "flat"
         # does the best design respect the rules?
@@ -1497,6 +1511,68 @@ class Beginning:
                 data["tries"] = data.get("tries", 0) + 1
             state = "broken" if state != "growing" else state
         return {"state": state, "plan": plan, "windows": windows, "best": best, "touched": touched, "log": log, "relative": relative}
+
+    def smaller(self, plan, windows, best, each) -> tuple[dict, dict]:
+        """Try a tenth of each size that nobody limits. A better design there is taken. If the goal hardly notices, the size is free and a limit is missing."""
+        sim, free, tried = self.sim, {}, 0
+        scales = {n for s in self.data["same"] for n in (s.get("scaled") or "").split(" and ")}  # the amount was set aside, so its size is free on purpose
+        names = [n for n in dict.fromkeys(n for _, n in windows) if n not in scales and any(w["open_high"] and not w["signed"] and not w.get("share") for k, w in windows.items() if k[1] == n)]
+        queue = list(names)
+        while queue and tried < 8 * len(names):
+            n, tried = queue.pop(0), tried + 1
+            top = max((v[sim.kinds[k].index(n)] for k, v in best["design"] if n in sim.kinds[k]), default=0.0) / 10
+            parts = {k: {m: list(r) for m, r in row.items()} for k, row in plan["parts"].items()}
+            for k, row in parts.items():
+                w = windows.get((k, n))
+                if w is None or not w["open_high"]:
+                    continue
+                low = min(w["low"], top / 100) if w["open_low"] else w["low"]
+                if top <= low:
+                    break
+                row[n] = [low, top]
+                for m in row:  # the other sizes that nobody limits may have to follow
+                    o = windows[k, m]
+                    if m != n and o["open_low"] and not o.get("share") and not o["signed"]:
+                        row[m] = [o["low"] / 10, *row[m][1:]]
+            else:
+                start = [[k, {m: min(parts[k][m][1], max(parts[k][m][0], v)) for m, v in zip(sim.kinds[k], values)}] for k, values in best["design"]]
+                found = None
+                for rows in (plan["rivals"] + [start], [[[k, {}] for k in sim.kinds][:1] * max(1, plan["count"][0])]):
+                    try:
+                        found = rivals.hunt(problem(sim, plan | {"parts": parts, "rivals": rows, "mesh": None}), each, self.seed + 200 + tried)["strongest"]
+                        break
+                    except (ValueError, OverflowError):
+                        continue
+                if found is None or not found["score"] > -math.inf:
+                    continue
+                gain = (found["score"] - best["score"]) / max(abs(best["score"]), 1e-300)
+                if gain > 0.01:
+                    best, free, queue = found, {}, list(names)
+                elif gain > -2e-4 and any(w["low"] == 0 and not w["open_low"] for k, w in windows.items() if k[1] == n):
+                    continue  # it may well be zero, and a range around almost nothing would hide the useful sizes
+                elif gain > -2e-4:  # it costs nothing, so the modest size is as good, and smaller ones may be too
+                    best = found if gain > 0 else best | {q: found[q] for q in ("design", "layout", "numbers", "family")}
+                    queue.append(n)
+                elif gain > -0.01 and self.larger(plan, windows, best, n, each, tried):
+                    free |= {k: "larger" for k, w in windows.items() if k[1] == n and w["open_high"]}
+        return best, free
+
+    def larger(self, plan, windows, best, n, each, seed) -> bool:
+        """Whether designs with a number from two to twenty times larger are at least as good."""
+        top = max(v[self.sim.kinds[k].index(n)] for k, v in best["design"] if n in self.sim.kinds[k])
+        parts = {k: {m: list(r) for m, r in row.items()} for k, row in plan["parts"].items()}
+        for k, row in parts.items():
+            for m in row:
+                w = windows[k, m]
+                if m == n and w["open_high"]:
+                    row[m] = [2 * top, 20 * top]
+                elif w["open_high"] and not w.get("share") and not w["signed"]:
+                    row[m] = [row[m][0], row[m][1] * 20, *row[m][2:]]
+        try:
+            found = rivals.hunt(problem(self.sim, plan | {"parts": parts, "rivals": [[[k, {}] for k, _ in best["design"]]], "mesh": None}), each, self.seed + 300 + seed)["strongest"]
+        except (ValueError, OverflowError):
+            return False
+        return found["score"] >= best["score"] - 2e-4 * abs(best["score"])
 
     def reach(self) -> dict | None:
         """An exact result that is a pure power of a common factor of one number that nobody limits, for each count of parts."""
@@ -1525,11 +1601,21 @@ class Beginning:
         """Numbers that can grow as much as one likes with almost no change in the goal, although making them small spoils it."""
         out = {}
 
-        def scaled(n, s):
+        def value(d):
             try:
-                return score([(k, [v * s if m == n else v for m, v in zip(self.sim.kinds[k], values)]) for k, values in best["design"]])
+                return score(d)
             except (ValueError, ArithmeticError):
                 return -math.inf
+        design, i = list(best["design"]), 0
+        while i < len(design):  # a part that does nothing can take any size, and that says nothing about the rules
+            fewer = design[:i] + design[i + 1:]
+            if fewer and value(fewer) >= best["score"] - FLAT * abs(best["score"]):
+                design = fewer
+            else:
+                i += 1
+
+        def scaled(n, s):
+            return value([(k, [v * s if m == n else v for m, v in zip(self.sim.kinds[k], values)]) for k, values in design])
         for n in dict.fromkeys(n for _, n in windows):
             rows = [w for k, w in windows.items() if k[1] == n]
             if any(w.get("share") or w["signed"] or not w["open_high"] for w in rows):
@@ -1580,7 +1666,7 @@ class Beginning:
         if len(candidates) == 1 and growing and goal["way"] == "max":
             power = self.power(growing[0])
             if power:
-                data["same"].append({"name": growing[0], "power": power[0]})
+                data["same"].append({"name": growing[0], "power": power[0], "scaled": power[1]})
                 self.plan.add("rules", f"Designs are compared at the same {growing[0]}. Without this the {goal['name']} improves without end when {words}, and {growing[0]} is the only other result that grows. "
                               f"The amount does not matter: {goal['name']} grows as {growing[0]} to the power {power[0]:.4g} when {power[1]} is scaled", "proposed", name=growing[0])
                 return True
@@ -1639,7 +1725,7 @@ class Beginning:
                 if power is None:
                     plan.lack("rules", f"Designs are compared at the same {names[0]}, but the best design depends on how much it is, or a limit in absolute terms does", f"The {_words(names[0])} must be at most ... {self.names[names[0]]['unit'] or ''}".rstrip() + ".", names)
                 elif not any(x["name"] == names[0] for x in data["same"]):
-                    data["same"].append({"name": names[0], "power": power[0]})
+                    data["same"].append({"name": names[0], "power": power[0], "scaled": power[1]})
                     plan.add("rules", f"The same {names[0]} for every design. The amount does not matter: the goal grows as {names[0]} to the power {power[0]:.4g} when {power[1]} is scaled", "said", s["quote"], name=names[0])
             elif not names:
                 number = self.names[s["names"][0]]["name"]

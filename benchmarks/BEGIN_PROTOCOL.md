@@ -69,3 +69,19 @@ Written on 2026-12-28, after the second result and before the new problems exist
 - The first claims and the second ones are both kept and measured. **The targets apply to the second ones.** The first ones say how much the correction adds.
 - A limit given with `why` counts as recovered if it is right and as false if it is wrong, although the plan calls it `proposed`.
 - Same targets, effort and comparison.
+
+---
+
+# Fourth round
+
+Written on 2026-12-28, after the third result was published and before the new problems exist. The third round was to be the last one of the first change. This is a new change, aimed at the two failures that were left, and the four rounds are reported together.
+
+**What changed in the tool.**
+
+- It tries a tenth of each size that nobody limits. If the design is better there, it goes on from it. If the goal gets a little worse, by less than 1%, and a larger size is at least as good, it says that a limit is missing. This is for goals that improve a little for ever.
+- The ranges close around each better design, and not only once. This is for the coils, whose first ranges were far too wide.
+- The corrections made after the third round, which were never measured on new problems.
+
+**What is measured now.** The same procedure, measures, targets, effort and seed as in the third round, with 12 new problems instead of 8, by two new agents (6 each) that do not see each other's work, and two new agents for the claims. The second claims count. The fields stopped by the safety filter in the first round stay out, so the result says nothing about them.
+
+The 24 earlier problems were used to correct the tool and do not count.

@@ -111,7 +111,7 @@ class BeginTests(unittest.TestCase):
         path = self.simulator(self.SHAFT)
         result = begin.begin(path, "Maximize the stiffness. The total length is 1. The design has at most 3 parts.", budget=8000)
         self.assertTrue(result["ready"], result["missing"])
-        self.assertEqual(result["plan"]["same"], [{"name": "mass", "power": 2.0}])
+        self.assertEqual(result["plan"]["same"], [{"name": "mass", "power": 2.0, "scaled": "radius"}])
         self.assertTrue(any(f["label"] == "proposed" and "same mass" in f["text"] for f in result["facts"]))
 
     def test_names_what_never_stops(self):
@@ -217,6 +217,28 @@ class BeginTests(unittest.TestCase):
             kind = next(iter(result["plan"]["parts"]))
             design = begin.real_design(Path(folder) / "out" / "plan.json", [(kind, [2.0, 10.0]), (kind, [2.0, 10.0])])
         self.assertAlmostEqual(design[0][1][0] * design[1][1][0], 25)
+
+    BED = """
+        def bed(layers):
+            \"\"\"layers: list of (depth, pellet)\"\"\"
+            drop = reacted = 0.0
+            for depth, pellet in layers:
+                if depth <= 0 or pellet <= 0:
+                    raise ValueError("must be positive")
+                drop += depth / pellet ** 2 + 0.2 * depth / pellet
+                reacted += depth / (1 + pellet)
+            return {"drop": drop, "reacted": reacted}
+        """
+
+    def test_a_goal_that_improves_a_little_for_ever_needs_a_limit(self):
+        text = "Smallest drop, and the reacted part at least 3."
+        claims = [{"of": "goal", "name": "drop", "way": "min", "quote": "Smallest drop"}, {"of": "result", "name": "reacted", "low": "3", "quote": "reacted part at least 3"}]
+        path = self.simulator(self.BED)
+        result = begin.begin(path, text, budget=20000, claims=claims)
+        self.assertFalse(result["ready"])
+        self.assertTrue({"depth", "pellet"} & {n for m in result["missing"] for n in m["names"]}, result["missing"])
+        result = begin.begin(path, text + " Each layer is at most 9 deep.", budget=20000, claims=claims + [{"of": "property", "name": "depth", "high": "9", "quote": "Each layer is at most 9 deep"}])
+        self.assertTrue(result["ready"], result["missing"])
 
     def test_the_rest_of_the_design_can_move_the_lower_end(self):
         path = self.simulator("""
