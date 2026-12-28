@@ -1,0 +1,102 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "volume",
+   "way": "min",
+   "quote": "takes the least stone per metre of wall"
+  },
+  {
+   "of": "condition",
+   "name": "friction_angle",
+   "low": "32 degrees",
+   "high": "32 degrees",
+   "quote": "The fill behind it has a friction angle of 32 degrees"
+  },
+  {
+   "of": "condition",
+   "name": "surcharge",
+   "low": "10 kPa",
+   "high": "10 kPa",
+   "quote": "allow a surcharge of 10 kPa"
+  },
+  {
+   "of": "result",
+   "name": "sliding",
+   "low": "1.3",
+   "quote": "at least 1.3 against sliding"
+  },
+  {
+   "of": "result",
+   "name": "overturning",
+   "low": "2.5",
+   "quote": "at least 1.3 against sliding and 2.5 against overturning"
+  },
+  {
+   "of": "result",
+   "name": "toe_pressure",
+   "high": "150 kPa",
+   "quote": "the ground should not see more than 150 kPa under the toe"
+  },
+  {
+   "of": "property",
+   "name": "height",
+   "low": "0.5 m",
+   "high": "1 m",
+   "quote": "any size between 0.5 and 1 m high"
+  },
+  {
+   "of": "property",
+   "name": "width",
+   "low": "0.5 m",
+   "high": "4 m",
+   "quote": "from 0.5 up to 4 m wide"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "5",
+   "quote": "five courses at most"
+  },
+  {
+   "of": "none",
+   "quote": "The wall will be about 85 m long"
+  },
+  {
+   "of": "none",
+   "quote": "the quarry is 12 km away"
+  }
+ ],
+ "units": [
+  {
+   "name": "width",
+   "unit": "m",
+   "quote": "Units: m, kN, kPa, degrees."
+  },
+  {
+   "name": "height",
+   "unit": "m",
+   "quote": "Units: m, kN, kPa, degrees."
+  },
+  {
+   "name": "volume",
+   "unit": "m3",
+   "quote": "m3 of gabion per metre of wall"
+  },
+  {
+   "name": "toe_pressure",
+   "unit": "kPa",
+   "quote": "largest pressure under the bottom course, kPa"
+  },
+  {
+   "name": "friction_angle",
+   "unit": "degrees",
+   "quote": "friction_angle of the fill in degrees"
+  },
+  {
+   "name": "surcharge",
+   "unit": "kPa",
+   "quote": "surcharge on top of it in kPa"
+  }
+ ]
+}

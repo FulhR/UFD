@@ -1,0 +1,107 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "running_cost",
+   "way": "min",
+   "quote": "the line that is cheapest to run per hour"
+  },
+  {
+   "of": "condition",
+   "name": "entry_temperature",
+   "low": "500 °C",
+   "high": "500 °C",
+   "quote": "leave the furnace at 500 °C"
+  },
+  {
+   "of": "condition",
+   "name": "conveyor_speed",
+   "low": "0.02 m/s",
+   "high": "0.02 m/s",
+   "quote": "travel at 0.02 m/s"
+  },
+  {
+   "of": "result",
+   "name": "exit_temperature",
+   "high": "80 °C",
+   "quote": "must be at 80 °C or colder"
+  },
+  {
+   "of": "result",
+   "name": "line_length",
+   "high": "10 m",
+   "quote": "We have 10 m of floor for the whole line"
+  },
+  {
+   "of": "result",
+   "name": "peak_rate",
+   "high": "1.5 K per second",
+   "quote": "never cool faster than 1.5 K per second"
+  },
+  {
+   "of": "property",
+   "name": "speed",
+   "low": "5 m/s",
+   "high": "30 m/s",
+   "kind": "air",
+   "quote": "Air jets can be set between 5 and 30 m/s"
+  },
+  {
+   "of": "property",
+   "name": "flux",
+   "low": "0.2 litre/(m2 s)",
+   "high": "5 litre/(m2 s)",
+   "kind": "spray",
+   "why": "litres per second and square metre is the same unit as litre/(m2 s) in the simulator",
+   "quote": "water sprays between 0.2 and 5 litres per second and square metre"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "4",
+   "quote": "at most four zones altogether"
+  }
+ ],
+ "units": [
+  {
+   "name": "length",
+   "unit": "m",
+   "quote": "Lengths in m, measured along the conveyor"
+  },
+  {
+   "name": "speed",
+   "unit": "m/s",
+   "quote": "speed of the air jets, m/s"
+  },
+  {
+   "name": "flux",
+   "unit": "litre/(m2 s)",
+   "quote": "water per plate area, litre/(m2 s)"
+  },
+  {
+   "name": "exit_temperature",
+   "unit": "deg C",
+   "quote": "``exit_temperature`` (deg C)"
+  },
+  {
+   "name": "peak_rate",
+   "unit": "K/s",
+   "quote": "by the plate (K/s)"
+  },
+  {
+   "name": "running_cost",
+   "unit": "EUR/h",
+   "quote": "``running_cost`` (EUR/h)"
+  },
+  {
+   "name": "line_length",
+   "unit": "m",
+   "quote": "``line_length`` (m)"
+  },
+  {
+   "name": "entry_temperature",
+   "unit": "deg C",
+   "quote": "of the plate, deg C"
+  }
+ ]
+}

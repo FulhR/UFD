@@ -1,0 +1,12 @@
+{"goal": {"result": "length", "way": "min"},
+ "limits": [
+  {"of": "result", "name": "worst_transmission", "low": 0.85, "high": null},
+  {"of": "result", "name": "mouth_radius", "low": null, "high": 0.1},
+  {"of": "property", "name": "length", "low": 0.015, "high": null},
+  {"of": "count", "name": "count", "low": null, "high": 4},
+  {"of": "condition", "name": "f_low", "low": 800, "high": 800},
+  {"of": "condition", "name": "f_high", "low": 8000, "high": 8000},
+  {"of": "condition", "name": "throat_radius", "low": 0.0127, "high": 0.0127}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "worst_transmission"}}

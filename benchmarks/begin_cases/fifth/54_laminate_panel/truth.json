@@ -1,0 +1,12 @@
+{"goal": {"result": "buckling_load", "way": "max"},
+ "limits": [
+  {"of": "total", "name": "thickness", "low": 1.5, "high": 1.5},
+  {"of": "condition", "name": "length", "low": 600.0, "high": 600.0},
+  {"of": "condition", "name": "width", "low": 300.0, "high": 300.0},
+  {"of": "result", "name": "axial_modulus", "low": 60e3, "high": null},
+  {"of": "result", "name": "shear_modulus", "low": 15e3, "high": null},
+  {"of": "property", "name": "thickness", "low": 0.25, "high": null},
+  {"of": "property", "name": "angle", "low": 0.0, "high": 90.0}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "thickness"}}

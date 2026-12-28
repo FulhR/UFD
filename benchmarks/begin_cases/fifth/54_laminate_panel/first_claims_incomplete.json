@@ -1,0 +1,91 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "buckling_load",
+   "way": "max",
+   "quote": "carries the highest compression before it buckles"
+  },
+  {
+   "of": "condition",
+   "name": "length",
+   "low": "600 mm",
+   "high": "600 mm",
+   "quote": "600 mm long in the direction of the load"
+  },
+  {
+   "of": "condition",
+   "name": "width",
+   "low": "300 mm",
+   "high": "300 mm",
+   "quote": "300 mm wide"
+  },
+  {
+   "of": "result",
+   "name": "axial_modulus",
+   "low": "60 GPa",
+   "quote": "average stiffness along the load may not fall under 60 GPa"
+  },
+  {
+   "of": "result",
+   "name": "shear_modulus",
+   "low": "15 GPa",
+   "quote": "in-plane shear modulus must be 15 GPa or better"
+  },
+  {
+   "of": "property",
+   "name": "thickness",
+   "low": "0.25 mm",
+   "quote": "No ply group thinner than 0.25 mm"
+  },
+  {
+   "of": "property",
+   "name": "angle",
+   "low": "0 degrees",
+   "high": "90 degrees",
+   "quote": "Fibre angles anywhere from 0 to 90 degrees"
+  },
+  {
+   "of": "none",
+   "quote": "The panel now flying buckles at 41 N/mm"
+  }
+ ],
+ "units": [
+  {
+   "name": "length",
+   "unit": "mm",
+   "quote": "N and mm everywhere (so MPa)"
+  },
+  {
+   "name": "width",
+   "unit": "mm",
+   "quote": "N and mm everywhere (so MPa)"
+  },
+  {
+   "name": "thickness",
+   "unit": "mm",
+   "quote": "N and mm everywhere (so MPa)"
+  },
+  {
+   "name": "axial_modulus",
+   "unit": "MPa",
+   "quote": "N and mm everywhere (so MPa)"
+  },
+  {
+   "name": "shear_modulus",
+   "unit": "MPa",
+   "quote": "N and mm everywhere (so MPa)"
+  },
+  {
+   "name": "buckling_load",
+   "unit": "N/mm",
+   "quote": "buckling_load is N per mm of width",
+   "why": "N per mm is N/mm"
+  },
+  {
+   "name": "angle",
+   "unit": "deg",
+   "quote": "0 deg = along the length"
+  }
+ ]
+}

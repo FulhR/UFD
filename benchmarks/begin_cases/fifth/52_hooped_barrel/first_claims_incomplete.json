@@ -1,0 +1,80 @@
+{
+ "claims": [
+  {
+   "of": "condition",
+   "name": "inner_radius",
+   "low": "50 mm",
+   "high": "50 mm",
+   "why": "the bore is a diameter of 100 mm, so the inner radius is half, 50 mm",
+   "quote": "100 mm bore"
+  },
+  {
+   "of": "condition",
+   "name": "outer_radius",
+   "low": "70 mm",
+   "high": "70 mm",
+   "why": "the outside diameter is 140 mm, so the outer radius is half, 70 mm",
+   "quote": "140 mm outside diameter"
+  },
+  {
+   "of": "condition",
+   "name": "pressure",
+   "low": "250 MPa",
+   "high": "250 MPa",
+   "quote": "will now work at 250 MPa"
+  },
+  {
+   "of": "none",
+   "quote": "it was proofed at 90 MPa in 1987"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "low": "1",
+   "high": "3",
+   "quote": "one, two or three hoops, not more"
+  },
+  {
+   "of": "property",
+   "name": "thicknesses",
+   "low": "8 mm",
+   "quote": "none thinner than 8 mm"
+  },
+  {
+   "of": "result",
+   "name": "barrel_stress",
+   "high": "360 MPa",
+   "quote": "equivalent stress must stay below 360 MPa in the barrel itself"
+  },
+  {
+   "of": "result",
+   "name": "hoop_stress",
+   "high": "480 MPa",
+   "quote": "below 480 MPa in the hoops"
+  },
+  {
+   "of": "result",
+   "name": "heating",
+   "high": "200 K",
+   "why": "heating by 200 degrees (Celsius) is a temperature rise of 200 K",
+   "quote": "heat a hoop by 200 degrees at the most"
+  }
+ ],
+ "units": [
+  {
+   "name": "thicknesses",
+   "unit": "m",
+   "quote": "Radial thickness of each hoop, from the innermost outwards [m]."
+  },
+  {
+   "name": "interferences",
+   "unit": "m",
+   "quote": "Radial interference with which each hoop goes on [m]."
+  },
+  {
+   "name": "heating",
+   "unit": "K",
+   "quote": "largest temperature rise needed to fit a hoop [K]"
+  }
+ ]
+}

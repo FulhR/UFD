@@ -1,0 +1,10 @@
+Winding rope, north shaft
+
+- made of up to 4 pieces spliced end to end, each with its own diameter
+- 1600 m of rope in all, from the headframe to the cage
+- cage and ore together: 18 tonnes
+- start-up acceleration 1.2 m/s2
+- factor of safety 6.5 or better at every point
+- nothing thicker than 70 mm, or it will not sit in the drum grooves
+
+We pay the rope by the kilo and the winder has to lift it too, so I want the lightest one that meets the above. The rope in the south shaft lasted 31 months.

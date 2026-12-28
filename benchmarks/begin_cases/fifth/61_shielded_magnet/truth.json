@@ -1,0 +1,12 @@
+{"goal": {"result": "power", "way": "min"},
+ "limits": [
+  {"of": "result", "name": "centre_field", "low": 0.3, "high": null},
+  {"of": "result", "name": "fringe_field", "low": null, "high": 5e-5},
+  {"of": "property", "name": "radius", "low": 0.25, "high": 0.8},
+  {"of": "property", "name": "position", "low": -0.5, "high": 0.5},
+  {"of": "count", "name": "count", "low": null, "high": 5},
+  {"of": "condition", "name": "fence_distance", "low": 2.5, "high": 2.5},
+  {"of": "condition", "name": "current_density", "low": 3.0, "high": 3.0}],
+ "same": [],
+ "ordered": false,
+ "removed": {"topic": "goal", "name": "power"}}

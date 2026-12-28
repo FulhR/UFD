@@ -1,0 +1,12 @@
+{"goal": {"result": "concrete", "way": "min"},
+ "limits": [{"of": "condition", "name": "load", "low": 2400, "high": 2400},
+            {"of": "condition", "name": "moment", "low": 3000, "high": 3000},
+            {"of": "result", "name": "safety", "low": 2.5, "high": null},
+            {"of": "property", "name": "diameter", "low": null, "high": 0.9},
+            {"of": "property", "name": "length", "low": null, "high": 25},
+            {"of": "result", "name": "spacing", "low": 3, "high": null},
+            {"of": "property", "name": "x", "low": -4, "high": 4},
+            {"of": "count", "name": "count", "low": null, "high": 8}],
+ "same": [],
+ "ordered": false,
+ "removed": {"topic": "limit", "name": "safety"}}

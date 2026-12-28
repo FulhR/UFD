@@ -1,0 +1,78 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "cut_size",
+   "way": "min",
+   "quote": "I judge designs by the particle size that is half caught, the smaller the better"
+  },
+  {
+   "of": "condition",
+   "name": "gas_flow",
+   "low": "0.8 m3/s",
+   "high": "0.8 m3/s",
+   "quote": "The fan moves 0.8 m3/s of air"
+  },
+  {
+   "of": "condition",
+   "name": "particle_density",
+   "low": "1450 kg/m3",
+   "high": "1450 kg/m3",
+   "quote": "particle density of 1450 kg/m3"
+  },
+  {
+   "of": "property",
+   "name": "total_height",
+   "high": "2.4 m",
+   "quote": "there are 2.4 m, so that is the greatest overall height, cone included"
+  },
+  {
+   "of": "property",
+   "name": "body_diameter",
+   "low": "0.4 m",
+   "high": "1 m",
+   "quote": "between 0.4 and 1 m across"
+  },
+  {
+   "of": "result",
+   "name": "inlet_velocity",
+   "high": "22 m/s",
+   "quote": "Keep the speed in the inlet at or under 22 m/s"
+  },
+  {
+   "of": "none",
+   "quote": "line 3"
+  },
+  {
+   "of": "none",
+   "quote": "Our old unit managed 7 micrometres"
+  }
+ ],
+ "units": [
+  {
+   "name": "cut_size",
+   "unit": "micrometre",
+   "quote": "particle diameter caught with 50 % efficiency [micrometre]"
+  },
+  {
+   "name": "pressure_drop",
+   "unit": "Pa",
+   "quote": "pressure_drop : [Pa]"
+  },
+  {
+   "name": "inlet_velocity",
+   "unit": "m/s",
+   "quote": "inlet_velocity : [m/s]"
+  },
+  {
+   "name": "inlet_height",
+   "unit": "m",
+   "quote": "Sides of the rectangular inlet [m]."
+  },
+  {
+   "name": "inlet_width",
+   "unit": "m",
+   "quote": "Sides of the rectangular inlet [m]."
+  }
+ ]
+}

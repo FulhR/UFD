@@ -1,0 +1,9 @@
+{"goal": {"result": "heat_loss", "way": "min"},
+ "limits": [{"of": "result", "name": "volume", "low": 3000, "high": null},
+            {"of": "condition", "name": "water_temp", "low": 75, "high": 75},
+            {"of": "condition", "name": "room_temp", "low": 12, "high": 12},
+            {"of": "result", "name": "price", "low": null, "high": 3800},
+            {"of": "property", "name": "height", "low": null, "high": 1.4}],
+ "same": [],
+ "ordered": null,
+ "removed": {"topic": "limit", "name": "price"}}

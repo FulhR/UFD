@@ -1,0 +1,860 @@
+[
+ {
+  "case": "31_flywheel_disc",
+  "description": {
+   "ready": false,
+   "wanted": 8,
+   "lost": [
+    {
+     "of": "condition",
+     "name": "rpm",
+     "low": 9000,
+     "high": 9000
+    },
+    {
+     "of": "total",
+     "name": "width",
+     "low": null,
+     "high": 0.35
+    },
+    {
+     "of": "same",
+     "name": "mass"
+    }
+   ],
+   "claims": 5,
+   "false": [],
+   "missing": [
+    "A claim was refused: why is only for the limit of a result that the text gives in words, without a number. Claim: {\"of\": \"total\", \"name\": \"width\", \"high\": \"350 mm\", \"why\": \"width is measured along the radius from the axis, so the ring widths add up to the radius: half of the 700 mm diameter\", \"quote\": \"a disc of at most 700 mm in diameter\"}",
+    "No claim explains 700 mm in \"The housing leaves room for a disc of at most 700 mm in diameter.\"",
+    "rpm: the text gives it in rpm and the simulator does not say its unit"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "a flat plate from 1998 and weighs 96 kg",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "rpm"
+   },
+   "missing": [
+    "A claim was refused: why is only for the limit of a result that the text gives in words, without a number. Claim: {\"of\": \"total\", \"name\": \"width\", \"high\": \"350 mm\", \"why\": \"width is measured along the radius from the axis, so the widths add up to the radius: half of the 700 mm diameter\", \"quote\": \"a disc of at most 700 mm in diameter\"}",
+    "No claim explains 700 mm in \"The housing leaves room for a disc of at most 700 mm in diameter.\"",
+    "The value of rpm is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 5
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 0.1346143660002781
+ },
+ {
+  "case": "32_hoist_rope",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "length between 0.005 and 1: it was widened until the best design no longer leaned on an end that nobody gave",
+    "Nobody limits diameter. In the best simple design it goes from 0.0495903 to 0.063019 m and adds up to 0.169044. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The rope in the south shaft lasted 31 months",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.4937376503536448,
+    "own": 0.49358749537567037,
+    "design": [
+     [
+      "piece",
+      [
+       408.3672955776655,
+       0.06215398370549572
+      ]
+     ],
+     [
+      "piece",
+      [
+       399.8074946542976,
+       0.05643459303172273
+      ]
+     ],
+     [
+      "piece",
+      [
+       399.8074946542976,
+       0.051364556944772786
+      ]
+     ],
+     [
+      "piece",
+      [
+       392.01771511373926,
+       0.04674763422599136
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "lengths"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as length gets smaller and diameter gets smaller. A rule is missing. stretch grows at the same time"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 3.520546910000121
+ },
+ {
+  "case": "33_air_compressor_train",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits ratio. In the best simple design it goes from 2.31304 to 2.34164 and adds up to 9.28453. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "ran for about 6200 hours a year",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.964533860778514,
+    "own": 0.9646677569489025,
+    "design": [
+     [
+      "Stage",
+      [
+       2.2589789621068457
+      ]
+     ],
+     [
+      "Cooler",
+      [
+       0.9279124818996388
+      ]
+     ],
+     [
+      "Stage",
+      [
+       2.3149253849993503
+      ]
+     ],
+     [
+      "Cooler",
+      [
+       0.9279124818996388
+      ]
+     ],
+     [
+      "Stage",
+      [
+       2.2589789621068457
+      ]
+     ],
+     [
+      "Cooler",
+      [
+       0.9279124818996388
+      ]
+     ],
+     [
+      "Stage",
+      [
+       2.4456281827833037
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "shaft_power"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 2.656522655000117
+ },
+ {
+  "case": "34_machine_isolator",
+  "description": {
+   "ready": false,
+   "wanted": 10,
+   "lost": [
+    {
+     "of": "condition",
+     "name": "machine_mass",
+     "low": 900,
+     "high": 900
+    },
+    {
+     "of": "ordered",
+     "value": true
+    }
+   ],
+   "claims": 8,
+   "false": [],
+   "missing": [
+    "machine_mass: the text gives it in kg and the simulator does not say its unit"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "The offices are 3.1 m high",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "frequency"
+   },
+   "missing": [
+    "machine_mass: the text gives it in kg and the simulator does not say its unit",
+    "The value of frequency is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": []
+   }
+  },
+  "seconds": 0.1453539140002249
+ },
+ {
+  "case": "35_pile_row",
+  "description": {
+   "ready": false,
+   "wanted": 10,
+   "lost": [
+    {
+     "of": "property",
+     "name": "x",
+     "low": -4,
+     "high": 4
+    },
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 8,
+   "false": [],
+   "missing": [
+    "The unit of moment was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "A claim was refused: -4 is not in the quote. Claim: {\"of\": \"property\", \"name\": \"x\", \"low\": \"-4 m\", \"high\": \"4 m\", \"quote\": \"no pile further than 4 m from the column on either side\"}",
+    "No claim explains 4 m in \"Put the centres no closer than three diameters, and no pile further than 4 m from the column on either side.\""
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "stiff clay to 32 m",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "safety"
+   },
+   "missing": [
+    "The unit of moment was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "A claim was refused: -4 is not in the quote. Claim: {\"of\": \"property\", \"name\": \"x\", \"low\": \"-4 m\", \"high\": \"4 m\", \"quote\": \"no pile further than 4 m from the column on either side\"}",
+    "No claim explains 4 m in \"Put the centres no closer than three diameters, and no pile further than 4 m from the column on either side.\""
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": []
+   }
+  },
+  "seconds": 0.15410676900046383
+ },
+ {
+  "case": "36_hot_water_tank",
+  "description": {
+   "ready": false,
+   "wanted": 6,
+   "lost": [
+    {
+     "of": "condition",
+     "name": "water_temp",
+     "low": 75,
+     "high": 75
+    },
+    {
+     "of": "condition",
+     "name": "room_temp",
+     "low": 12,
+     "high": 12
+    }
+   ],
+   "claims": 4,
+   "false": [],
+   "missing": [
+    "The unit of water_temp was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "The unit of room_temp was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "A claim was refused: 12 is in None in the text, and the claim says degrees. Write each end with its unit, as in \"low\": \"5 mm\", \"high\": \"10 cm\". Claim: {\"of\": \"condition\", \"name\": \"room_temp\", \"low\": \"12 degrees\", \"high\": \"12 degrees\", \"quote\": \"kept at 75 degrees in a cellar that sits at 12\"}",
+    "No claim explains 12 in \"Has to hold 3000 litres at least, kept at 75 degrees in a cellar that sits at 12.\"",
+    "water_temp: the text gives it in degrees and the simulator does not say its unit"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "loses 12 kWh a day",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "price"
+   },
+   "missing": [
+    "water_temp: the text gives it in degrees and the simulator in degrees C"
+   ],
+   "false": [],
+   "claims": 4
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 0.36954102799973043
+ },
+ {
+  "case": "41_gradient_coils",
+  "description": {
+   "ready": false,
+   "wanted": 10,
+   "lost": [
+    {
+     "of": "property",
+     "name": "z",
+     "low": -60,
+     "high": 60
+    },
+    {
+     "of": "property",
+     "name": "turns",
+     "low": -60,
+     "high": 60
+    },
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 7,
+   "false": [],
+   "missing": [
+    "A claim was refused: -60 is not in the quote. Claim: {\"of\": \"property\", \"name\": \"z\", \"low\": \"-60 mm\", \"high\": \"60 mm\", \"quote\": \"windings can sit up to 60 mm to either side\"}",
+    "A claim was refused: -60 is not in the quote. Claim: {\"of\": \"property\", \"name\": \"turns\", \"low\": \"-60\", \"high\": \"60\", \"quote\": \"up to 60 turns on each, in either direction\"}",
+    "No claim explains 60 mm in \"The former is 120 mm long with the sample in the middle, so windings can sit up to 60 mm to either side.\"",
+    "No claim explains 60 in \"The winding shop will do up to 60 turns on each, in either direction, and I'd rather not have more than four windings.\""
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "The former is 120 mm long",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The old set had two of 45 mm radius and warmed up to 41 degrees",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "current"
+   },
+   "missing": [
+    "A claim was refused: -60 is not in the quote. Claim: {\"of\": \"property\", \"name\": \"z\", \"low\": \"-60 mm\", \"high\": \"60 mm\", \"quote\": \"windings can sit up to 60 mm to either side\"}",
+    "A claim was refused: -60 is not in the quote. Claim: {\"of\": \"property\", \"name\": \"turns\", \"low\": \"-60\", \"high\": \"60\", \"quote\": \"up to 60 turns on each, in either direction\"}",
+    "No claim explains 60 mm in \"The former is 120 mm long with the sample in the middle, so windings can sit up to 60 mm to either side.\"",
+    "No claim explains 60 in \"The winding shop will do up to 60 turns on each, in either direction, and I'd rather not have more than four windings.\"",
+    "The value of current is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": []
+   }
+  },
+  "seconds": 0.136978373000602
+ },
+ {
+  "case": "42_beam_expander",
+  "description": {
+   "ready": false,
+   "wanted": 8,
+   "lost": [
+    {
+     "of": "result",
+     "name": "curvature",
+     "low": -0.05,
+     "high": 0.05
+    },
+    {
+     "of": "property",
+     "name": "P",
+     "kind": "lens",
+     "low": -40,
+     "high": 40
+    }
+   ],
+   "claims": 6,
+   "false": [],
+   "missing": [
+    "The unit of P was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "The unit of d was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "The unit of curvature was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "A claim was refused: 0.05 is not in the quote. Claim: {\"of\": \"result\", \"name\": \"curvature\", \"low\": \"-0.05 per metre\", \"high\": \"0.05 per metre\", \"quote\": \"wavefront curvature at the exit within +/-0.05 per metre\"}",
+    "No claim explains -0.05 in \"Must leave collimated: wavefront curvature at the exit within +/-0.05 per metre.\"",
+    "The simulator has no property called P. Claim: {\"of\": \"property\", \"name\": \"P\", \"low\": -40.0, \"high\": 40.0, \"kind\": \"lens\", \"quote\": \"Lenses we can get: anything from -40 to +40 dioptres\", \"unit\": null, \"raw\": [-40.0, 40.0]}"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "20 W",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "(1/e^2)",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The present one is 180 mm",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "P"
+   },
+   "missing": [
+    "The unit of P was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "The unit of d was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "The unit of curvature was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "A claim was refused: 0.05 is not in the quote. Claim: {\"of\": \"result\", \"name\": \"curvature\", \"low\": \"-0.05 per metre\", \"high\": \"0.05 per metre\", \"quote\": \"wavefront curvature at the exit within +/-0.05 per metre\"}",
+    "No claim explains 1 in \"- Laser: 1064 nm, 20 W, incoming beam radius 0.5 mm (1/e^2), waist at the entrance.\"",
+    "No claim explains 2 in \"- Laser: 1064 nm, 20 W, incoming beam radius 0.5 mm (1/e^2), waist at the entrance.\"",
+    "No claim explains -0.05 in \"Must leave collimated: wavefront curvature at the exit within +/-0.05 per metre.\""
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 0.06948897100028262
+ },
+ {
+  "case": "43_microphone_array",
+  "description": {
+   "ready": false,
+   "wanted": 7,
+   "lost": [
+    {
+     "of": "property",
+     "name": "positions",
+     "low": -0.3,
+     "high": 0.3
+    },
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 5,
+   "false": [],
+   "missing": [
+    "A claim was refused: -0.3 is not in the quote. Claim: {\"of\": \"property\", \"name\": \"positions\", \"low\": \"-0.3 m\", \"high\": \"0.3 m\", \"quote\": \"anywhere from 0.3 m on one side to 0.3 m on the other\"}",
+    "No claim explains 3 dB in \"The main beam still has to be narrow enough to leave out the front row: at most 12 degrees wide at the 3 dB points.\"",
+    "No claim explains 0.3 m in \"The bar is 60 cm long and I measure from its middle, so a capsule can be anywhere from 0.3 m on one side to 0.3 m on the other.\""
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "The box of eight microphones is already bought",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The bar is 60 cm long",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The lectern is about 2.5 m from the first row",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "beamwidth"
+   },
+   "missing": [
+    "A claim was refused: -0.3 is not in the quote. Claim: {\"of\": \"property\", \"name\": \"positions\", \"low\": \"-0.3 m\", \"high\": \"0.3 m\", \"quote\": \"anywhere from 0.3 m on one side to 0.3 m on the other\"}",
+    "No claim explains 0.3 m in \"The bar is 60 cm long and I measure from its middle, so a capsule can be anywhere from 0.3 m on one side to 0.3 m on the other.\""
+   ],
+   "false": [],
+   "claims": 4
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 0.5401274370005922
+ },
+ {
+  "case": "44_decoupling_capacitors",
+  "description": {
+   "ready": false,
+   "wanted": 8,
+   "lost": [
+    {
+     "of": "result",
+     "name": "z_peak",
+     "low": null,
+     "high": 0.03
+    },
+    {
+     "of": "total",
+     "name": "uF",
+     "low": 80,
+     "high": null
+    },
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 6,
+   "false": [
+    {
+     "of": "result",
+     "name": "z_peak",
+     "low": null,
+     "high": 30.0
+    }
+   ],
+   "missing": [
+    "uF: the documentation was read as mm and the agent says uF",
+    "The unit of area was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "uF: the text gives it in uF and the simulator in mm"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "1.0 V core rail",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "6 layers",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "area"
+   },
+   "missing": [
+    "uF: the documentation was read as mm and the agent says uF",
+    "uF: the text gives it in uF and the simulator in mm",
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [
+    {
+     "of": "result",
+     "name": "z_peak",
+     "low": null,
+     "high": 30.0
+    }
+   ],
+   "claims": 5
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 0.3320873910006412
+ },
+ {
+  "case": "45_oil_coolers",
+  "description": {
+   "ready": false,
+   "wanted": 7,
+   "lost": [
+    {
+     "of": "condition",
+     "name": "oil_flow",
+     "low": 6,
+     "high": 6
+    }
+   ],
+   "claims": 6,
+   "false": [],
+   "missing": [
+    "The unit of yearly_cost was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "A claim was refused: 6 is in kg in the text, and the claim says kg/s. Write each end with its unit, as in \"low\": \"5 mm\", \"high\": \"10 cm\". Claim: {\"of\": \"condition\", \"name\": \"oil_flow\", \"low\": \"6 kg/s\", \"high\": \"6 kg/s\", \"quote\": \"6 kg every second\"}",
+    "No claim explains 6 kg in \"The oil comes in at 95 \u00b0C, 6 kg every second, and has to be at 20 \u00b0C or below when it reaches the filling station.\"",
+    "The value of oil_flow is not given and it changes which design is best"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "the old line spent 61,000 euro a year",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "had coolers from 2009",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "oil_flow"
+   },
+   "missing": [
+    "The unit of yearly_cost was refused: the quote must be in the simulator, word for word, and contain the unit",
+    "The value of oil_flow is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 0.06996770400019159
+ },
+ {
+  "case": "46_storage_choke",
+  "description": {
+   "ready": false,
+   "wanted": 7,
+   "lost": [
+    {
+     "of": "result",
+     "name": "fill",
+     "low": null,
+     "high": 0.4
+    }
+   ],
+   "claims": 7,
+   "false": [
+    {
+     "of": "result",
+     "name": "fill",
+     "low": null,
+     "high": 40.0
+    }
+   ],
+   "missing": [
+    "win_h: the documentation was read as h and the agent says mm"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "48 V to 12 V converter",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The converter switches at 150 kHz",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "there will be 25 of them in the first batch",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "inductance"
+   },
+   "missing": [
+    "win_h: the documentation was read as h and the agent says mm"
+   ],
+   "false": [
+    {
+     "of": "result",
+     "name": "fill",
+     "low": null,
+     "high": 40.0
+    }
+   ],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 0.1376711550001346
+ }
+]

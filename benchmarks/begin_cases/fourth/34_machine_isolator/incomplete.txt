@@ -1,0 +1,3 @@
+The refrigeration compressor on the second floor can be heard in the offices below. It weighs 900 kg. I want to put it on a sandwich of rubber layers and steel plates and pass as little of the shaking to the floor as possible.
+
+What restricts us: the pipework gives us 200 mm of height under the machine, it may settle 15 mm at most under its own weight, and the floor can take no more than 300 kg of plates. Rubber is sold from 10 to 50 mm thick, steel plate from 5 to 40 mm. Please use no more than six layers. The offices are 3.1 m high, if that is of any use.

@@ -1,0 +1,97 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "length",
+   "way": "min",
+   "quote": "make the whole thing as short as you possibly can"
+  },
+  {
+   "of": "none",
+   "quote": "1 inch driver"
+  },
+  {
+   "of": "condition",
+   "name": "throat_radius",
+   "low": "12.7 mm",
+   "high": "12.7 mm",
+   "quote": "12.7 mm throat radius"
+  },
+  {
+   "of": "condition",
+   "name": "f_low",
+   "low": "800 Hz",
+   "high": "800 Hz",
+   "quote": "Must work from 800 Hz"
+  },
+  {
+   "of": "condition",
+   "name": "f_high",
+   "low": "8 kHz",
+   "high": "8 kHz",
+   "quote": "from 800 Hz to 8 kHz"
+  },
+  {
+   "of": "result",
+   "name": "worst_transmission",
+   "low": "0.85",
+   "why": "the simulator returns the smallest fraction in the band, from 0 to 1, so 85 % is 0.85",
+   "quote": "at least 85 % of the driver's power has to get out"
+  },
+  {
+   "of": "result",
+   "name": "mouth_radius",
+   "high": "100 mm",
+   "quote": "The mouth can't be more than 100 mm in radius"
+  },
+  {
+   "of": "none",
+   "quote": "the baffle is only 260 mm wide"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "4",
+   "quote": "Up to 4 sections"
+  },
+  {
+   "of": "property",
+   "name": "length",
+   "low": "15 mm",
+   "quote": "The lathe can't hold a section shorter than 15 mm"
+  }
+ ],
+ "units": [
+  {
+   "name": "length",
+   "unit": "m",
+   "quote": "# m, throat to mouth"
+  },
+  {
+   "name": "end_radius",
+   "unit": "m",
+   "quote": "# m, at the end nearer the mouth"
+  },
+  {
+   "name": "mouth_radius",
+   "unit": "m",
+   "quote": "mouth_radius: float         # m"
+  },
+  {
+   "name": "f_low",
+   "unit": "Hz",
+   "quote": "room between f_low and f_high (Hz)"
+  },
+  {
+   "name": "f_high",
+   "unit": "Hz",
+   "quote": "room between f_low and f_high (Hz)"
+  },
+  {
+   "name": "throat_radius",
+   "unit": "m",
+   "quote": "throat_radius=0.0127",
+   "why": "the default 0.0127 is the 1 inch throat in metres, like the other radii of the file"
+  }
+ ]
+}

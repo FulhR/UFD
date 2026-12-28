@@ -9,8 +9,8 @@
    "false": [],
    "missing": [],
    "proposed": [
-    "Nobody limits bottom_width. In the best simple design it goes from 6.70662 to 6.70662 m. Check that this can be made",
-    "Nobody limits depth. In the best simple design it goes from 11.0752 to 11.0752 m. Check that this can be made",
+    "Nobody limits bottom_width. In the best simple design it goes from 8.45041 to 8.45041 m. Check that this can be made",
+    "Nobody limits depth. In the best simple design it goes from 13.9549 to 13.9549 m. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
    "not_used": [
@@ -71,7 +71,7 @@
     "false": []
    }
   },
-  "seconds": 2.8438703309998346
+  "seconds": 1.1101649339998403
  },
  {
   "case": "22_gearbox",
@@ -84,7 +84,7 @@
    "missing": [],
    "proposed": [
     "ratio between 1 and 100: it was widened until the best design no longer leaned on an end that nobody gave",
-    "Nobody limits pinion_diameter. In the best simple design it goes from 57.8831 to 100.52 mm and adds up to 228.147. Check that this can be made",
+    "Nobody limits pinion_diameter. In the best simple design it goes from 56.4024 to 130.902 mm and adds up to 261.967. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
    "not_used": [
@@ -99,30 +99,30 @@
    ],
    "search": {
     "hand": 1.6822745788236968,
-    "own": 1.679284987485982,
+    "own": 1.6807473516823925,
     "design": [
      [
       "stage",
       [
-       2.6516166399132937,
-       57.88309412682243,
-       25.603737725211886
+       3.133679329646032,
+       56.40236098944161,
+       25.829680019616553
       ]
      ],
      [
       "stage",
       [
-       3.193350165592153,
-       69.74361297426937,
-       43.69937303237097
+       2.7985858175230702,
+       74.66038791510907,
+       46.581609673416274
       ]
      ],
      [
       "stage",
       [
-       2.9524512092386375,
-       113.26817279699584,
-       52.857829159883536
+       2.8506692223602377,
+       130.90162828327578,
+       41.35958814293916
       ]
      ]
     ],
@@ -153,7 +153,7 @@
     "false": []
    }
   },
-  "seconds": 7.585444611999719
+  "seconds": 4.569296939000196
  },
  {
   "case": "23_achromat",
@@ -179,19 +179,19 @@
     }
    ],
    "search": {
-    "hand": 1.749136577027386,
-    "own": 1.7491365755926924,
+    "hand": 1.7491365770274518,
+    "own": 1.7491365770268121,
     "design": [
      [
       "crown",
       [
-       4.175536829688153
+       4.1755368228760394
       ]
      ],
      [
       "flint",
       [
-       -2.1755368296881534
+       -2.17553682287604
       ]
      ]
     ],
@@ -222,7 +222,7 @@
     "false": []
    }
   },
-  "seconds": 3.1793929519999438
+  "seconds": 2.460817270000007
  },
  {
   "case": "24_catalyst_bed",
@@ -235,7 +235,7 @@
    "missing": [],
    "proposed": [
     "A design may have up to 6 parts. Nobody gave a limit",
-    "Nobody limits pellet. In the best simple design it goes from 5.11998 to 5.11998 mm. Check that this can be made",
+    "Nobody limits pellet. In the best simple design it goes from 5.16726 to 5.17483 mm and adds up to 25.8666. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
    "not_used": [
@@ -249,14 +249,42 @@
     }
    ],
    "search": {
-    "hand": 4.279265636867129,
-    "own": 4.27926564064846,
+    "hand": 4.279265637464537,
+    "own": 4.279261662635504,
     "design": [
      [
       "layer",
       [
-       2.999999999658607,
-       5.1730174923408025
+       0.7237057372841621,
+       5.170438252789392
+      ]
+     ],
+     [
+      "layer",
+      [
+       0.5175294582935941,
+       5.174831716417029
+      ]
+     ],
+     [
+      "layer",
+      [
+       0.7237057372841621,
+       5.174831716417029
+      ]
+     ],
+     [
+      "layer",
+      [
+       0.5175294582935941,
+       5.170438252789392
+      ]
+     ],
+     [
+      "layer",
+      [
+       0.5175294582935941,
+       5.174831716417029
       ]
      ]
     ],
@@ -264,16 +292,18 @@
    }
   },
   "incomplete": {
-   "ready": true,
-   "named": false,
-   "good": false,
+   "ready": false,
+   "named": true,
+   "good": true,
    "removed": {
     "topic": "limit",
     "name": "depth"
    },
-   "missing": [],
+   "missing": [
+    "The goal approaches its best value as depth gets larger and pellet gets larger, and nothing says how far to go. A rule is missing. catalyst grows at the same time"
+   ],
    "false": [],
-   "claims": 5
+   "claims": 4
   },
   "agent": {
    "description": {
@@ -285,7 +315,7 @@
     "false": []
    }
   },
-  "seconds": 3.3050502669998423
+  "seconds": 3.479183352000291
  },
  {
   "case": "25_partition",
@@ -307,25 +337,43 @@
     }
    ],
    "search": {
-    "hand": 42.67101985289143,
-    "own": 42.67102543721427,
+    "hand": 42.67102544715556,
+    "own": 42.67101481158933,
     "design": [
      [
       "leaf",
       [
-       24.999999996500172
+       12.500046527738212
+      ]
+     ],
+     [
+      "leaf",
+      [
+       12.499952655842417
       ]
      ],
      [
       "cavity",
       [
-       0.24999999980812854
+       0.12900292023035564
+      ]
+     ],
+     [
+      "cavity",
+      [
+       0.12099708094825051
       ]
      ],
      [
       "leaf",
       [
-       24.999999996500172
+       12.500046527738212
+      ]
+     ],
+     [
+      "leaf",
+      [
+       12.499952655842417
       ]
      ]
     ],
@@ -341,7 +389,7 @@
     "name": "mass"
    },
    "missing": [
-    "The goal approaches its best value as mass gets larger, and nothing says how far to go. A rule is missing"
+    "Nothing stops the goal: it keeps improving as mass gets larger. A rule is missing"
    ],
    "false": [],
    "claims": 6
@@ -356,7 +404,7 @@
     "false": []
    }
   },
-  "seconds": 25.45874654499994
+  "seconds": 24.409208205999676
  },
  {
   "case": "26_storm_basin",
@@ -368,8 +416,8 @@
    "false": [],
    "missing": [],
    "proposed": [
-    "Nobody limits invert. In the best simple design it goes from 0.26751 to 0.26751 m and adds up to 0.535021. Check that this can be made",
-    "Nobody limits crest. In the best simple design it goes from 0.00730631 to 0.00730631 m. Check that this can be made",
+    "Nobody limits invert. In the best simple design it goes from 0.320957 to 0.320957 m and adds up to 0.641914. Check that this can be made",
+    "Nobody limits crest. In the best simple design it goes from 1.38104e-06 to 1.38104e-06 m. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
    "not_used": [
@@ -380,27 +428,27 @@
    ],
    "search": {
     "hand": 0.8415131136031049,
-    "own": 0.8506603007397885,
+    "own": 0.851052767051197,
     "design": [
      [
       "Orifice",
       [
-       0.39794681225318795,
-       0.2536809450283404
+       0.38553216118237,
+       0.26984106661432083
       ]
      ],
      [
       "Orifice",
       [
-       0.39794681225318795,
-       0.2536809450283404
+       0.37372632754724133,
+       0.26984106661432083
       ]
      ],
      [
       "Weir",
       [
-       0.2529910460779018,
-       0.02826037672989359
+       0.26903211857998915,
+       2.8445046944970448e-06
       ]
      ]
     ],
@@ -431,7 +479,7 @@
     "false": []
    }
   },
-  "seconds": 43.79916925799989
+  "seconds": 43.03857831799996
  },
  {
   "case": "27_field_coils",
@@ -444,8 +492,8 @@
    "missing": [],
    "proposed": [
     "The best design uses a negative position. Nobody said whether that is allowed",
-    "Nobody limits radius. In the best simple design it goes from 0.334166 to 0.334166 m and adds up to 0.668332. Check that this can be made",
-    "Nobody limits turns. In the best simple design it goes from 1138.9 to 1138.9 and adds up to 2277.8. Check that this can be made",
+    "Nobody limits radius. In the best simple design it goes from 0.0727783 to 0.092244 m and adds up to 0.329202. Check that this can be made",
+    "Nobody limits turns. In the best simple design it goes from 53.0619 to 368.601 and adds up to 843.326. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
    "not_used": [
@@ -455,23 +503,39 @@
     }
    ],
    "search": {
-    "hand": 5.186898921181156,
-    "own": 3.411092928007918,
+    "hand": 5.616231118262098,
+    "own": 2.6924105454849228,
     "design": [
      [
       "Coil",
       [
-       0.07362914525188755,
-       0.03813518991516829,
-       316.84497667284535
+       0.07277827887106031,
+       0.00013577006327211705,
+       53.0618878266964
       ]
      ],
      [
       "Coil",
       [
-       0.07362914525188755,
-       -0.03813518991516829,
-       316.84497667284535
+       0.07920319145826524,
+       -0.08684440810212934,
+       309.5452409641115
+      ]
+     ],
+     [
+      "Coil",
+      [
+       0.06820776256501727,
+       0.00013577006327211705,
+       53.0618878266964
+      ]
+     ],
+     [
+      "Coil",
+      [
+       0.08525494463068861,
+       0.08684440810212926,
+       318.039950829464
       ]
      ]
     ],
@@ -502,7 +566,7 @@
     "false": []
    }
   },
-  "seconds": 7.759795173999919
+  "seconds": 11.174522893999892
  },
  {
   "case": "28_cold_strut",
@@ -514,8 +578,8 @@
    "false": [],
    "missing": [],
    "proposed": [
-    "Nobody limits position. In the best simple design it goes from 0.142542 to 0.242483 m and adds up to 0.385025. Check that this can be made",
-    "Nobody limits temperature. In the best simple design it goes from 21.8681 to 82.3184 K and adds up to 104.187. Check that this can be made",
+    "Nobody limits position. In the best simple design it goes from 0.142543 to 0.242483 m and adds up to 0.385026. Check that this can be made",
+    "Nobody limits temperature. In the best simple design it goes from 21.8681 to 82.3182 K and adds up to 104.186. Check that this can be made",
     "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
    ],
    "not_used": [
@@ -526,20 +590,20 @@
    ],
    "search": {
     "hand": 0.4757045972756221,
-    "own": 0.47570459727561976,
+    "own": 0.4757045972756221,
     "design": [
      [
       "clamp",
       [
-       0.14254283298412473,
-       82.31816893213048
+       0.14254284414303603,
+       82.31816070205426
       ]
      ],
      [
       "clamp",
       [
-       0.2424829950052903,
-       21.868104043410323
+       0.2424830026770769,
+       21.868101721623958
       ]
      ]
     ],
@@ -570,6 +634,6 @@
     "false": []
    }
   },
-  "seconds": 1.0956990690001476
+  "seconds": 1.1618220870004734
  }
 ]

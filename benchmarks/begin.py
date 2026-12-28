@@ -36,7 +36,7 @@ def claims(result: dict) -> list[dict]:
     """The facts of the plan that can be compared with the truth, in the form of truth.json."""
     out = []
     for f in result["facts"]:
-        if f["label"] == "proposed" and not (f["topic"] == "rules" and f.get("quote")):  # a limit that an agent read in words counts, for good and for bad
+        if f["label"] == "proposed" and not f.get("quote"):  # a limit that an agent read in words counts, for good and for bad
             continue
         kind = {"kind": f["kind"]} if f.get("kind") else {}
         if f["topic"] == "goal" and "way" in f:

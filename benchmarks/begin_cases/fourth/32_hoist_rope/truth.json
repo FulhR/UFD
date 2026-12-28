@@ -1,0 +1,10 @@
+{"goal": {"result": "rope_mass", "way": "min"},
+ "limits": [{"of": "count", "name": "count", "low": null, "high": 4},
+            {"of": "total", "name": "lengths", "low": 1600, "high": 1600},
+            {"of": "condition", "name": "payload", "low": 18000, "high": 18000},
+            {"of": "condition", "name": "acceleration", "low": 1.2, "high": 1.2},
+            {"of": "result", "name": "safety_factor", "low": 6.5, "high": null},
+            {"of": "property", "name": "diameters", "low": null, "high": 0.07}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "lengths"}}

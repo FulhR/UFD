@@ -1,0 +1,90 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "shaft_power",
+   "way": "min",
+   "quote": "get the power on the shaft as low as you can"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "7",
+   "quote": "seven items at the most counting both"
+  },
+  {
+   "of": "condition",
+   "name": "flow",
+   "low": "2.5 kg/s",
+   "high": "2.5 kg/s",
+   "quote": "The plant draws 2.5 kg/s"
+  },
+  {
+   "of": "result",
+   "name": "delivery_pressure",
+   "low": "25 bar",
+   "quote": "needs it at 25 bar absolute or more"
+  },
+  {
+   "of": "result",
+   "name": "hottest",
+   "high": "160 °C",
+   "quote": "do not stand air above 160 °C anywhere in the line"
+  },
+  {
+   "of": "condition",
+   "name": "water_temp",
+   "low": "22 °C",
+   "high": "22 °C",
+   "quote": "Cooling water comes from the river at 22 °C"
+  },
+  {
+   "of": "condition",
+   "name": "inlet_temp",
+   "low": "30 °C",
+   "high": "30 °C",
+   "quote": "the air intake is indoors at 30 °C"
+  },
+  {
+   "of": "none",
+   "quote": "ran for about 6200 hours a year"
+  }
+ ],
+ "units": [
+  {
+   "name": "shaft_power",
+   "unit": "kW",
+   "quote": "shaft_power (kW)"
+  },
+  {
+   "name": "delivery_pressure",
+   "unit": "bar",
+   "quote": "delivery_pressure (bar, absolute)"
+  },
+  {
+   "name": "hottest",
+   "unit": "K",
+   "quote": "hottest (K, highest air temperature in the line)"
+  },
+  {
+   "name": "heat_to_water",
+   "unit": "kW",
+   "quote": "heat_to_water (kW)"
+  },
+  {
+   "name": "flow",
+   "unit": "kg/s",
+   "quote": "Air flow, kg/s"
+  },
+  {
+   "name": "water_temp",
+   "unit": "K",
+   "quote": "Temperature of the cooling water, K"
+  },
+  {
+   "name": "inlet_temp",
+   "unit": "K",
+   "quote": "Air temperature at the intake, K"
+  }
+ ]
+}

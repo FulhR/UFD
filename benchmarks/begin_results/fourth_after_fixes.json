@@ -1,0 +1,862 @@
+[
+ {
+  "case": "31_flywheel_disc",
+  "description": {
+   "ready": false,
+   "wanted": 8,
+   "lost": [
+    {
+     "of": "total",
+     "name": "width",
+     "low": null,
+     "high": 0.35
+    },
+    {
+     "of": "same",
+     "name": "mass"
+    }
+   ],
+   "claims": 6,
+   "false": [],
+   "missing": [
+    "A rule could not be expressed with the numbers of the simulator: \"a disc of at most 700 mm in diameter\""
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "a flat plate from 1998 and weighs 96 kg",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "rpm"
+   },
+   "missing": [
+    "A rule could not be expressed with the numbers of the simulator: \"a disc of at most 700 mm in diameter\"",
+    "The value of rpm is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 5
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 0.26814040600038425
+ },
+ {
+  "case": "32_hoist_rope",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "length between 0.005 and 1: it was widened until the best design no longer leaned on an end that nobody gave",
+    "Nobody limits diameter. In the best simple design it goes from 0.0511977 to 0.0628363 m and adds up to 0.229089. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The rope in the south shaft lasted 31 months",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.49376615178803507,
+    "own": 0.4869208282569447,
+    "design": [
+     [
+      "piece",
+      [
+       555.0948484690664,
+       0.06237071242472333
+      ]
+     ],
+     [
+      "piece",
+      [
+       287.08589439535245,
+       0.05443088309940491
+      ]
+     ],
+     [
+      "piece",
+      [
+       287.08589439535245,
+       0.050965548000540095
+      ]
+     ],
+     [
+      "piece",
+      [
+       470.73336274022876,
+       0.04772069209278499
+      ]
+     ]
+    ],
+    "good": false
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "lengths"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as length gets smaller and diameter gets smaller. A rule is missing. stretch grows at the same time"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 3.2682167899993146
+ },
+ {
+  "case": "33_air_compressor_train",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits ratio. In the best simple design it goes from 2.31709 to 2.31709 and adds up to 9.26838. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "ran for about 6200 hours a year",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.9642998568360123,
+    "own": 0.9644202213402027,
+    "design": [
+     [
+      "Stage",
+      [
+       2.317094042772824
+      ]
+     ],
+     [
+      "Cooler",
+      [
+       0.9251827684893179
+      ]
+     ],
+     [
+      "Stage",
+      [
+       2.317094042772824
+      ]
+     ],
+     [
+      "Cooler",
+      [
+       0.9251827684893179
+      ]
+     ],
+     [
+      "Stage",
+      [
+       2.317094042772824
+      ]
+     ],
+     [
+      "Cooler",
+      [
+       0.9251081728384206
+      ]
+     ],
+     [
+      "Stage",
+      [
+       2.317094042772824
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "shaft_power"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 2.5007585880002807
+ },
+ {
+  "case": "34_machine_isolator",
+  "description": {
+   "ready": true,
+   "wanted": 10,
+   "lost": [],
+   "claims": 10,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The offices are 3.1 m high",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 64.72503658136525,
+    "own": 64.72504057018962,
+    "design": [
+     [
+      "rubber",
+      [
+       0.04160506475239008
+      ]
+     ],
+     [
+      "rubber",
+      [
+       0.05
+      ]
+     ],
+     [
+      "steel",
+      [
+       0.04
+      ]
+     ],
+     [
+      "steel",
+      [
+       0.005
+      ]
+     ],
+     [
+      "steel",
+      [
+       0.005955413998323123
+      ]
+     ],
+     [
+      "rubber",
+      [
+       0.05
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "frequency"
+   },
+   "missing": [
+    "The value of frequency is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 9
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": []
+   }
+  },
+  "seconds": 2.287165499999901
+ },
+ {
+  "case": "35_pile_row",
+  "description": {
+   "ready": false,
+   "wanted": 10,
+   "lost": [
+    {
+     "of": "property",
+     "name": "x",
+     "low": -4,
+     "high": 4
+    },
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 9,
+   "false": [],
+   "missing": [
+    "A rule could not be expressed with the numbers of the simulator: \"no pile further than 4 m from the column on either side\""
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "stiff clay to 32 m",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "safety"
+   },
+   "missing": [
+    "A rule could not be expressed with the numbers of the simulator: \"no pile further than 4 m from the column on either side\""
+   ],
+   "false": [],
+   "claims": 8
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": []
+   }
+  },
+  "seconds": 0.15610378100063826
+ },
+ {
+  "case": "36_hot_water_tank",
+  "description": {
+   "ready": true,
+   "wanted": 6,
+   "lost": [],
+   "claims": 6,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits diameter. In the best simple design it goes from 1.65194 to 1.65194 m. Check that this can be made",
+    "Nobody limits height. In the best simple design it goes from 1.39972 to 1.39972 m. Check that this can be made",
+    "Nobody limits insulation. In the best simple design it goes from 0.0792476 to 0.0792476 m. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "loses 12 kWh a day",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 1.1011471450695267,
+    "own": 1.1011471442555811,
+    "design": [
+     [
+      "tank",
+      [
+       1.6517779678476194,
+       1.3999999991432497,
+       0.0792537318689458
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "price"
+   },
+   "missing": [
+    "The goal approaches its best value as diameter gets larger and insulation gets larger, and nothing says how far to go. A rule is missing. price grows at the same time"
+   ],
+   "false": [],
+   "claims": 5
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 1.2956084150000606
+ },
+ {
+  "case": "41_gradient_coils",
+  "description": {
+   "ready": false,
+   "wanted": 10,
+   "lost": [
+    {
+     "of": "property",
+     "name": "z",
+     "low": -60,
+     "high": 60
+    },
+    {
+     "of": "property",
+     "name": "turns",
+     "low": -60,
+     "high": 60
+    },
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 9,
+   "false": [],
+   "missing": [
+    "A rule could not be expressed with the numbers of the simulator: \"windings can sit up to 60 mm to either side\"",
+    "A rule could not be expressed with the numbers of the simulator: \"up to 60 turns on each, in either direction\""
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "The former is 120 mm long",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The old set had two of 45 mm radius and warmed up to 41 degrees",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "current"
+   },
+   "missing": [
+    "A rule could not be expressed with the numbers of the simulator: \"windings can sit up to 60 mm to either side\"",
+    "A rule could not be expressed with the numbers of the simulator: \"up to 60 turns on each, in either direction\"",
+    "The value of current is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 8
+  },
+  "agent": {
+   "description": {
+    "claims": 9,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 8,
+    "false": []
+   }
+  },
+  "seconds": 0.23932807500023046
+ },
+ {
+  "case": "42_beam_expander",
+  "description": {
+   "ready": false,
+   "wanted": 8,
+   "lost": [
+    {
+     "of": "property",
+     "name": "P",
+     "kind": "lens",
+     "low": -40,
+     "high": 40
+    }
+   ],
+   "claims": 7,
+   "false": [],
+   "missing": [
+    "The simulator has no property called value. Claim: {\"of\": \"property\", \"name\": \"value\", \"low\": -40.0, \"high\": 40.0, \"kind\": \"lens\", \"quote\": \"Lenses we can get: anything from -40 to +40 dioptres\", \"unit\": \"dioptres\", \"raw\": [-40.0, 40.0]}"
+   ],
+   "proposed": [
+    "curvature at most 0.05 (+/-0.05 means from -0.05 to +0.05, so this is the upper end)"
+   ],
+   "not_used": [
+    {
+     "quote": "20 W",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "(1/e^2)",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The present one is 180 mm",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": true,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "P"
+   },
+   "missing": [],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 8,
+    "false": [
+     {
+      "of": "property",
+      "name": "value",
+      "low": "-40 dioptres",
+      "high": "40 dioptres",
+      "kind": "lens",
+      "quote": "Lenses we can get: anything from -40 to +40 dioptres"
+     }
+    ]
+   },
+   "incomplete": {
+    "claims": 7,
+    "false": []
+   }
+  },
+  "seconds": 1.521531345000767
+ },
+ {
+  "case": "43_microphone_array",
+  "description": {
+   "ready": false,
+   "wanted": 7,
+   "lost": [
+    {
+     "of": "property",
+     "name": "positions",
+     "low": -0.3,
+     "high": 0.3
+    },
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 6,
+   "false": [],
+   "missing": [
+    "A rule could not be expressed with the numbers of the simulator: \"anywhere from 0.3 m on one side to 0.3 m on the other\""
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "The box of eight microphones is already bought",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The bar is 60 cm long",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The lectern is about 2.5 m from the first row",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "at the 3 dB points",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "beamwidth"
+   },
+   "missing": [
+    "A rule could not be expressed with the numbers of the simulator: \"anywhere from 0.3 m on one side to 0.3 m on the other\""
+   ],
+   "false": [],
+   "claims": 5
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 0.5043143729999429
+ },
+ {
+  "case": "44_decoupling_capacitors",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "z_peak at most 0.03 (30 milliohm is 0.030 ohm, the unit of z_peak in the simulator)",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "1.0 V core rail",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "6 layers",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 1.3784469159127357,
+    "own": 1.2464053001665147,
+    "design": [
+     [
+      "capacitor",
+      [
+       29.57991984900287,
+       1.6371545458715053
+      ]
+     ],
+     [
+      "capacitor",
+      [
+       18.322469345899634,
+       1.316855686824715
+      ]
+     ],
+     [
+      "capacitor",
+      [
+       39.10030843597707,
+       1.85854384887934
+      ]
+     ]
+    ],
+    "good": false
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "area"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 10.34565275299974
+ },
+ {
+  "case": "45_oil_coolers",
+  "description": {
+   "ready": false,
+   "wanted": 7,
+   "lost": [
+    {
+     "of": "condition",
+     "name": "oil_flow",
+     "low": 6,
+     "high": 6
+    }
+   ],
+   "claims": 6,
+   "false": [],
+   "missing": [
+    "oil_flow: the text gives it in kg and the simulator in kg/s"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "the old line spent 61,000 euro a year",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "had coolers from 2009",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "oil_flow"
+   },
+   "missing": [
+    "The value of oil_flow is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 0.11762898899996799
+ },
+ {
+  "case": "46_storage_choke",
+  "description": {
+   "ready": true,
+   "wanted": 7,
+   "lost": [],
+   "claims": 7,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "fill at most 0.4 (40 % of the window is 0.4, because the simulator returns fill as the fraction copper over window)",
+    "Nobody limits turns. In the best simple design it goes from 13.7897 to 13.7897. Check that this can be made",
+    "Nobody limits gap. In the best simple design it goes from 0.524203 to 0.524203 mm. Check that this can be made",
+    "Nobody limits leg. In the best simple design it goes from 10.3369 to 10.3369 mm. Check that this can be made",
+    "Nobody limits win_w. In the best simple design it goes from 2.96362 to 2.96362 mm. Check that this can be made",
+    "Nobody limits win_h. In the best simple design it goes from 6.00694 to 6.00694 mm. Check that this can be made",
+    "Nobody limits wire. In the best simple design it goes from 0.806451 to 0.806451 mm. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "48 V to 12 V converter",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The converter switches at 150 kHz",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "there will be 25 of them in the first batch",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 4.952697347841236,
+    "own": 4.80949322863835,
+    "design": [
+     [
+      "choke",
+      [
+       19.84144295135352,
+       0.7589573606571103,
+       8.606000487209382,
+       4.765987462436854,
+       7.446026143185886,
+       0.952711631497184
+      ]
+     ]
+    ],
+    "good": false
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "inductance"
+   },
+   "missing": [
+    "The goal approaches its best value as win_h gets larger, and nothing says how far to go. A rule is missing. inductance falls at the same time"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 9.863005393000094
+ }
+]

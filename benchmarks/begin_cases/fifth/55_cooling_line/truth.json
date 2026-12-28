@@ -1,0 +1,13 @@
+{"goal": {"result": "running_cost", "way": "min"},
+ "limits": [
+  {"of": "condition", "name": "entry_temperature", "low": 500.0, "high": 500.0},
+  {"of": "condition", "name": "conveyor_speed", "low": 0.02, "high": 0.02},
+  {"of": "result", "name": "exit_temperature", "low": null, "high": 80.0},
+  {"of": "result", "name": "line_length", "low": null, "high": 10.0},
+  {"of": "result", "name": "peak_rate", "low": null, "high": 1.5},
+  {"of": "property", "name": "speed", "kind": "air", "low": 5.0, "high": 30.0},
+  {"of": "property", "name": "flux", "kind": "spray", "low": 0.2, "high": 5.0},
+  {"of": "count", "name": "count", "low": null, "high": 4}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "exit_temperature"}}

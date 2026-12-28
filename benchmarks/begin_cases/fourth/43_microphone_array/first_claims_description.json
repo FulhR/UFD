@@ -1,0 +1,83 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "sidelobe",
+   "way": "min",
+   "quote": "push the side lobes down as low as they will go"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "low": "8",
+   "high": "8",
+   "quote": "use all eight, no more and no fewer"
+  },
+  {
+   "of": "condition",
+   "name": "frequency",
+   "low": "4 kHz",
+   "high": "4 kHz",
+   "quote": "at 4 kHz"
+  },
+  {
+   "of": "result",
+   "name": "beamwidth",
+   "high": "12 degrees",
+   "quote": "at most 12 degrees wide at the 3 dB points"
+  },
+  {
+   "of": "property",
+   "name": "positions",
+   "low": "-0.3 m",
+   "high": "0.3 m",
+   "quote": "anywhere from 0.3 m on one side to 0.3 m on the other"
+  },
+  {
+   "of": "property",
+   "name": "weights",
+   "low": "0.1",
+   "high": "1",
+   "quote": "The gains on the mixer go from 0.1 to 1"
+  },
+  {
+   "of": "none",
+   "quote": "The box of eight microphones is already bought"
+  },
+  {
+   "of": "none",
+   "quote": "The bar is 60 cm long"
+  },
+  {
+   "of": "none",
+   "quote": "The lectern is about 2.5 m from the first row"
+  }
+ ],
+ "units": [
+  {
+   "name": "positions",
+   "unit": "m",
+   "quote": "Where each microphone sits along the line [m]"
+  },
+  {
+   "name": "frequency",
+   "unit": "Hz",
+   "quote": "Frequency of the plane wave [Hz]"
+  },
+  {
+   "name": "beamwidth",
+   "unit": "deg",
+   "quote": "full width of the main beam at -3 dB [deg]"
+  },
+  {
+   "name": "sidelobe",
+   "unit": "dB",
+   "quote": "relative to the main beam [dB]"
+  },
+  {
+   "name": "noise_gain",
+   "unit": "dB",
+   "quote": "improvement against uncorrelated self noise [dB]"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "friction_power",
+   "way": "min",
+   "quote": "waste as little power as possible"
+  },
+  {
+   "of": "condition",
+   "name": "load",
+   "low": "8 kN",
+   "high": "8 kN",
+   "quote": "It carries 8 kN"
+  },
+  {
+   "of": "condition",
+   "name": "rpm",
+   "low": "3000 rpm",
+   "high": "3000 rpm",
+   "quote": "at 3000 rpm"
+  },
+  {
+   "of": "property",
+   "name": "diameter",
+   "low": "60 mm",
+   "quote": "the shaft can't be under 60 mm"
+  },
+  {
+   "of": "result",
+   "name": "film",
+   "low": "25 micron",
+   "quote": "Keep the oil film at 25 micron or more at its thinnest"
+  },
+  {
+   "of": "result",
+   "name": "temperature_rise",
+   "high": "15 K",
+   "quote": "don't let the oil warm up by more than 15 K"
+  },
+  {
+   "of": "result",
+   "name": "specific_load",
+   "high": "3 MPa",
+   "quote": "stay within 3 MPa on the projected area"
+  },
+  {
+   "of": "property",
+   "name": "clearance",
+   "low": "30 micron",
+   "high": "90 micron",
+   "quote": "The radial play can be anything from 30 to 90 micron"
+  },
+  {
+   "of": "none",
+   "quote": "The old blower had a 75 mm shaft and lost about 400 W"
+  }
+ ],
+ "units": [
+  {
+   "name": "diameter",
+   "unit": "mm",
+   "quote": "diameter: of the shaft, mm."
+  },
+  {
+   "name": "length",
+   "unit": "mm",
+   "quote": "length: axial length of the bush, mm."
+  },
+  {
+   "name": "clearance",
+   "unit": "micrometres",
+   "quote": "clearance: radial clearance, micrometres."
+  },
+  {
+   "name": "load",
+   "unit": "N",
+   "quote": "load: steady radial load, N."
+  },
+  {
+   "name": "rpm",
+   "unit": "rpm",
+   "quote": "rpm: speed of the shaft, rev/min."
+  },
+  {
+   "name": "film",
+   "unit": "micrometres",
+   "quote": "film: thinnest oil film, micrometres."
+  },
+  {
+   "name": "friction_power",
+   "unit": "W",
+   "quote": "friction_power: W."
+  },
+  {
+   "name": "temperature_rise",
+   "unit": "K",
+   "quote": "temperature_rise: of the oil that leaves at the sides, K."
+  },
+  {
+   "name": "specific_load",
+   "unit": "MPa",
+   "quote": "specific_load: load over projected area, MPa."
+  }
+ ]
+}

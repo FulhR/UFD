@@ -1,0 +1,63 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "wrong_hand",
+   "way": "min",
+   "quote": "the worst leakage into the wrong handedness, anywhere between 450 and 700 nm, to be as small as you can get it"
+  },
+  {
+   "of": "condition",
+   "name": "band_start",
+   "low": "450 nm",
+   "high": "450 nm",
+   "quote": "anywhere between 450 and 700 nm"
+  },
+  {
+   "of": "condition",
+   "name": "band_end",
+   "low": "700 nm",
+   "high": "700 nm",
+   "quote": "anywhere between 450 and 700 nm"
+  },
+  {
+   "of": "property",
+   "name": "thickness",
+   "low": "0.2 mm",
+   "high": "0.8 mm",
+   "quote": "any thickness from 0.2 to 0.8 mm"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "3",
+   "quote": "We have money for three plates, not more"
+  },
+  {
+   "of": "none",
+   "quote": "f/30, 0.4 arcsec per pixel"
+  }
+ ],
+ "units": [
+  {
+   "name": "thickness",
+   "unit": "mm",
+   "quote": "of the whole pile, mm"
+  },
+  {
+   "name": "angle",
+   "unit": "degrees",
+   "quote": "extraordinary axis from the horizontal, in degrees"
+  },
+  {
+   "name": "band_start",
+   "unit": "nm",
+   "quote": "shortest wavelength, nm."
+  },
+  {
+   "name": "band_end",
+   "unit": "nm",
+   "quote": "longest wavelength, nm."
+  }
+ ]
+}

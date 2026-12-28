@@ -1,0 +1,10 @@
+{"goal": {"result": "weight", "way": "min"},
+ "limits": [{"of": "result", "name": "inductance", "low": 47, "high": null},
+            {"of": "result", "name": "flux_density", "low": null, "high": 0.32},
+            {"of": "result", "name": "copper_loss", "low": null, "high": 2},
+            {"of": "result", "name": "fill", "low": null, "high": 0.4},
+            {"of": "condition", "name": "i_rms", "low": 8, "high": 8},
+            {"of": "condition", "name": "i_peak", "low": 10, "high": 10}],
+ "same": [],
+ "ordered": null,
+ "removed": {"topic": "limit", "name": "inductance"}}

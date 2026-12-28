@@ -1,0 +1,12 @@
+{"goal": {"result": "power", "way": "min"},
+ "limits": [{"of": "result", "name": "gradient", "low": 100, "high": null},
+            {"of": "result", "name": "nonlinearity", "low": null, "high": 1.5},
+            {"of": "result", "name": "offset", "low": null, "high": 0.05},
+            {"of": "property", "name": "radius", "low": 30, "high": 80},
+            {"of": "property", "name": "z", "low": -60, "high": 60},
+            {"of": "property", "name": "turns", "low": -60, "high": 60},
+            {"of": "count", "name": "count", "low": null, "high": 4},
+            {"of": "condition", "name": "current", "low": 5, "high": 5}],
+ "same": [],
+ "ordered": false,
+ "removed": {"topic": "condition", "name": "current"}}

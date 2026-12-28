@@ -1,0 +1,90 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "length",
+   "way": "min",
+   "quote": "make the whole thing as short as you possibly can"
+  },
+  {
+   "of": "condition",
+   "name": "throat_radius",
+   "low": "12.7 mm",
+   "high": "12.7 mm",
+   "quote": "12.7 mm throat radius"
+  },
+  {
+   "of": "condition",
+   "name": "f_low",
+   "low": "800 Hz",
+   "high": "800 Hz",
+   "quote": "Must work from 800 Hz to 8 kHz"
+  },
+  {
+   "of": "condition",
+   "name": "f_high",
+   "low": "8 kHz",
+   "high": "8 kHz",
+   "quote": "Must work from 800 Hz to 8 kHz"
+  },
+  {
+   "of": "unclear",
+   "why": "The text does not say how well it must work: no smallest worst_transmission or mean_transmission is given, and without one the shortest horn is trivial",
+   "quote": "Must work from 800 Hz to 8 kHz"
+  },
+  {
+   "of": "result",
+   "name": "mouth_radius",
+   "high": "100 mm",
+   "quote": "The mouth can't be more than 100 mm in radius"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "4",
+   "quote": "Up to 4 sections"
+  },
+  {
+   "of": "property",
+   "name": "length",
+   "low": "15 mm",
+   "quote": "can't hold a section shorter than 15 mm"
+  },
+  {
+   "of": "none",
+   "quote": "1 inch driver"
+  },
+  {
+   "of": "none",
+   "quote": "the baffle is only 260 mm wide"
+  }
+ ],
+ "units": [
+  {
+   "name": "length",
+   "unit": "m",
+   "quote": "# m, throat to mouth"
+  },
+  {
+   "name": "end_radius",
+   "unit": "m",
+   "quote": "# m, at the end nearer the mouth"
+  },
+  {
+   "name": "f_low",
+   "unit": "Hz",
+   "quote": "room between f_low and f_high (Hz)"
+  },
+  {
+   "name": "f_high",
+   "unit": "Hz",
+   "quote": "room between f_low and f_high (Hz)"
+  },
+  {
+   "name": "throat_radius",
+   "unit": "m",
+   "quote": "throat_radius=0.0127",
+   "why": "0.0127 is the 12.7 mm throat of a 1 inch driver, so metres, like all other lengths in the file"
+  }
+ ]
+}

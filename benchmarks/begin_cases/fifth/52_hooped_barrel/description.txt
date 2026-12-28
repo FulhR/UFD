@@ -1,0 +1,7 @@
+Old test barrel, to be uprated by shrinking steel hoops on it.
+- barrel: 100 mm bore, 140 mm outside diameter, will now work at 250 MPa (it was proofed at 90 MPa in 1987)
+- one, two or three hoops, not more, none thinner than 8 mm
+- equivalent stress must stay below 360 MPa in the barrel itself and below 480 MPa in the hoops, during assembly as well as in service
+- our oven lets us heat a hoop by 200 degrees at the most
+- the added weight per metre should be as small as we can get it
+Tell me how thick each hoop has to be and how much shrink to machine in.

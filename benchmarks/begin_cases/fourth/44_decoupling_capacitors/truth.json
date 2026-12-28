@@ -1,0 +1,10 @@
+{"goal": {"result": "area", "way": "min"},
+ "limits": [{"of": "result", "name": "z_peak", "low": null, "high": 0.03},
+            {"of": "total", "name": "uF", "low": 80, "high": null},
+            {"of": "property", "name": "case", "low": 1.0, "high": 3.2},
+            {"of": "count", "name": "count", "low": null, "high": 10},
+            {"of": "condition", "name": "f_lo", "low": 1e5, "high": 1e5},
+            {"of": "condition", "name": "f_hi", "low": 2e7, "high": 2e7}],
+ "same": [],
+ "ordered": false,
+ "removed": {"topic": "goal", "name": "area"}}

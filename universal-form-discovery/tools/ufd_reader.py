@@ -16,6 +16,7 @@ BASE = {  # symbol: (factor in SI, dimensions as kg m s A K, plus other counters
     "s": (1, {"s": 1}), "ms": (1e-3, {"s": 1}), "us": (1e-6, {"s": 1}), "ns": (1e-9, {"s": 1}), "min": (60, {"s": 1}), "h": (3600, {"s": 1}), "day": (86400, {"s": 1}),
     "N": (1, {"kg": 1, "m": 1, "s": -2}), "kN": (1e3, {"kg": 1, "m": 1, "s": -2}), "MN": (1e6, {"kg": 1, "m": 1, "s": -2}),
     "Pa": (1, {"kg": 1, "m": -1, "s": -2}), "kPa": (1e3, {"kg": 1, "m": -1, "s": -2}), "MPa": (1e6, {"kg": 1, "m": -1, "s": -2}), "GPa": (1e9, {"kg": 1, "m": -1, "s": -2}),
+    "Nm": (1, {"kg": 1, "m": 2, "s": -2}), "kNm": (1e3, {"kg": 1, "m": 2, "s": -2}), "MNm": (1e6, {"kg": 1, "m": 2, "s": -2}), "dioptre": (1, {"m": -1}),
     "bar": (1e5, {"kg": 1, "m": -1, "s": -2}), "J": (1, {"kg": 1, "m": 2, "s": -2}), "kJ": (1e3, {"kg": 1, "m": 2, "s": -2}), "MJ": (1e6, {"kg": 1, "m": 2, "s": -2}),
     "kWh": (3.6e6, {"kg": 1, "m": 2, "s": -2}), "mW": (1e-3, {"kg": 1, "m": 2, "s": -3}), "W": (1, {"kg": 1, "m": 2, "s": -3}), "kW": (1e3, {"kg": 1, "m": 2, "s": -3}),
     "MW": (1e6, {"kg": 1, "m": 2, "s": -3}), "V": (1, {"kg": 1, "m": 2, "s": -3, "A": -1}), "kV": (1e3, {"kg": 1, "m": 2, "s": -3, "A": -1}), "mV": (1e-3, {"kg": 1, "m": 2, "s": -3, "A": -1}),
@@ -34,8 +35,25 @@ WORDS = {"kilogram": "kg", "gram": "g", "milligram": "mg", "metre": "m", "meter"
          "microsecond": "us", "minute": "min", "hour": "h", "hr": "h", "day": "day", "newton": "N", "kilonewton": "kN", "pascal": "Pa", "kilopascal": "kPa", "megapascal": "MPa", "joule": "J",
          "kilojoule": "kJ", "watt": "W", "kilowatt": "kW", "megawatt": "MW", "volt": "V", "amp": "A", "ampere": "A", "milliamp": "mA", "tesla": "T", "millitesla": "mT", "kelvin": "K",
          "hertz": "Hz", "litre": "L", "liter": "L", "radian": "rad", "degree": "deg", "euro": "eur", "dollar": "usd", "wavelength": "wavelength", "ton": "t", "decibel": "dB",
-         "celsius": "°C", "centigrade": "°C", "hectare": "ha"}
-UNIT = r"(?:°C|Pa s\b|N m\b|A s\b|[Dd]egrees? (?:[Cc]elsius|C\b)|(?:[Ss]quare|[Cc]ubic) [a-z]+|[A-Za-zµ°Ω%€$]+)(?:\s?(?:\^|\*\*)\s?-?\d|[²³]|[234](?!\d|\.\d))?(?:\s?[/·*]\s?\(?[A-Za-zµ°]+(?:(?:\^|\*\*)-?\d|[²³]|[234](?!\d|\.\d))?\)?|\sper\s(?:square |cubic )?[a-z]+)*"
+         "celsius": "°C", "centigrade": "°C", "hectare": "ha", "farad": "F", "henry": "H", "ohm": "ohm", "diopter": "dioptre", "dioptre": "dioptre"}
+UNIT = r"(?:°C|1/[A-Za-z]+|Pa s\b|N m\b|A s\b|[Dd]egrees? (?:[Cc]elsius|C\b)|(?:[Ss]quare|[Cc]ubic) [a-z]+|[A-Za-zµ°Ω%€$]+)(?:\s?(?:\^|\*\*)\s?-?\d|[²³]|[234](?!\d|\.\d))?(?:\s?[/·*]\s?\(?[A-Za-zµ°]+(?:(?:\^|\*\*)-?\d|[²³]|[234](?!\d|\.\d))?\)?|\sper\s(?:square |cubic )?[a-z]+)*"
+
+
+PREFIXES = {"nano": 1e-9, "micro": 1e-6, "milli": 1e-3, "centi": 1e-2, "kilo": 1e3, "mega": 1e6, "giga": 1e9}
+
+
+def _prefixed(word: str) -> str:
+    """"milliohm" and "microfarads", written as words, become units."""
+    low = word.lower()
+    for name, factor in PREFIXES.items():
+        rest = low[len(name):]
+        if low.startswith(name) and rest:
+            base = next((b for b in (rest, rest.rstrip("s")) if b in WORDS or b in ("ohm", "rad", "bar")), None)
+            symbol = WORDS.get(base, base) if base else None
+            if symbol:
+                BASE.setdefault(low, (BASE[symbol][0] * factor, BASE[symbol][1]))
+                return low
+    return word
 
 
 def unit(text: str | None) -> tuple[float, dict] | None:
@@ -45,6 +63,7 @@ def unit(text: str | None) -> tuple[float, dict] | None:
     text = re.sub(r"\bsquare (\w+)", r"\1^2", re.sub(r"\bcubic (\w+)", r"\1^3", text.strip(), flags=re.I), flags=re.I).replace("²", "^2").replace("³", "^3").replace("**", "^").replace("·", "*").replace(" per ", "/")
     text = re.sub(r"\b(Pa|N|A) (s|m)\b", r"\1*\2", text)
     text = re.sub(r"\bdegrees? (?:celsius|centigrade|C)\b|\bdeg C\b", "°C", text, flags=re.I)
+    text = re.sub(r"^per ", "1/", text, flags=re.I)
     if text in ("1", "-", "dimensionless", "unitless", "none"):
         return 1.0, {}
     factor, dims, sign = 1.0, {}, 1
@@ -52,12 +71,16 @@ def unit(text: str | None) -> tuple[float, dict] | None:
         if piece in ("/", "*"):
             sign = -1 if piece == "/" else sign
             continue
+        if piece == "1":
+            continue
         found = re.fullmatch(r"([A-Za-zµ°Ω%€$]+?)\^?(-?\d)?", piece)
         if not found:
             return None
         symbol = found[1].replace("Ω", "ohm")
         if symbol not in BASE:
             symbol = WORDS.get(symbol.lower(), WORDS.get(symbol.lower().rstrip("s"), symbol))
+        if symbol not in BASE:
+            symbol = _prefixed(symbol)
         if symbol not in BASE:
             return None
         power = sign * int(found[2] or 1)
@@ -254,14 +277,14 @@ def numbers(sentence: str) -> list[dict]:
             continue
         scale = re.match(r"\s(thousand|million|billion)\b", sentence[m.end():], re.I)
         name, end = None, m.end() + (scale.end() if scale else 0)
-        after = re.match(r"\s?-?(" + UNIT + ")", sentence[end:])
+        after = re.match(r"\s?-?(per [a-z]+|" + UNIT + ")", sentence[end:])
         if after:
             text = after[1]
             while text and unit(text) is None:  # "kg of", "m/s and": drop the end until it is a unit
                 shorter = re.sub(r"(?:\s?[/·*]\s?|\sper\s|\s)?[^\s/·*]+$", "", text)
                 text = shorter if shorter != text else ""
             whole = not text or not re.match(r"[A-Za-z]", sentence[end + after.start(1) + len(text):] or " ")
-            if text and whole and not (text in ("A", "a", "at") or (text == "in")):
+            if text and whole and text not in ("a", "at", "in"):
                 name, end = text, end + after.start(1) + len(text)
         rows.append({"value": number(m) * (SCALE[scale[1].lower()] if scale else 1), "word": m[0].lower() in COUNTS and not scale, "start": m.start(), "end": end, "unit": name})
         if sentence[:m.start()].endswith(("$", "€")):
@@ -525,19 +548,33 @@ def verify(raw: Any, text: str) -> tuple[list[dict], list[dict]]:
         elif c["of"] == "same":
             good.append(c | {"quote": quote})
         else:
-            c = _written(c)
+            raw_claim, c = c, _written(c)
             values = [c.get("low"), c.get("high")]
             if values == [None, None] or any(v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))) for v in values) or None not in values and values[0] > values[1] and "ends" not in c:
                 refuse("it needs low, high or both, as written in the text: 5 or \"5 mm\"")
                 continue
             here = numbers(quote)
+            if not c.get("unit") and "ends" not in c or not any(c.get("ends", {1: 1}).values()):  # the text gives the unit and the claim forgot it
+                near = {n["unit"] for n in here if n["value"] in values}
+                if len(near) == 1 and None not in near and not c.get("why") and c["of"] != "count":
+                    c = c | {"unit": near.copy().pop()}
+                    c.pop("ends", None)
             lone = [v for v in values if v is not None and not any(abs(n["value"] - v) <= 1e-9 * max(1.0, abs(v)) for n in here)]
-            if lone and c.get("why") and c["of"] == "result" and not any(n["value"] in values for n in here):
-                good.append(c | {"quote": quote, "low": values[0], "high": values[1]})  # a rule in words: the number is a reading of the agent, and the plan says so
-            elif c.get("why"):
-                refuse("why is only for the limit of a result that the text gives in words, without a number")
+            strange = _strange(raw_claim)
+            if strange:
+                refuse(f"the unit {strange} is not known. Write the number as the simulator uses it, and say in why how it follows from the words")
+            elif c.get("why") and not (c.get("unit") and unit(c["unit"]) is None):
+                # the number is a reading of the agent: "either side" gives -4, and a diameter gives a radius. The plan says that it is proposed
+                ends = c.pop("ends", {})
+                for i, e in enumerate(("low", "high")):
+                    if values[i] is not None and ends.get(e) and ends[e] != c["unit"]:
+                        values[i] = convert(values[i], ends[e], c["unit"])[0]
+                if None not in values and values[0] > values[1]:
+                    refuse("low is larger than high")
+                    continue
+                good.append(c | {"quote": quote, "low": values[0], "high": values[1], "raw": [n["value"] for n in here]})
             elif lone and not (lone == [0] and re.search(r"negative|positive", quote, re.I)):
-                refuse(f"{lone[0]:g} is not in the quote")
+                refuse(f"{lone[0]:g} is not in the quote. If it follows from the words, say how in why")
             elif c.get("unit") and unit(c["unit"]) is None:
                 refuse(f"the unit {c['unit']} is not known")
             elif c["of"] != "count" and (other := _other_unit(c, here, quote)):
@@ -556,6 +593,17 @@ def verify(raw: Any, text: str) -> tuple[list[dict], list[dict]]:
     return good, bad
 
 
+def _strange(claim: dict) -> str | None:
+    """Words after a number that are not a known unit. Without this "30 furlongs" would count as 30."""
+    for e in ("low", "high"):
+        if isinstance(claim.get(e), str):
+            rows = numbers(claim[e])
+            rest = claim[e][rows[0]["end"]:].strip() if len(rows) == 1 else ""
+            if rest and not rows[0]["unit"] and claim["of"] != "count" and unit(rest) is None:
+                return rest
+    return None
+
+
 def _written(claim: dict) -> dict:
     """Ends written as text, "5 mm" and "10 cm", become numbers in one unit."""
     ends = {}
@@ -564,7 +612,8 @@ def _written(claim: dict) -> dict:
             rows = numbers(claim[e])
             if len(rows) != 1:
                 return claim | {"low": None, "high": None}
-            ends[e] = rows[0]
+            rest = claim[e][rows[0]["end"]:].strip()
+            ends[e] = rows[0] | ({"unit": rest} if not rows[0]["unit"] and unit(rest) else {})
     if not ends:
         return claim
     own = [ends[e]["unit"] if e in ends else claim.get("unit") for e in ("low", "high") if claim.get(e) is not None]

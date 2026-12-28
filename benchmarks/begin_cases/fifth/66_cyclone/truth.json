@@ -1,0 +1,11 @@
+{"goal": {"result": "cut_size", "way": "min"},
+ "limits": [
+  {"of": "result", "name": "pressure_drop", "low": null, "high": 1100},
+  {"of": "result", "name": "inlet_velocity", "low": null, "high": 22},
+  {"of": "property", "name": "body_diameter", "low": 0.4, "high": 1.0},
+  {"of": "property", "name": "total_height", "low": null, "high": 2.4},
+  {"of": "condition", "name": "gas_flow", "low": 0.8, "high": 0.8},
+  {"of": "condition", "name": "particle_density", "low": 1450, "high": 1450}],
+ "same": [],
+ "ordered": null,
+ "removed": {"topic": "limit", "name": "pressure_drop"}}
