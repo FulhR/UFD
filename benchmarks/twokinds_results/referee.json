@@ -1,0 +1,175 @@
+{
+ "schema": "ufd.benchmark.twokinds.v1",
+ "engine": "referee",
+ "budget": 2000000,
+ "rows": [
+  {
+   "field": "mirror",
+   "case": 0,
+   "design": 0.9387570412929258,
+   "rival": 0.9387569523797816,
+   "families": 1110
+  },
+  {
+   "field": "gradient",
+   "case": 0,
+   "design": 12.165965282936725,
+   "rival": 12.16563306143947,
+   "families": 2204
+  },
+  {
+   "field": "crane",
+   "case": 0,
+   "design": 2.696041849993414,
+   "rival": 2.477763132233391,
+   "families": 1702
+  },
+  {
+   "field": "sound",
+   "case": 0,
+   "design": 2.13522025588727,
+   "rival": 1.9830088757627458,
+   "families": 2615
+  },
+  {
+   "field": "trap",
+   "case": 0,
+   "design": 6.183456861685295,
+   "rival": 1.8140076634173683,
+   "families": 1637
+  },
+  {
+   "field": "gradient",
+   "case": 1,
+   "design": 11.636938393617653,
+   "rival": 10.505547534994676,
+   "families": 1142
+  },
+  {
+   "field": "oven",
+   "case": 0,
+   "design": 1.1475878701235624,
+   "rival": 1.1475252758279837,
+   "families": 582
+  },
+  {
+   "field": "crane",
+   "case": 1,
+   "design": 2.0921283544288096,
+   "rival": 2.0256522160226873,
+   "families": 2977
+  },
+  {
+   "field": "sound",
+   "case": 1,
+   "design": 1.9848808783210132,
+   "rival": 1.9195034635032115,
+   "families": 3025
+  },
+  {
+   "field": "mirror",
+   "case": 1,
+   "design": 0.8019453802692182,
+   "rival": 0.8019453802692182,
+   "families": 1315
+  },
+  {
+   "field": "trap",
+   "case": 1,
+   "design": 9.894743128967663,
+   "rival": 5.81117773520135,
+   "families": 1973
+  },
+  {
+   "field": "oven",
+   "case": 1,
+   "design": 0.7695127050899919,
+   "rival": 0.7671400303602051,
+   "families": 716
+  },
+  {
+   "field": "gradient",
+   "case": 2,
+   "design": 10.114521925989807,
+   "rival": 5.645341320490097,
+   "families": 691
+  },
+  {
+   "field": "crane",
+   "case": 2,
+   "design": 3.17637638902802,
+   "rival": 2.79136182887687,
+   "families": 1468
+  },
+  {
+   "field": "sound",
+   "case": 2,
+   "design": 2.2239427333086224,
+   "rival": 2.1557025228657323,
+   "families": 2877
+  },
+  {
+   "field": "trap",
+   "case": 2,
+   "design": 7.092795691628116,
+   "rival": 3.287939862834286,
+   "families": 1210
+  },
+  {
+   "field": "gradient",
+   "case": 3,
+   "design": 17.48604637934033,
+   "rival": 17.48604637934033,
+   "families": 3408
+  },
+  {
+   "field": "sound",
+   "case": 3,
+   "design": 2.1932806304764108,
+   "rival": 2.0237901801956624,
+   "families": 1806
+  },
+  {
+   "field": "crane",
+   "case": 3,
+   "design": 2.281582739533233,
+   "rival": 2.13483711547365,
+   "families": 1381
+  },
+  {
+   "field": "trap",
+   "case": 3,
+   "design": 4.973652574888811,
+   "rival": 1.5385496401145637,
+   "families": 1342
+  },
+  {
+   "field": "gradient",
+   "case": 4,
+   "design": 13.097188637882665,
+   "rival": 12.292601979213137,
+   "families": 1398
+  },
+  {
+   "field": "sound",
+   "case": 4,
+   "design": 2.4019773078360447,
+   "rival": 2.323684115438998,
+   "families": 3037
+  },
+  {
+   "field": "trap",
+   "case": 4,
+   "design": 5.320948607833489,
+   "rival": 1.883456515586592,
+   "families": 1570
+  },
+  {
+   "field": "crane",
+   "case": 4,
+   "design": 1.910600023951876,
+   "rival": 1.8594771383915256,
+   "families": 1480
+  }
+ ]
+}
