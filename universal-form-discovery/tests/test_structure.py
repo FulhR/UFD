@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest import mock
 
 from tools import ufd, ufd_audit, ufd_freeform, ufd_lock, ufd_solve, ufd_workspace
 
@@ -102,6 +103,21 @@ class SharedFileTests(unittest.TestCase):
                     pass
         with ufd_lock.exclusive(self.root / "a", seconds=0.05):
             pass
+
+    def test_a_file_held_open_for_a_moment_is_replaced(self):
+        self.root.mkdir()
+        (self.root / "new").write_text("x", encoding="utf-8")
+        real, calls = ufd_lock.os.replace, []
+
+        def busy(source, target):
+            calls.append(1)
+            if len(calls) < 3:
+                raise PermissionError("in use")
+            real(source, target)
+
+        with mock.patch.object(ufd_lock, "fcntl", None), mock.patch.object(ufd_lock.os, "replace", busy):
+            ufd_lock.replace(self.root / "new", self.root / "old")
+        self.assertEqual((len(calls), (self.root / "old").read_text(encoding="utf-8")), (3, "x"))
 
 
 class InputTests(unittest.TestCase):
