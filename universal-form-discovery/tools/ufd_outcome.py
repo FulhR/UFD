@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""From a wanted result to different physical principles, before anyone chooses a technology.
+"""From a wanted result to a way of getting it, without starting from any existing design.
 
-  ufd_outcome.py look SPEC                   effects that give the result
-  ufd_outcome.py cards SPEC [--seed N]       effects and questions far from the ideas already written, each one to be forced into an idea
-  ufd_outcome.py run SPEC --out ARTIFACT     compute the limit of every idea, drop the impossible ones and keep the best of each kind
+  ufd_outcome.py cards SPEC [--hand N]       effects that no written idea uses, each one to be forced into an idea
+  ufd_outcome.py look SPEC                   every effect of the catalog that gives the result
+  ufd_outcome.py run SPEC --out ARTIFACT     rank the ideas, find what limits them and what all of them take for granted
   ufd_outcome.py verify ARTIFACT             compute everything again
+  ufd_outcome.py words                       the words that the file accepts
 
 You, the agent, write the ideas and their physics. The tool does not invent them and cannot know whether a formula is the
-right one: it checks units, limits, requirements and repetitions, and it says which kinds of physics nobody has looked at.
-See references/OUTCOME.md.
+right one. See references/OUTCOME.md.
 """
 from __future__ import annotations
 
@@ -31,9 +31,8 @@ SCHEMA = "ufd.outcome.v1"
 EFFECTS_FILE = Path(__file__).resolve().parent.parent / "integrations" / "PHYSICAL_EFFECTS.json"
 _CATALOG = json.loads(EFFECTS_FILE.read_text(encoding="utf-8"))
 EFFECTS: dict[str, dict[str, Any]] = {e["id"]: e for e in _CATALOG["effects"]}
-ALSO: dict[str, list[str]] = _CATALOG["also"]
 CARRIERS = sorted({e["carrier"] for e in EFFECTS.values()})
-QUANTITIES = sorted({e[side] for e in EFFECTS.values() for side in ("from", "to")} | {q for v in ALSO.values() for q in v} | set(ALSO))
+QUANTITIES = sorted({e["to"] for e in EFFECTS.values()})
 NEEDS = sorted({n for e in EFFECTS.values() for n in e["needs"]})
 
 # Ways of turning a problem around. Each one changes the question, not the answer.
@@ -60,9 +59,9 @@ CONSTANTS = {  # CODATA 2018 / SI 2019
     "sigma_sb": (5.670374419e-8, "W/m^2/K^4"), "R_gas": (8.314462618, "J/K"),  # per mole: moles count as pure numbers
     "pi": (math.pi, "1"),
 }
-OUTCOME_FIELDS = {"want", "gives", "have", "avoid", "metric"}
-IDEA_FIELDS = {"name", "how", "effects", "carrier", "lens", "ordinary", "values", "ideal", "estimate", "blocked_by", "measured"}
-STATES = ("works", "open", "short", "impossible", "forbidden", "wrong", "no numbers")
+OUTCOME_FIELDS = {"want", "gives", "avoid", "floor", "metric"}
+IDEA_FIELDS = {"name", "how", "effects", "carrier", "lens", "ordinary", "values", "ideal", "estimate", "measured", "without", "assumes"}
+STATES = ("works", "open", "short", "impossible", "wrong", "no numbers")
 
 
 def _text(value: Any, name: str) -> str:
@@ -98,7 +97,7 @@ def normalize(raw: Any) -> dict[str, Any]:
     if unit(m.get("unit")) is None:
         raise ValueError(f"the unit of the metric, {m.get('unit')}, is not known")
     outcome = {"want": _text(o.get("want"), "want"), "gives": _known(o.get("gives"), QUANTITIES, "gives"),
-               "have": _known(o.get("have", []), QUANTITIES, "have"), "avoid": _known(o.get("avoid", []), NEEDS, "avoid"),
+               "avoid": _known(o.get("avoid", []), NEEDS, "avoid"), "floor": _floor(o.get("floor")),
                "metric": {"name": _text(m.get("name"), "metric name"), "unit": m["unit"], "better": m["better"],
                           "need": None if m.get("need") is None else _number(m["need"], "need"),
                           "figure": None if m.get("figure") is None else _text(m["figure"], "figure")}}
@@ -129,6 +128,14 @@ def normalize(raw: Any) -> dict[str, Any]:
     return text | {"outcome": outcome, "ideas": rows, "ruled_out": {k: _text(v, "the reason for " + k) for k, v in ruled.items()}}
 
 
+def _floor(raw: Any) -> dict[str, Any] | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != {"value", "law"}:
+        raise ValueError("floor needs value, in the unit of the metric, and law: what nature demands and why")
+    return {"value": _number(raw["value"], "floor"), "law": _text(raw["law"], "the law of the floor")}
+
+
 def _idea(idea: dict, name: str) -> dict[str, Any]:
     effects = _known(idea.get("effects", []), EFFECTS, "effects")
     carrier = idea.get("carrier") or (EFFECTS[effects[-1]]["carrier"] if effects else None)
@@ -152,9 +159,17 @@ def _idea(idea: dict, name: str) -> dict[str, Any]:
         if not isinstance(measured, dict) or set(measured) != {"value", "by"}:
             raise ValueError("measured needs value and by (the program or test that gave it)")
         measured = {"value": _number(measured["value"], "measured"), "by": _text(measured["by"], "by")}
+    without = idea.get("without", {})
+    if not isinstance(without, dict):
+        raise ValueError("without is an object: the cause of a loss and the number that the design would give if it disappeared")
+    assumes = idea.get("assumes", [])
+    if not isinstance(assumes, list):
+        raise ValueError("assumes is a list of short sentences")
     out = {"name": name, "how": _text(idea.get("how"), "how"), "effects": effects, "carrier": carrier, "lens": lens,
            "ordinary": idea.get("ordinary", False) is True, "values": kept,
-           "blocked_by": _known(idea.get("blocked_by", []), QUANTITIES, "blocked_by"), "measured": measured}
+           "measured": measured}
+    out["without"] = {_text(k, "a cause"): _number(v, k) for k, v in without.items()}
+    out["assumes"] = list(dict.fromkeys(_text(a, "an assumption").lower().rstrip(".") for a in assumes))
     for field in ("ideal", "estimate"):
         out[field] = None if idea.get(field) is None else _text(idea[field], field)
     return out
@@ -238,94 +253,53 @@ def _spell(dims: dict) -> str:
     return " ".join(k if v == 1 else f"{k}^{v:g}" for k, v in sorted(dims.items())) or "a pure number"
 
 
-# ------------------------------------------------------------------ look: from the result to effects
+# ------------------------------------------------------------------ effects to start from
 
-def closure(have: list[str]) -> set[str]:
-    """What the sources give by themselves: sunlight is also light and heat."""
-    found, queue = set(have), list(have)
-    while queue:
-        for q in ALSO.get(queue.pop(), []):
-            if q not in found:
-                found.add(q)
-                queue.append(q)
-    return found
-
-
-def routes(outcome: dict[str, Any], steps: int = 3) -> list[dict[str, Any]]:
-    """Every effect that gives the result, with the shortest chain to it from what is there."""
-    allowed = [e for e in EFFECTS.values() if not set(e["needs"]) & set(outcome["avoid"])]
-    reach: dict[str, list[str]] = {q: [] for q in sorted(closure(outcome["have"] + ["structure", "time"]))}  # always there
-    for _ in range(steps - 1):
-        fresh = {}
-        for e in allowed:
-            if e["from"] in reach and e["to"] not in reach and e["to"] not in fresh:
-                fresh[e["to"]] = reach[e["from"]] + [e["id"]]
-        for q, chain in list(fresh.items()):
-            for extra in closure([q]):
-                reach.setdefault(extra, chain)
-    rows = []
-    for e in EFFECTS.values():
-        if e["to"] in outcome["gives"]:
-            blocked = sorted(set(e["needs"]) & set(outcome["avoid"]))
-            rows.append({"effect": e["id"], "carrier": e["carrier"], "from": e["from"], "to": e["to"], "law": e["law"], "cap": e["cap"],
-                         "needs": e["needs"], "chain": None if blocked else reach.get(e["from"]), "blocked": blocked})
-    return sorted(rows, key=lambda r: (bool(r["blocked"]), r["chain"] is None, r["carrier"], len(r["chain"] or []), r["effect"]))
-
-
-def _line(e: dict[str, Any], start: str = "") -> str:
-    return f"{e['id']} [{e['carrier']}] {start}{e['from']} -> {e['to']}: {e['law']}. Cap: {e['cap']}" + (f". Needs: {', '.join(e['needs'])}" if e["needs"] else "")
+def _line(e: dict[str, Any]) -> str:
+    return f"{e['id']} [{e['carrier']}] {e['from']} -> {e['to']}: {e['law']}. Cap: {e['cap']}" + (f". Needs: {', '.join(e['needs'])}" if e["needs"] else "")
 
 
 def look(spec: dict[str, Any]) -> str:
-    o, rows = spec["outcome"], routes(spec["outcome"])
-    lines = [f"WANTED: {o['want']}", "", "EFFECTS THAT GIVE " + ", ".join(o["gives"]).upper()]
-    for title, chosen in (("From what is there", [r for r in rows if r["chain"] == []]),
-                          ("In two or three steps", [r for r in rows if r["chain"]]),
-                          ("Need another source", [r for r in rows if r["chain"] is None and not r["blocked"]])):
-        if chosen:
-            lines.append(f"  {title}:")
-        lines += ["    " + _line(EFFECTS[r["effect"]], f"after {' and '.join(r['chain'])}, " if r["chain"] else "") for r in chosen]
-    out = [r["effect"] + " (" + ", ".join(r["blocked"]) + ")" for r in rows if r["blocked"]]
-    if out:
-        lines.append("  Not allowed here: " + ", ".join(out))
-    missing = [c for c in CARRIERS if c not in {r["carrier"] for r in rows if not r["blocked"]}]
-    lines += ["", "NO DIRECT EFFECT IN THE CATALOG FROM: " + ", ".join(missing)]
-    return "\n".join(lines)
+    o = spec["outcome"]
+    rows = [e for e in EFFECTS.values() if e["to"] in o["gives"]]
+    lines = [f"WANTED: {o['want']}", "EFFECTS THAT GIVE " + ", ".join(o["gives"]).upper()]
+    lines += ["  " + _line(e) for e in rows if not set(e["needs"]) & set(o["avoid"])]
+    out = [e["id"] for e in rows if set(e["needs"]) & set(o["avoid"])]
+    return "\n".join(lines + (["Not allowed here: " + ", ".join(out)] if out else []))
 
 
-def cards(spec: dict[str, Any], count: int = 12, seed: int = 0, target: list[str] | None = None) -> list[dict[str, Any]]:
-    """Effects that no written idea uses, spread over the kinds of physics, the least used kinds first. Each has one question.
+def _spread(pool: list[dict[str, Any]], rng: random.Random) -> list[dict[str, Any]]:
+    """A random order in which the kinds of physics take turns, so that a large kind does not fill a hand."""
+    turn: dict[str, int] = {}
+    rows = []
+    for e in rng.sample(pool, len(pool)):
+        turn[e["carrier"]] = turn.get(e["carrier"], 0) + 1
+        rows.append((turn[e["carrier"]], e))
+    return [e for _, e in sorted(rows, key=lambda r: r[0])]
 
-    One in three does not give the wanted quantity: it has to be linked by the agent, and that is where unusual ideas come from.
+
+def cards(spec: dict[str, Any], hand: int = 1, seed: int = 0) -> list[dict[str, Any]]:
+    """Twelve effects and questions. No effect comes twice in different hands, and those of the written ideas are left out.
+
+    Four of them do not give the wanted quantity: the agent has to find the link, and that is where unusual ideas come from.
     """
     rng, o = random.Random(seed), spec["outcome"]
+    allowed = [e for e in EFFECTS.values() if not set(e["needs"]) & set(o["avoid"])]
+    near = _spread([e for e in allowed if e["to"] in o["gives"]], rng)
+    far = _spread([e for e in allowed if e["to"] not in o["gives"]], rng)
+    dealt: list[dict[str, Any]] = []
+    for _ in range(hand):
+        first = near[:8]
+        dealt = first + far[:12 - len(first)]
+        near, far = near[8:], far[12 - len(first):]
     used = {e for i in spec["ideas"] for e in i["effects"]}
-    often = {c: sum(i["carrier"] == c for i in spec["ideas"]) for c in CARRIERS}
-    asked = {n: sum(i["lens"] == n for i in spec["ideas"]) for n in LENSES}
-    free = [e for e in EFFECTS.values() if e["id"] not in used and not set(e["needs"]) & set(o["avoid"])]
-    goal = set(target or o["gives"])
-    near = [e for e in free if e["to"] in goal]
-    far = [e for e in free if e["to"] not in goal]
-
-    def deal(pool, n):
-        """Take turns between kinds of physics, so that a large kind does not fill the hand."""
-        pool, hand = rng.sample(pool, len(pool)), []
-        while pool and len(hand) < n:
-            taken = {c: sum(h["carrier"] == c for h in hand) for c in CARRIERS}
-            card = min(pool, key=lambda e: (often[e["carrier"]] + taken[e["carrier"]]))
-            pool.remove(card)
-            hand.append(card)
-        return hand
-
-    hand = deal(near, count - count // 3)
-    hand += deal(far, count - len(hand))
-    questions: list[str] = []
-    while len(questions) < len(hand):
-        questions += sorted(rng.sample(sorted(LENSES), len(LENSES)), key=asked.get)
-    return [{"effect": e["id"], "lens": q} for e, q in zip(hand, questions)]
+    questions = rng.sample(sorted(LENSES), len(LENSES))
+    return [{"effect": e["id"], "lens": questions[(n + 12 * hand) % len(questions)]} for n, e in enumerate(dealt) if e["id"] not in used]
 
 
 def show(hand: list[dict[str, Any]]) -> str:
+    if not hand:
+        return "No cards left: every allowed effect has been dealt or used."
     lines = ["For each card write the strongest idea in which THIS effect is the main cause of the result, or one line with the law that forbids it.",
              "The question is a second push: use it if the effect alone gives nothing."]
     for n, c in enumerate(hand, 1):
@@ -333,7 +307,7 @@ def show(hand: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
-# ------------------------------------------------------------------ run: limits, repetitions, gaps
+# ------------------------------------------------------------------ run: limits, losses, shared assumptions
 
 def judge(spec: dict[str, Any]) -> dict[str, Any]:
     o = spec["outcome"]
@@ -364,11 +338,9 @@ def judge(spec: dict[str, Any]) -> dict[str, Any]:
             row["notes"].append("the estimate is better than its own ideal limit: one of the two is wrong")
             broken = True
         if needs:
-            row["notes"].append("uses " + ", ".join(sorted(needs)) + ", which the outcome avoids")
+            row["notes"].append("its effects often use " + ", ".join(sorted(needs)) + ", which the outcome avoids: say how this one does without")
         if broken:
             state = "wrong"
-        elif needs:
-            state = "forbidden"
         elif ideal is not None and need is not None and sign * ideal < sign * need:
             state = "impossible"
             row["notes"].append(f"even its ideal limit, {ideal:g}, misses the number asked, {need:g} {m['unit']}")
@@ -379,9 +351,11 @@ def judge(spec: dict[str, Any]) -> dict[str, Any]:
         else:
             state = "works" if sign * estimate >= sign * need else "short"
         row["state"] = state
-        if idea["blocked_by"] and state in ("works", "open", "short"):
-            row["unblock"] = {q: [e["id"] for e in EFFECTS.values() if e["to"] == q and e["id"] not in idea["effects"] and not set(e["needs"]) & set(o["avoid"])]
-                              for q in idea["blocked_by"]}
+        if idea["without"] and row["score"] is not None:
+            # What each cause costs: how much better the design would be if that cause disappeared.
+            row["losses"] = sorted(([cause, sign * (value - row["score"])] for cause, value in idea["without"].items()), key=lambda c: -c[1])
+            if row["losses"][-1][1] < 0:
+                row["notes"].append(f"without {row['losses'][-1][0]} it would be worse, so that is not a loss")
         rows.append(row)
     alive = sorted((r for r in rows if r["state"] in ("works", "open", "short")), key=lambda r: (-sign * r["score"], r["name"]))
     best: dict[str, str] = {}
@@ -395,7 +369,7 @@ def judge(spec: dict[str, Any]) -> dict[str, Any]:
             repeated.append([seen[key], idea["name"]])
         seen.setdefault(key, idea["name"])
     # The ordinary solution stays the rival even when it misses the number asked.
-    ordinary = next((r for r in sorted((r for r in rows if r["ordinary"] and r["score"] is not None and r["state"] not in ("wrong", "forbidden")),
+    ordinary = next((r for r in sorted((r for r in rows if r["ordinary"] and r["score"] is not None and r["state"] != "wrong"),
                                        key=lambda r: -sign * r["score"])), None)
     # An idea nobody has tested can win here only on paper, so the comparison says which numbers were measured.
     verdict, first = None, next((r for r in alive if not r["ordinary"]), None)
@@ -404,8 +378,16 @@ def judge(spec: dict[str, Any]) -> dict[str, Any]:
         verdict = {"best_other": first["name"], "ordinary": ordinary["name"], "ahead": gap > 0, "tested": first["measured"] and ordinary["measured"],
                    "gain": gap / abs(ordinary["score"]) if ordinary["score"] else None}
     tried = {i["carrier"] for i in spec["ideas"]}
+    # What the three best ideas all take for granted, and no idea does without.
+    leaders = [set(i["assumes"]) for n in [r["name"] for r in alive][:3] for i in spec["ideas"] if i["name"] == n and i["assumes"]]
+    shared = sorted(set.intersection(*leaders)) if len(leaders) > 1 else []
+    room = None
+    if o["floor"] and alive:
+        far, low = sorted((abs(alive[0]["score"]), abs(o["floor"]["value"])), reverse=True)
+        room = far / low if low else None
     return {"ideas": rows, "ranking": [r["name"] for r in alive], "best_of_each_kind": best, "same_principle": repeated,
             "kinds_not_looked_at": [c for c in CARRIERS if c not in tried and c not in spec["ruled_out"]],
+            "everyone_assumes": shared, "times_from_floor": room,
             "has_ordinary_rival": ordinary is not None, "against_ordinary": verdict}
 
 
@@ -417,7 +399,7 @@ def explain(spec: dict[str, Any], r: dict[str, Any]) -> str:
         numbers = ", ".join(f"{k} {row[f]:g}" for k, f in (("measured" if row["measured"] else "estimate", "score"), ("ideal limit", "ideal")) if row[f] is not None)
         lines.append(f"  {row['state'].upper()} {row['name']} [{row['carrier']}, {row['lens']}{', ordinary' if row['ordinary'] else ''}] {numbers}"
                      + "".join(f"\n      {n}" for n in row["notes"])
-                     + "".join(f"\n      {q} could also come from: {', '.join(e) or 'nothing in the catalog'}" for q, e in row.get("unblock", {}).items()))
+                     + "".join(f"\n      without {cause}: better by {gain:g} {m['unit']}" for cause, gain in row.get("losses", []) if gain > 0))
     for a, b in r["same_principle"]:
         lines.append(f"  The same principle twice: {a} and {b}")
     if r["kinds_not_looked_at"]:
@@ -427,8 +409,19 @@ def explain(spec: dict[str, Any], r: dict[str, Any]) -> str:
     v = r["against_ordinary"]
     if v:
         gain = "" if v["gain"] is None else f" by {abs(v['gain']):.1%}"
-        lines.append(f"{v['best_other']} is {'ahead of' if v['ahead'] else 'not better than'} {v['ordinary']}{gain}, "
+        lines.append(f"{v['best_other']} is {'ahead of' if v['ahead'] else 'behind or level with'} {v['ordinary']}{gain}, "
                      + ("both measured" if v["tested"] else "ON PAPER ONLY: test both in a simple model before you say so"))
+    if spec["outcome"]["floor"] and r["times_from_floor"]:
+        lines.append(f"The best idea is a factor {r['times_from_floor']:.3g} from the floor, {spec['outcome']['floor']['value']:g} {m['unit']} ({spec['outcome']['floor']['law']})")
+    elif not spec["outcome"]["floor"]:
+        lines.append("NO FLOOR: write what nature demands at least, to know how much room is left")
+    if r["everyone_assumes"]:
+        lines.append("THE BEST IDEAS ALL TAKE FOR GRANTED: " + "; ".join(r["everyone_assumes"]) + ". Write one that does without each")
+    top = next((x for x in r["ideas"] if r["ranking"] and x["name"] == r["ranking"][0]), None)
+    if top and top.get("losses") and top["losses"][0][1] > 0:
+        lines.append(f"ATTACK NOW: {top['losses'][0][0]}, the largest loss of {top['name']}")
+    elif top and not top.get("losses"):
+        lines.append(f"NO LOSSES GIVEN for {top['name']}. Fill in without: the number it would give if each cause disappeared")
     if r["best_of_each_kind"]:
         lines.append("TEST NEXT, one of each kind: " + ", ".join(r["best_of_each_kind"].values()))
     return "\n".join(lines)
@@ -466,9 +459,8 @@ def main(argv: list[str] | None = None) -> int:
         if name == "run":
             one.add_argument("--out", type=Path)
         if name == "cards":
+            one.add_argument("--hand", type=int, default=1, help="1 for the first twelve cards, 2 for the next ones")
             one.add_argument("--seed", type=int, default=0)
-            one.add_argument("--count", type=int, default=12)
-            one.add_argument("--for", dest="target", nargs="+", metavar="QUANTITY", help="what the best design lacks, instead of the result")
     sub.add_parser("words", help="the quantities, needs and kinds of physics that the file accepts")
     args = parser.parse_args(argv)
     try:
@@ -480,9 +472,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "look":
             print(look(normalize(raw)))
         elif args.command == "cards":
-            if not 1 <= args.count <= 60:
-                raise ValueError("count goes from 1 to 60")
-            print(show(cards(normalize(raw), args.count, args.seed, _known(args.target, QUANTITIES, "--for") if args.target else None)))
+            if not 1 <= args.hand <= 100:
+                raise ValueError("hand goes from 1 to 100")
+            print(show(cards(normalize(raw), args.hand, args.seed)))
         elif args.command == "run":
             artifact = run(raw)
             if args.out:
