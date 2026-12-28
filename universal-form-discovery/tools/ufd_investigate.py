@@ -58,6 +58,7 @@ RUNS = 3      # independent searches of the design
 DUELS = 5     # rounds in which the design and the rivals answer each other, each with twice the effort. They stop when neither improves
 HUNT = 100_000  # evaluations of each search of rivals in a duel
 STILL = 1e-3  # relative improvement that counts in a duel
+FOLD = 0.35  # with rules as constraints, part of the duel that is kept to fold the final design into a simple rival
 ROUNDS = 3    # audits, each with the rivals that the earlier ones found
 
 
@@ -283,8 +284,9 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
     # 6 duel
     calm, largest = 0, space.most * max(map(len, space.names.values()))
     pool = rivals.Space(_judged(question["problem"]), seed + 3) if space.terms else None  # it remembers every family between rounds
+    duel = budget * SHARES["duel"] * (1 - FOLD if pool else 1)
     for k in range(DUELS if top else 0):
-        each, before = int(budget * SHARES["duel"] * 2 ** k / (2 ** DUELS - 1) / 2), (top[0], best["score"])
+        each, before = int(duel * 2 ** k / (2 ** DUELS - 1) / 2), (top[0], best["score"])
         own = rivals.Space(_judged(question["problem"]), seed + 5003 * (k + 1))
         first = _flat(own, best) if best["score"] > top[0] else _open(own, top[1])  # a rival can also be the start of a design
         # Equal and mirrored parts are a ladder towards the free design: families with twice the numbers of a rival, then every number free
@@ -315,6 +317,15 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         calm = 0 if max(moved) > STILL else calm + 1
         if calm == 2 and k >= 3:
             break
+    if pool and top:
+        again = rivals.shortest(pool, top[1], int(budget * SHARES["duel"] * FOLD * 0.75))
+        if again and again["score"] > best["score"]:
+            best = again
+        own = rivals.Space(_judged(question["problem"]), seed + 9001)  # what folding found can also improve the design
+        one = grow(own, int(budget * SHARES["duel"] * FOLD * 0.25), _flat(own, best))
+        if one and one[0] > top[0]:
+            top = (one[0], own.place(one[1], one[2]))
+        log.append({"step": "fold", "design": top[0], "rival": best["score"]})
 
     # 7 audit
     fine, audits, exact = space.meshes[-1], [], False
@@ -455,6 +466,9 @@ def explain(r: dict[str, Any]) -> str:
     duels = [e for e in r["log"] if e["step"] == "duel"]
     if duels:
         lines.append(f"6. **Duel.** {len(duels)} rounds. They end with {duels[-1]['design']:.6g} for the design and {duels[-1]['rival']:.6g} for the best rival.")
+    folded = next((e for e in r["log"] if e["step"] == "fold"), None)
+    if folded:
+        lines[-1] += f" Folding the final design into simple rivals leaves {folded['design']:.6g} and {folded['rival']:.6g}."
     adopted = [e for e in r["log"] if e["step"] == "audit"]
     lines.append(f"{6 + bool(duels)}. **Audit.** {len(r['audits'])} audits" + (f", which found {len(adopted)} stronger rivals. Each one was adopted." if adopted else ", with no stronger rival.") +
                  (" Not checked, for lack of data: " + ", ".join(r["not_checked"]) + "." if r.get("not_checked") else ""))

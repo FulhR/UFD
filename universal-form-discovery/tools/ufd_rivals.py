@@ -33,7 +33,7 @@ Changes tried on a family
   free    a number that was fixed, equal or mirrored
   drop    a part
   swap    a part for another kind
-  tie     two numbers, or fix one at its usual value
+  tie     two numbers, or fix one at its usual value. Parts of two kinds can share a number with the same name and bounds
   reuse   give a number the value that another part already has
 Random combinations of two or three changes and families drawn at random are tried too.
 
@@ -71,6 +71,10 @@ SAME = 1e-4  # families with scores closer than this are not explored twice
 SCATTER = 0.1  # part of the budget for families drawn at random
 NEAR = 16  # changes that are settled at each step when a design with rules as constraints is simplified
 FRESH = 0.7  # trips from random points when the errors are known: they have many separate minima
+PRICE = 3.0  # of breaking a rule by one, in units of the score, while coming back from it
+TRIP = 60  # evaluations for each free number when a new family is settled
+CHAINS = 0.5  # part of that effort for whole chains of ties drawn at random
+BEAM = 5  # families kept at each of those steps
 LEAPS = 40  # random combinations of changes tried after each family
 
 # A layout is a tuple of (kind, slots). A slot is ("free", id), ("mirror", id) or ("fixed", unit value).
@@ -185,6 +189,9 @@ class Space:
             raise ValueError("a problem has terms or errors, not both")
         self.terms = raw.get("terms") or self.errors  # both are searched with many short trips. Only `ridge` tells them apart
         self.guard, self.crashes = False, 0
+        # Numbers of two kinds can be equal if they have the same name and the same bounds, as in magnets that point up and down
+        self.twins = {(a, b): [next((k for k, other in enumerate(self.names[b]) if other == name and self.bounds[a][j] == self.bounds[b][k]), None)
+                               for j, name in enumerate(self.names[a])] for a in self.names for b in self.names}
         if self.terms and not self.errors:
             try:
                 import scipy
@@ -243,7 +250,7 @@ class Space:
 
     # ---------------------------------------------------------- rules as constraints
 
-    def ridge(self, layout: Layout, u: list[float], budget: int, mesh: Any = None) -> tuple[float, list[float]]:
+    def ridge(self, layout: Layout, u: list[float], budget: int, mesh: Any = None, rescue: bool = True) -> tuple[float, list[float]]:
         """Improve a point along the edge of the rules. The score is one more variable, and every rule a constraint."""
         n, mesh, end = len(u), self.meshes[0] if mesh is None else mesh, self.used + budget
         best = (self.score(self.place(layout, u), mesh), list(u))
@@ -257,6 +264,12 @@ class Space:
         if min(first[1], default=0.0) >= 0 and abs(min(first[0]) - best[0]) > 1e-6 * max(1.0, abs(best[0])):
             raise TermsError(f"terms give {min(first[0]):.9g} for an allowed design, and the score gives {best[0]:.9g}")
         unit = max(1e-12, abs(min(first[0])), *(abs(v) for v in first[0]))
+        if rescue and min(first[1], default=0.0) < -1e-6:  # SLSQP is seldom able to come back from a broken rule
+            u = self.rescue(layout, u, first, unit, budget // 2, mesh)
+            value = self.score(self.place(layout, u), mesh)
+            best, first = max(best, (value, u), key=lambda b: b[0]), self._terms(layout, u, mesh)
+            if first is None or end - self.used < 2 * n + 2:
+                return best
         bad = [-1.0] * (len(first[0]) + len(first[1]))
 
         def limits(x):
@@ -278,7 +291,7 @@ class Space:
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore")
                     out = self._minimize(lambda x: -x[n], list(u) + [min(first[0]) / unit], jac=lambda x: slope, method="SLSQP", bounds=[(0, 1)] * n + [(None, None)],
-                                         constraints={"type": "ineq", "fun": limits}, callback=watch, options={"maxiter": max(1, budget // (n + 2)), "ftol": 1e-9})
+                                         constraints={"type": "ineq", "fun": limits}, callback=watch, options={"maxiter": max(1, (end - self.used) // (n + 2)), "ftol": 1e-9})
                 return [min(1.0, max(0.0, float(v))) if v == v else 0.5 for v in out.x[:n]], self.used
             except StopIteration:
                 return list(last), self.used
@@ -312,6 +325,45 @@ class Space:
         # looking at the score costs one evaluation for each step, which needs at least n + 1
         ufd_cancel.cancel(errors, list(u), (end - self.used) * (len(u) + 1) // (len(u) + 2), see)
         return best
+    def rescue(self, layout: Layout, u: list[float], first: tuple, unit: float, budget: int, mesh: Any) -> list[float]:
+        """Come back from broken rules while the score suffers least: linear programs inside a box that grows when they predict well. Breaking
+        a rule has a price, so that there is always a step even if the rules cannot all be met at once."""
+        import numpy as np
+        from scipy.optimize import linprog
+
+        def rows(found):
+            return np.array(found[0]) / unit, np.array(found[1], dtype=float)
+
+        def merit(found):
+            return found[0].min() - PRICE * max(0.0, -found[1].min())
+        n, end, box = len(u), self.used + budget, 0.05
+        x, here, slopes = np.array(u, dtype=float), rows(first), None
+        while self.used + (n if slopes is None else 0) < end and box > 1e-6:
+            if slopes is None:
+                slopes = np.zeros((len(here[0]), n)), np.zeros((len(here[1]), n))
+                for i in range(n):
+                    y, step = x.copy(), 1e-6 if x[i] < 0.5 else -1e-6
+                    y[i] += step
+                    found = self._terms(layout, [float(v) for v in y], mesh)
+                    if found is not None:
+                        for k, side in enumerate(rows(found)):
+                            slopes[k][:, i] = (side - here[k]) / step
+            table = np.block([[-slopes[0], np.ones((len(here[0]), 1)), np.zeros((len(here[0]), 1))], [-slopes[1], np.zeros((len(here[1]), 1)), -np.ones((len(here[1]), 1))]])
+            plan = linprog([0.0] * n + [-1.0, PRICE], A_ub=table, b_ub=np.concatenate(here), bounds=[(max(-box, -v), min(box, 1 - v)) for v in x] + [(None, None), (0, None)], method="highs")
+            if plan.x is None:
+                break
+            hope = plan.x[n] - PRICE * plan.x[n + 1] - merit(here)
+            if not hope > 1e-9:
+                break
+            new = np.clip(x + plan.x[:n], 0.0, 1.0)
+            found = self._terms(layout, [float(v) for v in new], mesh)
+            gained = merit(rows(found)) - merit(here) if found is not None else -math.inf
+            if gained > 0.1 * hope:
+                box = min(0.5, 2 * box) if gained > 0.7 * hope else box
+                x, here, slopes = new, rows(found), None
+            else:
+                box = min(box, float(np.abs(plan.x[:n]).max())) / 4
+        return [float(v) for v in x]
 
     def _terms(self, layout, u, mesh):
         self.used += 1
@@ -340,7 +392,7 @@ class Space:
                 start = max(trials, key=lambda v: self.score(self.place(layout, v)))
             else:
                 start = self.shake(best[1])
-            found = self.ridge(layout, start, min(end - self.used, 60 * (n + 2)))
+            found = self.ridge(layout, start, min(end - self.used, 60 * (n + 2)), rescue=False)  # many cheap trips do better here
             if found[0] > best[0]:
                 best = found
         return best
@@ -472,7 +524,7 @@ class Space:
                 if s[0] == "fixed" or shared.count(s[1]) > 1:
                     yield f"free {self.names[kind][j]} of {kind}", tuple(parts[:i] + [(kind, slots[:j] + (new(s),) + slots[j + 1:])] + parts[i + 1:])
                 if REUSE:  # one number of one part takes the value that another part already has
-                    held = {t[j] for k, (own, t) in enumerate(parts) if own == kind and k != i and t[j][0] != "fixed"}
+                    held = {t[at] for k, (own, t) in enumerate(parts) if k != i and (at := self.twins[kind, own][j]) is not None and t[at][0] != "fixed"}
                     for t in sorted(held | {reflect(t) for t in held}):
                         if t != s:
                             yield f"reuse {self.names[kind][j]} of {kind}", tuple(parts[:i] + [(kind, slots[:j] + (t,) + slots[j + 1:])] + parts[i + 1:])
@@ -503,7 +555,8 @@ class Space:
                     value = ("fixed", self.usual[kind][j])
                     yield f"fix {self.names[kind][j]} of {kind}", replace(s[1], reflect(value) if s[0] == "mirror" else value)
                 for k in range(i):
-                    t = parts[k][1][j] if parts[k][0] == kind else ("fixed", 0)
+                    at = self.twins[kind, parts[k][0]][j]
+                    t = parts[k][1][at] if at is not None else ("fixed", 0)
                     if t[0] != "fixed" and t[1] != s[1]:
                         same = t if s[0] == "free" else reflect(t)
                         yield f"tie {self.names[kind][j]} of {kind}", replace(s[1], same)
@@ -715,20 +768,6 @@ def simplify(space: Space, design: list, limit: int, deadline: int) -> list[tupl
             if size(new) < size(layout):
                 start = space.starts(new, layout, row["u"], origin, 1)[0]
                 trials.append((space.score(space.place(new, start)), len(trials), new, start, name))
-        if space.terms and trials:
-            # A tie almost always breaks a rule, so its score says little. The changes that move the design least are settled and compared
-            here = space.place(layout, row["u"])
-
-            def moved(t):
-                there = space.place(t[2], t[3])
-                if len(there) != len(here):
-                    return 0.0
-                return sum(abs(x - y) / (b[1] - b[0]) for (k, v), (_, w) in zip(here, there) for x, y, b in zip(v, w, space.bounds[k]))
-            tried = []
-            for t in sorted(trials, key=lambda t: (moved(t), t[1]))[:NEAR]:
-                value, start = space.ridge(t[2], t[3], 30 * (size(t[2]) + 2))
-                tried.append((value, t[1], t[2], start, t[4]))
-            trials = tried
         trials = [t for t in trials if t[0] > -math.inf]
         if not trials:
             break
@@ -745,7 +784,152 @@ def simplify(space: Space, design: list, limit: int, deadline: int) -> list[tupl
     return path
 
 
-def smaller(space: Space, design: list, limit: int, budget: int) -> list[tuple[int, float, Layout]]:
+def fold(space: Space, design: list, limit: int, deadline: int) -> list[tuple[int, float, Layout]]:
+    """The same as simplify along the edge of the rules, keeping several families at each step. The tie that costs least now can forbid the
+    ones that would cost least together, so one chain of ties misses good rivals."""
+    count, rows = 0, []
+    for kind, values in design:
+        rows.append((kind, tuple(("free", count + i) for i in range(len(values)))))
+        count += len(values)
+    layout, origin = space.tidy(tuple(rows))
+    flat = [Space._unit(b, v) for kind, values in design for b, v in zip(space.bounds[kind], values)]
+    space.fit(layout, [[flat[origin[i][1]] for i in range(count)]], 1, wide=False)
+    if space.known[layout]["u"] is None:
+        return []
+    path, beam = [(count, space.known[layout]["score"], layout)], [layout]
+    for now in range(count, limit, -1):
+        # No tie can improve a family, so those that are already below a simple rival are not followed
+        floor = max((r["score"] for f, r in space.known.items() if size(f) <= limit), default=-math.inf)
+        beam = [f for f in beam if space.known[f]["score"] > floor]
+        if not beam or space.used >= deadline:
+            break
+        share, trials = (deadline - space.used) // (2 * (now - limit) - 1), {}  # the last ties are the ones that cost
+        for layout in beam:
+            row = space.known[layout]
+            here = space.place(layout, row["u"])
+            for name, changed in space.simpler(layout):
+                new, origin = space.tidy(changed)
+                if size(new) == now - 1 and not name.startswith("drop"):  # designs with fewer parts are folded apart
+                    start = _between(changed, layout, row["u"], origin, size(new))
+                    trials.setdefault(layout, {}).setdefault(new, (_moved(here, space.place(new, start), space), start, name))
+        trip = TRIP * (now + 2)
+        room, chosen = max(2 * BEAM, share // 2 // trip), {}
+        queues = [sorted(((v[0], i, new, v[1], v[2], parent) for i, (new, v) in enumerate(found.items())), key=lambda t: t[:2]) for parent, found in trials.items()]
+        for k in range(2 * NEAR):  # each family of the beam sends its nearest changes in turn
+            for rows in queues:
+                if k < len(rows) and len(chosen) < room:
+                    chosen.setdefault(rows[k][2], rows[k])
+        for new, (_, _, _, start, name, parent) in chosen.items():
+            fresh = new not in space.known
+            space.fit(new, [start], trip, wide=False)
+            if fresh:
+                space.known[new].update(parent=parent, change="simplify the design: " + name)
+        beam = _best(space, chosen, 2 * BEAM)
+        for new in beam:  # a second look, because one trip often stops early
+            space.trail(new, max(trip, share // 2 // (2 * BEAM)))
+        beam = _best(space, beam, BEAM)
+        path += [(now - 1, space.known[f]["score"], f) for f in beam[:1]]
+    for f in beam if beam and size(beam[0]) <= limit else []:
+        space.settle(f)
+    return path
+
+
+def _chain(space: Space, design: list, limit: int) -> tuple[Layout, list[float]]:
+    """One random chain of ties, from a design in units of the bounds to a family with `limit` numbers and values for them."""
+    rows, u = [], []
+    for kind, values in design:
+        rows.append((kind, [("free", len(u) + j) for j in range(len(values))]))
+        u += values
+    left = set(range(len(u)))
+    while len(left) > limit:
+        best = None
+        for i, (kind, slots) in enumerate(rows):
+            for j, s in enumerate(slots):
+                if s[0] == "fixed":
+                    continue
+                value = u[s[1]] if s[0] == "free" else 1 - u[s[1]]
+                usual = space.usual[kind][j]
+                options = [] if usual is None else [(abs(value - usual), s, ("fixed", usual))]
+                for other, row in rows[:i]:
+                    at = space.twins[kind, other][j]
+                    t = row[at] if at is not None else s
+                    if t[0] != "fixed" and t[1] != s[1]:
+                        there = u[t[1]] if t[0] == "free" else 1 - u[t[1]]
+                        options += [(abs(value - there), s, t), (abs(1 - value - there), s, reflect(t))]
+                for cost, old, new in options:
+                    cost += space.rng.expovariate(8)
+                    if best is None or cost < best[0]:
+                        best = cost, old, new
+        if best is None:
+            break
+        _, old, new = best
+        if old[0] == "mirror":  # what the number itself becomes
+            new = reflect(new)
+        if new[0] != "fixed":
+            u[new[1]] = (u[new[1]] + (u[old[1]] if new[0] == "free" else 1 - u[old[1]])) / 2
+        for _, slots in rows:
+            for j, s in enumerate(slots):
+                if s[0] != "fixed" and s[1] == old[1]:
+                    slots[j] = new if s[0] == "free" else reflect(new)
+        left.discard(old[1])
+    layout, origin = space.tidy(tuple((k, tuple(slots)) for k, slots in rows))
+    return layout, [u[origin[i][1]] if origin[i][0] == "free" else 1 - u[origin[i][1]] for i in range(size(layout))]
+
+
+def plunge(space: Space, designs: list, limit: int, deadline: int) -> None:
+    """Whole chains of ties down to a simple family, drawn at random with preference for numbers that are already close, and settled only at
+    the end. Cheap when many ties are needed, where fold follows few of the possible orders."""
+    starts = [[(kind, [Space._unit(b, v) for b, v in zip(space.bounds[kind], values)]) for kind, values in design] for design in designs]
+    begun, reached, idle = space.used, [], 0
+    while space.used < begun + (deadline - begun) * 2 // 3 and idle < 500:
+        design = list(starts[min(len(starts) - 1, int(space.rng.expovariate(0.7)))])
+        if len(design) < space.most and space.rng.random() < 0.5:  # equal copies of a part cost no numbers
+            for _ in range(space.rng.randint(1, space.most - len(design))):
+                at = space.rng.randrange(len(design))
+                design.insert(space.rng.randint(0, len(design)) if space.ordered else at, design[at])
+        layout, u = _chain(space, design, limit)
+        idle += 1
+        if size(layout) <= limit and layout not in space.known:
+            space.fit(layout, [u], TRIP * (size(layout) + 2), wide=False)
+            space.known[layout].update(change="simplify the design: many ties at once")
+            reached.append(layout)
+            idle = 0
+    ranked = _best(space, reached, 2 * BEAM)
+    for layout in ranked:
+        space.trail(layout, max(1, (deadline - space.used) // len(ranked)))
+
+
+def _moved(here: list, there: list, space: Space) -> float:
+    if [k for k, _ in here] != [k for k, _ in there]:
+        return 0.0
+    return sum(abs(x - y) / (b[1] - b[0]) for (k, v), (_, w) in zip(here, there) for x, y, b in zip(v, w, space.bounds[k]))
+
+
+def _between(changed: Layout, parent: Layout, u: list[float], origin: dict, count: int) -> list[float]:
+    """Numbers for a family with one more tie: numbers that become equal meet in the middle."""
+    held: dict = {}
+    for (_, now), (_, old) in zip(changed, parent):
+        for a, b in zip(now, old):
+            if a[0] != "fixed":
+                value = b[1] if b[0] == "fixed" else u[b[1]] if b[0] == "free" else 1 - u[b[1]]
+                held.setdefault(a[1], []).append(value if a[0] == "free" else 1 - value)
+    mean = {k: sum(v) / len(v) for k, v in held.items()}
+    return [mean[s[1]] if s[0] == "free" else 1 - mean[s[1]] for s in (origin[i] for i in range(count))]
+
+
+def _best(space: Space, layouts: Any, count: int) -> list:
+    """The best families without repeating a score."""
+    out = []
+    for f in sorted(layouts, key=lambda f: -space.known[f]["score"]):
+        value = space.known[f]["score"]
+        if value > -math.inf and all(abs(value - space.known[g]["score"]) > 1e-6 * abs(value) for g in out):
+            out.append(f)
+            if len(out) == count:
+                break
+    return out
+
+
+def smaller(space: Space, design: list, limit: int, budget: int, chains: float = 0.0) -> list[tuple[int, float, Layout]]:
     """Simplify the design, and also the best designs with fewer parts. With conflicting rules, the best simple family often comes from one
     of these and not from the full design, whose parts work together."""
     ladder = [design]
@@ -761,17 +945,42 @@ def smaller(space: Space, design: list, limit: int, budget: int) -> list[tuple[i
             for place, (kind, slots) in enumerate(layout):
                 for s, v, b in zip(slots, rest[order[place]][1], space.bounds[kind]):
                     u[s[1]] = Space._unit(b, min(b[1], max(b[0], v)))
-            value, u = space.patrol(layout, u, budget // (4 * len(design) * len(ladder[-1])), 0.2)
+            value, u = space.patrol(layout, u, budget // (6 * len(design) * len(ladder[-1])), 0.2)
             tried.append((value, -i, layout, u))
         value, _, layout, u = max(tried, key=lambda t: t[:2])
         if value == -math.inf:
             break
-        value, u = space.patrol(layout, u, budget // (4 * len(design)), 0.3)
+        value, u = space.patrol(layout, u, budget // (6 * len(design)), 0.3)
         ladder.append(space.place(layout, u))
-    path, end = [], space.used + budget // 2
-    for k, one in enumerate(reversed(ladder)):  # the smallest first: they are the quickest
-        path += simplify(space, one, limit, space.used + max(1, (end - space.used) // (len(ladder) - k)))
+    path, end = [], space.used + budget * 2 // 3
+    ladder.reverse()  # the smallest first: they are the quickest. One that is no better than a smaller one adds nothing
+    values = [space.score(one) for one in ladder]
+    useful = [one for k, one in enumerate(ladder) if values[k] > max(values[:k], default=-math.inf) + SAME * abs(values[k])]
+    if chains and useful:
+        plunge(space, useful[::-1], limit, space.used + int((end - space.used) * chains))
+    for k, one in enumerate(useful):
+        path += fold(space, one, limit, space.used + max(1, (end - space.used) // (len(useful) - k)))
     return path
+
+
+def shortest(space: Space, design: list, budget: int) -> dict | None:
+    """The best simple rival that comes from folding a design, without looking for other families."""
+    space.used, space.effort = 0, budget // 400
+    space.settling = 2 * min(FIT, max(SMALL[1], budget // 600))
+    smaller(space, [(kind, list(v)) for kind, v in design], space.numbers, budget * 4 // 5, CHAINS)
+    rows = sorted((f for f, r in space.known.items() if size(f) <= space.numbers and r["score"] > -math.inf), key=lambda f: -space.known[f]["score"])[:3]
+    if not rows:
+        return None
+    for f in rows:
+        space.trail(f, max(1, (budget - space.used) // len(rows)))
+    return max((_row(space, f) for f in rows), key=lambda r: r["score"])
+
+
+def _row(space: Space, layout: Layout) -> dict:
+    row = space.known[layout]
+    value, u = space.polish(layout, row["u"])
+    return {"family": space.tell(layout), "numbers": size(layout), "score": value, "search_score": row["score"], "design": space.place(layout, u),
+            "from": row.get("change", "given"), "layout": layout}
 
 
 def hunt(raw: Any, budget: int = 200_000, seed: int = 0) -> dict[str, Any]:
@@ -788,7 +997,7 @@ def hunt(raw: Any, budget: int = 200_000, seed: int = 0) -> dict[str, Any]:
         given.append(space.settle(layout)["score"])
     if max(given) == -math.inf:
         raise ValueError("no allowed point was found for the given rivals")
-    path = [] if not space.design else smaller(space, space.design, limit, budget // 2) if space.terms else simplify(space, space.design, limit, budget // 3)
+    path = [] if not space.design else smaller(space, space.design, limit, budget // 3) if space.terms else simplify(space, space.design, limit, budget // 3)
     reserve, done = budget * 7 // 10, 0  # along the edge of the rules, a family needs many trips
     _scatter(space, limit, int(budget * SCATTER))
     for width in range(1, WIDTH + 1):  # the best family of each size first, so that a small budget also reaches the larger ones
