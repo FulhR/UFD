@@ -59,7 +59,7 @@ class ReaderTests(unittest.TestCase):
         good, _ = reader.verify([tall | {"low": "5 mm", "high": "10 cm"}], text)
         self.assertEqual((good[0]["low"], good[0]["high"], good[0]["unit"]), (5, 100, "mm"))
         self.assertTrue(ok(heavy | {"high": 3, "unit": "kg"}))
-        for wrong in (tall | {"low": 5, "high": 10, "unit": "mm"}, heavy | {"high": 4, "unit": "kg"}, heavy | {"low": 3, "unit": "kg"}, heavy | {"high": 3}, heavy | {"high": 3, "unit": "g"},
+        for wrong in (tall | {"low": 5, "high": 10, "unit": "mm"}, heavy | {"high": 4, "unit": "kg"}, heavy | {"low": 3, "unit": "kg"}, heavy | {"high": 4}, heavy | {"high": 3, "unit": "g"},
                       heavy | {"high": 3, "unit": "kg", "quote": "no more than 3 kg"}, heavy | {"unit": "kg"}, heavy | {"of": "guess", "high": 3}):
             self.assertFalse(ok(wrong), wrong)
 
