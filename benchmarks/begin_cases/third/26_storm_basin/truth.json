@@ -1,0 +1,10 @@
+{"goal": {"result": "max_level", "way": "min"},
+ "limits": [{"of": "condition", "name": "floor_area", "low": 6000, "high": 6000},
+            {"of": "result", "name": "small_release", "low": null, "high": 0.15},
+            {"of": "result", "name": "large_release", "low": null, "high": 1.1},
+            {"of": "count", "name": "count", "low": null, "high": 3},
+            {"of": "property", "name": "diameter", "low": 0.1, "high": 0.4, "kind": "Orifice"},
+            {"of": "property", "name": "length", "low": null, "high": 5, "kind": "Weir"}],
+ "same": [],
+ "ordered": false,
+ "removed": {"topic": "condition", "name": "floor_area"}}

@@ -1,0 +1,9 @@
+{"goal": {"result": "mass", "way": "min"},
+ "limits": [{"of": "result", "name": "ratio", "low": 25, "high": 25},
+            {"of": "condition", "name": "input_torque", "low": 40, "high": 40},
+            {"of": "result", "name": "contact_stress", "low": null, "high": 600},
+            {"of": "count", "name": "count", "low": null, "high": 3},
+            {"of": "property", "name": "face_widths", "low": 20, "high": 60}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "contact_stress"}}
