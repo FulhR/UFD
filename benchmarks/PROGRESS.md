@@ -474,3 +474,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** Reading free text by rules invented facts, so an agent reads and the tool checks. The third round failed on classes behind two calls, exact results, and ranges that shrank too early. All but the coils and one missing limit are corrected on the same cases, without new evidence.
 
 **Next priority.** Measure the corrected tool on problems written by people.
+
+## 2026-12-28 · Problems that cancel errors
+
+**Question.** Why does UFD fail with coils, and does the correction work on other problems?
+
+**Result.** [Protocol](CANCELLATION_PROTOCOL.md) · [Results](CANCELLATION.md). Goal met: 18 of 18 reserved cases right in six new fields, against 6 before. It needs the signed errors of the design. With only the score, 8.
+
+**What went wrong.** The referee of the earlier test was weak with coils. Two conclusions that counted as right were not, and the figures were corrected.
+
+**Next priority.** Let the tool that writes problems from a simulator find the errors by itself, and judge the other subjects again with a stronger referee.

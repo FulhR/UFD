@@ -44,7 +44,7 @@ You give a field with several questions. The tool checks each program against kn
 |---|---|
 | `advantage` | The free design beats every rival found within the limit of free numbers, after the audit |
 | `no advantage` | A simple rival does as well |
-| `undecided` | The programs fail their known results, or the audit found an error that a stronger rival does not correct |
+| `undecided` | The programs fail their known results, the audit found an error that a stronger rival does not correct |
 
 `report.md` explains each step. Report the checks that were not made, and supply what they need: a second method, rules about what can be made, new samples.
 With three meshes or more, the last one is kept for the audit. If it changes the gain, both are settled and measured on it.
