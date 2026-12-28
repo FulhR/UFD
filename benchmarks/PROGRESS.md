@@ -596,3 +596,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first model treated the winding as a perfect sheet and promised more than twice what real wire gives. Drawing the real path of the wire corrected it.
 
 **Next priority.** Build one petal sheet and measure its heat, because the hot spot decides the power.
+
+## 2026-12-28 · A two-seat car around the motor
+
+**Question.** Which architecture moves two people with the least energy without giving up the 1,200 hp?
+
+**Result.** [Protocol](PETAL_CAR_PROTOCOL.md) · [Results](PETAL_CAR.md). Three slender hulls: 1,064 kg with two people, 2.45 s to 100 km/h and 7.1 kWh per 100 km at 110 km/h. All the power reaches the ground from 197 km/h with two people and from 205 with the driver, against 200 asked. The energy goal holds in 46% of 400 uncertain cases and the power goal in 16%.
+
+**What went wrong.** The first bridges looked good in the air, but they were too thin to hold the arms of the suspension. Drawing the real parts showed it, and the final shape has about 9% more drag. The air simulation failed one of its three checks, a blunt slope of 35 degrees.
+
+**Next priority.** A check of the air by another program or a scale model, because the drag decides the energy goal.
