@@ -3,6 +3,7 @@
 SI units. Sources of every number are in benchmarks/COLD_COAST.md.
 """
 import math
+from bisect import bisect_right
 from functools import lru_cache
 
 import numpy as np
@@ -24,6 +25,16 @@ PESSIMISTIC = {
 WIDTH, THICK = 4e-3, 0.11e-3
 # (T, B, A) for a 4 mm tape, field normal to it
 TAPE = [(20, 5, 663), (20, 10, 412), (30, 2, 681), (30, 5, 448), (30, 7, 357), (50, 3, 242)]
+
+
+def interp(x, xs, ys):
+    """Straight lines between points, constant outside. Faster than NumPy for one number."""
+    if x <= xs[0]:
+        return ys[0]
+    if x >= xs[-1]:
+        return ys[-1]
+    i = bisect_right(xs, x)
+    return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1])
 
 
 def _fit():
@@ -72,23 +83,27 @@ def _shape(alpha, beta, n):
     return peak, hoop
 
 
-def shape(alpha, beta, n=16):
+def shape(alpha, beta, n=32):
     """Interpolated in a grid of logarithms, so that a search is fast."""
     x, y = math.log(alpha - 1) * 5, math.log(beta) * 5
     i, k = math.floor(x), math.floor(y)
     u, v = x - i, y - k
-    total = np.zeros(2)
+    peak = hoop = 0.0
     for p, wp in ((i, 1 - u), (i + 1, u)):
         for q, wq in ((k, 1 - v), (k + 1, v)):
-            total += wp * wq * np.array(_shape(1 + math.exp(p / 5), math.exp(q / 5), n))
-    return total
+            one, two = _shape(1 + math.exp(p / 5), math.exp(q / 5), n)
+            peak += wp * wq * one
+            hoop += wp * wq * two
+    return peak, hoop
 
 
 # --- heat capacity (J/kg/K) -------------------------------------------------
 T_CU = [20, 30, 40, 50, 60, 80, 100, 200, 300]
 C_CU = [6.7, 27, 60, 99, 137, 205, 254, 356, 385]
-T_ICE = [20, 30, 40, 50, 60, 80, 100]
-C_ICE = [90, 180, 270, 350, 418, 561, 676]
+T_ICE = [20, 30, 40, 50, 60, 80, 100, 200]
+C_ICE = [90, 180, 270, 350, 418, 561, 676, 1170]
+T_AL = [50, 100, 150, 200, 300]
+C_AL = [142, 481, 684, 797, 902]
 
 
 # --- coolers: (T, W of lift) at full power, input W, least input W ------------
@@ -106,14 +121,14 @@ def lift(cooler, temperature, data):
     t, q, *_ = COOLERS[cooler]
     if temperature > t[-1]:
         t, q, *_ = COOLERS["GT"]
-    return data["lift"] * float(np.interp(temperature, t, q))
+    return data["lift"] * float(interp(temperature, t, q))
 
 
 def restart_energy(cooler, temperature, mass=0.3):
     """Joules at the wall to cool the bare cold tip and its block from room temperature."""
     grid = np.linspace(temperature, WARM, 60)
     mid, step = (grid[1:] + grid[:-1]) / 2, grid[1] - grid[0]
-    seconds = sum(mass * np.interp(t, T_CU, C_CU) * step / max(lift(cooler, t, NOMINAL), 0.3) for t in mid)
+    seconds = sum(mass * interp(t, T_CU, C_CU) * step / max(lift(cooler, t, NOMINAL), 0.3) for t in mid)
     return seconds * (COOLERS[cooler][2] / SUPPLY + FAN)
 
 
@@ -147,7 +162,7 @@ def leaks(c, hole, layers, shells, ice, data, face):
     mass = c["mass"] + 1.15 * ice + 0.5
     fibre = 2 * 2 * 5 * 9.81 * mass / 600e6
     return {
-        "insulation": data["mli"] * 30 / layers * outer,
+        "insulation": blanket(layers, WARM, 45.0, data) * outer,
         "hole": data["wall"] / (1 + shells) * 2 * math.pi * (hole / 2 + 1e-3) * (length + 2 * t),
         "supports": fibre * data["fibre"] * 255 / 0.1,
         "wires": 0.010,
@@ -156,24 +171,42 @@ def leaks(c, hole, layers, shells, ice, data, face):
     }, mass
 
 
-def duty(leak, t1, t2, copper, ice, cooler, data, restart, face_resistance=True):
-    """Mean wall power of a cooler that brings the mass from t2 to t1 and then stops."""
-    grid = np.linspace(t1, t2, 9)
-    mid, step = (grid[1:] + grid[:-1]) / 2, grid[1] - grid[0]
-    stored = on = 0.0
-    for t in mid:
-        heat = (copper * np.interp(t, T_CU, C_CU) + ice * np.interp(t, T_ICE, C_ICE)) * step
-        low, high = 0.0, lift(cooler, t, data)
-        for _ in range(30):                       # tip is colder than the magnet
-            q = (low + high) / 2
-            low, high = (q, high) if q < lift(cooler, t - q / data["contact"], data) else (low, q)
-        if low <= 1.2 * leak:
+def heat_flow(cooler, temperature, data):
+    """Watts that the cooler takes from a body through the pressed joint: its tip is colder."""
+    low, high = 0.0, lift(cooler, temperature, data)
+    for _ in range(16):
+        q = (low + high) / 2
+        low, high = (q, high) if q < lift(cooler, temperature - q / data["contact"], data) else (low, q)
+    return low
+
+
+def cooling_time(cooler, t1, t2, capacity, leak, data, steps=5):
+    """(J stored, s of cooler) to bring a body from t2 to t1, or None if it cannot."""
+    step = (t2 - t1) / steps
+    stored = seconds = 0.0
+    for i in range(steps):
+        t = t1 + (i + 0.5) * step
+        q = heat_flow(cooler, t, data)
+        if q <= 1.2 * leak:
             return None
-        stored += heat
-        on += heat / (low - leak)
-    off = stored / leak
-    joules = on * (COOLERS[cooler][2] / SUPPLY + FAN) + (restart_energy(cooler, t1) / data["lift"] if restart else 0)
-    return {"power": joules / (on + off) + STANDBY, "on_h": on / 3600, "off_h": off / 3600}
+        heat = capacity(t) * step
+        stored, seconds = stored + heat, seconds + heat / (q - leak)
+    return stored, seconds
+
+
+def wall(cooler):
+    return COOLERS[cooler][2] / SUPPLY + FAN
+
+
+def duty(leak, t1, t2, copper, ice, cooler, data, restart):
+    """Mean wall power of a cooler that brings the mass from t2 to t1 and then stops."""
+    run = cooling_time(cooler, t1, t2, lambda t: copper * interp(t, T_CU, C_CU) + ice * interp(t, T_ICE, C_ICE),
+                       leak, data)
+    if run is None:
+        return None
+    off = run[0] / leak
+    joules = run[1] * wall(cooler) + (restart_energy(cooler, t1) / data["lift"] if restart else 0)
+    return {"power": joules / (run[1] + off) + STANDBY, "on_h": run[1] / 3600, "off_h": off / 3600}
 
 
 def steady(leak, temperature, cooler, data):
@@ -185,7 +218,7 @@ def steady(leak, temperature, cooler, data):
     return max(least, top * (leak + idle) / (full + idle)) / SUPPLY + STANDBY
 
 
-BOUNDS = [(3e-3, 90e-3), (8e-3, 150e-3), (0, 3), (15, 60), (0, 12), (30, 48), (1, 18)]
+BOUNDS = [(3e-3, 90e-3), (8e-3, 150e-3), (0, 3), (15, 60), (0, 12), (30, 65), (1, 18)]
 
 
 def evaluate(x, field, hole, data, kind, cooler):
@@ -194,13 +227,14 @@ def evaluate(x, field, hole, data, kind, cooler):
     kind: "coast" takes the cooler away between runs, "cycle" leaves it joined,
     "steady" never stops, "leads" is steady with permanent current leads.
     """
-    build, b, shells, layers, ice, t1, swing = x
+    build, b, shells, layers, ice, t1, swing = map(float, x)
     shells = int(round(shells))
     still = kind in ("steady", "leads")
     hot = t1 if still else t1 + swing
     ice = 0.0 if still else ice
     c = coil((build, b, shells), field, hole, data, hot)
-    bad = max(0, c["current"] / c["allowed"] - 1) + max(0, c["stress"] / 400e6 - 1)
+    bad = max(0, (hot - 50) / 10) if not still else max(0, (hot - 65) / 10)   # end of the tape data
+    bad += max(0, c["current"] / c["allowed"] - 1) + max(0, c["stress"] / 400e6 - 1)
     if bad:
         return 1e4 * (1 + bad), None
     face = 0.015 * data["wall"] / 5 if kind == "coast" else (data["idle"] * (WARM - hot) if kind == "cycle" else 0)
@@ -218,3 +252,83 @@ def evaluate(x, field, hole, data, kind, cooler):
         return 5e3 + leak, None
     return power, {**c, **run, "leak": leak, "parts": parts, "cold_mass": mass, "ice": ice,
                    "shells": shells, "layers": layers, "t1": t1, "t2": hot, "cooler": cooler, "kind": kind}
+
+
+# --- one cooler that visits two bodies by turns: a cold shield and then the coil -----------
+def blanket(layers, hot, cold, data):
+    """W/m2 through 10 layers/cm. Modified Lockheed equation, times 3 to give the 1 W/m2 of the LHC."""
+    mean = (hot + cold) / 2
+    solid = 2.4e-4 * (0.017 + 7e-6 * (800 - mean) + 0.0228 * math.log(mean)) * 10**2.63 * (hot - cold)
+    light = 5.39e-10 * 0.031 * (hot**4.67 - cold**4.67)
+    return 3 * data["mli"] * (solid + light) / layers
+
+
+VISIT_BOUNDS = [(3e-3, 90e-3), (8e-3, 150e-3), (15, 60), (3, 20), (0, 12), (0, 12), (30, 49), (1, 18), (80, 190), (0, 3)]
+
+
+def visit(x, field, hole, data, cooler):
+    """x: build, half length, outer layers, inner layers, ice of the coil, ice of the shield,
+    coldest T of the coil, its swing, warmest T of the shield, floating shells in the hole. Returns (power, detail)."""
+    build, b, outer, inner, ice, shield_ice, t1, swing, ts2, shells = map(float, x)
+    shells = int(round(shells))
+    hot = t1 + swing
+    # hole: wall 1 mm, gap 1.5 for each floating shell and one more, shield 1, gap 1.5, former 1.5
+    c = coil((build, b, 1 + shells), field, hole, data, hot)
+    bad = max(0, (hot - 50) / 10) + max(0, c["current"] / c["allowed"] - 1) + max(0, c["stress"] / 400e6 - 1)
+    if bad:
+        return 1e4 * (1 + bad), None
+    ice_length = ice / (920 * math.pi * (c["a2"] ** 2 - c["a1"] ** 2))
+    length = 2 * b + ice_length + 0.01
+    r1 = c["a2"] + 3e-3 + inner / 2000
+    cold_area = 2 * math.pi * r1 * (length + inner / 1000) + 2 * math.pi * r1**2
+    rs = c["a2"] + 5e-3 + inner / 1000
+    ls = length + 2 * inner / 1000 + 4e-3
+    ro = rs + outer / 2000
+    warm_area = 2 * math.pi * ro * (ls + outer / 1000) + 2 * math.pi * ro**2
+    shield_area = 2 * math.pi * rs * ls + 2 * math.pi * rs**2
+    shield = 2700 * 1e-3 * shield_area
+    mass = c["mass"] + 1.15 * ice + 0.5
+    total = mass + shield + 1.15 * shield_ice
+    fibre = 2 * 2 * 5 * 9.81 / 600e6 * data["fibre"] / 0.05       # half of the length on each side
+    glow = (ts2 / WARM) ** 4
+    cold = {
+        "insulation": blanket(inner, ts2, t1, data) * cold_area,
+        "hole": data["wall"] * glow * 2 * math.pi * (hole / 2 + 3.5e-3 + 1.5e-3 * shells) * length,
+        "supports": fibre * mass * (ts2 - t1),
+        "wires": 0.010 * (ts2 - t1) / 255 * 2,
+        "joints": 4 * data["joint"] * c["pancakes"] * c["current"] ** 2,
+        "cooler joint": 0.003 * data["wall"] / 5,
+    }
+    leak = sum(cold.values())
+    run = cooling_time(cooler, t1, hot, lambda t: (c["mass"] + 0.5) * interp(t, T_CU, C_CU) + ice * interp(t, T_ICE, C_ICE),
+                       leak, data)
+    if run is None:
+        return 5e3 + leak, None
+    period = run[0] / leak + run[1]
+    ts1 = ts2
+    for _ in range(4):                            # the shield warms from ts1 to ts2 in one period
+        warm = {
+            "insulation": blanket(outer, WARM, ts1, data) * warm_area,
+            "hole": data["wall"] / (1 + shells) * 2 * math.pi * (hole / 2 + 1e-3) * (ls + 2 * outer / 1000),
+            "supports": fibre * total * (WARM - ts1),
+            "wires": 0.010 * (WARM - ts1) / 255 * 2,
+            "cooler joint": 0.015 * data["wall"] / 5,
+        }
+        leak_s = sum(warm.values())
+        mid = (ts1 + ts2) / 2
+        capacity = shield * interp(mid, T_AL, C_AL) + shield_ice * interp(mid, T_ICE, C_ICE)
+        ts1 = max(60.0, ts2 - leak_s * period / capacity)
+    if ts2 - leak_s * period / capacity < 60:
+        return 4e3 + leak_s * period / capacity, None
+    first = cooling_time(cooler, ts1, ts2, lambda t: shield * interp(t, T_AL, C_AL) + shield_ice * interp(t, T_ICE, C_ICE),
+                         leak_s, data)
+    if first is None:
+        return 5e3 + leak_s, None
+    start = restart_energy(cooler, t1) / data["lift"]
+    joules = (run[1] + first[1]) * wall(cooler) + start
+    return joules / period + STANDBY, {
+        **c, "power": joules / period + STANDBY, "leak": leak, "parts": cold, "shield_leak": leak_s,
+        "shield_parts": warm, "period_h": period / 3600, "on_h": run[1] / 3600, "shield_on_h": first[1] / 3600,
+        "start_share": start / joules, "cold_mass": mass, "mass_inside": total, "ice": ice, "shield_ice": shield_ice,
+        "shells": shells, "outer": outer, "inner": inner, "t1": t1, "t2": hot, "ts1": ts1, "ts2": ts2, "cooler": cooler, "kind": "visit",
+        "outside": [ro + outer / 2000 + 5e-3, ls + 2 * outer / 1000 + 10e-3]}

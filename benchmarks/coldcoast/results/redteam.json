@@ -1,0 +1,155 @@
+{
+ "schema": "ufd.redteam.v4",
+ "name": "visiting cooler, 5 T",
+ "claim": 2.022562997350872,
+ "verdict": "overstated",
+ "gain_left": 0.7823513804699637,
+ "errors": [
+  "rules"
+ ],
+ "not_checked": [
+  "mesh",
+  "gaps",
+  "runs",
+  "samples",
+  "families"
+ ],
+ "checks": [
+  {
+   "check": "claim",
+   "status": "ok",
+   "found": "the program gives the claimed gain, 202.26%",
+   "numbers": {
+    "design": 143.61015809145587,
+    "rival": 47.51201312399005,
+    "gain": 2.0226073081071654
+   }
+  },
+  {
+   "check": "rival",
+   "status": "ok",
+   "found": "optimizing the rival leaves a gain of 202.24%. Its numbers [4, 5] end at the edge of their bounds: wider ones may give a stronger rival",
+   "numbers": {
+    "before": 47.51201312399005,
+    "after": 47.51473409492913,
+    "rival": [
+     0.031916603959967205,
+     0.031030203111857415,
+     2.7981863500742934,
+     60.0,
+     0.0,
+     48.999855686302176,
+     1.0001011821207937
+    ],
+    "gain": 2.02243421597475,
+    "at_edge": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "check": "mesh",
+   "status": "not checked",
+   "found": "only one mesh was given",
+   "numbers": {}
+  },
+  {
+   "check": "simulator",
+   "status": "ok",
+   "found": "5 known results or methods agree",
+   "numbers": {
+    "comparisons": [
+     {
+      "known": "tape at 30 K and 7 T, A",
+      "expected": 357,
+      "computed": 351.68803700172845
+     },
+     {
+      "known": "tape at 50 K and 3 T, A",
+      "expected": 242,
+      "computed": 245.1604473535015
+     },
+     {
+      "known": "LHC insulation, W/m2",
+      "expected": 1.0,
+      "computed": 0.974130165056277
+     },
+     {
+      "known": "centre field, second program",
+      "expected": 5.0,
+      "computed": 5.0004138943130885
+     },
+     {
+      "known": "mean power, second program",
+      "expected": 6.963295725662844,
+      "computed": 6.362915215943835
+     }
+    ]
+   }
+  },
+  {
+   "check": "gaps",
+   "status": "not checked",
+   "found": "no limits were given that must hold at every point",
+   "numbers": {}
+  },
+  {
+   "check": "build",
+   "status": "ok",
+   "found": "the design meets the rules about what can be made",
+   "numbers": {
+    "rules": [
+     {
+      "rule": "coil below 50 K",
+      "margin": 0.00023618387286106213
+     },
+     {
+      "rule": "at least 3 mm of winding",
+      "margin": 0.032127080626594105
+     }
+    ]
+   }
+  },
+  {
+   "check": "rules",
+   "status": "error",
+   "found": "without the rule 'cooler that leaks half as much when off' the gain is 78.24%; without the rule 'three times more radiation' the gain is 107.44%",
+   "numbers": {
+    "rules": [
+     {
+      "without": "cooler that leaks half as much when off",
+      "design": 143.645680768543,
+      "rival": 80.59335681085906,
+      "gain": 0.7823513804699637
+     },
+     {
+      "without": "three times more radiation",
+      "design": 83.40344996062029,
+      "rival": 40.205426556448344,
+      "gain": 1.074432660066969
+     }
+    ]
+   }
+  },
+  {
+   "check": "runs",
+   "status": "not checked",
+   "found": "the search was not repeated with other seeds",
+   "numbers": {}
+  },
+  {
+   "check": "samples",
+   "status": "not checked",
+   "found": "it was not said whether the scores use a sample that the search could adjust to",
+   "numbers": {}
+  },
+  {
+   "check": "families",
+   "status": "not checked",
+   "found": "it was not said what a rival can be made of, so other kinds of rival were not tried",
+   "numbers": {}
+  }
+ ],
+ "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+}

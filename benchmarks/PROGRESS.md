@@ -566,3 +566,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** A long list of physical effects hardly helped, because the model already knows them. One problem was lost because the solver improved a number that was not the one asked.
 
 **Next priority.** Put the effort where the gains came from: the floor, the largest loss and what every design takes for granted. Measure again with problems and referees that are not the same model.
+
+## 2026-12-28 · A strong steady field with little electricity
+
+**Question.** Starting from the result, how little power can hold 5 T or more in a 20 mm hole at room temperature?
+
+**Result.** [Protocol](COLD_COAST_PROTOCOL.md) · [Results](COLD_COAST.md). About 7 W in calculation, with one cooler that visits a shield and then the coil. The best ordinary design needs 21 W. In part: the advantage depends on how much a cooler leaks when it is off, and with every datum pessimistic it disappears.
+
+**What went wrong.** The first rival had the same poor thermal joint as our design, although its cooler can be bolted. The correction took its power from 28 to 21 W. The first search also used the tape formula up to 63 K, beyond its data.
+
+**Next priority.** Measure the leak of the real cooler when it is off, and its lift between 35 and 50 K. Those two numbers decide.
