@@ -1,0 +1,17 @@
+{
+ "staircase, 21 um": {
+  "second_program": 0.1624,
+  "error": 0.0035,
+  "main": 0.163
+ },
+ "magnetic, 42 um": {
+  "second_program": 0.3967,
+  "error": 0.0042,
+  "main": 0.3806
+ },
+ "best rival": {
+  "second_program": 0.2612,
+  "error": 0.0038,
+  "main": 0.2549
+ }
+}
