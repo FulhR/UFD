@@ -366,7 +366,7 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         if not claim > space.margin:
             text = "a simple rival does as well as the best free design found"
             alone = max((e["alone"] for e in log if e["step"] == "duel" and e["alone"] is not None), default=-math.inf)
-            if top and redteam.gain(best["score"], alone) > space.margin:  # a free design can copy the rival, so this search is not good enough
+            if top and alone > -math.inf and redteam.gain(best["score"], alone) > space.margin:  # a free design can copy the rival, so this search is not good enough
                 text = "the searches of a free design from nothing did not even reach the best simple rival, so they can also miss better designs"
                 return result | {"conclusion": "undecided", "gain": 0.0, "why": text, "design": top[1], "rival": best, "audits": audits}
             return result | {"conclusion": "no advantage", "gain": max(0.0, claim) if claim == claim else 0.0, "why": text, "design": top and top[1], "rival": best, "audits": audits}
