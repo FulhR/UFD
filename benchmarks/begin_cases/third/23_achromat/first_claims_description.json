@@ -1,0 +1,76 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "mass",
+   "way": "min",
+   "quote": "please find me the lightest one"
+  },
+  {
+   "of": "result",
+   "name": "focal_length",
+   "low": "500 mm",
+   "high": "500 mm",
+   "quote": "The focal length has to come out at 500 mm on the dot"
+  },
+  {
+   "of": "condition",
+   "name": "diameter",
+   "low": "60 mm",
+   "high": "60 mm",
+   "quote": "the glass is 60 mm across"
+  },
+  {
+   "of": "result",
+   "name": "colour_shift",
+   "high": "0.2 mm",
+   "quote": "Red and blue must focus within 0.2 mm of each other"
+  },
+  {
+   "of": "none",
+   "quote": "a plain single lens misses by nearly 8 mm"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "four",
+   "quote": "We can stack up to four lenses"
+  },
+  {
+   "of": "none",
+   "quote": "The detector has 3.45 micron pixels"
+  }
+ ],
+ "units": [
+  {
+   "name": "power",
+   "unit": "dioptres",
+   "quote": "``power`` is in dioptres"
+  },
+  {
+   "name": "diameter",
+   "unit": "mm",
+   "quote": "Diameter of the lenses [mm]"
+  },
+  {
+   "name": "focal_length",
+   "unit": "mm",
+   "quote": "focal_length [mm]"
+  },
+  {
+   "name": "colour_shift",
+   "unit": "mm",
+   "quote": "colour_shift [mm]"
+  },
+  {
+   "name": "mass",
+   "unit": "g",
+   "quote": "mass [g]"
+  },
+  {
+   "name": "thickness",
+   "unit": "mm",
+   "quote": "thickness [mm]"
+  }
+ ]
+}

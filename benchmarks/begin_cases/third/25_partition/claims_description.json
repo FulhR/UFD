@@ -1,0 +1,71 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "transmission_loss",
+   "way": "max",
+   "quote": "how much sound the wall stops at 80 Hz: the more the better"
+  },
+  {
+   "of": "condition",
+   "name": "frequency",
+   "low": "80 Hz",
+   "high": "80 Hz",
+   "quote": "what counts is how much sound the wall stops at 80 Hz"
+  },
+  {
+   "of": "total",
+   "name": "mass",
+   "kind": "leaf",
+   "high": "50 kg per square metre",
+   "quote": "The floor can take 50 kg per square metre of wall, everything the boards weigh included"
+  },
+  {
+   "of": "total",
+   "name": "gap",
+   "kind": "cavity",
+   "high": "25 cm",
+   "quote": "The air spaces may add up to 25 cm at most"
+  },
+  {
+   "of": "property",
+   "name": "gap",
+   "kind": "cavity",
+   "low": "4 cm",
+   "quote": "none can be narrower than 4 cm"
+  },
+  {
+   "of": "property",
+   "name": "mass",
+   "kind": "leaf",
+   "low": "9 kg/m2",
+   "quote": "The lightest board we can buy is 9 kg/m2"
+  },
+  {
+   "of": "none",
+   "quote": "The flat is 62 m2 and has one window to the street"
+  }
+ ],
+ "units": [
+  {
+   "name": "transmission_loss",
+   "unit": "dB",
+   "quote": "Sound transmission loss of a multi-leaf partition, in dB"
+  },
+  {
+   "name": "mass",
+   "unit": "kg/m2",
+   "quote": "mass in kg/m2"
+  },
+  {
+   "name": "gap",
+   "unit": "m",
+   "quote": "gap in m"
+  },
+  {
+   "name": "frequency",
+   "unit": "Hz",
+   "quote": "frequency   Hz"
+  }
+ ]
+}

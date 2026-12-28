@@ -1,0 +1,577 @@
+[
+ {
+  "case": "21_canal",
+  "description": {
+   "ready": false,
+   "wanted": 4,
+   "lost": [
+    {
+     "of": "same",
+     "name": "area"
+    }
+   ],
+   "claims": 3,
+   "false": [],
+   "missing": [
+    "Designs are compared at the same area, but the best design depends on how much it is, or a limit in absolute terms does"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "some 3 km of it",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The old canal next door is about 2 m deep",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "to 1 vertical",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "to 1. The old canal",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "area"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as depth gets larger and bottom_width gets larger. A rule is missing. velocity grows, area grows, perimeter grows, froude grows at the same time"
+   ],
+   "false": [],
+   "claims": 3
+  },
+  "agent": {
+   "description": {
+    "claims": 5,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 4,
+    "false": []
+   }
+  },
+  "seconds": 0.672321324999757
+ },
+ {
+  "case": "22_gearbox",
+  "description": {
+   "ready": true,
+   "wanted": 7,
+   "lost": [],
+   "claims": 7,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits pinion_diameter. In the best simple design it goes from 104.52 to 104.52 mm and adds up to 209.04. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "at 1450 rpm",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "to 1.",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 1.6822745788236968,
+    "own": 1.3360902167984905,
+    "design": [
+     [
+      "stage",
+      [
+       3.0421430272468726,
+       70.79011096874972,
+       49.28550740674051
+      ]
+     ],
+     [
+      "stage",
+      [
+       3.0421430272468726,
+       70.79011096874972,
+       49.28550740674051
+      ]
+     ],
+     [
+      "stage",
+      [
+       2.6878897532119934,
+       157.27966365988397,
+       30.714492593259493
+      ]
+     ]
+    ],
+    "good": false
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "contact_stress"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as pinion_diameter gets smaller. A rule is missing. contact_stress grows at the same time"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 2.7651191810000455
+ },
+ {
+  "case": "23_achromat",
+  "description": {
+   "ready": false,
+   "wanted": 6,
+   "lost": [
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 5,
+   "false": [],
+   "missing": [
+    "The best design found breaks a rule by more than 0.1%. The rules may contradict each other"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "a plain single lens misses by nearly 8 mm",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The detector has 3.45 micron pixels",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "mass"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 4
+  },
+  "agent": {
+   "description": {
+    "claims": 5,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 4,
+    "false": []
+   }
+  },
+  "seconds": 0.3290206890001173
+ },
+ {
+  "case": "24_catalyst_bed",
+  "description": {
+   "ready": true,
+   "wanted": 6,
+   "lost": [],
+   "claims": 6,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "A design may have up to 6 parts. Nobody gave a limit",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "one size per layer",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The present charge is a single layer of 4 mm pellets and was loaded in 2019",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 4.279265636867129,
+    "own": 4.279276690574675,
+    "design": [
+     [
+      "layer",
+      [
+       1.9100614564398166,
+       5.184013599083594
+      ]
+     ],
+     [
+      "layer",
+      [
+       0.5449407333741723,
+       5.184013599083594
+      ]
+     ],
+     [
+      "layer",
+      [
+       0.5449407333741723,
+       5.123678876633267
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": true,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "depth"
+   },
+   "missing": [],
+   "false": [],
+   "claims": 5
+  },
+  "agent": {
+   "description": {
+    "claims": 5,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 4,
+    "false": []
+   }
+  },
+  "seconds": 2.38287436399969
+ },
+ {
+  "case": "25_partition",
+  "description": {
+   "ready": true,
+   "wanted": 7,
+   "lost": [],
+   "claims": 7,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "A design may have up to 6 parts. Nobody gave a limit",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The flat is 62 m2 and has one window to the street",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 42.67101985289143,
+    "own": 42.67102543721427,
+    "design": [
+     [
+      "leaf",
+      [
+       24.999999996500172
+      ]
+     ],
+     [
+      "cavity",
+      [
+       0.24999999980812854
+      ]
+     ],
+     [
+      "leaf",
+      [
+       24.999999996500172
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "mass"
+   },
+   "missing": [
+    "The goal approaches its best value as mass gets larger, and nothing says how far to go. A rule is missing"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 19.65963865399999
+ },
+ {
+  "case": "26_storm_basin",
+  "description": {
+   "ready": false,
+   "wanted": 8,
+   "lost": [
+    {
+     "of": "goal",
+     "name": "max_level",
+     "way": "min"
+    },
+    {
+     "of": "condition",
+     "name": "floor_area",
+     "low": 6000,
+     "high": 6000
+    },
+    {
+     "of": "result",
+     "name": "small_release",
+     "low": null,
+     "high": 0.15
+    },
+    {
+     "of": "result",
+     "name": "large_release",
+     "low": null,
+     "high": 1.1
+    },
+    {
+     "of": "count",
+     "name": "count",
+     "low": null,
+     "high": 3
+    },
+    {
+     "of": "property",
+     "name": "diameter",
+     "low": 0.1,
+     "high": 0.4,
+     "kind": "Orifice"
+    },
+    {
+     "of": "property",
+     "name": "length",
+     "low": null,
+     "high": 5,
+     "kind": "Weir"
+    },
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 0,
+   "false": [],
+   "missing": [
+    "No call of route_storms was found that works. The most frequent answer is: TypeError: vars() argument must have __dict__ attribute"
+   ],
+   "proposed": [],
+   "not_used": []
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "condition",
+    "name": "floor_area"
+   },
+   "missing": [
+    "No call of route_storms was found that works. The most frequent answer is: TypeError: vars() argument must have __dict__ attribute"
+   ],
+   "false": [],
+   "claims": 0
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 0.11487670399992567
+ },
+ {
+  "case": "27_field_coils",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "The best design uses a negative position. Nobody said whether that is allowed",
+    "Nobody limits radius. In the best simple design it goes from 0.786659 to 0.786659 m. Check that this can be made",
+    "Nobody limits turns. In the best simple design it goes from 3153.03 to 3153.03. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "A first Helmholtz pair that somebody built in 2015 had 300 turns on each side",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 5.186898921181156,
+    "own": 0.06674139889230896,
+    "design": [
+     [
+      "Coil",
+      [
+       0.7741196617374628,
+       -0.006333874837902527,
+       1540.2340943555034
+      ]
+     ],
+     [
+      "Coil",
+      [
+       0.7741196617374628,
+       0.006333874837902527,
+       1540.2340943555034
+      ]
+     ]
+    ],
+    "good": false
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "current"
+   },
+   "missing": [
+    "The value of current is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 5.997134854000251
+ },
+ {
+  "case": "28_cold_strut",
+  "description": {
+   "ready": true,
+   "wanted": 6,
+   "lost": [
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 5,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits temperature. In the best simple design it goes from 21.0309 to 76.3628 K and adds up to 97.3937. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "There are eight identical struts, one is enough for the calculation",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.4757045972756221,
+    "own": 0.4757045972756213,
+    "design": [
+     [
+      "clamp",
+      [
+       0.24248300837655334,
+       21.868101106134517
+      ]
+     ],
+     [
+      "clamp",
+      [
+       0.1425428409986197,
+       82.31816159390847
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "power"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 4
+  },
+  "agent": {
+   "description": {
+    "claims": 5,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 4,
+    "false": []
+   }
+  },
+  "seconds": 1.1169240959998206
+ }
+]

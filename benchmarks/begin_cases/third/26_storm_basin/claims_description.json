@@ -1,0 +1,96 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "max_level",
+   "way": "min",
+   "quote": "we want the water to rise as little as possible in the rare storm"
+  },
+  {
+   "of": "condition",
+   "name": "floor_area",
+   "low": "6000 m2",
+   "high": "6000 m2",
+   "quote": "The basin covers 6000 m2"
+  },
+  {
+   "of": "result",
+   "name": "small_release",
+   "high": "0.15 m3/s",
+   "quote": "no more than 0.15 m3/s in the frequent storm"
+  },
+  {
+   "of": "result",
+   "name": "large_release",
+   "high": "1.1 m3/s",
+   "quote": "no more than 0.15 m3/s in the frequent storm and 1.1 m3/s in the rare one"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "3",
+   "quote": "up to three openings together"
+  },
+  {
+   "of": "property",
+   "name": "diameter",
+   "kind": "Orifice",
+   "low": "10 cm",
+   "high": "40 cm",
+   "quote": "Holes are drilled between 10 cm and 40 cm in diameter"
+  },
+  {
+   "of": "property",
+   "name": "length",
+   "kind": "Weir",
+   "high": "5 m",
+   "quote": "a weir can be up to 5 m long"
+  },
+  {
+   "of": "none",
+   "quote": "The park has 340 parking spaces"
+  }
+ ],
+ "units": [
+  {
+   "name": "floor_area",
+   "unit": "m2",
+   "quote": "floor_area is the plan area of the basin (m2)"
+  },
+  {
+   "name": "max_level",
+   "unit": "m",
+   "quote": "deepest water in the rare storm, m"
+  },
+  {
+   "name": "small_release",
+   "unit": "m3/s",
+   "quote": "largest outflow in the frequent storm, m3/s"
+  },
+  {
+   "name": "large_release",
+   "unit": "m3/s",
+   "quote": "largest outflow in the rare storm, m3/s"
+  },
+  {
+   "name": "diameter",
+   "unit": "m",
+   "quote": "diameter: float   # m"
+  },
+  {
+   "name": "invert",
+   "unit": "m",
+   "quote": "height of the bottom of the hole above the basin floor, m"
+  },
+  {
+   "name": "length",
+   "unit": "m",
+   "quote": "length: float     # m"
+  },
+  {
+   "name": "crest",
+   "unit": "m",
+   "quote": "height of the sill above the basin floor, m"
+  }
+ ]
+}
