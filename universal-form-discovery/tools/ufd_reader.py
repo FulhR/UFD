@@ -35,7 +35,7 @@ WORDS = {"kilogram": "kg", "gram": "g", "milligram": "mg", "metre": "m", "meter"
          "kilojoule": "kJ", "watt": "W", "kilowatt": "kW", "megawatt": "MW", "volt": "V", "amp": "A", "ampere": "A", "milliamp": "mA", "tesla": "T", "millitesla": "mT", "kelvin": "K",
          "hertz": "Hz", "litre": "L", "liter": "L", "radian": "rad", "degree": "deg", "euro": "eur", "dollar": "usd", "wavelength": "wavelength", "ton": "t", "decibel": "dB",
          "celsius": "°C", "centigrade": "°C", "hectare": "ha"}
-UNIT = r"(?:°C|[Dd]egrees? (?:[Cc]elsius|C\b)|(?:[Ss]quare|[Cc]ubic) [a-z]+|[A-Za-zµ°Ω%€$]+)(?:\s?(?:\^|\*\*)\s?-?\d|[²³]|[234](?!\d|\.\d))?(?:\s?[/·*]\s?\(?[A-Za-zµ°]+(?:(?:\^|\*\*)-?\d|[²³]|[234](?!\d|\.\d))?\)?|\sper\s(?:square |cubic )?[a-z]+)*"
+UNIT = r"(?:°C|Pa s\b|N m\b|A s\b|[Dd]egrees? (?:[Cc]elsius|C\b)|(?:[Ss]quare|[Cc]ubic) [a-z]+|[A-Za-zµ°Ω%€$]+)(?:\s?(?:\^|\*\*)\s?-?\d|[²³]|[234](?!\d|\.\d))?(?:\s?[/·*]\s?\(?[A-Za-zµ°]+(?:(?:\^|\*\*)-?\d|[²³]|[234](?!\d|\.\d))?\)?|\sper\s(?:square |cubic )?[a-z]+)*"
 
 
 def unit(text: str | None) -> tuple[float, dict] | None:
@@ -43,6 +43,7 @@ def unit(text: str | None) -> tuple[float, dict] | None:
     if not text:
         return None
     text = re.sub(r"\bsquare (\w+)", r"\1^2", re.sub(r"\bcubic (\w+)", r"\1^3", text.strip(), flags=re.I), flags=re.I).replace("²", "^2").replace("³", "^3").replace("**", "^").replace("·", "*").replace(" per ", "/")
+    text = re.sub(r"\b(Pa|N|A) (s|m)\b", r"\1*\2", text)
     text = re.sub(r"\bdegrees? (?:celsius|centigrade|C)\b|\bdeg C\b", "°C", text, flags=re.I)
     if text in ("1", "-", "dimensionless", "unitless", "none"):
         return 1.0, {}
@@ -243,22 +244,26 @@ def number(found: re.Match) -> float:
     return float(text)
 
 
+SCALE = {"thousand": 1e3, "million": 1e6, "billion": 1e9}
+
+
 def numbers(sentence: str) -> list[dict]:
     rows = []
     for m in NUMBER.finditer(sentence):
         if not m[0].strip("+- "):
             continue
-        after = re.match(r"\s?-?(" + UNIT + ")", sentence[m.end():])
-        name, end = None, m.end()
+        scale = re.match(r"\s(thousand|million|billion)\b", sentence[m.end():], re.I)
+        name, end = None, m.end() + (scale.end() if scale else 0)
+        after = re.match(r"\s?-?(" + UNIT + ")", sentence[end:])
         if after:
             text = after[1]
             while text and unit(text) is None:  # "kg of", "m/s and": drop the end until it is a unit
                 shorter = re.sub(r"(?:\s?[/·*]\s?|\sper\s|\s)?[^\s/·*]+$", "", text)
                 text = shorter if shorter != text else ""
-            whole = not text or not re.match(r"[A-Za-z]", sentence[m.end() + after.start(1) + len(text):] or " ")
+            whole = not text or not re.match(r"[A-Za-z]", sentence[end + after.start(1) + len(text):] or " ")
             if text and whole and not (text in ("A", "a", "at") or (text == "in")):
-                name, end = text, m.end() + after.start(1) + len(text)
-        rows.append({"value": number(m), "word": m[0].lower() in COUNTS, "start": m.start(), "end": end, "unit": name})
+                name, end = text, end + after.start(1) + len(text)
+        rows.append({"value": number(m) * (SCALE[scale[1].lower()] if scale else 1), "word": m[0].lower() in COUNTS and not scale, "start": m.start(), "end": end, "unit": name})
         if sentence[:m.start()].endswith(("$", "€")):
             rows[-1]["unit"] = sentence[m.start() - 1]
     return rows
@@ -503,9 +508,9 @@ def verify(raw: Any, text: str) -> tuple[list[dict], list[dict]]:
         def refuse(why, c=c):
             bad.append({"claim": c, "why": why})
         quote = squeeze(str(c.get("quote") or ""))
-        extra = set(c) - {"of", "name", "kind", "low", "high", "unit", "way", "quote"}
+        extra = set(c) - {"of", "name", "kind", "low", "high", "unit", "way", "quote", "why"}
         if extra or c.get("of") not in OF:
-            refuse(f"a claim has of ({', '.join(OF)}), name, kind, low, high, unit, way and quote")
+            refuse(f"a claim has of ({', '.join(OF)}), name, kind, low, high, unit, way, quote and why")
         elif not quote or quote not in whole:
             refuse("the quote is not in the description, word for word")
         elif c["of"] in ("none", "unclear"):
@@ -527,13 +532,15 @@ def verify(raw: Any, text: str) -> tuple[list[dict], list[dict]]:
                 continue
             here = numbers(quote)
             lone = [v for v in values if v is not None and not any(abs(n["value"] - v) <= 1e-9 * max(1.0, abs(v)) for n in here)]
-            if lone and not (lone == [0] and re.search(r"negative|positive", quote, re.I)):
+            if lone and c.get("why") and c["of"] == "result" and not any(n["value"] in values for n in here):
+                good.append(c | {"quote": quote, "low": values[0], "high": values[1]})  # a rule in words: the number is a reading of the agent, and the plan says so
+            elif c.get("why"):
+                refuse("why is only for the limit of a result that the text gives in words, without a number")
+            elif lone and not (lone == [0] and re.search(r"negative|positive", quote, re.I)):
                 refuse(f"{lone[0]:g} is not in the quote")
             elif c.get("unit") and unit(c["unit"]) is None:
                 refuse(f"the unit {c['unit']} is not known")
-            elif not c.get("unit") and any((unit(n["unit"]) or (1, {}))[1] and n["value"] in values for n in here) and c["of"] != "count":
-                refuse("the number has a unit in the text and the claim does not")
-            elif (other := _other_unit(c, here)):
+            elif c["of"] != "count" and (other := _other_unit(c, here, quote)):
                 refuse(other)
             elif (wrong := _against(c, quote)):
                 refuse(wrong)
@@ -566,14 +573,14 @@ def _written(claim: dict) -> dict:
     return out
 
 
-def _other_unit(claim: dict, rows: list[dict]) -> str | None:
+def _other_unit(claim: dict, rows: list[dict], quote: str) -> str | None:
     """Each number must have in the text the unit that the claim gives it. "40 to 160 mm" gives its unit to both."""
     for e in ("low", "high"):
         value = claim.get(e)
         if value is None or not any(n["value"] == value for n in rows):
             continue
         wanted = claim.get("ends", {}).get(e, claim.get("unit"))
-        found = [n["unit"] or next((m["unit"] for m in rows[i + 1:i + 2]), None) for i, n in enumerate(rows) if n["value"] == value]
+        found = [n["unit"] or next((m["unit"] for m in rows[i + 1:i + 2] if re.fullmatch(r"\W*(?:to|and|or|by|up to)?\W*", quote[n["end"]:m["start"]])), None) for i, n in enumerate(rows) if n["value"] == value]
         if not any(unit(f) == unit(wanted) for f in found):
             return f"{value:g} is in {found[0]} in the text, and the claim says {wanted}. Write each end with its unit, as in \"low\": \"5 mm\", \"high\": \"10 cm\""
     return None

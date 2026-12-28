@@ -1,6 +1,6 @@
 """Can UFD begin by itself, from a simulator and a description? See BEGIN_PROTOCOL.md.
 
-  python -m benchmarks.begin run [--cases FOLDER] --out FILE     every case, complete and incomplete
+  python -m benchmarks.begin run [--cases FOLDER] --out FILE     every case, complete and incomplete (the third round if no folder is given)
   python -m benchmarks.begin report FILE
 """
 from __future__ import annotations
@@ -36,14 +36,14 @@ def claims(result: dict) -> list[dict]:
     """The facts of the plan that can be compared with the truth, in the form of truth.json."""
     out = []
     for f in result["facts"]:
-        if f["label"] == "proposed":
+        if f["label"] == "proposed" and not (f["topic"] == "rules" and f.get("quote")):  # a limit that an agent read in words counts, for good and for bad
             continue
         kind = {"kind": f["kind"]} if f.get("kind") else {}
         if f["topic"] == "goal" and "way" in f:
             out.append({"of": "goal", "name": f["name"], "way": f["way"]})
         elif "ordered" in f:
             out.append({"of": "ordered", "value": f["ordered"]})
-        elif f["label"] != "said":
+        elif f["label"] == "measured":
             continue
         elif f.get("name") == "count":
             out.append({"of": "count", "name": "count", "low": f["low"], "high": f["high"]} | kind)
@@ -219,7 +219,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("action", choices=["run", "report"])
     parser.add_argument("file", nargs="?")
-    parser.add_argument("--cases", default=str(ROOT / "benchmarks" / "begin_cases"))
+    parser.add_argument("--cases", default=str(ROOT / "benchmarks" / "begin_cases" / "third"))
     parser.add_argument("--out")
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()

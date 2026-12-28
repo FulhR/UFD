@@ -44,8 +44,9 @@ from pathlib import Path
 from typing import Any, Callable
 
 try:
-    from . import ufd_reader as reader, ufd_rivals as rivals
+    from . import ufd_investigate as investigate, ufd_reader as reader, ufd_rivals as rivals
 except ImportError:
+    import ufd_investigate as investigate
     import ufd_reader as reader
     import ufd_rivals as rivals
 
@@ -191,7 +192,7 @@ class Simulator:
         if best:
             for m in re.finditer(rf"\b{re.escape(name)}\b[^()]*?\(([^()]+)\)", ast.get_docstring(self.tree) or ""):  # the documentation has better names: (thickness [m], density [kg/m3])
                 told = [re.match(r"\s*([A-Za-z_]\w*)", p) for p in m[1].split(",")]
-                if len(told) == len(best) and all(told) and max(map(len, best)) < 4:
+                if len(told) == len(best) and all(told):
                     best = [t[1] for t in told]
                     break
             return [n.strip("_") or f"value_{i + 1}" for i, n in enumerate(best)], "tuples"
@@ -421,14 +422,31 @@ class Simulator:
             for row in rows:
                 row = re.sub(r"\s+", " ", row).strip()
                 found = re.findall(rf"[\[(]({u})(?: of \w+)?[\])]", row) or re.findall(rf"^({u})(?=[.,;]|$)", row) or re.findall(rf"\bin ({u})", row)
-                unit = unit or next((x for x in map(_shorten, found) if x), None)
+                unit = unit or next((x for x in map(_shorten, found) if x), None) or _between_commas(row)
                 plain = re.sub(r"[\[(].*?[\])]", "", row).strip()
                 if plain and reader.unit(plain.strip(" .")) is None and not plain.startswith("in "):
                     words = words or plain
             for doc in docs:  # in the middle of the text: "thickness [m]", "focal_length in mm", {"length": m}
                 for pattern in (rf"\b{e}\b[\"'`]*[ \t]*[\[(]({u})[\])]", rf"\b{e}\b[\"'`]*:?(?:(?: and |, |\.\.)\w+)?(?: is| are)?(?: given)? in ({u})", rf"[\"']{e}[\"'] *: *({u}) *[,}}]", rf"\b{e}: [^;:\n]*? in ({u})"):
                     unit = unit or next((x for x in map(_shorten, re.findall(pattern, doc)) if x), None)
+            for doc in docs:  # a list of tuples: "(mass, frequency, damping): kg, Hz, ..."
+                for m in re.finditer(r"\(([\w, ]+)\) *: *([^\n]*(?:\n[ \t]{8,}\S[^\n]*)*)", doc):
+                    told, units = [w.strip() for w in m[1].split(",")], re.split(r"[,;] ", re.sub(r"\s+", " ", m[2]))
+                    if n in told and told.index(n) < len(units) and unit is None:
+                        unit = _between_commas(units[told.index(n)]) or _shorten((re.match(reader.UNIT, units[told.index(n)]) or [""])[0])
         return {"words": words, "unit": unit}
+
+
+def _between_commas(row: str) -> str | None:
+    """A unit that stands alone between commas: "length of each step, m" or "Hz, from the pole of each node"."""
+    for piece in re.split(r"[,;:(] *", row.strip().rstrip(".")):
+        piece = re.sub(r" (?:absolute|gauge|each|per part)$", "", piece.strip().rstrip(")."))
+        if piece and len(piece) <= 14 and re.fullmatch(reader.UNIT.replace("|[A-Za-z", "|[A-Za-z", 1) + r"(?: [A-Za-z]{1,3}/[A-Za-z]+\d?)?", piece) and piece not in ("a", "in", "at", "min", "max") and piece.lower() not in ("day", "second", "minute", "degree", "ton"):
+            if reader.unit(piece):
+                return piece
+            if len(piece.split()) == 2 and reader.unit(piece.replace(" ", "*")):  # Pa s/m2
+                return piece.replace(" ", "*")
+    return None
 
 
 def _shorten(text: str) -> str | None:
@@ -702,7 +720,7 @@ def scorer(sim: Simulator, plan: dict) -> tuple[Callable, Callable]:
 
 def problem(sim: Simulator, plan: dict, terms: bool = False) -> dict[str, Any]:
     score, parts = scorer(sim, plan)
-    out = {"name": plan["name"], "parts": plan["parts"], "score": score, "rivals": plan["rivals"], "most": plan["count"][1], "ordered": plan["ordered"],
+    out = {"name": plan["name"], "parts": plan["parts"], "score": score, "rivals": plan["rivals"], "most": plan["count"][1], "numbers": plan.get("numbers"), "ordered": plan["ordered"],
            "meshes": plan["mesh"]["levels"] if plan.get("mesh") else [1]}
     if terms and plan["rules"]:
         out["terms"] = parts
@@ -895,7 +913,7 @@ class Beginning:
                     self.equal.append({"names": [name], "quote": quote})
                 else:
                     out.append({"of": of, "name": name, "kinds": [kind] if kind else [k for k in sim.kinds if of not in ("property", "total") or name in sim.kinds[k]], "one": kind if len(sim.kinds) > 1 else None,
-                                "low": c["low"], "high": c["high"], "unit": c.get("unit"), "quote": quote, "source": "text", "by": ""})
+                                "low": c["low"], "high": c["high"], "unit": c.get("unit"), "quote": quote, "source": "text", "by": f" ({c['why']})" if c.get("why") else "", "label": "proposed" if c.get("why") else "said"})
         else:
             read = reader.plain(self.text, lexicon)
             self.goals, self.equal = read["goals"], read["same"]
@@ -937,7 +955,7 @@ class Beginning:
                     usual, size = self.defaults[name], reader.unit(f["unit"])
                     changed = next((x for x in (v, v * size[0]) if abs(x - usual) <= 1e-9 * abs(usual)), None)
                 if v is not None and changed is None:
-                    plan.lack("units", f"{name}: {why}", f"State the unit of {name} in the documentation of the simulator, for example \"{name}: in {f['unit']}\"", [name])
+                    plan.lack("units", f"{name}: {why}", f"State the unit of {name} in the documentation of the simulator, for example \"{name}: in {f['unit']}\"" + ("" if self.claims is None else ", or give it in units with the words of the simulator that say it"), [name])
                     failed = True
                 values.append(changed)
             if failed:
@@ -964,7 +982,7 @@ class Beginning:
                 rule = {"of": "output", "name": name, "low": low * (1 - 5e-3 * math.copysign(1, low)) if exact else low, "high": high * (1 + 5e-3 * math.copysign(1, high)) if exact else high}
                 if rule not in data["rules"]:
                     data["rules"].append(rule)
-                    plan.add("rules", f"{name} {_range(low, high)}" + (", within 0.5%" if exact else "") + f["by"], "said", quote, **same)
+                    plan.add("rules", f"{name} {_range(low, high)}" + (", within 0.5%" if exact else "") + f["by"], f.get("label", "said"), quote, **same)
             elif of == "total":
                 if exact:
                     data["shares"][name] = low
@@ -1399,7 +1417,8 @@ class Beginning:
                         w["high"] = min(w["high"], max(values) * 10)
         limits = {k: dict(w) for k, w in windows.items()}
         for key, w in windows.items():  # a range much wider than needed makes every later search weaker
-            values = [abs(v[sim.kinds[k].index(key[1])]) for k, v in best["design"] if k == key[0]] or [abs(v[sim.kinds[k].index(key[1])]) for k, v in best["design"] if key[1] in sim.kinds[k]]
+            # one kind may hardly appear in the best design of a short search, so all kinds with this number decide together
+            values = [abs(v[sim.kinds[k].index(key[1])]) for k, v in best["design"] if key[1] in sim.kinds[k]]
             if state == "settled" and w["open_high"] and not w.get("share") and values and max(values) > 0:
                 if w["signed"]:
                     w["high"] = min(w["high"], 2 * max(values))
@@ -1419,6 +1438,15 @@ class Beginning:
                 plan["rivals"] = self.families(windows, score)
             else:
                 windows = limits
+        try:  # the best simple family of the first look is a better start than the plainest one
+            space = rivals.Space(problem(sim, plan | {"mesh": None}), 0)
+            plan["numbers"] = space.numbers
+            for mine in [investigate.space_spec(space, best["layout"])]:
+                if mine not in plan["rivals"] and best["numbers"] <= space.numbers:
+                    rivals.Space(problem(sim, plan | {"rivals": [mine], "mesh": None}), 0)
+                    plan["rivals"] = plan["rivals"] + [mine]
+        except (ValueError, KeyError):
+            pass
         stuck = self.saturated(best, windows, score)
         if state in ("settled", "flat") and stuck:
             touched, state = stuck, "flat"
@@ -1563,6 +1591,13 @@ class Beginning:
                 self.explain_growth(found)
         elif found["state"] == "none":
             plan.lack("rules", "No design that respects every rule was found. A rule or a range may be wrong, or the allowed designs are very few", None)
+        elif found["state"] in ("settled", "flat"):
+            for n in dict.fromkeys(n for _, n in found["windows"]):
+                rows = [(v[self.sim.kinds[k].index(n)], found["windows"][k, n]) for k, v in found["best"]["design"] if n in self.sim.kinds[k]]
+                own = all(self.domain[k][e] > -math.inf for k in self.domain if k[1] == n for e in ("low",)) and not any(k[1] == n and r["low"] is not None for k, r in self.said.items())
+                if rows and own and not any(w.get("share") for _, w in rows) and all(v <= w["low"] + 1e-3 * (w["high"] - w["low"]) for v, w in rows) and n not in data["shares"]:
+                    plan.lack("rules", f"The best design makes every {n} as small as the simulator accepts, {tell(rows[0][1]['low'])}, so it does nothing. A rule about what the design must achieve is missing",
+                              "  or  ".join(f"The {_words(o)} must be at least (or at most) ... {self.names[o]['unit'] or ''}".rstrip() + "." for o in self.outputs if o != data["goal"]["name"]) or None, [n] + [o for o in self.outputs if o != data["goal"]["name"]])
         if found["state"] == "broken":
             plan.lack("rules", "The best design found breaks a rule by more than 0.1%. The rules may contradict each other", None)
         if plan.missing:

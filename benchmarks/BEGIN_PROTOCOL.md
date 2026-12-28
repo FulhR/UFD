@@ -51,3 +51,21 @@ Written on 2026-12-28, after the first result and before the new problems exist.
 - The false claims of the agents before the checks are also counted, to see what the checks add.
 
 8 problems are few: one more or one less changes a percentage by 12 points. Any result needs confirmation.
+
+---
+
+# Third round
+
+Written on 2026-12-28, after the second result and before the new problems exist. It is the last round of this change, whatever its result.
+
+**What happened.** The second round missed every target too: see `begin_results/second.json`. The two false facts came from the tool ("20 million" read as 20), not from the agents. Most of the facts lost were units that the tool did not find in the documentation of the simulator. When one claim fails, the tool stops, so no complete problem reached a good search.
+
+**What changed in the tool.** It finds units in more styles of documentation, reads scale words such as "million", accepts a limit given in words as `proposed` when the agent explains it (`why`), and no longer narrows the range of one kind of part because a short search hardly used it. The 16 problems of the first two rounds were used to correct it, so they no longer count.
+
+**What is measured now** is the way the tool is meant to be used: the agent sees the answer of the tool and may correct its claims once.
+
+- 8 new problems by a new agent, with the same instructions, subjects different from the 16 earlier ones, and engineering fields as in the second round.
+- Two other agents write the claims, under the conditions of the second round. The tool runs once on their first claims, and each agent sees its printed answer and may send a second and last version. If the text does not give a fact, the agent must leave it out.
+- The first claims and the second ones are both kept and measured. **The targets apply to the second ones.** The first ones say how much the correction adds.
+- A limit given with `why` counts as recovered if it is right and as false if it is wrong, although the plan calls it `proposed`.
+- Same targets, effort and comparison.

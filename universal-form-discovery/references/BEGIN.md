@@ -50,8 +50,11 @@ A list of objects, or `{"claims": [...], "units": [...]}`:
 - `low` and `high` are written as in the text, with their unit: `"5 mm"`. The tool converts them. Give only one of them for "at most" and "at least".
 - `quote` is copied word for word. Keep it short, but include the number and the words that say what kind of limit it is.
 - `kind` is needed when a limit is only for one kind of part. Use the name of the class or the word that selects it.
+- `why` is for a limit of a result that the text gives in words without the number, such as "no layer may be stressed beyond what it can carry" when the simulator returns stress over strength. Write the number and, in `why`, how it follows from the words. The plan labels it `proposed`, so that the person confirms it.
 - `units` is for a unit that the tool does not find: `{"name": "loss", "unit": "dB", "quote": "transmission loss over the band [dB]"}`, copied from the simulator.
 - If the text does not give something, leave it out. The tool asks for it.
+
+Read what the tool answers before you go to the person. A refused claim, a number that is not explained or a unit that is not found are yours to correct, if the words of the text or of the simulator allow it. A fact that nobody gave is for the person.
 
 Without `--claims` the tool reads only sentences in a plain form, such as "Minimize the mass", "The stress is at most 200 MPa", "Each segment has a height between 5 mm and 10 cm" or "The total length is 1 m". It does not guess the rest: it says what it did not understand. A line that begins with `Note:` is ignored.
 
