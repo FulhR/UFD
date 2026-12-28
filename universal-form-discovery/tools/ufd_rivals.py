@@ -30,6 +30,7 @@ PROBLEM.py is your own Python file, and it is run. It defines `problem`, a dicti
 Changes tried on a family
   add     a part of any kind, everywhere if the order matters
   copy    a part, equal, with one number mirrored or with one number free
+  repeat  a group of parts that share numbers, as a mirrored pair, so that the copy keeps its own ties
   free    a number that was fixed, equal or mirrored
   drop    a part
   swap    a part for another kind
@@ -388,11 +389,11 @@ class Space:
         while end - self.used > 5 * (n + 2):
             new = best[1] is None or best[0] == -math.inf or self.rng.random() < fresh
             if new:  # the best of some random points
-                trials = [[self.rng.random() for _ in range(n)] for _ in range(8)]
+                trials = [[self.rng.random() for _ in range(n)] for _ in range(1 if self.errors else 8)]  # a good score says little about the errors
                 start = max(trials, key=lambda v: self.score(self.place(layout, v)))
             else:
                 start = self.shake(best[1])
-            found = self.ridge(layout, start, min(end - self.used, 60 * (n + 2)), rescue=False)  # many cheap trips do better here
+            found = self.ridge(layout, start, min(end - self.used, (30 if self.errors else 60) * (n + 2)), rescue=False)  # many cheap trips do better here
             if found[0] > best[0]:
                 best = found
         return best
@@ -518,6 +519,18 @@ class Space:
                         twin = (kind, slots[:j] + (s,) + slots[j + 1:])
                         name = "mirror" if isinstance(s[1], int) else "copy with free"
                         yield f"{name} {self.names[kind][j]} of {kind}", tuple(parts[:i + 1] + [twin] + parts[i + 1:])
+            for group in _groups(parts):
+                if len(parts) + len(group) > self.most:
+                    continue
+                ids, at = sorted({s[1] for i in group for s in parts[i][1] if s[0] != "fixed"}), max(group) + 1
+                loose = {(parts[i][0], j, s) for i in group for j, s in enumerate(parts[i][1]) if s[0] == "fixed"}
+                for keep in [(), *((k,) for k in ids)] if len(ids) > 1 else [()]:  # everything new, or one number shared with the original
+                    for opened in (False, True) if loose else (False,):  # what was fixed can become free, the same in the whole copy
+                        fresh = {k: ("free", k) if k in keep else new(("free", k)) for k in ids}
+                        freed = {f: new(f[2]) for f in sorted(loose)} if opened else {}
+                        copies = [(kind, tuple(freed.get((kind, j, s), s) if s[0] == "fixed" else fresh[s[1]] if s[0] == "free" else reflect(fresh[s[1]])
+                                               for j, s in enumerate(slots))) for kind, slots in (parts[i] for i in group)]
+                        yield "repeat " + " and ".join(kind for kind, _ in copies), tuple(parts[:at] + copies + parts[at:])
         shared = [s[1] for _, slots in parts for s in slots if s[0] != "fixed"]
         for i, (kind, slots) in enumerate(parts):
             for j, s in enumerate(slots):
@@ -587,6 +600,23 @@ class Space:
                 row.append(f"{name}={a + (b - a) * s[1]:.4g}" if s[0] == "fixed" else f"{name}={'mirror of ' if s[0] == 'mirror' else ''}{letters[s[1] % 26]}")
             words.append(f"{kind}({', '.join(row)})")
         return " + ".join(words)
+
+
+def _groups(parts: list) -> list[list[int]]:
+    """Parts that share numbers with each other, directly or through others, also when one shared number is left aside: two pairs of the same
+    radius are one group of four and two groups of two. Single parts are left out."""
+    held = [{s[1] for s in slots if s[0] != "fixed"} for _, slots in parts]
+    found = set()
+    for aside in [None, *sorted(set().union(*held))]:
+        groups: list[tuple[set, list[int]]] = []
+        for i, ids in enumerate(held):
+            ids, members = ids - {aside}, [i]
+            for other in [g for g in groups if g[0] & ids]:
+                groups.remove(other)
+                ids, members = ids | other[0], other[1] + members
+            groups.append((ids, members))
+        found |= {tuple(sorted(members)) for _, members in groups if len(members) > 1}
+    return [list(g) for g in sorted(found)]
 
 
 def reflect(slot: tuple) -> tuple:
@@ -961,6 +991,29 @@ def smaller(space: Space, design: list, limit: int, budget: int, chains: float =
     for k, one in enumerate(useful):
         path += fold(space, one, limit, space.used + max(1, (end - space.used) // (len(useful) - k)))
     return path
+
+
+def widen(space: Space, layout: Layout, limit: int, budget: int) -> dict | None:
+    """The best family with more parts that comes from repeating groups of a family, as two pairs that become three. Half of the families
+    are dropped each time."""
+    space.used, rows, new = 0, [], [canonical(layout, space.ordered)]
+    while new:
+        found = []
+        for f in new:
+            for name, changed in space.changes(f):
+                if name.startswith("repeat"):
+                    g = space.tidy(changed)[0]
+                    if size(g) <= limit and g not in rows and g not in found:
+                        found.append(g)
+        rows, new = rows + found, found if len(rows) < 100 else []
+    if not rows:
+        return None
+    rounds = max(1, math.ceil(math.log2(len(rows))))
+    for _ in range(rounds):
+        for f in rows:
+            space.fit(f, [], max(1, budget // rounds // len(rows)))
+        rows = sorted(rows, key=lambda f: -space.known[f]["score"])[:max(1, len(rows) // 2)]
+    return _row(space, rows[0]) if space.known[rows[0]]["u"] is not None else None
 
 
 def shortest(space: Space, design: list, budget: int) -> dict | None:

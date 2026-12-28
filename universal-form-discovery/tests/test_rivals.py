@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tools import ufd_cancel
 from tools import ufd_investigate as investigate
 from tools import ufd_redteam as redteam
 from tools import ufd_rivals as rivals
@@ -52,6 +53,67 @@ def corner_terms(d, mesh):
         raise ValueError("one point")
     x, y = d[0][1]
     return [x + y, 2 * x], [0.72 - x * x - y * y, 1.8 - 2 * x - y]
+
+
+def ring_errors(d, mesh):
+    """Relative error of the field of some rings at points of their axis."""
+    def field(z):
+        return sum(r * r / (r * r + (z - at) ** 2) ** 1.5 for _, (r, at) in d)
+    middle = field(0.0)
+    return [field(side * 0.3 * i / (4 * mesh)) / middle - 1 for side in (1, -1) for i in range(1, 4 * mesh + 1)]
+
+
+def rings(**changes):
+    return {"name": "rings", "parts": {"ring": {"radius": [0.5, 1.5], "place": [-1.5, 1.5]}}, "errors": ring_errors, "most": 4, "numbers": 3,
+            "score": lambda d, mesh: -math.log10(max(map(abs, ring_errors(d, mesh))) + 1e-9), "rivals": [[["ring", {}], ["ring", {"radius": "=1", "place": "~1"}]]]} | changes
+
+
+class ErrorsTests(unittest.TestCase):
+    def test_the_errors_lead_to_the_helmholtz_pair(self):
+        space = rivals.Space(rings(meshes=[8]), 1)
+        value, u = space.patrol(space.rivals[0], None, 1500, 1.0)
+        (_, (radius, place)), _ = space.place(space.rivals[0], u)
+        self.assertAlmostEqual(abs(place) / radius, 0.5, delta=0.02)
+        self.assertLessEqual(space.used, 1500)
+
+    def test_many_errors_are_cancelled_from_random_points(self):
+        space = rivals.Space(rings(meshes=[4]), 1)
+        value, _ = space.patrol(space.read([["ring", {}]] * 4), None, 8000, 1.0)
+        self.assertGreater(value, 4.5)
+
+    def test_errors_and_terms_exclude_each_other(self):
+        with self.assertRaises(ValueError):
+            rivals.Space(rings(terms=corner_terms))
+
+    def test_errors_that_fail_leave_the_point_as_it_was(self):
+        def broken(d, mesh):
+            raise ValueError("not allowed")
+        space = rivals.Space(rings(errors=broken), 1)
+        start = [0.5, 0.9]
+        self.assertEqual(space.ridge(space.rivals[0], start, 100)[1], start)
+
+    def test_the_largest_error_gets_smaller_than_with_least_squares(self):
+        # A line against x squared at 0, 0.1 ... 1: the largest error of the best line is 1/8, and least squares leaves more
+        def errors(u):
+            return [u[0] * x + (u[1] - 0.5) - x * x for x in (i / 10 for i in range(11))]
+        seen = []
+        ufd_cancel.cancel(errors, [0.2, 0.9], 400, seen.append)
+        self.assertAlmostEqual(min(max(map(abs, errors(u))) for u in seen), 0.12, delta=0.006)
+
+
+class RepeatTests(unittest.TestCase):
+    def test_a_pair_is_repeated_with_its_own_ties(self):
+        space = rivals.Space(rings(), 1)
+        found = {space.tidy(c)[0] for name, c in space.changes(space.rivals[0]) if name.startswith("repeat")}
+        two = space.read([["ring", {}], ["ring", {"radius": "=1", "place": "~1"}], ["ring", {"radius": "=1"}], ["ring", {"radius": "=1", "place": "~3"}]])
+        apart = space.read([["ring", {}], ["ring", {"radius": "=1", "place": "~1"}], ["ring", {}], ["ring", {"radius": "=3", "place": "~3"}]])
+        self.assertIn(two, found)
+        self.assertIn(apart, found)
+
+    def test_two_pairs_of_one_radius_are_also_two_groups(self):
+        space = rivals.Space(rings(most=6), 1)
+        two = space.read([["ring", {}], ["ring", {"radius": "=1", "place": "~1"}], ["ring", {"radius": "=1"}], ["ring", {"radius": "=1", "place": "~3"}]])
+        self.assertEqual(sorted(map(len, rivals._groups(list(two)))), [2, 2, 4])
 
 
 @unittest.skipUnless(scipy, "needs SciPy")
