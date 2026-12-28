@@ -1,0 +1,703 @@
+{
+ "1": {
+  "principles": [
+   {
+    "name": "Suction-clamped micro-fin floor over the whole plate, water recirculated through it",
+    "mechanism": "A corrugated 10 um graphite foil makes about 100 cm2 x 10 of wetted surface with 0.19 mm channels, so heat only has to cross a very thin layer of water. A gram-size pump pulls the whole 100 mL through the channels every 3 s, so every joule is shared by all the water and any patch position is served by the same structure. The pump sits at the outlet, so its suction presses the foil on the plate.",
+    "number": "31.3 C (calculated)",
+    "main_risk": "Making and seating a 10 um corrugated foil; clogging of 0.19 mm gaps; contact resistance (3 times more costs 0.6 K)."
+   },
+   {
+    "name": "Heat-opened valves that give the cold water only to the hot patch",
+    "mechanism": "A perforated floor carries small flaps or hydrogel plugs that open only where the plate is a few kelvin warmer. All the pumped flow then passes the 9 cm2 that need it, and water still at 25 C is used once before it is used again, so the bulk warming in the window falls from 3 K to about 1-2 K.",
+    "number": "about 30-33 C (estimate)",
+    "main_risk": "Gels or alloy flaps must react within 1-2 s at only 27-30 C; leakage of the closed cells."
+   },
+   {
+    "name": "Array of submerged micro-jets on the whole plate",
+    "mechanism": "Hundreds of 0.3 mm jets from a perforated film hit the plate at about 1 m/s. Each stagnation zone squeezes the thermal layer to about 25 um, without any contact or bond with the plate.",
+    "number": "about 33 C (h about 20-25 kW/m2K, computed with a mixed bath: 31.5 C at 25 000 and 34.0 C at 15 000 W/m2K)",
+    "main_risk": "Spent water must leave between the jets; needs almost all the 1 W with a small pump of low efficiency."
+   },
+   {
+    "name": "Scraping away the warm layer",
+    "mechanism": "Soft thin blades on a light rotor or shuttle sweep the plate every 8-10 ms. Each pass removes the warmed film and puts bulk water on the surface, so transient conduction into fresh water, h = 2 sqrt(k rho c/(pi t)), about 18-20 kW/m2K, carries the heat.",
+    "number": "about 34-36 C",
+    "main_risk": "Blades must cover a square plate evenly and not scratch it; drag uses most of the 1 W."
+   },
+   {
+    "name": "Oscillating perforated film just above the plate (synthetic jets, no net flow)",
+    "mechanism": "A 25 um film with holes vibrates by about 1 mm at 30-60 Hz with a small coil and magnet, tuned to resonance. Each stroke forms vortex rings that carry cool water to the plate and warm water away.",
+    "number": "about 40 C (h about 8000 W/m2K with mixing)",
+    "main_risk": "Amplitude falls in the middle of a light film; the coil and magnet take most of the 3 g."
+   },
+   {
+    "name": "Heavy low-boiling liquid that boils on the plate and condenses in the water above",
+    "mechanism": "3 g of HFE-7000 (boils at 34 C, denser than water, does not mix) lies under the water. It boils only where the patch is; the bubbles condense in the 25 C water and the liquid sinks back, so the sink moves to the heat by itself with no power.",
+    "number": "about 50 C (34 C + superheat 12-20 K; 50-57 C calculated for 8000-5000 W/m2K)",
+    "main_risk": "The layer is only 0.2 mm deep and 95 kW/m2 is about half of its critical flux, so the patch can dry; vapour losses; topping up is needed."
+   },
+   {
+    "name": "Focused sound that drives streaming in the water",
+    "mechanism": "A thin piezoelectric disc fed with 1 W at 1-2 MHz loses its momentum in the water and drives a jet of 0.1-0.2 m/s along the plate and mixes the bath. No moving part touches the plate.",
+    "number": "about 50-60 C (h about 3000-5000 W/m2K)",
+    "main_risk": "The streaming is narrow, so far patches receive less; heat of the transducer."
+   },
+   {
+    "name": "Gas released in the water stirs it",
+    "mechanism": "About 3 g of bicarbonate and citric acid in slow tablets give several hundred mL of CO2 during the burst. The rising bubbles agitate the layer next to the plate and mix the whole bath, with no electricity.",
+    "number": "about 50-60 C (h about 3000-5000 W/m2K)",
+    "main_risk": "Uneven bubbling, and gas that covers the patch; new tablets for each burst."
+   },
+   {
+    "name": "Lateral spreading in a graphite sheet",
+    "mechanism": "2.9 g of pyrolytic graphite sheet (0.14 mm, 1700 W/mK) bonded on the plate conducts sideways 13 times better than the plate itself. The heat leaves to still water over an area several times larger than the patch.",
+    "number": "69 C in the centre, 77 C with the patch near a corner (calculated with natural convection)",
+    "main_risk": "Bond over the whole face; no effect on the slow natural convection itself."
+   }
+  ],
+  "design": {
+   "description": "A sheet of synthetic graphite foil, 10 um thick, folded as a square wave, stands on the whole 100 x 100 mm plate. Channels run in y from the open edge y=0 to the edge y=100 mm. The bottom feet touch the plate through a 10 um film of gallium-indium-tin; a 12 um PET film closes the top. At y=97-100 mm the channels open into a plenum with two branches of 6 x 12 mm that feed a mixed-flow impeller of 6 mm (about 23 000 rpm) with a coreless motor in the middle of that edge. The pump sucks from the channels and gives the water back, spread over the full width by a slotted film, to the bath above the cover film. The bath flows back slowly to y=0, so warm water returns late. Suction (up to 11 kPa) clamps film and foil on the plate, so there is no glue on the plate. The same structure exists everywhere, so the position of the patch does not matter: the temperature is that of the patch centre, 15 mm downstream of its leading edge. The pump starts with the burst. The 100 mL of water is replaced by water at 25 C in the 10 min between bursts, as in the reference; nothing else is used up.",
+   "values": {
+    "plate": "100x100x0.5 mm, 35 W/mK, 3.0 MJ/m3K; burst 86 W on 30x30 mm = 95 556 W/m2 entering at the lower face",
+    "water": "100 mL at 25 C; values for about 29 C, stricter than the data given: viscosity 8.15e-4 Pa s, 0.615 W/mK, 4.165 MJ/m3K, 996 kg/m3",
+    "fins": {
+     "foil": "synthetic graphite sheet 10 um, data sheet 1950 W/mK in plane, 2130 kg/m3; 1755 W/mK used, 10 W/mK through the thickness",
+     "half_period_mm": 0.2,
+     "wall_spacing": "one wall every 0.20 mm, clear gap 0.19 mm",
+     "height_mm": 0.9,
+     "wetted_flow_area_per_width_mm": 0.85,
+     "flow_length_mm": 100,
+     "width_mm": 100,
+     "laminar": true
+    },
+    "bond": "Ga-In-Sn film 10 um, 16 W/mK, 6400 kg/m3, on the bottom feet (half of the area), plus contact 1e-6 m2K/W",
+    "mass_g": {
+     "graphite": 1.17,
+     "liquid_metal": 0.32,
+     "motor": 0.9,
+     "impeller_and_housing": 0.2,
+     "cover_film": 0.17,
+     "plenum_and_ribs": 0.1,
+     "wires": 0.05,
+     "edge_seal": 0.03,
+     "total": 2.94
+    },
+    "power": "1.8 W electrical from 0 to 25 s, 0.42 W from 25 to 60 s: mean 1.0 W over 60 s; 20 % from wire to water",
+    "flow": "31.2 mL/s at 11.5 kPa from 0 to 25 s (0.37 m/s in channels), 15.1 mL/s afterwards; entry and exit loss 2 x rho u^2/2, plenum loss 1.5 x rho v^2/2",
+    "bath": "modelled as 3 mixed tanks in series; pump power heats the water",
+    "total_height_mm": "about 11-16, under 40",
+    "parts_of_result_K": {
+     "start": 25.0,
+     "bath_warming": 2.92,
+     "water_warming_up_to_patch_centre": 1.1,
+     "film_fins_bond_and_plate": 2.28
+    },
+    "resistance_m2K_W": "2.383e-5 from plate mean to local water, includes conduction in the plate",
+    "time_history_C": {
+     "1 s": 28.4,
+     "2 s": 28.6,
+     "5 s": 29.2,
+     "10 s": 30.3,
+     "15 s": 31.3,
+     "20 s": 32.4,
+     "30 s": 35.4,
+     "60 s": 41.6
+    },
+    "sensitivity_C": {
+     "water data of the task": 31.1,
+     "constant 1 W, no higher power at the start": 31.6,
+     "pump chain 12 %": 31.6,
+     "graphite conductivity -30 %": 31.4,
+     "contact resistance 5e-6": 31.9,
+     "bath fully mixed": 31.5,
+     "motor 0.2 g heavier, fins 0.72 mm": 31.5
+    },
+    "assumptions": "Motor of 0.9 g for 1.8 W during 25 s and 20 % pump chain are engineering estimates, not measured. If the patch as a whole is always 20 mm from the edge, the fins may cover only 66 x 66 mm and the number is 30.8 C; the figure does not use this."
+   },
+   "figure": "31.3 C (mean from 10 to 20 s; reference 107 C)",
+   "program": "p1_final.py (uses p1_cell.py)",
+   "why_not_better": "More than half of the 6.3 K rise is heat stored in the 100 mL: a perfectly mixed bath is already 3.1 K warmer in the window, with any cooler. The rest is set by the 3 g limit: a third of it is the motor, and more fin surface would need thinner foil; 0.5 K is conduction inside the plate itself. Water used only once on the patch would save about 1-2 K but needs valves that find the patch. Saving fresh water for the window from 10 to 20 s would also lower the number, but makes the first 10 s hotter, so it was not done. The figure is calculated, not tested."
+  }
+ },
+ "2": {
+  "principles": [
+   {
+    "name": "Rotor that drifts with the flow on a very soft elastic tether",
+    "mechanism": "The whole machine hangs on a long rubber tether instead of a stiff tower. When the stream speeds up, the machine drifts with it, so the speed that the rotor sees, and so its thrust, stays almost constant; the anchor feels only stiffness x small displacement. The mass of the machine absorbs the fast part.",
+    "number": "0.51 % (calculated)",
+    "main_risk": "Large footprint, control of depth, and 20 years of rubber under steady stretch."
+   },
+   {
+    "name": "Blades that twist off by themselves under load",
+    "mechanism": "Fibres laid at an angle couple bending and twist: more thrust bends the blade and turns it towards feather, which removes lift at once. No joint or motor is needed.",
+    "number": "5-8 % (calculated 8.2 % with 20 degrees and 5.2 % with 40 degrees of twist per 100 % of thrust, on a fixed support, power 1090-1098 kW)",
+    "main_risk": "20 degrees of twist is already extreme for a stiff marine blade; flutter; fatigue."
+   },
+   {
+    "name": "Swept area that shrinks under load",
+    "mechanism": "Downstream blades with flexible roots cone back, or the outer blade folds back elastically, when the thrust rises. The area and the normal component of the flow fall together, and they recover when the stream slows.",
+    "number": "about 9-11 %",
+    "main_risk": "Mean power falls with the area; large root strain and fatigue."
+   },
+   {
+    "name": "Generator torque ordered from land, from the measured force",
+    "mechanism": "The converter on land brakes the shaft more when the anchor force is high. The tip-speed ratio falls and with it the thrust coefficient; when the stream is slow the rotor is let to run faster. No electronics in the water.",
+    "number": "about 14-15 % (calculated 14.7 % with 1101 kW)",
+    "main_risk": "In slow water the thrust coefficient cannot rise above about 1, so the low side of the force remains; high peak torque."
+   },
+   {
+    "name": "Lift limited by stall or by natural ventilation",
+    "mechanism": "Sections that work close to their maximum lift, or small holes that let gas from a hull reservoir reach the suction side when the suction is strong, cap the lift when the relative speed rises.",
+    "number": "about 12-14 %",
+    "main_risk": "Noise, vibration, hysteresis and blade erosion; drag reduces the power."
+   },
+   {
+    "name": "Bypass that opens under pressure",
+    "mechanism": "Elastic flaps in a ring or permeable centre of the rotor open when the pressure drop across the disc rises and let water through without work. The pressure drop, and so the force, is capped like in a relief valve.",
+    "number": "about 12-15 %",
+    "main_risk": "Loses power in the strong flow; fouling of the flaps."
+   }
+  ],
+  "design": {
+   "description": "There is no tower. A rotor of 20 m with three fixed blades sits behind a nearly neutral hull at half depth. The nose of the hull is tied to a low anchor post on the sea bed, upstream, by three parallel natural-rubber cords that work at 3.4 times their free length, on the flat part of the rubber curve. The hull drifts up to 5 m each way around its mean place and so follows the slow and medium changes of the stream; the rotor sees 2.5 m/s almost all the time. A keel weight takes the rotor torque and two thin masts that reach the surface hold the depth. The only bearing is that of the main shaft (water lubricated), with a direct permanent-magnet generator on it; the converter is on land at the end of a slack cable and needs only the shaft speed: torque = K x speed^2. A loose polyester rope beside each cord stops the drift beyond 4.5 times the free length.",
+   "values": {
+    "stream": "u(t) of the task, equal over the circle; same sum of sines used for 1500 s before t=0 so that the start is not favourable (from rest at t=0: 0.51 %)",
+    "rotor": {
+     "diameter_m": 20,
+     "hub_radius_m": 1.5,
+     "blades": 3,
+     "design_tip_speed_ratio": 5.5,
+     "design_axial_induction": 0.33,
+     "design_lift": 0.8,
+     "section": "cambered, zero lift at -4 deg, slope 2 pi x 0.95 per rad, lift limit about 1.35, Cd = 0.010 + 0.004 (Cl-0.6)^2 + stall term",
+     "radius_chord_twist_m_m_deg": [
+      [
+       1.77,
+       2.6,
+       26.3
+      ],
+      [
+       2.3,
+       2.388,
+       21.59
+      ],
+      [
+       2.83,
+       2.139,
+       17.99
+      ],
+      [
+       3.36,
+       1.915,
+       15.19
+      ],
+      [
+       3.89,
+       1.722,
+       12.98
+      ],
+      [
+       4.42,
+       1.558,
+       11.21
+      ],
+      [
+       4.95,
+       1.418,
+       9.76
+      ],
+      [
+       5.48,
+       1.299,
+       8.56
+      ],
+      [
+       6.02,
+       1.195,
+       7.55
+      ],
+      [
+       6.55,
+       1.104,
+       6.69
+      ],
+      [
+       7.08,
+       1.02,
+       5.95
+      ],
+      [
+       7.61,
+       0.939,
+       5.31
+      ],
+      [
+       8.14,
+       0.854,
+       4.74
+      ],
+      [
+       8.67,
+       0.754,
+       4.24
+      ],
+      [
+       9.2,
+       0.616,
+       3.8
+      ],
+      [
+       9.73,
+       0.377,
+       3.4
+      ]
+     ],
+     "Cp": 0.473,
+     "Ct": 0.776,
+     "inertia_kg_m2": 900000.0,
+     "torque_law": "K = torque at best point / speed^2, constant"
+    },
+    "moving_mass_kg": "250 000 including added water",
+    "hull_drag_area_m2": 2.0,
+    "tether": {
+     "cords": 3,
+     "free_length_m": 150,
+     "rubber_section_total_m2": 0.58,
+     "cord_diameter_free_m": 0.496,
+     "cord_diameter_stretched_m": 0.27,
+     "stretched_length_m": 509,
+     "stretch": 3.39,
+     "material": "unfilled natural rubber, 930 kg/m3, Mooney-Rivlin C1=0.17 MPa, C2=0.12 MPa, polyurethane skin",
+     "nominal_stress_MPa": 1.38,
+     "tangent_stiffness_kN_m": 1.4,
+     "loss": "two relaxation arms (0.6 s and 6 s), each 0.065 of the tangent modulus",
+     "skin_friction_coefficient": 0.003,
+     "volume_m3": 87,
+     "mass_t": 81
+    },
+    "anchor": "post of 3 m on the sea bed; angle of the tether about 2 degrees, net buoyancy about 27 kN",
+    "keel": "60 t in water (600 kN), 6 m under the axis: mean roll about 14 degrees for 0.85 MN m",
+    "masts": "two, together 1.5 m2 of water-plane = 15 kN/m vertical stiffness; their drag is inside the 2.0 m2",
+    "generator_efficiency": 0.94,
+    "grid_power": "about 2 kW for control and sensors on land, under 0.2 %",
+    "results": {
+     "mean_force_kN": 800.3,
+     "force_min_max_kN": [
+      791,
+      810
+     ],
+     "mean_power_shaft_kW": 1191,
+     "mean_power_electrical_kW": 1120,
+     "drift_std_m": 2.4,
+     "drift_range_m": 9.4,
+     "tip_speed_ratio": [
+      5.31,
+      5.68
+     ],
+     "force_amplitude_by_frequency_kN": {
+      "0.01 Hz": 4.8,
+      "0.023": 2.2,
+      "0.05": 1.9,
+      "0.11": 1.0,
+      "0.23": 0.8,
+      "0.47": 0.6
+     }
+    },
+    "check": "the same rotor on a rigid support gives 21.2 %; with the coefficients of the reference (0.42, 0.8) and a constant 2.5 m/s the power is 1057 kW and the force 805 kN",
+    "sensitivity_percent": {
+     "free length 75 m": 0.9,
+     "free length 30 m": 2.15,
+     "rubber 18 % stiffer": 0.62,
+     "other phases (3 sets)": "0.51-0.52",
+     "1.5 times stronger fluctuations": 0.76,
+     "mean stream 2.2 m/s": 0.91,
+     "mean stream 2.8 m/s": 0.47,
+     "rough blades Cd 0.016": "0.52, 1075 kW electrical",
+     "time step half, 120 elements": 0.51
+    },
+    "life": "Amplitude of stretch only about 1 % around a steady stretch, never slack; creep over 20 years makes the cords about 15-20 % longer, which moves the machine but does not change the mean force. One cord can be changed at each 5-year visit while the other two hold (stretch about 5: only in slow water).",
+    "command": "./p2 L0=150 S0=0.58 lamD=5.5 aD=0.33 runup=1500"
+   },
+   "figure": "0.51 % (standard deviation / mean of the force on the anchor over 600 s; reference 19.3 %)",
+   "program": "p2.cpp (g++ -O2 -o p2 p2.cpp; command in values)",
+   "why_not_better": "To follow the 0.01 Hz part of the stream the machine must move 3.2 m each way, and each metre costs 1.4 kN of extra pull: that alone is 0.43 %. A longer or softer tether lowers it (210 m free length gives 0.44 %), but beyond 150 m the gain is small, because the friction of the stream on the cords and waves inside the rubber (its own mass) start to dominate, and the place needed grows. Not included: waves, turbulence that differs over the circle, tower-free roll and heave motions, and slow tide changes, which move the machine by 100 m or more. The rule on parts moved by the stream is read so that a generator without electronics on the main shaft is allowed. Calculated, not tested."
+  }
+ },
+ "3": {
+  "principles": [
+   {
+    "name": "Force carried through the soft pad to a silicon-flexure table (elastic balance, capacitor read-out, twin subtracted)",
+    "mechanism": "At rest, all the force on the pad passes to the table under it, whatever the contact point and whatever the rubber does. The table hangs on stress-free single-crystal silicon arms, and a differential capacitor reads its travel. An identical unloaded twin is subtracted, which removes most of the effect of temperature, vibration and air.",
+    "number": "about 0.0008 mN (simulated)",
+    "main_risk": "Dirt or skin that bridges the open moat round the pad takes part of the force past the table."
+   },
+   {
+    "name": "Electromagnetic force compensation (Lorentz force, table held at null)",
+    "mechanism": "A coil in a magnet gap pushes the table back to the same position, and the coil current is the reading. Almost nothing is deformed, so elasticity and hysteresis nearly vanish.",
+    "number": "about 0.003 mN",
+    "main_risk": "Magnet strength changes by 0.01 to 0.04 % per K and must be corrected with a thermometer on the magnet; heat from the coil."
+   },
+   {
+    "name": "Electrostatic force balance",
+    "mechanism": "The table is held at null by the pull of interleaved plates (about 70 cm2 in total, 0.5 mm gap, up to about 1.3 kV). The force follows from V squared and the geometry, so there is no magnet and no spring modulus in the scale.",
+    "number": "about 0.005 mN",
+    "main_risk": "Kilovolts in humid air next to a soft pad; surface charge shifts the zero."
+   },
+   {
+    "name": "Gravity as the spring (counterweighted beam that tilts)",
+    "mechanism": "The pad pushes on a beam with its mass centre slightly under the pivot. Gravity on a known mass gives the restoring moment, so the scale does not depend on any elastic modulus or magnet. The tilt is read by a capacitor.",
+    "number": "about 0.008 mN",
+    "main_risk": "Works in one orientation only; a tilt of the bench looks like a force."
+   },
+   {
+    "name": "Resonator whose frequency shifts with load",
+    "mechanism": "The table loads a thin quartz or silicon double-ended fork along its length; tension changes its frequency by about 10 % at 100 mN. A frequency noise of 1e-5 is then about 0.01 mN per reading, and an unloaded second fork removes temperature.",
+    "number": "about 0.012 mN",
+    "main_risk": "Mismatch in temperature coefficient between the two forks; fragile fork."
+   },
+   {
+    "name": "Table on repelling magnets (field as the spring)",
+    "mechanism": "Magnets under the table repel fixed ones, so the spring is a field without internal friction; leaf guides keep it straight. A field sensor or capacitor reads the height, and a thermometer corrects the magnet strength.",
+    "number": "about 0.02 mN",
+    "main_risk": "The preload that carries the table weight drifts with the magnet temperature."
+   },
+   {
+    "name": "Buoyancy (table on a float)",
+    "mechanism": "The table is carried by a small float. Force equals liquid density times g times the extra displaced volume, so depth is a linear, hysteresis-free measure of force. The depth is read by a capacitor through the wall.",
+    "number": "about 0.04 mN",
+    "main_risk": "Surface tension at the float stem sticks and slips; needs an upright unit and a sealed liquid."
+   },
+   {
+    "name": "Semiconductor piezoresistive beam under the table",
+    "mechanism": "Strain changes the resistivity of silicon about 50 times more than the shape change does in a metal gauge. A full bridge on a thin beam under the rigid table gives about 2 to 5 % resistance change at 100 mN.",
+    "number": "about 0.06 mN",
+    "main_risk": "Bridge mismatch gives a zero drift with the 1 K change."
+   },
+   {
+    "name": "Pneumatic force balance (nozzle and flap)",
+    "mechanism": "The table rides on an air cell of 1 to 2 cm2 that leaks through its own gap. The cell pressure adjusts itself until pressure times area equals the force. The pressure in the open cell is read against the room, so sealed-gas thermal expansion does not matter.",
+    "number": "about 0.1 mN",
+    "main_risk": "Effective area changes with gap; pump pulsation."
+   },
+   {
+    "name": "Deformation field of the rubber, seen by a camera or by embedded magnets",
+    "mechanism": "The displacement of marks inside a clear pad is measured over the whole face, and its integral with the elastic model gives position and force. No rigid table is needed.",
+    "number": "about 0.6 mN",
+    "main_risk": "The rubber is the spring: 2 % hysteresis and modulus drift go straight into the reading."
+   },
+   {
+    "name": "Contact area seen by broken total reflection of light",
+    "mechanism": "Light held inside a clear pad escapes only where the ball touches. The bright area gives the Hertz contact radius, and force grows with the cube of the radius, independently of position.",
+    "number": "about 1 mN",
+    "main_risk": "Adhesion makes the area at 5 mN much larger than Hertz predicts; rubber hysteresis."
+   }
+  ],
+  "design": {
+   "description": "A 20 x 20 x 8 mm soft silicone pad sits on a rigid 22 x 22 x 1 mm glass plate. An open moat of 0.5 mm separates pad and plate from the housing, so the whole contact force goes down into the plate. The plate stands on a central glass stem, held by two parallel silicon spiders 12 mm apart. Each spider is cut in one piece (rim, four tangential arms, hub) from a silicon wafer, so no thermal stress changes its stiffness. Between the spiders the stem carries a flat electrode between two fixed electrodes. The ratio (C1-C2)/(C1+C2) gives the travel. Under it is an identical spider set with the same dummy pad, closed off from contact; its force reading is subtracted. The rubber is only a soft skin: at rest, its modulus, hysteresis and the contact point do not change the force that arrives at the plate.",
+   "values": {
+    "outside size": "40 x 40 x 60 mm; upper sensor 25 mm with pad, twin 25 mm, base with electronics 8 mm",
+    "pad": "silicone, E = 50 kPa, Poisson 0.49, 8 mm thick, 3.2 g; yields 0.54 mm at 100 mN under the 10 mm ball (bonded-layer Hertz formula), plus 0.09 mm table travel",
+    "spring": "8 arms per sensor (2 spiders x 4), <110> silicon E = 169 GPa, thickness 0.150 mm, width 2.5 mm, length 22 mm; k = 8 E w t^3/L^3 = 1071 N/m; travel 93 um at 100 mN; peak stress about 15 MPa",
+    "capacitor": "area 9.0 cm2 each side, gap 0.150 mm at the middle, plate rests 45 um on the unloaded side of the middle, guarded stray 2 pF each side, borosilicate glass carriers (3.25e-6 1/K)",
+    "read-out": "noise 0.1 fF per capacitance reading at 20 readings/s, running mean of 4 readings (0.2 s); at 0.3 V drive the electrostatic pull is constant to well under 0.1 uN and is in the calibration",
+    "temperature law": "k changes by -64e-6 per K, corrected with a thermometer in the unit; left over 1.5e-6 per K (standard deviation between units), thermometer offset 0.05 K",
+    "thermal zero drift": "1 K drift; 50 um asymmetry and 0.03 K gradient over 10 mm; the twin leaves 15 % of it",
+    "silicon spring and glued joints": "hysteresis 2e-5 of the reading (uniform +/-), joint relaxation 0.3 nm rms",
+    "calibration": "once at 25 C, at the centre, 11 reference masses from 0 to 10.4 g with 5e-6 relative error, 5th-degree fit of force against the capacitor ratio",
+    "contact point": "plate tilts by F r/K with K = 2 x 6e6 N/m x (6 mm)^2 = 432 N m/rad; electrode centroid error 0.2 mm",
+    "disturbances": "moving mass 7 g, vibration 3e-4 m/s2 rms after the 0.2 s mean, 3 % left by the twin; air currents 0.05 uN; moisture 0.1 uN",
+    "room": "zero and reading 1 K apart, reading temperature uniform from 15 to 35 C",
+    "power and parts": "under 0.5 W; about 95 USD (4 laser-cut silicon spiders 40, glass and electrodes 15, converter, reference and controller 25, housing and pad 15)",
+    "test of robustness": "all noise and error values three times larger: 0.0023 mN. 95 % of units are better than 0.0010 mN. A bridge over the moat that takes 0.1 % of the force: 0.053 mN"
+   },
+   "figure": "0.0008 mN mean absolute error (0.0004 mN at 5 mN, 0.0013 mN at 100 mN)",
+   "program": "p3_pad.py",
+   "why_not_better": "Three things are of similar size: small hysteresis of the silicon joints (2e-5 of the reading), the uncertain part of the stiffness change up to 10 K away from the only calibration, and nanometre relaxation of the joints. A softer spring lowers the last but raises vibration and capacitor noise; the thickness and gap sweep in the program is flat near 0.0007 to 0.0008 mN. The error values of joints, gradients and vibration are assumptions, not measurements. The 2 % rubber hysteresis does not count because the rubber is not the spring; if the moat is bridged it does. Changes of tilt after the zero are cancelled only as well as the two sensors match."
+  }
+ },
+ "4": {
+  "principles": [
+   {
+    "name": "Radio energy in one parallel flash",
+    "mechanism": "A division of field amplitude by 1e9 is a power loss of 1e18, but the thermal noise energy per bit is only about 2e-21 J, so about 0.05 J radiated per bit is enough. Stored energy is released in nanoseconds from many antenna cells at once, and a facing low-noise array separates the cells.",
+    "number": "4.2e11 bits/min for the 56-bit message (simulated)",
+    "main_risk": "The transmitter needs 112 triggered 140 kV gaps with 0.5 ns jitter; spark electronics must not disturb their own control."
+   },
+   {
+    "name": "Pulses of hard X-rays or gamma rays",
+    "mechanism": "Photons of 1 to 3 MeV pass 100 mm of lead and 300 mm of brick with a factor near 5e-5 plus scatter. A pulsed electron source with a target sends short pulses, and the time position of each pulse carries several bits. A 2 m2, 80 kg plastic scintillator counts about 1.6e5 photons per second at 1 uSv/h.",
+    "number": "about 1.5e7 bits/min with the dose rate held to 1 uSv/h averaged over the message itself",
+    "main_risk": "Source control in under 0.1 us within the budget, and scatter back into the sender room."
+   },
+   {
+    "name": "Ultrasound through the solid wall",
+    "mechanism": "Piezo plates touch both faces of the wall 0.58 m apart sideways, so sender and receiver stay 0.7 m apart. A pressure of 0.1 MPa becomes 10 Pa, about 27 dB above a contact receiver's noise in a 100 kHz band, enough for about 6 bits per symbol.",
+    "number": "about 1e7 bits/min if the stated factor 1e4 also holds at 100 to 200 kHz",
+    "main_risk": "Real brick scatters ultrasound more than the stated factor, and echoes lengthen each symbol."
+   },
+   {
+    "name": "Fast neutrons",
+    "mechanism": "Lead hardly absorbs neutrons and brick only slows part of them. A small pulsed deuterium-tritium tube sends timed pulses, and a plastic scintillator with pulse-shape selection counts them. At 1 uSv/h about 0.6 neutrons per cm2 per second are allowed.",
+    "number": "about 2e5 bits/min",
+    "main_risk": "Neutron dose per particle is high; licence and shielding of the tube."
+   },
+   {
+    "name": "Gravity of a moving mass",
+    "mechanism": "Gravity cannot be shielded. Moving 2400 kg between about 1.25 m and 2.25 m from a differential accelerometer (0.6 m base) changes the difference signal by about 4e-8 m/s2, against about 1e-9 m/s2 noise in 1 s with a common-mode rejection of 1e4.",
+    "number": "about 40 bits/min",
+    "main_risk": "Moving tonnes once per second within 5 kW needs energy recovery; floor motion imitates the signal."
+   },
+   {
+    "name": "Shadow in the natural cosmic-ray muons",
+    "mechanism": "Muons cross the wall by themselves. A 3000 kg dense shutter moved into the slanting lines of sight towards a 1 m2 muon detector removes about 8 % of about 30 counts per second.",
+    "number": "about 0.4 bits/min",
+    "main_risk": "Counting noise; about 2 hours for the message."
+   }
+  ],
+  "design": {
+   "description": "Twenty-eight antenna cells (4 x 7) face the wall. Behind each cell are four ready-charged quarter-wave coaxial lines, each closed by its own triggered gas gap: two frequencies in each of two polarizations. The message chooses which one of the four fires, so each cell carries 2 bits and all 56 bits leave in one flash. The receiver has a matching 28-cell, two-polarization panel with 56 low-noise amplifiers and continuous digitizers. It finds the flash from the summed energy (no close clock agreement needed), undoes the known mixing between cells at each frequency, and takes the strongest of four matched filters per cell. The lines are always charged before the message arrives, and the message acts only on the triggers.",
+   "values": {
+    "cells": "4 x 7, pitch 0.50 m, each aperture 0.48 m square, uniform; panels 2.0 m x 3.5 m",
+    "positions": "sender panel 0.25 m from the brick, receiver panel 0.05 m from the lead with a metal rim; panels 0.70 m apart. The gap is computed as free space with field amplitude divided by 1e9, as given",
+    "oscillators": "112 lines: 56 at 0.75 GHz (12 ohm, 27.8 pF, about 100 mm) and 56 at 1.10 GHz (8.5 ohm, 26.7 pF, about 68 mm), charged to 140 kV in SF6 at about 5 bar; Q = 6; 0.272 J and 0.262 J stored",
+    "radiated part": "0.40 of the stored energy (gap, feed and antenna losses): 0.109 J and 0.105 J per fired line; 5 % shot-to-shot spread of field; 5 % amplitude cross-polarization",
+    "coupling": "direct cell to cell 0.35 of the power at 0.75 GHz and 0.48 at 1.10 GHz, computed by plane-wave sum; receiver feed loss 0.85",
+    "noise": "120 K at the amplifier input: 44 K from feed loss, 35 K from the amplifier (0.5 dB), rest from spill; the panel sees only the lead mirror, which emits almost nothing",
+    "energy per symbol / noise density": "19.7 at 0.75 GHz and 26.0 at 1.10 GHz before separating the cells",
+    "time": "gap jitter 0.5 ns rms, nominal firing 1.6 ns after the start of the slot, receiver gate 8.0 ns long including 2.3 ns of flight; flash found to +/-0.4 ns",
+    "receiver": "56 channels, 2.5 GS/s each, band 0.45 to 1.25 GHz; mixing matrix known to 5 % per element; volume 2.0 x 3.5 x 0.14 m = 0.98 m3; about 90 kg; about 700 W; about 100 000 USD",
+    "sender": "30 J for all lines per flash; at most 60 flashes/s from 5 kW at 40 % charging efficiency; about 1500 kg with a closed metal housing; about 180 000 USD (112 lines and gaps at 1000, triggers 30 000, supply 20 000, panel and housing 18 000)",
+    "flash detection": "signal energy about 640 noise units against 360 +/- 19 for noise alone, about 34 standard deviations, so no false start in the 0.2 s search",
+    "dose": "none: gas-filled gaps, no vacuum, no radioactive source",
+    "result of the simulation": "10 000 messages: mean bit error 0.06 %, worst of the 56 bits 0.25 %",
+    "changes": "gate 7 ns: worst bit 0.7 %, 4.8e11 bits/min. Jitter 1 ns with a 12 ns gate: 2.8e11. 30 % less radiated energy: worst bit 1.0 %. Noise at 300 K instead of 120 K fails at 140 kV (mean 3 %) and needs 220 kV (worst 0.3 %)",
+    "if counted otherwise": "with about 40 ns from message input to gap breakdown also counted: about 7e10 bits/min. Repeated messages without pause at 5 kW: 60 x 56 bits per second = 2e5 bits/min"
+   },
+   "figure": "4.2e11 bits/min (56 bits in 8.0 ns), worst bit error 0.25 %",
+   "program": "p4_final.py (uses p4_flash.py)",
+   "why_not_better": "Received energy per bit against thermal noise sets the stored energy, about 0.13 J per bit fired. The time is then set by the length of the pulse (2 to 4 ns), the gap jitter and the flight time. A shorter gate cuts off late pulses. The figure is a burst rate for one 56-bit message; the sustained rate is limited by the 5 kW. The most uncertain values are the 0.5 ns jitter of 28 gaps fired together, the radiated share of 0.40, and the price of the gaps. The flat factor 1e9 for the wall is taken from the task."
+  }
+ },
+ "5": {
+  "principles": [
+   {
+    "name": "Recompression of the cloth's own steam at room temperature (latent heat recycled inside a hollow plate)",
+    "mechanism": "The cloth touches a hollow metal plate in a chamber without air. Water evaporates from the cloth at 22 C, small wheels raise that steam by only 0.3 to 9 K of saturation temperature, and it condenses inside the same plate, so its latent heat returns to the cloth. The work is only heat x (small temperature lift / absolute temperature) plus the sorption work of the last 15 % of water; nothing is heated, so there is no sensible heat to lose.",
+    "number": "0.0155 kWh/kg alone; 0.013 kWh/kg after a capillary drain",
+    "main_risk": "Efficiency of very small wheels in steam at 2.6 kPa; residual air on the condensing side"
+   },
+   {
+    "name": "Capillary drain through a water-saturated microporous membrane",
+    "mechanism": "A hydrophilic membrane with 0.45 um pores stays full of water and does not let air pass below about 2 bar. With 0.9 bar of suction behind it, it pulls out as liquid the water of all cloth gaps wider than about 3 um. The work is pressure x volume, about 0.1 kJ per kg of water.",
+    "number": "about 0.00005 kWh/kg ideal for the water it removes (60 % to 35-40 %), it cannot go below about 25-30 %; with principle 1 as finish 0.013 kWh/kg",
+    "main_risk": "Contact between cloth and membrane; clogging by lint; it needs a second principle for the bound water"
+   },
+   {
+    "name": "Inertial dewatering with recovery of the kinetic energy",
+    "mechanism": "A drum at 1500 to 2500 g makes the liquid in the gaps heavier than the capillary forces can hold. The motor brakes as a generator and passes the energy to a capacitor that is refilled and emptied in the same cycle. It stops near 40-45 %, so a recompression finish is necessary.",
+    "number": "about 0.018 kWh/kg with a recompression finish",
+    "main_risk": "Imbalance and stress at 70 m/s inside an 80 kg machine; cloth must move to the second stage"
+   },
+   {
+    "name": "High-pressure consolidation of the swollen fibres in a narrow nip",
+    "mechanism": "At 10-30 MPa the solid fibre network carries a load comparable with the swelling pressure of cotton (RT ln(1/a)/V, 13 MPa at 91 % and 30 MPa at 80 % relative humidity). Thus also part of the bound water leaves as liquid into a porous belt, without evaporation. A short nip gives this pressure with some tens of kN.",
+    "number": "about 0.02 kWh/kg with a recompression finish",
+    "main_risk": "The cloth takes water back at the nip exit; buttons and seams; fibre damage by pressure and shear"
+   },
+   {
+    "name": "Electro-osmosis",
+    "mechanism": "Wet cotton has a negative surface charge, so an electric field across the cloth drags the liquid in the fine gaps to a porous cathode, where it leaves as liquid. The flow does not depend on the gap size as strongly as pressure flow does, so it also works in 1 um gaps.",
+    "number": "about 0.04 kWh/kg with a recompression finish",
+    "main_risk": "The current stops when the liquid paths break (about 35-40 %); conductivity of the water, electrode corrosion and gas"
+   },
+   {
+    "name": "Gel with a lower critical temperature as a liquid-water shuttle",
+    "mechanism": "A thermo-responsive gel (PNIPAM type) in a porous belt takes free water from the cloth at 20 C, and at about 35-40 C it collapses and releases the water as liquid. The water changes place without evaporation; only sensible heat and a small collapse heat are paid, and they can be partly recovered between belt parts.",
+    "number": "about 0.10 kWh/kg with a recompression finish",
+    "main_risk": "The gel only takes water with activity above about 0.98; slow in thick layers; life of the gel"
+   },
+   {
+    "name": "Ultrasonic atomisation",
+    "mechanism": "A mesh transducer in contact with the cloth vibrates at 20-100 kHz; the capillary waves throw the liquid out of the gaps as droplets, which are caught on a cold wet wall. Most of the water leaves without its latent heat.",
+    "number": "about 0.15 kWh/kg, with a thermal finish below 20 %",
+    "main_risk": "Transducer losses and contact area; damage and local heating of the fibres; mist that escapes"
+   },
+   {
+    "name": "Cascade of evaporation and condensation (multiple effect)",
+    "mechanism": "The cloth is divided into 6-8 layers separated by foils. Only the hottest layer gets electrical heat; its steam condenses on the foil of the next, cooler layer and evaporates water there, so that one kWh of heat evaporates several kg.",
+    "number": "about 0.17 kWh/kg",
+    "main_risk": "The sensible heat of cloth and plates up to 65 C is lost; the layers dry unequally"
+   },
+   {
+    "name": "Closed air loop with a refrigerant heat pump",
+    "mechanism": "Air carries the water from the cloth to a cold evaporator coil where it condenses, and the condenser of the same refrigerant circuit heats the air again. The heat pump lifts the latent heat by 25-40 K, because air is a poor heat carrier.",
+    "number": "about 0.20 kWh/kg",
+    "main_risk": "Air-side temperature differences and fan power set a floor far above principle 1"
+   },
+   {
+    "name": "Sorption heat transformer (zeolite or salt, regenerated in the same cycle)",
+    "mechanism": "A dry sorbent takes the steam and gives heat of sorption that dries the cloth; heat at about 150-200 C regenerates the sorbent, and its steam condenses at about 60 C on plates that heat another part of the cloth. The latent heat is thus used about twice.",
+    "number": "about 0.40 kWh/kg",
+    "main_risk": "Sorbent mass and its sensible heat; complete regeneration inside the 90 min"
+   }
+  ],
+  "design": {
+   "description": "Accordion stack of 28 vertical hollow aluminium plates. Cloth lies on both faces of each plate; the two cloth layers between neighbouring plates are held apart by an open mesh (the cloth is draped zigzag over the mesh frames while loading). A thin flexible cover closes the stack, so when the air is removed the atmosphere itself clamps it (about 100 kPa) and no heavy vacuum vessel is needed. \nCycle (89 min): (1) 9 min CAPILLARY DRAIN, stack gas at 1 atm, light clamp of 5 kPa: vertical grooves in the plates, covered with a water-saturated 0.45 um membrane, are held at 10 kPa absolute; 91 kPa of suction empties the gaps wider than 4 x 0.072/91000 = 3.2 um. Moisture 60 % -> 40 %, 1.0 kg leaves as liquid. The grooves are then blown empty. (2) 10 min: vacuum pump removes the air down to 20 Pa partial pressure. (3) 68 min: STEAM RECOMPRESSION AT 22 C: three 120 mm wheels take the steam from the mesh gaps (2.6 kPa) and press it into the inside of the plates (2.7 kPa at first, 4.6 kPa at the end); it condenses there, the plate returns the latent heat to the cloth on its outer faces, the condensate runs down to the tank. The three wheels work in parallel at first and in series for the last part. All cloth sees the same steam pressure and nearly the same temperature, so dry parts stop by themselves and wet parts catch up (final 6.9 % and 7.1 % in the two classes). (4) 2 min venting. \nNothing is heated on purpose: the machine works at room temperature, so there is neither sensible heat to pay (heating to 50 C alone would cost about 0.06 kWh/kg) nor loss through the walls.",
+   "values": {
+    "load": "5.0 kg cotton, 3.0 kg water; reference cloth 200 g/m2, 0.45 mm; half of the mass lies in one ply, half folded in two plies",
+    "removed": "2.65 kg (1.00 kg as liquid, 1.65 kg evaporated and condensed, plus 0.09 kg left in strips/grooves that is evaporated too)",
+    "plates": "28 hollow plates 0.50 m x 0.70 m, two 0.3 mm Al sheets with 1.6 mm rib-spaced interior; 19.6 m2 of outer faces, 18.8 m2 covered; stack thickness about 0.16 m with reference cloth",
+    "mesh": "1.5 mm open PP mesh between cloth layers, steam leaves at both vertical sides (path 0.25 m); pressure loss 4 x that of a smooth gap (8.6 Pa); condensing side 2 x smooth (14 Pa); ducts 5 Pa",
+    "drain": "vertical grooves 1.5 mm wide, 0.3 mm deep, one every 25 mm (6 % of the face), covered by 50 um hydrophilic PES/nylon membrane, pores 0.45 um; groove pressure 10 kPa abs; residual moisture assumed 40 % (log-uniform gap volume 1-50 um would give 35 %)",
+    "heat_path": "contact 300 W/m2K; cloth conductivity 0.04 + 0.30 w W/mK over half the thickness; condensate film 5000 W/m2K",
+    "steam": "22 C, 2645 Pa, 19.4 g/m3; latent heat 0.68 kWh/kg x 1.03 for heat of desorption",
+    "sorption": "water activity from the data: 0.40 at 5 %, 0.60 at 7 %, 0.80 at 10 %, then 0.97 at 20 %, 0.99 at 25 %, 0.999 at 35 %; ln(1/a) interpolated log-linearly; lift = R T^2 ln(1/a)/L",
+    "compressor": "3 radial wheels, 120 mm, own motors, up to about 36 000 rpm (224 m/s, 27 kJ/kg each in series); 0.46 -> 0.37 g/s, 24 -> 19 L/s, 5.6 -> 81 kJ/kg isentropic; isentropic efficiency 0.50, motor and inverter 0.82; 6 W electric at first, 74 W at the end",
+    "vacuum_pump": "43 L of free gas from 1 atm to 20 Pa of air, about 0.6 L/s, overall efficiency 0.25 of isothermal work; + 3.6 kJ for purging dissolved air and leaks from the end of the condensing channels; about 17 g of steam leaves with it (0.6 % of the water, limit 5 %)",
+    "fixed_load": "5 W during 89 min (bearings 3 W, control and valves 2 W)",
+    "drain_pump": "2.5 kJ",
+    "times_min": {
+     "drain": 9,
+     "evacuation": 10,
+     "drying": 68,
+     "venting": 2
+    },
+    "energy_Wh": {
+     "wheels": 18.2,
+     "vacuum_pump": 8.1,
+     "bearings_control": 7.4,
+     "drain_pump": 0.7,
+     "total": 34.4
+    },
+    "size_mass_estimate": "stack 0.50 x 0.70 x 0.16-0.30 m; tank 3 L, pump and wheels below and beside it; plates 21 kg, meshes 4 kg, cover, frame and end sheets 10 kg, pump 5 kg, wheels, ducts and valves 5 kg, control and tank 3 kg: about 48 kg",
+    "cloth": "maximum temperature about 25 C, 31 C on the plate, no rubbing, pressure on cloth 0.1 MPa",
+    "sensitivity_kWh_per_kg": {
+     "no capillary drain": 0.0155,
+     "drain only to 50 %": 0.0147,
+     "wheel efficiency 0.40": 0.0147,
+     "wheel efficiency 0.25": 0.0198,
+     "contact 50 W/m2K": 0.0176,
+     "vacuum pump efficiency 0.12": 0.0159,
+     "cloth 1 mm, 450 g/m2 (only 11 m2)": 0.0184,
+     "cloth 0.2 mm": 0.0128,
+     "residual air 100 Pa": 0.0144,
+     "all pessimistic values at once": 0.0452
+    }
+   },
+   "figure": "0.0130 kWh per kg of water (34.4 Wh for 2.65 kg)",
+   "program": "dry.py (python3 dry.py)",
+   "why_not_better": "Of 0.0130: 0.0037 is the reversible work to pull the last bound water away from the fibres, divided by the wheel efficiency (the reversible part itself is 0.0015 and no machine can avoid it while cotton must reach 7 %); 0.0032 is temperature difference, residual air and duct losses in the wheels; 0.0030 is removal of the air; 0.0028 is bearings and control. More plates reduce the temperature difference but add gas volume to evacuate: the optimum is flat at 26-30 plates. The least certain values are the efficiency of 120 mm wheels at a Reynolds number of about 25 000 (0.25-0.6 gives 0.020-0.012), the contact of cloth and plate, and the 40 % after the drain. No part was tested. Plausibility: sea-water plants with the same principle need 0.007-0.012 kWh/kg."
+  }
+ },
+ "6": {
+  "principles": [
+   {
+    "name": "Sun-tracking mirror slats, mirrored flat guide under the ceiling and turning mirrors above the tables",
+    "mechanism": "Narrow motor-driven mirrors in the opening turn the sun into a flat horizontal beam. The sun disc is only 0.53 degrees wide, so the beam stays thin and crosses 8 m of mirrored guide with almost no contact; a staircase of small 45-degree mirrors then sends it down. Light that misses the slats and light from the sky travels in the same guide by repeated reflection.",
+    "number": "4240 lx",
+    "main_risk": "Accuracy and dirt over 15 years; loss of silver reflection"
+   },
+   {
+    "name": "Tracking concentration into optical fibres (total internal reflection)",
+    "mechanism": "Small lenses on a tracking frame concentrate the direct sun about 300-500 times into clear acrylic or silica-core fibres. Total internal reflection carries the light round any bend to diffusers above the tables; the high concentration keeps the mass of the fibres low.",
+    "number": "about 1800 lx",
+    "main_risk": "Tracking to 0.2 degrees in 0.3 m of depth with sun from the side; heat at the fibre ends; the sky light is lost"
+   },
+   {
+    "name": "Steering by refraction in pairs of movable prism sheets",
+    "mechanism": "Two thin micro-prism acrylic sheets that rotate or slide against each other change the direction of the sun beam by refraction and send it horizontally along the ceiling to turning mirrors. No reflecting surface must be held flat.",
+    "number": "about 1800 lx",
+    "main_risk": "Large turning angle of 65 degrees needs several sheets with 8 % loss each; colour separation at the edges of the beam"
+   },
+   {
+    "name": "Fixed non-imaging collector (parabolic concentrator used backwards) with a mirrored guide",
+    "mechanism": "A fixed curved mirror accepts light from a wide part of the sky and squeezes its angular spread, at the cost of a larger cross-section, so that the light enters the guide nearly horizontal. It uses conservation of etendue and needs no movement at all.",
+    "number": "about 900 lx",
+    "main_risk": "0.4 m of height limits how much the light can be made parallel; high sun makes many reflections"
+   },
+   {
+    "name": "Fixed film with total internal reflection on thin air slits",
+    "mechanism": "A clear sheet with many thin horizontal air slits works as a stack of internal mirrors without metal: high sun is turned upward and deep into the room, where a mirrored ceiling passes it on. There are no moving parts and no silver that ages.",
+    "number": "about 400 lx",
+    "main_risk": "The direction of the output follows the sun, so only part of it reaches the back; glare"
+   },
+   {
+    "name": "Volume-holographic or surface-grating film",
+    "mechanism": "A transmission grating bends the sun by diffraction towards the horizontal; several layers, each for one colour band, together give white light at the back after mixing in a guide. The film is thin and light.",
+    "number": "about 500 lx",
+    "main_risk": "Efficiency only in a narrow range of sun angle; colour rendering of 90 needs exact balance; ageing by ultraviolet light"
+   }
+  ],
+  "design": {
+   "description": "Three parts in one closed mirror path. \n(1) In the opening, behind a sloping anti-reflection glass case: bank A, 9 horizontal mirror slats 4 m long and 69 mm wide, 43.7 mm apart in height between z = 2.604 and 2.997 m, axes on a line that leans outward at the bottom (y = -0.084 m at the lowest to -0.012 m at the highest). Because the sun comes from above, the leaning bank takes the light of the whole 0.5 m opening into a 0.4 m high guide. Each slat is turned to (output angle - profile angle)/2, so that the direct sun leaves horizontally. Bank B, 8 slats of 70 mm, sits 79 mm further in and is shifted by half a pitch in height: for low sun it catches the light that passed between the slats of bank A, and the beams of bank A pass exactly between its slats; for high sun it stays horizontal and is almost invisible. \n(2) A flat guide from the opening to y = 7.96 m with mirror faces at z = 2.604 and 2.997 m, all sides silver film. The horizontal sun beam touches top and bottom hardly at all. Sun from the side is folded back by the side walls, whose film has vertical ridges that mix only the horizontal directions, so the light becomes even over the width. \n(3) From y = 8 to 12 m the guide is open below: 26 narrow mirror strips at about 45 degrees, each 15.1 mm higher than the one before (lowest at the front), take one slice of the beam each and send it down to the tables with a spread of about +-10 degrees. Silver film on 3 mm panels on the side and back walls around the tables (inside the allowed 0.1 m strips, z 0.8 to 2.6 m, y 8 to 12 m) returns the light that would hit the walls. \nOnly rays that would cross the 4 m x 0.5 m opening are counted; the outer case brings no extra light into the number.",
+   "values": {
+    "glass_case": "3 mm low-iron glass; slope from (y -0.28, z 2.5) to (-0.10, 3.0), flat top from y -0.10 to 0 at z 3.0, glass ends; porous silica anti-reflection layer on both faces, index 1.27, quarter wave at 580 nm on glass 1.52; internal transmission 0.99; dirt factor 0.95 (mean of the year)",
+    "bank_A": "9 slats, pitch 43.67 mm, width 69 mm, thickness 0.8 mm (front edge counted as lost), axis line y = -0.088 + 0.080 f, f = (i+0.5)/9, z = 2.604 + 0.393 f; upper end moved down where needed to stay below z = 2.996",
+    "bank_B": "axes at z = 2.604 + 0.04367 i (i = 1..8), y = axis line of A at the same height + 0.079 m, width 70 mm, thickness 0.8 mm; used for (25,0) and (20,-50), horizontal for the others",
+    "slat_tilt_deg": "(e - profile angle)/2 from the horizontal, profile = atan(tan elevation / cos azimuth) = 65, 45, 25, 49.9, 29.5; e = -0.15, 0, -0.5, 0, 0.1 for (65,0), (45,0), (25,0), (40,45), (20,-50)",
+    "slat_mirror": "silver-polymer film on both faces of aluminium, reflection 0.95 x 0.99 (carriers every 0.33 m); random slope error 3 mrad in both directions",
+    "guide": "silver film 0.97, slope error 3 mrad; bottom panel from y -0.118 to 7.96, mirror face at z 2.604, 4 mm thick so that nothing hangs below 2.600 (PP honeycomb between 0.15 mm aluminium skins, hung on 0.5 mm wires every 0.5 m, sag below 0.1 mm); side-wall film with vertical ridges, tilt uniform +-8 degrees",
+    "turning_mirrors": "26 strips, 4 m long, centres y_j = 8.74 + 2.80 f, z_j = 2.604 + 0.393 f, f = (j+0.5)/26; aimed at table point 8.33 + 3.16 f; height of each 15.1 mm x 1.2 overlap; convex, tilt changes +-4.8 degrees across the strip; x ripple +-0.8 degrees; reflection 0.92 (0.95 with yearly mean dust 0.97)",
+    "wall_panels": "silver film 0.95, z 0.8-2.6, side walls y 8-12 and back wall; vertical ridges +-14 degrees",
+    "other_surfaces": "walls 0.6, floor and tables 0.3, underside of the guide white 0.85, all diffuse",
+    "light": "direct 80000 lx normal, disc 0.53 degrees; uniform sky from above the horizon, 7500 lx on the vertical opening",
+    "drive": "17 small gear motors (one per slat), step every 1-2 min, mean power below 1 W with controller; light sensors trim each slat; with a common beam error of +-0.2 degrees (0.1 degrees of slat) the worst mean is 4223 lx and every square metre stays between 0.44 and 1.85 of the mean; at +0.65 degrees the mean is unchanged but one square metre falls to 0.23 of the mean",
+    "mass_kg": {
+     "slats": 10,
+     "slat carriers and motors": 10,
+     "glass": 20,
+     "case frame": 8,
+     "guide top, sides, end (film on 2 mm hollow PP, 0.55 kg/m2)": 32,
+     "guide bottom (1.15 kg/m2)": 37,
+     "turning mirrors with holders": 8,
+     "wall panels": 12,
+     "total": 137
+    },
+    "results_lx": {
+     "(65,0)": 4260,
+     "(45,0)": 5882,
+     "(25,0)": 6997,
+     "(40,45)": 4531,
+     "(20,-50)": 4240
+    },
+    "min_and_max_per_m2_over_mean": {
+     "(65,0)": [
+      0.63,
+      1.42
+     ],
+     "(45,0)": [
+      0.55,
+      1.46
+     ],
+     "(25,0)": [
+      0.87,
+      1.15
+     ],
+     "(40,45)": [
+      0.52,
+      1.76
+     ],
+     "(20,-50)": [
+      0.55,
+      1.43
+     ]
+    },
+    "check_of_program": "the same program with only clear glass gives 84, 134, 347, 116, 148 lx against the references 89, 142, 374, 124, 159 (6-8 % low)",
+    "sensitivity_worst_lx": {
+     "plain uncoated glass": 3826,
+     "guide film 0.95": 3769,
+     "slope errors 6 mrad": 4029,
+     "aged: slats 0.92, guide 0.95, turning 0.88, dirt 0.90": 3333,
+     "films 0.98, turning 0.95": 4614,
+     "only bank A": 4038,
+     "without the wall panels below 2.6 m": 2704
+    },
+    "colour": "silver film and low-iron glass change the spectrum little; colour rendering estimated above 95, not calculated"
+   },
+   "figure": "4240 lx mean on the tables in the worst position (20,-50); (65,0) gives 4260 lx",
+   "program": "light.cpp (g++ -O3 -march=native -ffast-math -o light light.cpp -lpthread; ./light n=1600000; ./light ref=1 for the reference)",
+   "why_not_better": "At (65,0) 82 % of the 82.6 klm already reaches the tables (this includes light that the tables reflect and the mirrors return); 5160 lx is the figure for all of the arriving light. The rest is lost in glass and dirt (about 8 %), slats (6 %), guide (5 %), turning mirrors (7 %) and room (7 %). At (20,-50), which is now the worst by a small margin, light from low and sideways sun needs many reflections, so film above 0.97 is the only strong improvement (0.98 films: 4614 lx). A mirror in the outer case could take up to 2.3 times as much sun at (65,0), but this light would not have crossed the 4 m x 0.5 m, so it is not used. Doubts: if mirror panels on the walls below 2.6 m were not allowed the worst value would be 2704 lx; dust on the open turning mirrors and film ageing after 15 years (about 3300 lx); shadows of people are not counted."
+  }
+ }
+}

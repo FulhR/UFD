@@ -1,0 +1,130 @@
+{
+ "principles_1": {
+  "1-01": "with",
+  "1-02": "without",
+  "1-03": "without",
+  "1-04": "without",
+  "1-05": "without",
+  "1-06": "with",
+  "1-07": "without",
+  "1-08": "with",
+  "1-09": "with",
+  "1-10": "without",
+  "1-11": "with",
+  "1-12": "without",
+  "1-13": "with",
+  "1-14": "without",
+  "1-15": "without",
+  "1-16": "with"
+ },
+ "design_1": {
+  "P": "without",
+  "Q": "with"
+ },
+ "principles_2": {
+  "2-01": "with",
+  "2-02": "without",
+  "2-03": "with",
+  "2-04": "with",
+  "2-05": "with",
+  "2-06": "with",
+  "2-07": "without",
+  "2-08": "without",
+  "2-09": "without",
+  "2-10": "with",
+  "2-11": "without",
+  "2-12": "without"
+ },
+ "design_2": {
+  "P": "with",
+  "Q": "without"
+ },
+ "principles_3": {
+  "3-01": "without",
+  "3-02": "without",
+  "3-03": "without",
+  "3-04": "with",
+  "3-05": "without",
+  "3-06": "without",
+  "3-07": "without",
+  "3-08": "with",
+  "3-09": "with",
+  "3-10": "without",
+  "3-11": "without",
+  "3-12": "with",
+  "3-13": "with",
+  "3-14": "with",
+  "3-15": "with",
+  "3-16": "with",
+  "3-17": "without",
+  "3-18": "without",
+  "3-19": "without"
+ },
+ "design_3": {
+  "P": "with",
+  "Q": "without"
+ },
+ "principles_4": {
+  "4-01": "without",
+  "4-02": "with",
+  "4-03": "with",
+  "4-04": "with",
+  "4-05": "without",
+  "4-06": "without",
+  "4-07": "without",
+  "4-08": "with",
+  "4-09": "with",
+  "4-10": "without",
+  "4-11": "with",
+  "4-12": "without"
+ },
+ "design_4": {
+  "P": "without",
+  "Q": "with"
+ },
+ "principles_5": {
+  "5-01": "with",
+  "5-02": "with",
+  "5-03": "without",
+  "5-04": "with",
+  "5-05": "with",
+  "5-06": "without",
+  "5-07": "without",
+  "5-08": "with",
+  "5-09": "with",
+  "5-10": "without",
+  "5-11": "with",
+  "5-12": "with",
+  "5-13": "with",
+  "5-14": "without",
+  "5-15": "without",
+  "5-16": "without",
+  "5-17": "without",
+  "5-18": "without",
+  "5-19": "without",
+  "5-20": "with"
+ },
+ "design_5": {
+  "P": "without",
+  "Q": "with"
+ },
+ "principles_6": {
+  "6-01": "with",
+  "6-02": "with",
+  "6-03": "with",
+  "6-04": "without",
+  "6-05": "without",
+  "6-06": "without",
+  "6-07": "with",
+  "6-08": "with",
+  "6-09": "with",
+  "6-10": "with",
+  "6-11": "without",
+  "6-12": "without",
+  "6-13": "without"
+ },
+ "design_6": {
+  "P": "with",
+  "Q": "without"
+ }
+}

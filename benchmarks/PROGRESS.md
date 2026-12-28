@@ -556,3 +556,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The main program emitted positrons at slightly wrong places, which the second program showed. Its grid also moved the edges of the strips, and a search profited from it by up to 20%: most of the best pitches were multiples of the grid. The protocol had forgotten unwanted voltages, which decide the result.
 
 **Next priority.** Two displaced foils and a 22Na source, to measure whether the escape survives real contact voltages.
+
+## 2026-12-28 · From a wanted result, without an existing design
+
+**Question.** Does the same model find more principles and better designs when it follows UFD from the wanted result?
+
+**Result.** [Protocol](OUTCOME_PROTOCOL.md) · [Results](OUTCOME.md). Not shown. With UFD the design is better in 4 of 6 new problems (target 5), and there are 7 valid principles that the other side missed, against 5 the other way (target 1.5 times). In one problem UFD found a principle that the other side missed, and it gave 9 C instead of 31.
+
+**What went wrong.** A long list of physical effects hardly helped, because the model already knows them. One problem was lost because the solver improved a number that was not the one asked.
+
+**Next priority.** Put the effort where the gains came from: the floor, the largest loss and what every design takes for granted. Measure again with problems and referees that are not the same model.

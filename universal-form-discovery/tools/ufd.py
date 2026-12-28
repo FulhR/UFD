@@ -39,6 +39,10 @@ class Tool(NamedTuple):
 
 _PLAIN = ("{spec}", "--out", "{out}")
 TOOLS = {
+    "outcome": Tool("ufd_outcome.py", ("ufd.outcome.v1",), "outcome.example.json",
+                    "Start here when nobody has chosen the technology: go from a wanted result to different principles, "
+                    "find what limits the best one and what all of them take for granted",
+                    "consequences of the agent's own formulas and measurements"),
     "solve": Tool("ufd_solve.py", ("ufd.solve.v1",), "solve.example.json",
                   "Decide whether bounded variables can satisfy rational constraints, or enclose an optimum",
                   "exact certificate, or undecided", audit="ufd_audit.py"),
