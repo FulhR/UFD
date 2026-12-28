@@ -132,6 +132,10 @@ Use tools/ufd_redteam.py before reporting an advantage. It strengthens the rival
 
 Use tools/ufd_rivals.py to find the kinds of rival that nobody proposed, and tools/ufd_investigate.py to go from a list of questions to an audited conclusion. See references/AUTONOMY.md.
 
+## Simulate
+
+Use tools/ufd_simulate.py to calculate what a physical case does, in seven fields. Every value comes with an error bar, and a case outside the model is refused or marked. In 280 new cases an independent answer was inside the bar in 278. See references/SIMULATE.md.
+
 ## Begin from a simulator
 
 Use tools/ufd_begin.py to write the problem from an ordinary simulator and a description. It lists what it cannot know. It missed its targets in the last test, so review the plan. See references/BEGIN.md.

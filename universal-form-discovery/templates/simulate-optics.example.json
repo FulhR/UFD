@@ -1,0 +1,16 @@
+{
+  "model": "optics",
+  "input": {
+    "layers": [
+      {
+        "index": "mgf2",
+        "thickness": "99.8 nm"
+      }
+    ],
+    "onto": "bk7",
+    "band": [
+      "400 nm",
+      "700 nm"
+    ]
+  }
+}

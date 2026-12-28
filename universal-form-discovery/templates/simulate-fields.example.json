@@ -1,0 +1,41 @@
+{
+  "model": "fields",
+  "input": {
+    "outer": {
+      "rect": [
+        0,
+        0,
+        "0.3 m",
+        "0.2 m"
+      ]
+    },
+    "zones": [
+      {
+        "rect": [
+          "0.1 m",
+          0,
+          "0.15 m",
+          "0.2 m"
+        ],
+        "conduct": 16
+      }
+    ],
+    "conduct": 0.8,
+    "borders": {
+      "outer.left": {
+        "exchange": 25,
+        "outside": -5
+      },
+      "outer.right": {
+        "exchange": 8,
+        "outside": 20
+      }
+    },
+    "points": {
+      "inner_wall": [
+        "0.3 m",
+        "0.1 m"
+      ]
+    }
+  }
+}

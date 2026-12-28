@@ -60,7 +60,7 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 
 ## Explore the toolkit
 
-From that folder, agents can start with `python tools/ufd.py list`, which describes fifteen tools in JSON and runs or verifies any of them. With `--memory DIR`, it also reuses earlier results. Decisions are checked twice, the second time by a [program that shares no code with the solver](universal-form-discovery/references/DECISION_ENGINE.md#results-and-evidence).
+From that folder, agents can start with `python tools/ufd.py list`, which describes sixteen tools in JSON and runs or verifies any of them. With `--memory DIR`, it also reuses earlier results. Decisions are checked twice, the second time by a [program that shares no code with the solver](universal-form-discovery/references/DECISION_ENGINE.md#results-and-evidence).
 
 | Goal | Start here | Evidence produced |
 |---|---|---|
@@ -70,6 +70,7 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 | Check mathematical assumptions | [Regularity, spectral bounds, recoil and stability](universal-form-discovery/references/INQUIRY.md) | Conditional results and counterexamples |
 | Fit a model to observations | [Symbolic discovery](universal-form-discovery/references/SYMBOLIC_DISCOVERY.md) · [NIST fit](benchmarks/README.md) | Candidate equations and fit errors |
 | Search a design space | [Scalar](universal-form-discovery/references/COMPUTATIONAL_SEARCH.md) · [Pareto](universal-form-discovery/references/PARETO_SEARCH.md) · [MAP-Elites](universal-form-discovery/references/QUALITY_DIVERSITY_SEARCH.md) | Candidates under a fixed budget |
+| Calculate what a physical case does | [Simulators](universal-form-discovery/references/SIMULATE.md): motion, magnets, light, frames, steady fields, slow flow and quantum states | Values with an error bar, and a warning outside the model |
 | Find a shape from a physical law | [Free-form design](universal-form-discovery/references/FREE_FORM_DESIGN.md) | Path of decisions, certified bound for vacuum fields and building plan |
 | Check that an advantage is real | [Reality filter](universal-form-discovery/references/FREE_FORM_DESIGN.md#reality-filter) | Label: robust, fragile, simple-only, numerical, undecided or not an advantage |
 | Find the mistakes in a claimed advantage | [Red team](universal-form-discovery/references/RED_TEAM.md) | Gain left after ten attacks, and what was not checked |
@@ -86,6 +87,7 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 
 | Experiment | Outcome | Interpretation |
 |---|---|---|
+| [Simulators](benchmarks/SIMULATE.md) | In 278 of 280 new cases of seven fields, the answer of an independent program or an exact formula is inside the error bar of UFD. All 77 published results agree | The bar covers the arithmetic. Against nine measurements the models are off by up to 14%. One model wrote the simulators and the test |
 | [Red team](benchmarks/REDTEAM.md) | Flagged 302 of 304 planted mistakes of seven kinds in its second and third rounds, after 148 of 152 in the first. No false alarm in the 96 clean cases of those kinds, but the third round also had 19 clean cases of an eighth kind, and 4 got a false alarm. That check was then changed. It also finds the six real mistakes of this repository | Designs adjusted to their own data: 67 of 67 when the tool can ask for new data, and 57 of 67 with a fixed list of 24 scenarios. The mistakes were planted by the author of the tool, so real ones may be harder |
 | [Missing rivals and whole investigations](benchmarks/AUTONOMY.md) | Finds 148 of 157 better kinds of rival known in the literature, in three rounds with no false alarm in 81 controls; a genetic algorithm finds 132. Whole investigations without help are correct in 27, 26 and 32 of 36 cases, so the target of 90% was not met | Corrected on 2026-12-28 with a stricter referee: 153, and 31, 28 and 33, were published before. In the last round, always answering "no advantage" would be right in 20 of 36. It rediscovers known kinds and discovers nothing new. One model wrote the tools, the cases and the referee |
 | [Problems that cancel errors](benchmarks/CANCELLATION.md) | Whole investigations are right in 18 of 18 reserved cases of six new fields, and the version before in 6. A stronger rival found later leaves 17 | It needs the signed error of each point. With only a score it is right in 8. The fields were chosen because they cancel errors, and one model wrote everything |
