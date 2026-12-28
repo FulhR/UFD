@@ -16,6 +16,8 @@ python tools/ufd_certify.py my-model.json --verify my-report.json
 
 Fields accept integers, decimals or fractions such as "1/3". The reader preserves JSON decimals as text. In the Python API use strings to keep every digit. Input numbers must fit in 80 characters, with a reduced numerator and denominator of up to 64 digits. Decimal exponents allow two digits. The template allows up to 100 cases. Each system allows up to 128 inequalities and 10 unknowns.
 
+Models with sensors, a limit on the rate of change or torque are in [exact control](EXACT_CONTROL.md).
+
 ## How to check a result
 
 Exact fractions are used for $Ax\le b$.

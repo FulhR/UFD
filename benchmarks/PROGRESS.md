@@ -506,3 +506,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The checker had been tested with mistakes placed in the solver, and never with mistakes of its own. The tests that need SciPy were always skipped in the automatic checks.
 
 **Next priority.** One model wrote the tools and this review, so an outside reviewer is still missing.
+
+## 2026-12-28 · Exact balance, sensors and gentle control
+
+**Question.** Do exact models for sensors, rate of change and torque add answers that UFD did not give?
+
+**Result.** [Results](EXACT_CONTROL.md). Yes, on small problems. They agree with HiGHS in 599 decided problems of 600. Ignoring torque fails in 75 of 199, looking at the middle of each reading range in 28 of 200 and comparing scenarios in pairs in 60 of 200.
+
+**What it does not show.** The problems are generated and small, and the ideas are known. No scientific result follows from them.
+
+**Next priority.** Use the worth of a sensor in a real design, where the scenarios come from measurements.

@@ -43,7 +43,8 @@ TOOLS = {
                   "Decide whether bounded variables can satisfy rational constraints, or enclose an optimum",
                   "exact certificate, or undecided", audit="ufd_audit.py"),
     "certify": Tool("ufd_certify.py", ("ufd.feasibility.v1",), "reformulate.example.json",
-                    "Solve affine constraints that must hold over a whole box of parameters",
+                    "Solve affine constraints over a whole box of parameters, or find the exact worth of a sensor, "
+                    "the gentlest control or a balance of force and torque",
                     "exact certificate, or inconclusive", _PLAIN, ("{spec}", "--verify", "{artifact}")),
     "inquiry": Tool("ufd_inquiry.py", ("ufd.inquiry.v1",), "inquiry.example.json",
                     "Check regularity, channel capacity, radiation recoil or stability assumptions",

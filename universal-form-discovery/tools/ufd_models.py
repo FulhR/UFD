@@ -1,9 +1,10 @@
-"""Compile two finite models to exact rational inequalities A x <= b.
+"""Compile finite models to exact rational inequalities A x <= b.
 
 The control model uses a single vector for every supplied scenario. It makes
 no claim about unlisted scenarios, nonlinear systems or time evolution.
-The beam model checks only planar momentum balance for prescribed directions
-in flat vacuum. It omits torque, source realizability and stability.
+The beam_balance model checks only planar momentum balance for prescribed directions
+in flat vacuum. The beam_wrench model adds 3D torque balance for fixed positions. Neither
+covers source realizability or stability.
 """
 from __future__ import annotations
 
@@ -119,7 +120,13 @@ def build(tool: str, spec: dict) -> tuple[list[list[Fraction]], list[Fraction], 
         rows, names = _control(spec)
     elif tool == "beam_balance":
         rows, names = _beams(spec)
+    elif tool == "beam_wrench":
+        if __package__:
+            from .ufd_wrench import build as build_wrench
+        else:
+            from ufd_wrench import build as build_wrench
+        return build_wrench(spec)
     else:
-        raise ValueError("expected shared_control or beam_balance")
+        raise ValueError("expected shared_control, beam_balance or beam_wrench")
     A, b, labels = zip(*rows)
     return list(A), list(b), names, list(labels)

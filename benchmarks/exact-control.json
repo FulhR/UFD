@@ -1,0 +1,22 @@
+{
+ "seed": 20281228,
+ "cases": 200,
+ "beam_wrench": {
+  "disagreements": [],
+  "undecided": 1,
+  "impossible": 91,
+  "simpler_way_wrong": 75
+ },
+ "sensor_value": {
+  "disagreements": [],
+  "undecided": 0,
+  "impossible": 0,
+  "simpler_way_wrong": 28
+ },
+ "minimum_rate": {
+  "disagreements": [],
+  "undecided": 0,
+  "impossible": 51,
+  "simpler_way_wrong": 60
+ }
+}

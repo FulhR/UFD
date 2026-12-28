@@ -1,0 +1,144 @@
+{
+  "cases": [
+    {
+      "id": "central",
+      "tool": "beam_wrench",
+      "input": {
+        "mass_kg": 1,
+        "gravity_m_s2": 4,
+        "power_cap_w": 1199169832,
+        "beams": [
+          {
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "position_m": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "off_axis",
+      "tool": "beam_wrench",
+      "input": {
+        "mass_kg": 1,
+        "gravity_m_s2": 4,
+        "power_cap_w": 1199169832,
+        "beams": [
+          {
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "position_m": [
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_threshold",
+      "tool": "beam_wrench",
+      "input": {
+        "mass_kg": 1,
+        "gravity_m_s2": 4,
+        "power_cap_w": 1349066061,
+        "beams": [
+          {
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "position_m": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "direction": [
+              0,
+              "3/5",
+              "-4/5"
+            ],
+            "position_m": [
+              -1,
+              1,
+              0
+            ]
+          },
+          {
+            "direction": [
+              0,
+              "-3/5",
+              "-4/5"
+            ],
+            "position_m": [
+              -1,
+              -1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_minus_one",
+      "tool": "beam_wrench",
+      "input": {
+        "mass_kg": 1,
+        "gravity_m_s2": 4,
+        "power_cap_w": 1349066060,
+        "beams": [
+          {
+            "direction": [
+              0,
+              0,
+              -1
+            ],
+            "position_m": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "direction": [
+              0,
+              "3/5",
+              "-4/5"
+            ],
+            "position_m": [
+              -1,
+              1,
+              0
+            ]
+          },
+          {
+            "direction": [
+              0,
+              "-3/5",
+              "-4/5"
+            ],
+            "position_m": [
+              -1,
+              -1,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

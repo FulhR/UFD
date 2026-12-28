@@ -570,6 +570,15 @@ using --verify. Inspect the modeling assumptions separately. Never infer
 an impossibility from a resource limit or extend the result to an
 undeclared physical or biological system.
 
+### Exact balance, sensors and gentle control
+
+When a decision depends on a measurement, read references/EXACT_CONTROL.md.
+Use sensor_value for the least worst error with and without a sensor,
+ambiguous_control for a fixed tolerance, minimum_rate for the control that
+changes most slowly with its reading, and beam_wrench for force and torque of
+ideal beams. They are models of tools/ufd_certify.py. Do not check only the
+middle of a reading range or scenarios in pairs: both can give a wrong answer.
+
 ### Automatic reformulation
 
 Use references/REFORMULATION.md and templates/reformulate.example.json for
