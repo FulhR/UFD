@@ -4,6 +4,7 @@ With 14 free numbers it is the family of the five free magnets without one of th
 mirrored places that leaves the 12 numbers of a rival, and settles the best ones. About five minutes.
 
   python -m benchmarks.levitation_ties PAYLOAD
+  python -m benchmarks.levitation_ties 1 fold    # with 1 g the ties found by ufd_rivals, from the design that UFD found alone, are better
 """
 from __future__ import annotations
 
@@ -65,6 +66,19 @@ def search(payload, starts, seed=1):
     return max(best, key=lambda b: b[0])
 
 
+def fold(payload, budget=650_000, seed=2):
+    """The best simple rival that ufd_rivals gets from the first design in levitation/alone/corrected.json."""
+    from . import levitation as lev
+    from tools import ufd_rivals
+    start = json.loads((STORE.parent / "alone" / "corrected.json").read_text())[0]["design"]
+    space = ufd_rivals.Space({**lev.question(payload)["problem"], "meshes": [6, 12]}, seed)
+    row = ufd_rivals.shortest(space, start, budget)
+    return row["score"], row["family"], row["design"]
+
+
 if __name__ == "__main__":
     wanted = float(sys.argv[1])
+    if sys.argv[2:] == ["fold"]:
+        print(json.dumps(fold(wanted)))
+        raise SystemExit
     print(json.dumps(search(wanted, [r["design"] for r in json.loads(STORE.read_text()) if r["magnets"] == 4])))

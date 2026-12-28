@@ -485,6 +485,16 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Next priority.** Let the tool that writes problems from a simulator find the errors by itself, and judge the other subjects again with a stronger referee.
 
+## 2026-12-28 · Rivals made of opposite parts
+
+**Question.** Does UFD find the strong simple rivals that it missed?
+
+**Result.** [Protocol](TWO_KINDS_PROTOCOL.md) · [Results](TWO_KINDS.md). Goal not met: 19 of 24 reserved cases right, against 9 before, and 18 against 7 in a second round. The goal was 21. The levitation gain with 1 g falls from 2.8% to 1.5%.
+
+**What went wrong.** Some rivals are still missed, one of them by far in the second round. With small gains, a design 1% too low is enough to be wrong. The first engine, joined with the change for coils, left four cases without a decision, and it had been published for some hours.
+
+**Next priority.** Better designs when the gain is small, measured on subjects written by other people.
+
 ## 2026-12-28 · Begin from a simulator, rounds 4 and 5
 
 **Question.** After correcting the coils and the missing limits, does `ufd_begin` meet its targets on new problems?

@@ -1,0 +1,91 @@
+{
+ "schema": "ufd.benchmark.twokinds.v1",
+ "engine": "referee",
+ "budget": 2000000,
+ "rows": [
+  {
+   "field": "crane",
+   "case": 100,
+   "design": 2.0999245271996236,
+   "rival": 2.024743351590183,
+   "families": 975
+  },
+  {
+   "field": "crane",
+   "case": 101,
+   "design": 2.963330408396253,
+   "rival": 2.6901060079080787,
+   "families": 1381
+  },
+  {
+   "field": "gradient",
+   "case": 100,
+   "design": 9.304150284473376,
+   "rival": 5.086372458767026,
+   "families": 765
+  },
+  {
+   "field": "gradient",
+   "case": 101,
+   "design": 12.853265731670348,
+   "rival": 12.841261179794099,
+   "families": 1058
+  },
+  {
+   "field": "mirror",
+   "case": 100,
+   "design": 0.8810787072687357,
+   "rival": 0.8805839850028648,
+   "families": 1197
+  },
+  {
+   "field": "mirror",
+   "case": 101,
+   "design": 0.8481547881580546,
+   "rival": 0.8481547881580546,
+   "families": 1201
+  },
+  {
+   "field": "oven",
+   "case": 100,
+   "design": 1.0192759004507237,
+   "rival": 1.0192759004507237,
+   "families": 536
+  },
+  {
+   "field": "oven",
+   "case": 101,
+   "design": 1.399495714305178,
+   "rival": 1.389705784792164,
+   "families": 619
+  },
+  {
+   "field": "sound",
+   "case": 100,
+   "design": 1.9535921245409509,
+   "rival": 1.765984801052722,
+   "families": 2038
+  },
+  {
+   "field": "sound",
+   "case": 101,
+   "design": 1.9522175265591966,
+   "rival": 1.8854112356032686,
+   "families": 1699
+  },
+  {
+   "field": "trap",
+   "case": 100,
+   "design": 8.10257055776869,
+   "rival": 6.240828012416361,
+   "families": 1380
+  },
+  {
+   "field": "trap",
+   "case": 101,
+   "design": 6.007680350782808,
+   "rival": 2.3407602859603167,
+   "families": 902
+  }
+ ]
+}
