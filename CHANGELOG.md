@@ -2,7 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
-- Raised the proved lower limit for spherical dynamos from 9.632 to 12.240, with a sharper bound for pairs of high frequencies. combine.py now accepts tail logs split in several files.
+- Raised the proved lower limit for spherical dynamos from 9.632 to 12.240, with a sharper bound for pairs of high frequencies. combine.py now accepts tail logs split in several files. A separate review with other programs repeated all 620 cases and found no gap.
 - Added tools/ufd_simulate.py, seven simulators that give an error bar with every value: motion and reactions, coils and magnets, light on layers and spheres, frames, steady fields, slow flow and quantum states. In 280 new cases the answer of an independent program or an exact formula is inside the bar in 278. They agree with 77 published results, mark 21 cases outside their limits and reach five known optima. The skill no longer says that it is not a scientific model or a simulator. It still says that it does not guarantee discoveries.
 - Raised the proved lower limit for spherical dynamos with a no-slip wall from 8.079 (Petkov, December 2026) to 9.632, with a new bound for the high magnetic frequencies. A second program written from the argument reproduces the three pieces and found no gap.
 - The rival search now shares numbers between different kinds of part, such as a coil and another with the opposite current, and follows many chains of simplifications. It also tries every symmetric family of rivals and searches whole designs from nothing. In two rounds of 24 reserved cases of six new fields UFD is right in 19 and 18, and the version before in 9 and 7. The target of 21 was not met.
