@@ -485,6 +485,16 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Next priority.** Let the tool that writes problems from a simulator find the errors by itself, and judge the other subjects again with a stronger referee.
 
+## 2026-12-28 · Rivals made of opposite parts
+
+**Question.** Does UFD find the strong simple rivals that it missed?
+
+**Result.** [Protocol](TWO_KINDS_PROTOCOL.md) · [Results](TWO_KINDS.md). Goal not met: 19 of 24 reserved cases right, against 9 before, and 18 against 7 in a second round. The goal was 21. The levitation gain with 1 g falls from 2.8% to 1.5%.
+
+**What went wrong.** Some rivals are still missed, one of them by far in the second round. With small gains, a design 1% too low is enough to be wrong. The first engine, joined with the change for coils, left four cases without a decision, and it had been published for some hours.
+
+**Next priority.** Better designs when the gain is small, measured on subjects written by other people.
+
 ## 2026-12-28 · Begin from a simulator, rounds 4 and 5
 
 **Question.** After correcting the coils and the missing limits, does `ufd_begin` meet its targets on new problems?
@@ -516,3 +526,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What it does not show.** The problems are generated and small, and the ideas are known. No scientific result follows from them.
 
 **Next priority.** Use the worth of a sensor in a real design, where the scenarios come from measurements.
+
+## 2026-12-28 · A smaller engine for Starship
+
+**Question.** Is there an engine smaller than Raptor 3 with the same thrust that does not lose payload?
+
+**Result.** [Protocol](COMPACT_ENGINE_PROTOCOL.md) · [Results](COMPACT_ENGINE.md). Smaller, yes: a disc of 19 cells is 37% shorter with upright pumps. Better at carrying, no: it costs 1 to 3 tonnes. The goal needed both and was not met.
+
+**What went wrong.** The first version of the flow solver gave hexagonal exits a false advantage of 0.3%. Solving a round nozzle with the same grid showed it. The first final design also let the film of the wall travel twice as far as in Raptor 3, and correcting it cost about half a tonne.
+
+**Next priority.** A layout of the pumps, which decides between 37% and 57%, made by somebody who designs turbopumps.

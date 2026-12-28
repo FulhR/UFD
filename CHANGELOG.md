@@ -2,6 +2,8 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- The rival search now shares numbers between different kinds of part, such as a coil and another with the opposite current, and follows many chains of simplifications. It also tries every symmetric family of rivals and searches whole designs from nothing. In two rounds of 24 reserved cases of six new fields UFD is right in 19 and 18, and the version before in 9 and 7. The target of 21 was not met.
+- Corrected the levitation gain with 1 g from 2.8% to 1.5%, because the new search found a stronger simple rival.
 - Reviewed the whole structure again and corrected what could be reproduced:
   - The separate checker of the decision engine accepted some false proofs. It took a product such as `y*1` for y squared when the constant equals the position of the variable. It also rejected a few correct ones. The solver did not have the fault, and the eleven stored engineering certificates pass the corrected checker.
   - ufd_freeform verify said that everything had been computed again, but it did not look at the score of the ideal field, most of the certificate or the real units of the coils. Now it does, and it says what it does not repeat.
@@ -9,9 +11,10 @@
   - ufd.py now lists, runs and verifies the law and loading tools, and mentions ufd_begin.
   - Absurd numbers in a specification give a message instead of a trace in six tools.
   - The tests that need SciPy never ran in the automatic checks. Now they do, also on Windows, and one version of Python stays without packages.
+- Studied a compact engine for Starship. A disc of 19 small nozzles is 37% shorter than Raptor 3 with the same thrust, but it costs 1 to 3 tonnes of payload, so the goal was not met. The 2,908 designs tested are stored.
 - Added four exact models to tools/ufd_certify.py: the least worst error with and without a sensor, one action per ambiguous reading, the slowest control that satisfies every rule, and force and torque balance of beams in 3D. They agree with HiGHS in 599 decided problems of 600.
 - A decimal number in the results of a certificate file is now rejected, because it could pass for a text label.
-- UFD can now receive the signed errors that a design must cancel, as in coils, filters or lamps. On 18 reserved cases of six new fields it is right in 18, and the version before in 6. With only the score it is right in 8.
+- UFD can now receive the signed errors that a design must cancel, as in coils, filters or lamps. On 18 reserved cases of six new fields it is right in 18, and the version before in 6. A stronger rival found later leaves 17. With only the score it is right in 8.
 - Corrected the figures of the whole investigations: 30, 27 and 33 of 36, because the referee was weak with coils.
 - The autonomous investigation leaves a mesh that a design has fooled, repeats groups of parts with their own ties, accepts a function that generates new samples, and says "undecided" when its searches from nothing do not reach the best simple rival.
 - Added tools/ufd_begin.py, which writes the problem from an ordinary simulator and a description, and lists what it cannot know. In five rounds with new problems it never met its targets for recovering facts, naming what is missing and giving a good start. In the last one it recovered 90 of 105 facts, named 8 of 12 missing facts, gave 6 of 12 good starts and stated 4 false facts of 174.
@@ -19,7 +22,7 @@
 - The red team can now ask for as many new samples as it needs to tell whether a design is adjusted to its own data. It flags 67 of 67 in ten fields, four of them new, with no false alarm of that check in 57 clean cases. With a fixed list of 24 scenarios it flags 57 of 67.
 - The rival search and the autonomous investigation can now receive the rules of a problem as constraints. On 18 new problems the target was not met: 17 correct with them and 18 without. On levitation, a case already seen, they are what lets UFD find the best arrangement alone.
 - Protected the search against a crash of SciPy 1.16 to 1.18.
-- Studied passive levitation with permanent magnets and graphite, a subject chosen by another person. Free arrangements leave 2.8% to 3.8% more free space than the strongest simple rival, so the 20% target was not met. The nine investigations without help did not reach a correct conclusion.
+- Studied passive levitation with permanent magnets and graphite, a subject chosen by another person. Free arrangements leave 1.5% to 3.8% more free space than the strongest simple rival, so the 20% target was not met. The nine investigations without help did not reach a correct conclusion.
 - Tested the spreading light sail with heat and a mechanism. The advantage survives in 2 of 8 cases, only with extremely pure silica or nitride, so the target was not met.
 - Added a light sail whose ribbons move apart during the flight to follow the colour of the laser. In calculations it needs 25% to 88% less distance than the strongest fixed sail found, in eight cases.
 - Added tools/ufd_rivals.py, which looks for a kind of rival that nobody proposed. It finds 153 of 157 known better kinds in three rounds, with no false alarm in 81 controls. The red team includes it as a tenth check.
