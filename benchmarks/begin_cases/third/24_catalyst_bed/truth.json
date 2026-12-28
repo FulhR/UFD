@@ -1,0 +1,8 @@
+{"goal": {"result": "pressure_drop", "way": "min"},
+ "limits": [{"of": "condition", "name": "velocity", "low": 0.8, "high": 0.8},
+            {"of": "result", "name": "conversion", "low": 0.95, "high": null},
+            {"of": "total", "name": "depth", "low": null, "high": 3},
+            {"of": "property", "name": "depth", "low": 0.3, "high": null}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "depth"}}

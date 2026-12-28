@@ -454,3 +454,33 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The new problems were too easy. SciPy 1.16 to 1.18 can crash, which cost one case. In levitation UFD still misses the strongest rival, 20.5 mm, so its gain is wrong in size. The figures of the previous entry were corrected: 21.1 mm against 20.5 mm, 2.8%.
 
 **Next priority.** Look for the rival by making the numbers of the best design equal or mirrored in pairs, and measure it on new problems as hard as levitation.
+
+## 2026-12-28 · Designs adjusted to their own data
+
+**Question.** Can the red team flag at least 90% of the designs that only win on the data that the search saw?
+
+**Result.** [Protocol](REDTEAM_PROTOCOL.md) · [Results](REDTEAM.md). Yes, if it can ask for new data: 67 of 67, with 32 of them in four new fields, and none of 57 clean designs flagged by that check. With a fixed list of 24 scenarios, 57 of 67.
+
+**What we learned.** The limit was the amount of data and not the rule. A better rule with the same data found no more mistakes.
+
+**Next priority.** Use it on a real design with random data, and let `ufd_investigate` pass such a function to the red team.
+
+## 2026-12-28 · Begin from a simulator
+
+**Question.** Can UFD write its own problem from an ordinary simulator and a description, and say what it cannot know?
+
+**Result.** [Protocol](BEGIN_PROTOCOL.md) · [Results](BEGIN.md). Not reliably. In the third round 0 of 75 facts were false (target met), but 41 of 52 were recovered, 6 of 8 missing facts named and 3 of 8 starts as good as the problem written by hand.
+
+**What went wrong.** Reading free text by rules invented facts, so an agent reads and the tool checks. The third round failed on classes behind two calls, exact results, and ranges that shrank too early. All but the coils and one missing limit are corrected on the same cases, without new evidence.
+
+**Next priority.** Measure the corrected tool on problems written by people.
+
+## 2026-12-28 · Problems that cancel errors
+
+**Question.** Why does UFD fail with coils, and does the correction work on other problems?
+
+**Result.** [Protocol](CANCELLATION_PROTOCOL.md) · [Results](CANCELLATION.md). Goal met: 18 of 18 reserved cases right in six new fields, against 6 before. It needs the signed errors of the design. With only the score, 8.
+
+**What went wrong.** The referee of the earlier test was weak with coils. Two conclusions that counted as right were not, and the figures were corrected.
+
+**Next priority.** Let the tool that writes problems from a simulator find the errors by itself, and judge the other subjects again with a stronger referee.

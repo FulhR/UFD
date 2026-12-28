@@ -1,0 +1,10 @@
+{"goal": {"result": "wire", "way": "min"},
+ "limits": [{"of": "condition", "name": "current", "low": 2, "high": 2},
+            {"of": "result", "name": "field", "low": 5, "high": null},
+            {"of": "condition", "name": "half_zone", "low": 0.02, "high": 0.02},
+            {"of": "result", "name": "ripple", "low": null, "high": 0.1},
+            {"of": "property", "name": "radius", "low": 0.06, "high": null},
+            {"of": "count", "name": "count", "low": null, "high": 4}],
+ "same": [],
+ "ordered": false,
+ "removed": {"topic": "condition", "name": "current"}}

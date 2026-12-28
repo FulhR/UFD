@@ -1,0 +1,1 @@
+Support struts for the helium vessel. Each one is 30 cm long and has 4 cm2 of steel. We may put cooled clamps on it, two at most, and I want to know where they go and how cold they should be. The machines we have in mind for the clamps do not go below 15 K. There are eight identical struts, one is enough for the calculation.

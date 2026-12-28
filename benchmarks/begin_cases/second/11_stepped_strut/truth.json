@@ -1,0 +1,6 @@
+{"goal": {"result": "buckling_load", "way": "max"},
+ "limits": [{"of": "total", "name": "lengths", "low": 1.8, "high": 1.8},
+            {"of": "count", "name": "count", "low": null, "high": 5}],
+ "same": ["volume"],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "lengths"}}

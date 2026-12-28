@@ -1,0 +1,45 @@
+[
+ {
+  "of": "goal",
+  "name": "peak_amplification",
+  "way": "min",
+  "quote": "the largest amplification over the whole range of frequencies is as small as it can be"
+ },
+ {
+  "of": "condition",
+  "name": "natural_frequency",
+  "low": "1.9 Hz",
+  "high": "1.9 Hz",
+  "quote": "The mode that bothers us is at 1.9 Hz"
+ },
+ {
+  "of": "condition",
+  "name": "modal_mass",
+  "low": "38 tonnes",
+  "high": "38 tonnes",
+  "quote": "moves 38 tonnes"
+ },
+ {
+  "of": "condition",
+  "name": "structural_damping",
+  "low": "0.5 %",
+  "high": "0.5 %",
+  "quote": "bare damping is 0.5 % of critical"
+ },
+ {
+  "of": "total",
+  "name": "mass",
+  "high": "760 kg",
+  "quote": "The deck can carry 760 kg of dampers altogether"
+ },
+ {
+  "of": "count",
+  "name": "count",
+  "high": "three",
+  "quote": "There are three brackets, so three dampers or fewer"
+ },
+ {
+  "of": "none",
+  "quote": "Joggers run between 2.2 and 2.8 steps per second and the span is 52 m"
+ }
+]

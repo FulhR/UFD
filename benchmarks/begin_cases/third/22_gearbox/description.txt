@@ -1,0 +1,7 @@
+Reducer for the conveyor drive.
+- Overall reduction: exactly 25 to 1.
+- The motor gives 40 N m at 1450 rpm.
+- Hertz pressure on the teeth: 600 MPa at most, in every stage.
+- No more than three stages, the housing has no room for a fourth.
+- Tooth widths between 20 and 60 mm, that is what our hobbing machine takes.
+- We want the gears to weigh as little as possible.

@@ -1,0 +1,8 @@
+[{"of": "goal", "name": "cost", "way": "min", "quote": "the cheapest build-up per square metre"},
+ {"of": "condition", "name": "wheel_load", "low": "50 kN", "high": "50 kN", "quote": "design wheel: 50 kN"},
+ {"of": "result", "name": "rutting_life", "low": "20 million", "quote": "at least 20 million wheel passes before the ground ruts"},
+ {"of": "result", "name": "stress_ratio", "high": "1", "quote": "no layer may be stressed beyond what it can carry"},
+ {"of": "total", "name": "thickness", "low": "55 cm", "quote": "at least 55 cm of construction in total"},
+ {"of": "property", "name": "thickness", "low": "4 cm", "quote": "cannot lay anything thinner than 4 cm"},
+ {"of": "count", "name": "count", "high": "4", "quote": "not more than 4 layers"},
+ {"of": "none", "quote": "The road is 1.2 km long and 7 m wide"}]

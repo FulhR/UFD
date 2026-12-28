@@ -24,10 +24,13 @@ PROBLEM.py is your own Python file, and it is run. It defines `problem`, a dicti
                    must not be negative. Each list keeps its length and order for the same parts. The score must still be given, with a
                    steep penalty for each broken rule. Without this, a search stops where several rules are just met. Needs SciPy.
                    Versions 1.16 to 1.18 can close Python in rare cases: there each trip runs in a copy of the process where the system allows it
+  errors(d, mesh)  optional, instead of terms, for a score that rises when many errors shrink, such as a uniform field, a flat filter or a
+                   precise sum. It returns them with their signs, always as many and in the same order. The score still decides
 
 Changes tried on a family
   add     a part of any kind, everywhere if the order matters
   copy    a part, equal, with one number mirrored or with one number free
+  repeat  a group of parts that share numbers, as a mirrored pair, so that the copy keeps its own ties
   free    a number that was fixed, equal or mirrored
   drop    a part
   swap    a part for another kind
@@ -54,12 +57,13 @@ from pathlib import Path
 from typing import Any, Callable, Iterator
 
 try:
-    from . import ufd_hybrid as hybrid
+    from . import ufd_cancel, ufd_hybrid as hybrid
 except ImportError:
+    import ufd_cancel
     import ufd_hybrid as hybrid
 
 SCHEMA = "ufd.rivals.v1"
-FIELDS = {"name", "parts", "score", "rivals", "numbers", "most", "ordered", "meshes", "design", "margin", "terms"}
+FIELDS = {"name", "parts", "score", "rivals", "numbers", "most", "ordered", "meshes", "design", "margin", "terms", "errors"}
 WIDTH = 3  # families of each size whose changes are tried
 SCREEN, FIT = 20, 150  # evaluations per free number to compare families, and to settle the promising ones
 SMALL = 8, 40  # the same with a small budget, so that slow programs also see several families
@@ -67,6 +71,7 @@ REUSE = True
 SAME = 1e-4  # families with scores closer than this are not explored twice
 SCATTER = 0.1  # part of the budget for families drawn at random
 NEAR = 16  # changes that are settled at each step when a design with rules as constraints is simplified
+FRESH = 0.7  # trips from random points when the errors are known: they have many separate minima
 PRICE = 3.0  # of breaking a rule by one, in units of the score, while coming back from it
 TRIP = 60  # evaluations for each free number when a new family is settled
 CHAINS = 0.5  # part of that effort for whole chains of ties drawn at random
@@ -180,12 +185,15 @@ class Space:
         self.rng, self.seed, self.used, self.effort = random.Random(seed), seed, 0, 1000  # effort: evaluations to settle on the finest mesh
         self.screen, self.settling = SCREEN, FIT
         self.known: dict[Layout, dict] = {}
-        self.terms = raw.get("terms")
+        self.errors = raw.get("errors")
+        if self.errors and raw.get("terms"):
+            raise ValueError("a problem has terms or errors, not both")
+        self.terms = raw.get("terms") or self.errors  # both are searched with many short trips. Only `ridge` tells them apart
         self.guard, self.crashes = False, 0
         # Numbers of two kinds can be equal if they have the same name and the same bounds, as in magnets that point up and down
         self.twins = {(a, b): [next((k for k, other in enumerate(self.names[b]) if other == name and self.bounds[a][j] == self.bounds[b][k]), None)
                                for j, name in enumerate(self.names[a])] for a in self.names for b in self.names}
-        if self.terms:
+        if self.terms and not self.errors:
             try:
                 import scipy
                 from scipy.optimize import minimize
@@ -247,6 +255,8 @@ class Space:
         """Improve a point along the edge of the rules. The score is one more variable, and every rule a constraint."""
         n, mesh, end = len(u), self.meshes[0] if mesh is None else mesh, self.used + budget
         best = (self.score(self.place(layout, u), mesh), list(u))
+        if self.errors:
+            return self._cancel(layout, u, budget - 1, mesh, best)
         first = self._terms(layout, u, mesh)
         if first is None and best[0] > -math.inf:
             raise TermsError("terms fail for a design that the score accepts")
@@ -297,6 +307,25 @@ class Space:
         value = self.score(self.place(layout, final), mesh)
         return (value, final) if value > best[0] else best
 
+    def _cancel(self, layout, u, budget, mesh, best):
+        """Improve a point by making its errors small. The score chooses among the points of the trip."""
+        end = self.used + budget
+
+        def errors(x):
+            self.used += 1
+            try:
+                return [float(v) for v in self.errors(self.place(layout, x), mesh)]
+            except (ArithmeticError, ValueError):
+                return None
+
+        def see(x):
+            nonlocal best
+            value = self.score(self.place(layout, x), mesh)
+            if value > best[0]:
+                best = value, list(x)
+        # looking at the score costs one evaluation for each step, which needs at least n + 1
+        ufd_cancel.cancel(errors, list(u), (end - self.used) * (len(u) + 1) // (len(u) + 2), see)
+        return best
     def rescue(self, layout: Layout, u: list[float], first: tuple, unit: float, budget: int, mesh: Any) -> list[float]:
         """Come back from broken rules while the score suffers least: linear programs inside a box that grows when they predict well. Breaking
         a rule has a price, so that there is always a step even if the rules cannot all be met at once."""
@@ -354,16 +383,17 @@ class Space:
     def patrol(self, layout: Layout, u: list[float] | None, budget: int, fresh: float = 0.4) -> tuple[float, list[float] | None]:
         """Many short trips along the edge of the rules, from pushes to the best point and from random points."""
         n, end, best = size(layout), self.used + budget, (-math.inf, u)
+        fresh = max(fresh, FRESH) if self.errors else fresh
         if u is not None:
             best = self.ridge(layout, u, min(budget, 60 * (n + 2)))
         while end - self.used > 5 * (n + 2):
             new = best[1] is None or best[0] == -math.inf or self.rng.random() < fresh
             if new:  # the best of some random points
-                trials = [[self.rng.random() for _ in range(n)] for _ in range(8)]
+                trials = [[self.rng.random() for _ in range(n)] for _ in range(1 if self.errors else 8)]  # a good score says little about the errors
                 start = max(trials, key=lambda v: self.score(self.place(layout, v)))
             else:
                 start = self.shake(best[1])
-            found = self.ridge(layout, start, min(end - self.used, 60 * (n + 2)), rescue=False)  # many cheap trips do better here
+            found = self.ridge(layout, start, min(end - self.used, (30 if self.errors else 60) * (n + 2)), rescue=False)  # many cheap trips do better here
             if found[0] > best[0]:
                 best = found
         return best
@@ -489,6 +519,18 @@ class Space:
                         twin = (kind, slots[:j] + (s,) + slots[j + 1:])
                         name = "mirror" if isinstance(s[1], int) else "copy with free"
                         yield f"{name} {self.names[kind][j]} of {kind}", tuple(parts[:i + 1] + [twin] + parts[i + 1:])
+            for group in _groups(parts):
+                if len(parts) + len(group) > self.most:
+                    continue
+                ids, at = sorted({s[1] for i in group for s in parts[i][1] if s[0] != "fixed"}), max(group) + 1
+                loose = {(parts[i][0], j, s) for i in group for j, s in enumerate(parts[i][1]) if s[0] == "fixed"}
+                for keep in [(), *((k,) for k in ids)] if len(ids) > 1 else [()]:  # everything new, or one number shared with the original
+                    for opened in (False, True) if loose else (False,):  # what was fixed can become free, the same in the whole copy
+                        fresh = {k: ("free", k) if k in keep else new(("free", k)) for k in ids}
+                        freed = {f: new(f[2]) for f in sorted(loose)} if opened else {}
+                        copies = [(kind, tuple(freed.get((kind, j, s), s) if s[0] == "fixed" else fresh[s[1]] if s[0] == "free" else reflect(fresh[s[1]])
+                                               for j, s in enumerate(slots))) for kind, slots in (parts[i] for i in group)]
+                        yield "repeat " + " and ".join(kind for kind, _ in copies), tuple(parts[:at] + copies + parts[at:])
         shared = [s[1] for _, slots in parts for s in slots if s[0] != "fixed"]
         for i, (kind, slots) in enumerate(parts):
             for j, s in enumerate(slots):
@@ -558,6 +600,23 @@ class Space:
                 row.append(f"{name}={a + (b - a) * s[1]:.4g}" if s[0] == "fixed" else f"{name}={'mirror of ' if s[0] == 'mirror' else ''}{letters[s[1] % 26]}")
             words.append(f"{kind}({', '.join(row)})")
         return " + ".join(words)
+
+
+def _groups(parts: list) -> list[list[int]]:
+    """Parts that share numbers with each other, directly or through others, also when one shared number is left aside: two pairs of the same
+    radius are one group of four and two groups of two. Single parts are left out."""
+    held = [{s[1] for s in slots if s[0] != "fixed"} for _, slots in parts]
+    found = set()
+    for aside in [None, *sorted(set().union(*held))]:
+        groups: list[tuple[set, list[int]]] = []
+        for i, ids in enumerate(held):
+            ids, members = ids - {aside}, [i]
+            for other in [g for g in groups if g[0] & ids]:
+                groups.remove(other)
+                ids, members = ids | other[0], other[1] + members
+            groups.append((ids, members))
+        found |= {tuple(sorted(members)) for _, members in groups if len(members) > 1}
+    return [list(g) for g in sorted(found)]
 
 
 def reflect(slot: tuple) -> tuple:
@@ -662,6 +721,8 @@ def _leap(space: Space, limit: int, deadline: int) -> None:
         parent = layout
         for _ in range(space.rng.randint(2, 3)):
             options = [(name, c) for name, c in space.changes(layout)]
+            if not options:  # one part, no usual values: there is nothing to change
+                break
             name, changed = space.rng.choice(options)
             new, origin = space.tidy(changed)
             u, layout = space.starts(new, layout, u, origin, 1)[0], new
@@ -932,6 +993,29 @@ def smaller(space: Space, design: list, limit: int, budget: int, chains: float =
     for k, one in enumerate(useful):
         path += fold(space, one, limit, space.used + max(1, (end - space.used) // (len(useful) - k)))
     return path
+
+
+def widen(space: Space, layout: Layout, limit: int, budget: int) -> dict | None:
+    """The best family with more parts that comes from repeating groups of a family, as two pairs that become three. Half of the families
+    are dropped each time."""
+    space.used, rows, new = 0, [], [canonical(layout, space.ordered)]
+    while new:
+        found = []
+        for f in new:
+            for name, changed in space.changes(f):
+                if name.startswith("repeat"):
+                    g = space.tidy(changed)[0]
+                    if size(g) <= limit and g not in rows and g not in found:
+                        found.append(g)
+        rows, new = rows + found, found if len(rows) < 100 else []
+    if not rows:
+        return None
+    rounds = max(1, math.ceil(math.log2(len(rows))))
+    for _ in range(rounds):
+        for f in rows:
+            space.fit(f, [], max(1, budget // rounds // len(rows)))
+        rows = sorted(rows, key=lambda f: -space.known[f]["score"])[:max(1, len(rows) // 2)]
+    return _row(space, rows[0]) if space.known[rows[0]]["u"] is not None else None
 
 
 def shortest(space: Space, design: list, budget: int) -> dict | None:

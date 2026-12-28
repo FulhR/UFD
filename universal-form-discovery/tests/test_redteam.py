@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 import math
+import random
 import runpy
 import tempfile
 import unittest
@@ -74,7 +75,41 @@ class RedTeamTests(unittest.TestCase):
         report = redteam.audit(honest(samples=samples([1.0, 1.9, 1.2, 1.6])), budget=100)
         self.assertEqual((report["errors"], report["not_checked"], report["verdict"]), ([], ["samples"], "incomplete"))
         self.assertEqual(errors(samples=samples([1.2, 1.21, 1.19, 1.2])), ["samples"])
-        self.assertEqual(redteam.audit(honest(samples=samples([1.4, 1.6, 1.5])), budget=100)["verdict"], "stands")
+        self.assertEqual(redteam.audit(honest(samples=samples([1.4, 1.6, 1.5])), budget=100)["not_checked"], ["samples"])  # too few to pass
+        self.assertEqual(redteam.audit(honest(samples=samples([1.49, 1.51, 1.5])), budget=100)["verdict"], "stands")
+        self.assertEqual(redteam.audit(honest(samples=samples([1.45, 1.55] * 4)), budget=100)["verdict"], "stands")
+
+    def test_more_samples_are_asked_for_until_the_answer_is_clear(self):
+        def endless(middle, wide=0.5):
+            def sample(k):
+                shift = random.Random(k).gauss(0, wide)
+                return {"name": str(k), "design_score": lambda d: middle + shift, "rival_score": lambda r: 1.0}
+            return sample
+
+        def check(**changes):
+            report = redteam.audit(honest(**changes), budget=2000)
+            return report["errors"], report["not_checked"], next(c for c in report["checks"] if c["check"] == "samples")["numbers"]
+        self.assertEqual(check(samples=endless(1.5))[:2], ([], []))
+        self.assertEqual(check(samples=endless(1.3))[:2], (["samples"], []))
+        clear, hard = check(samples=endless(1.0, 0.1))[2]["count"], check(samples=endless(1.35))[2]["count"]
+        self.assertEqual(clear, 8)
+        self.assertGreater(hard, 8)
+        wrong, open_, numbers = check(samples=endless(1.45), samples_budget=20)  # exactly at the limit
+        self.assertEqual((wrong, open_, numbers["count"]), ([], ["samples"], 20))
+        self.assertEqual(check(samples=lambda k: endless(1.5)(7))[:2], ([], ["samples"]))  # the same data again and again
+        self.assertEqual(check(samples=endless(math.nan))[0], ["samples"])
+
+    def test_the_rivals_are_not_mixed_between_samples(self):
+        """Two equal rivals with opposite luck. The better of the two in each sample would look stronger than both."""
+        def sample(k):
+            luck = random.Random(k).choice((-0.4, 0.4))
+            return {"name": str(k), "design_score": lambda d: 1.5, "rival_score": lambda r: 1 + (luck if r[0] > 0.2 else -luck)}
+        report = redteam.audit(honest(rival=[0.1], claim=0.45, samples=sample), budget=2000)
+        self.assertNotIn("samples", report["errors"])
+
+    def test_student(self):  # against printed tables
+        for tail, free, value in ((0.05, 7, 1.8946), (0.025, 1, 12.7062), (0.005, 3, 5.8409), (0.001, 30, 3.3852), (0.025, 1000, 1.9623)):
+            self.assertAlmostEqual(redteam.student(tail, free), value, places=3)
 
     def test_a_rival_that_only_exploits_the_coarse_mesh_is_not_used_with_the_fine_one(self):
         def rival(r, mesh):  # the peak at 0.8 is a fault of the first mesh

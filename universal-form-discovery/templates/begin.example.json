@@ -1,0 +1,13 @@
+{
+ "claims": [
+  {"of": "goal", "name": "deflection", "way": "min", "quote": "bends as little as possible"},
+  {"of": "condition", "name": "load", "low": 500, "high": 500, "unit": "N", "quote": "under the 500 N of the motor"},
+  {"of": "total", "name": "lengths", "low": 1, "high": 1, "unit": "m", "quote": "It reaches 1 m from the wall"},
+  {"of": "count", "name": "count", "low": null, "high": 4, "quote": "I do not want more than four steps in it"},
+  {"of": "result", "name": "mass", "low": null, "high": 1.5, "unit": "kg", "quote": "The whole arm may weigh 1.5 kg at most"},
+  {"of": "result", "name": "stress", "low": null, "high": 200, "unit": "MPa", "quote": "the aluminium should not see more than 200 MPa"},
+  {"of": "property", "name": "heights", "low": "5 mm", "high": "10 cm", "quote": "any height between 5 mm and 10 cm"},
+  {"of": "none", "quote": "The old arm sagged 9 mm."}
+ ],
+ "units": []
+}

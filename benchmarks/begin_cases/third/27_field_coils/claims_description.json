@@ -1,0 +1,89 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "wire",
+   "way": "min",
+   "quote": "Use as little wire as possible"
+  },
+  {
+   "of": "condition",
+   "name": "current",
+   "low": "2 A",
+   "high": "2 A",
+   "quote": "The supply will drive 2 A through all the coils"
+  },
+  {
+   "of": "result",
+   "name": "field",
+   "low": "5 mT",
+   "quote": "at least 5 mT at the middle of the sample"
+  },
+  {
+   "of": "condition",
+   "name": "half_zone",
+   "low": "20 mm",
+   "high": "20 mm",
+   "quote": "Over the 20 mm to either side of the middle"
+  },
+  {
+   "of": "result",
+   "name": "ripple",
+   "high": "0.1 %",
+   "quote": "the field may differ from that by 0.1 % at the most"
+  },
+  {
+   "of": "property",
+   "name": "radius",
+   "low": "6 cm",
+   "quote": "need a winding radius of 6 cm or more"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "Four",
+   "quote": "Four coils is the maximum that we can mount"
+  },
+  {
+   "of": "none",
+   "quote": "A first Helmholtz pair that somebody built in 2015 had 300 turns on each side"
+  }
+ ],
+ "units": [
+  {
+   "name": "radius",
+   "unit": "m",
+   "quote": "mean radius [m]"
+  },
+  {
+   "name": "position",
+   "unit": "m",
+   "quote": "along the common axis, 0 is the middle of the sample [m]"
+  },
+  {
+   "name": "current",
+   "unit": "A",
+   "quote": "in every turn [A]"
+  },
+  {
+   "name": "half_zone",
+   "unit": "m",
+   "quote": "the field is examined from -half_zone to +half_zone [m]"
+  },
+  {
+   "name": "field",
+   "unit": "mT",
+   "quote": "at the middle of the sample [mT]"
+  },
+  {
+   "name": "ripple",
+   "unit": "%",
+   "quote": "largest departure from the middle value in the zone [%]"
+  },
+  {
+   "name": "wire",
+   "unit": "m",
+   "quote": "length of wire [m]"
+  }
+ ]
+}

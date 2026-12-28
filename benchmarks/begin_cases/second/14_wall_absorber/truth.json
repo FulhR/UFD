@@ -1,0 +1,10 @@
+{"goal": {"result": "mean_absorption", "way": "max"},
+ "limits": [{"of": "condition", "name": "lowest", "low": 250, "high": 250},
+            {"of": "condition", "name": "highest", "low": 2000, "high": 2000},
+            {"of": "total", "name": "thickness", "low": null, "high": 0.09},
+            {"of": "property", "name": "thickness", "low": 0.01, "high": null},
+            {"of": "property", "name": "resistivity", "kind": "Wool", "low": 14000, "high": 25000},
+            {"of": "count", "name": "count", "low": null, "high": 4}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "goal", "name": "mean_absorption"}}

@@ -1,0 +1,762 @@
+[
+ {
+  "case": "01_gravity_main",
+  "description": {
+   "ready": false,
+   "wanted": 9,
+   "lost": [
+    {
+     "of": "total",
+     "name": "lengths",
+     "low": 3000,
+     "high": 3000
+    },
+    {
+     "of": "result",
+     "name": "delivery_head",
+     "low": 18,
+     "high": null
+    },
+    {
+     "of": "result",
+     "name": "lowest_head",
+     "low": 3,
+     "high": null
+    },
+    {
+     "of": "count",
+     "name": "count",
+     "low": null,
+     "high": 3
+    },
+    {
+     "of": "ordered",
+     "value": true
+    }
+   ],
+   "claims": 6,
+   "false": [
+    {
+     "of": "property",
+     "name": "diameter",
+     "low": 18.0,
+     "high": 3.0
+    },
+    {
+     "of": "property",
+     "name": "diameter",
+     "low": 3.0,
+     "high": null
+    }
+   ],
+   "missing": [
+    "The value of lengths is not given and it changes which design is best"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "We are replacing the 1968 main between the spring and the town tank, all 3000 m of it, and I would like the cheapest one that still does the job.",
+     "why": "1968 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "We are replacing the 1968 main between the spring and the town tank, all 3000 m of it, and I would like the cheapest one that still does the job.",
+     "why": "3000 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "The old pipe was a single 350 mm cast iron line and lost about 12 % to leaks, but that is history.",
+     "why": "350 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "The old pipe was a single 350 mm cast iron line and lost about 12 % to leaks, but that is history.",
+     "why": "12 was not used: no name of the simulator is near it"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "flow"
+   },
+   "missing": [
+    "The value of lengths is not given and it changes which design is best",
+    "The value of flow is not given and it changes which design is best"
+   ],
+   "false": [
+    {
+     "of": "property",
+     "name": "diameter",
+     "low": 18.0,
+     "high": 3.0
+    },
+    {
+     "of": "property",
+     "name": "diameter",
+     "low": 3.0,
+     "high": null
+    }
+   ],
+   "claims": 5
+  },
+  "seconds": 0.4486580379998486
+ },
+ {
+  "case": "02_exhaust_silencer",
+  "description": {
+   "ready": false,
+   "wanted": 12,
+   "lost": [
+    {
+     "of": "goal",
+     "name": "lowest_loss",
+     "way": "max"
+    },
+    {
+     "of": "condition",
+     "name": "low_frequency",
+     "low": 120,
+     "high": 120
+    },
+    {
+     "of": "condition",
+     "name": "high_frequency",
+     "low": 480,
+     "high": 480
+    },
+    {
+     "of": "condition",
+     "name": "port_diameter",
+     "low": 0.05,
+     "high": 0.05
+    },
+    {
+     "of": "total",
+     "name": "length",
+     "low": null,
+     "high": 0.7,
+     "kind": "pipe"
+    },
+    {
+     "of": "property",
+     "name": "diameter",
+     "low": 0.04,
+     "high": 0.16,
+     "kind": "pipe"
+    },
+    {
+     "of": "property",
+     "name": "neck_diameter",
+     "low": 0.01,
+     "high": 0.04,
+     "kind": "resonator"
+    },
+    {
+     "of": "property",
+     "name": "neck_length",
+     "low": 0.01,
+     "high": 0.06,
+     "kind": "resonator"
+    },
+    {
+     "of": "property",
+     "name": "volume",
+     "low": 0.0001,
+     "high": 0.0015,
+     "kind": "resonator"
+    }
+   ],
+   "claims": 4,
+   "false": [
+    {
+     "of": "condition",
+     "name": "high_frequency",
+     "low": 25.0,
+     "high": 25.0
+    }
+   ],
+   "missing": [
+    "length: the text gives it in m and the simulator does not say its unit",
+    "diameter: the text gives it in mm and the simulator does not say its unit",
+    "length: the text gives it in mm and the simulator does not say its unit",
+    "length: the text gives it in litres and the simulator does not say its unit",
+    "A limit was read but it could be high_frequency or low_frequency: \"What we want: as much transmission loss as possible at the worst frequency between 120 and 480 Hz (not the average, the worst one).\"",
+    "The value of low_frequency is not given and it changes which design is best",
+    "The goal could be lowest_loss or mean_loss"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "For information: the engine is a four-cylinder running at 1500 rpm and the pipe before and after is the usual 50 mm.",
+     "why": "4 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "For information: the engine is a four-cylinder running at 1500 rpm and the pipe before and after is the usual 50 mm.",
+     "why": "50 was not used: no name of the simulator is near it"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "diameter"
+   },
+   "missing": [
+    "length: the text gives it in m and the simulator does not say its unit",
+    "diameter: the text gives it in mm and the simulator does not say its unit",
+    "length: the text gives it in mm and the simulator does not say its unit",
+    "length: the text gives it in litres and the simulator does not say its unit",
+    "A limit was read but it could be high_frequency or low_frequency: \"What we want: as much transmission loss as possible at the worst frequency between 120 and 480 Hz (not the average, the worst one).\"",
+    "The value of low_frequency is not given and it changes which design is best",
+    "The goal could be lowest_loss or mean_loss"
+   ],
+   "false": [
+    {
+     "of": "condition",
+     "name": "high_frequency",
+     "low": 25.0,
+     "high": 25.0
+    }
+   ],
+   "claims": 4
+  },
+  "seconds": 0.5766765769999438
+ },
+ {
+  "case": "03_laser_bench",
+  "description": {
+   "ready": false,
+   "wanted": 9,
+   "lost": [
+    {
+     "of": "goal",
+     "name": "spot_radius",
+     "way": "min"
+    },
+    {
+     "of": "condition",
+     "name": "wavelength",
+     "low": 1064,
+     "high": 1064
+    },
+    {
+     "of": "condition",
+     "name": "waist",
+     "low": 0.7,
+     "high": 0.7
+    },
+    {
+     "of": "total",
+     "name": "length",
+     "low": 520,
+     "high": 520,
+     "kind": "Space"
+    },
+    {
+     "of": "result",
+     "name": "working_distance",
+     "low": 110,
+     "high": null
+    },
+    {
+     "of": "result",
+     "name": "widest_on_lens",
+     "low": null,
+     "high": 6
+    },
+    {
+     "of": "count",
+     "name": "count",
+     "low": null,
+     "high": 3,
+     "kind": "Lens"
+    },
+    {
+     "of": "property",
+     "name": "focal_length",
+     "low": 30,
+     "high": 400,
+     "kind": "Lens"
+    },
+    {
+     "of": "ordered",
+     "value": true
+    }
+   ],
+   "claims": 0,
+   "false": [],
+   "missing": [
+    "No call of trace_beam was found that works. The most frequent answer is: TypeError: can't multiply sequence by non-int of type 'float'"
+   ],
+   "proposed": [],
+   "not_used": []
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "condition",
+    "name": "wavelength"
+   },
+   "missing": [
+    "No call of trace_beam was found that works. The most frequent answer is: TypeError: can't multiply sequence by non-int of type 'float'"
+   ],
+   "false": [],
+   "claims": 0
+  },
+  "seconds": 0.1842762789999597
+ },
+ {
+  "case": "04_furnace_blanket",
+  "description": {
+   "ready": false,
+   "wanted": 7,
+   "lost": [
+    {
+     "of": "goal",
+     "name": "mass",
+     "way": "min"
+    },
+    {
+     "of": "condition",
+     "name": "furnace_temperature",
+     "low": 1000,
+     "high": 1000
+    },
+    {
+     "of": "condition",
+     "name": "room_temperature",
+     "low": 25,
+     "high": 25
+    },
+    {
+     "of": "result",
+     "name": "outside_temperature",
+     "low": null,
+     "high": 70
+    },
+    {
+     "of": "total",
+     "name": "thickness",
+     "low": null,
+     "high": 0.2
+    },
+    {
+     "of": "count",
+     "name": "count",
+     "low": null,
+     "high": 4
+    }
+   ],
+   "claims": 2,
+   "false": [
+    {
+     "of": "count",
+     "name": "count",
+     "low": 2.0,
+     "high": 2.0
+    }
+   ],
+   "missing": [
+    "mass: the text gives it in kg and the simulator does not say its unit",
+    "A limit was read but it could be outside_temperature or furnace_temperature or room_temperature: \"The inside works at 1000 degC and the shell must not get hotter than 70 degC when the hall is at 25.\"",
+    "The value of furnace_temperature is not given and it changes which design is best",
+    "The goal does not match any result of the simulator: \"The lining of the bogie furnace has to be as light as we can make it, because the door is lifted by hand.\""
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "The inside works at 1000 degC and the shell must not get hotter than 70 degC when the hall is at 25.",
+     "why": "1000 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "The inside works at 1000 degC and the shell must not get hotter than 70 degC when the hall is at 25.",
+     "why": "25 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "All the blankets together must fit in 200 mm.",
+     "why": "200 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "The present lining weighs 31 kg per square metre and has two layers of 128 kg/m3.",
+     "why": "128 was not used: no name of the simulator is near it"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "thickness"
+   },
+   "missing": [
+    "mass: the text gives it in kg and the simulator does not say its unit",
+    "A limit was read but it could be outside_temperature or furnace_temperature or room_temperature: \"The inside works at 1000 degC and the shell must not get hotter than 70 degC when the hall is at 25.\"",
+    "The value of furnace_temperature is not given and it changes which design is best",
+    "The goal does not match any result of the simulator: \"The lining of the bogie furnace has to be as light as we can make it, because the door is lifted by hand.\""
+   ],
+   "false": [
+    {
+     "of": "count",
+     "name": "count",
+     "low": 2.0,
+     "high": 2.0
+    }
+   ],
+   "claims": 2
+  },
+  "seconds": 0.48414864299979854
+ },
+ {
+  "case": "05_lowpass_ladder",
+  "description": {
+   "ready": false,
+   "wanted": 9,
+   "lost": [
+    {
+     "of": "goal",
+     "name": "stopband_loss",
+     "way": "max"
+    },
+    {
+     "of": "condition",
+     "name": "passband_edge",
+     "low": 30,
+     "high": 30
+    },
+    {
+     "of": "condition",
+     "name": "stopband_edge",
+     "low": 58,
+     "high": 58
+    },
+    {
+     "of": "condition",
+     "name": "resistance",
+     "low": 50,
+     "high": 50
+    },
+    {
+     "of": "result",
+     "name": "passband_loss",
+     "low": null,
+     "high": 0.4
+    },
+    {
+     "of": "count",
+     "name": "count",
+     "low": null,
+     "high": 5
+    },
+    {
+     "of": "property",
+     "name": "value",
+     "low": 20,
+     "high": 1500,
+     "kind": "L"
+    }
+   ],
+   "claims": 2,
+   "false": [],
+   "missing": [
+    "A limit was read but no name of the simulator is near it: \"It passes everything up to 30 MHz losing no more than 0.4 dB, and from 58 MHz on it should kill the harmonics: give me the greatest rejection you can get there.\"",
+    "A limit was read but no name of the simulator is near it: \"Coils from 20 to 1500 nH, capacitors from 5 to 600 pF.\"",
+    "The value of passband_edge is not given and it changes which design is best",
+    "The value of stopband_edge is not given and it changes which design is best",
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "proposed": [
+    "A design may have up to 6 parts. Nobody gave a limit"
+   ],
+   "not_used": [
+    {
+     "quote": "It passes everything up to 30 MHz losing no more than 0.4 dB, and from 58 MHz on it should kill the harmonics: give me the greatest rejection you can get there.",
+     "why": "58 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "Both sides are the usual 50 ohm.",
+     "why": "50 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "The transmitter gives 100 W, in case you wonder about the size of the parts.",
+     "why": "100 was not used: no name of the simulator is near it"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "stopband_loss"
+   },
+   "missing": [
+    "A limit was read but no name of the simulator is near it: \"It passes everything up to 30 MHz losing no more than 0.4 dB, and the harmonics start at 58 MHz.\"",
+    "A limit was read but no name of the simulator is near it: \"Coils from 20 to 1500 nH, capacitors from 5 to 600 pF.\"",
+    "The value of passband_edge is not given and it changes which design is best",
+    "The value of stopband_edge is not given and it changes which design is best",
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 2
+  },
+  "seconds": 0.35118767000017215
+ },
+ {
+  "case": "06_stirred_tanks",
+  "description": {
+   "ready": false,
+   "wanted": 6,
+   "lost": [
+    {
+     "of": "goal",
+     "name": "conversion",
+     "way": "max"
+    },
+    {
+     "of": "count",
+     "name": "count",
+     "low": null,
+     "high": 3
+    },
+    {
+     "of": "total",
+     "name": "volumes",
+     "low": null,
+     "high": 5
+    },
+    {
+     "of": "condition",
+     "name": "flow",
+     "low": 2.5,
+     "high": 2.5
+    },
+    {
+     "of": "property",
+     "name": "temperatures",
+     "low": 293.15,
+     "high": 403.15
+    },
+    {
+     "of": "ordered",
+     "value": true
+    }
+   ],
+   "claims": 1,
+   "false": [
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "missing": [
+    "volume: the text gives it in cubic metres and the simulator does not say its unit",
+    "A limit was read but no name of the simulator is near it: \"We can hold each tank anywhere between 20 and 130 degrees Celsius.\"",
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "proposed": [
+    "A design may have up to 6 parts. Nobody gave a limit"
+   ],
+   "not_used": [
+    {
+     "quote": "The feed is 2.5 cubic metres per hour of pure A.",
+     "why": "2.5 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "Last year's single tank at 77 degrees gave 84 %.",
+     "why": "77 was not used: no name of the simulator is near it"
+    },
+    {
+     "quote": "Last year's single tank at 77 degrees gave 84 %.",
+     "why": "84 was not used: no name of the simulator is near it"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "volumes"
+   },
+   "missing": [
+    "A limit was read but no name of the simulator is near it: \"We can hold each tank anywhere between 20 and 130 degrees Celsius.\"",
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [
+    {
+     "of": "ordered",
+     "value": false
+    }
+   ],
+   "claims": 1
+  },
+  "seconds": 0.19639126199990642
+ },
+ {
+  "case": "07_lamp_feeder",
+  "description": {
+   "ready": false,
+   "wanted": 6,
+   "lost": [
+    {
+     "of": "goal",
+     "name": "voltage_drop",
+     "way": "min"
+    },
+    {
+     "of": "total",
+     "name": "length",
+     "low": 240,
+     "high": 240
+    },
+    {
+     "of": "condition",
+     "name": "amps_per_metre",
+     "low": 0.05,
+     "high": 0.05
+    },
+    {
+     "of": "count",
+     "name": "count",
+     "low": null,
+     "high": 4
+    },
+    {
+     "of": "same",
+     "name": "copper"
+    },
+    {
+     "of": "ordered",
+     "value": true
+    }
+   ],
+   "claims": 0,
+   "false": [],
+   "missing": [
+    "No call of feeder was found that works. The most frequent answer is: AttributeError: 'float' object has no attribute 'length'"
+   ],
+   "proposed": [],
+   "not_used": []
+  },
+  "incomplete": {
+   "ready": false,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "length"
+   },
+   "missing": [
+    "No call of feeder was found that works. The most frequent answer is: AttributeError: 'float' object has no attribute 'length'"
+   ],
+   "false": [],
+   "claims": 0
+  },
+  "seconds": 0.06678312600001846
+ },
+ {
+  "case": "08_coil_spring",
+  "description": {
+   "ready": false,
+   "wanted": 7,
+   "lost": [
+    {
+     "of": "goal",
+     "name": "mass",
+     "way": "min"
+    },
+    {
+     "of": "result",
+     "name": "stress",
+     "low": null,
+     "high": 800
+    },
+    {
+     "of": "result",
+     "name": "outside",
+     "low": null,
+     "high": 36
+    },
+    {
+     "of": "result",
+     "name": "free_length",
+     "low": null,
+     "high": 56
+    },
+    {
+     "of": "result",
+     "name": "index",
+     "low": 5,
+     "high": null
+    }
+   ],
+   "claims": 4,
+   "false": [
+    {
+     "of": "result",
+     "name": "outside",
+     "low": null,
+     "high": 56.0
+    },
+    {
+     "of": "property",
+     "name": "coil",
+     "low": 5.0,
+     "high": null
+    }
+   ],
+   "missing": [
+    "stress: the text gives it in N/mm2 and the simulator does not say its unit",
+    "A limit was read but no name of the simulator is near it: \"It goes in a bore, so it cannot be more than 36 mm across the outside, and it may measure at most 56 mm when nothing presses on it.\"",
+    "The goal does not match any result of the simulator: \"Make it as light as possible.\""
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "The first attempt weighed 58 g and broke after two million cycles.",
+     "why": "58 beside mass, without saying whether it is a limit"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "mass"
+   },
+   "missing": [
+    "stress: the text gives it in N/mm2 and the simulator does not say its unit",
+    "A limit was read but no name of the simulator is near it: \"It goes in a bore, so it cannot be more than 36 mm across the outside, and it may measure at most 56 mm when nothing presses on it.\"",
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [
+    {
+     "of": "result",
+     "name": "outside",
+     "low": null,
+     "high": 56.0
+    },
+    {
+     "of": "property",
+     "name": "coil",
+     "low": 5.0,
+     "high": null
+    }
+   ],
+   "claims": 4
+  },
+  "seconds": 0.3722239050000553
+ }
+]

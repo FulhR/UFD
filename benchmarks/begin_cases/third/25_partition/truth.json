@@ -1,0 +1,9 @@
+{"goal": {"result": "transmission_loss", "way": "max"},
+ "limits": [{"of": "condition", "name": "frequency", "low": 80, "high": 80},
+            {"of": "total", "name": "mass", "low": null, "high": 50},
+            {"of": "total", "name": "gap", "low": null, "high": 0.25},
+            {"of": "property", "name": "gap", "low": 0.04, "high": null, "kind": "cavity"},
+            {"of": "property", "name": "mass", "low": 9, "high": null, "kind": "leaf"}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "mass"}}

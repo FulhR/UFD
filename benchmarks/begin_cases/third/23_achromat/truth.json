@@ -1,0 +1,8 @@
+{"goal": {"result": "mass", "way": "min"},
+ "limits": [{"of": "result", "name": "focal_length", "low": 500, "high": 500},
+            {"of": "condition", "name": "diameter", "low": 60, "high": 60},
+            {"of": "result", "name": "colour_shift", "low": null, "high": 0.2},
+            {"of": "count", "name": "count", "low": null, "high": 4}],
+ "same": [],
+ "ordered": false,
+ "removed": {"topic": "goal", "name": "mass"}}
