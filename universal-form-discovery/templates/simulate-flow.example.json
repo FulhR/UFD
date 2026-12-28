@@ -1,4 +1,5 @@
 {
+  "question": "How hard does a slow stream of water push a rod across a channel?",
   "model": "flow",
   "input": {
     "outer": {
@@ -11,13 +12,12 @@
     },
     "holes": [
       {
-        "rect": [
-          "10 mm",
-          0.0035,
-          "12 mm",
-          0.0065
+        "circle": [
+          "11 mm",
+          "5 mm"
         ],
-        "name": "block"
+        "radius": "1.5 mm",
+        "name": "rod"
       }
     ],
     "density": 998,

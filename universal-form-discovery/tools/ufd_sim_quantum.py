@@ -14,9 +14,9 @@ try:
 except ImportError:
     import ufd_sim_core as core
 
-HBAR, ELECTRON, CHARGE = 1.054571817e-34, 9.1093837139e-31, 1.602176634e-19
+HBAR, ELECTRON, CHARGE = 6.62607015e-34 / 2 / math.pi, 9.1093837139e-31, 1.602176634e-19  # CODATA 2022.
 KINETIC = HBAR ** 2 / (2 * ELECTRON) / CHARGE * 1e18  # hbar^2/2m for one electron, in eV nm^2.
-COULOMB = 1.43996454784  # e^2/(4 pi epsilon0), in eV nm.
+COULOMB = 1.43996454687  # e^2/(4 pi epsilon0), in eV nm.
 DEGREE = 7
 
 ABOUT = {
@@ -62,7 +62,7 @@ def _states(np, pieces, kinetic, l, count, parts, steep):
         edges += list(a + (b - a) * t)
         which += [k] * n
     size = len(which) * DEGREE + 1
-    H, W, X, XX = (np.zeros((len(which), DEGREE + 1, DEGREE + 1)) for _ in range(4))
+    H, W, X, XX, K = (np.zeros((len(which), DEGREE + 1, DEGREE + 1)) for _ in range(5))
     for e, k in enumerate(which):
         a, b = edges[e], edges[e + 1]
         x, w = a + (b - a) * (1 + at) / 2, weight * (b - a) / 2
@@ -70,15 +70,14 @@ def _states(np, pieces, kinetic, l, count, parts, steep):
             v = np.array([core.number(pieces[k][2](float(q)), "potential") for q in x])
         except ArithmeticError as error:
             raise core.Refused(f"the potential has no value between {a:g} and {b:g}") from error
-        if l:
-            v = v + kinetic * l * (l + 1) / x ** 2
         d = slope * 2 / (b - a)
-        H[e] = kinetic * (d.T * w) @ d + (value.T * (w * v)) @ value
+        K[e] = kinetic * ((d.T * w) @ d + ((value.T * (w * l * (l + 1) / x ** 2)) @ value if l else 0))
+        H[e] = K[e] + (value.T * (w * v)) @ value
         W[e], X[e], XX[e] = (value.T * w) @ value, (value.T * (w * x)) @ value, (value.T * (w * x * x)) @ value
     ids = np.arange(len(which))[:, None] * DEGREE + np.arange(DEGREE + 1)
     i, j = np.repeat(ids, DEGREE + 1, 1).ravel(), np.tile(ids, DEGREE + 1).ravel()
     make = lambda m: sparse.csc_matrix((m.ravel(), (i, j)), shape=(size, size))[1:-1][:, 1:-1]  # noqa: E731
-    H, W, X, XX = map(make, (H, W, X, XX))
+    H, W, X, XX, K = map(make, (H, W, X, XX, K))
     if size < 900:
         e, u = eigh(H.toarray(), W.toarray(), subset_by_index=[0, count - 1])
     else:
@@ -91,7 +90,7 @@ def _states(np, pieces, kinetic, l, count, parts, steep):
     for k in range(count):
         v = u[:, k]
         norm, mean, square = v @ (W @ v), v @ (X @ v), v @ (XX @ v)
-        out.append((float(e[k]), float(mean / norm), math.sqrt(max(0.0, float(square / norm - (mean / norm) ** 2)))))
+        out.append((float(e[k]), float(mean / norm), math.sqrt(max(0.0, float(square / norm - (mean / norm) ** 2))), float(v @ (K @ v) / norm)))
     return out
 
 
@@ -143,7 +142,7 @@ def simulate(raw: Any) -> dict[str, Any]:
         for i, name in enumerate(("energy", "middle", "spread")):
             v, error, _ = core.settle([r[k][i] for r in rows], 1e-13 * scale if i == 0 else 1e-10 * span)
             if i == 0:
-                error += 3e-13 * start * scale
+                error += 3e-13 * start * scale + (0 if plain else 1e-9 * abs(rows[-1][k][3]))  # The last: how well the constants of nature are known.
             if far:
                 moved = abs(far[k][i] - v)
                 error += 2 * moved
@@ -154,12 +153,8 @@ def simulate(raw: Any) -> dict[str, Any]:
     if not raw.get("walls") and far is None:
         warnings.append("the potential has no value beyond the ends, so their effect was not checked")
     if not plain:
-        # Speeds from the mean kinetic energy, which is at most the energy above the lowest potential near the state.
         for k in range(count):
-            e, middle, spread = rows[-1][k]
-            around = [p[2](float(x)) for p in pieces for x in np.linspace(max(p[0], middle - spread), min(p[1], middle + spread), 20) if p[0] < x < p[1]]
-            rest = 510998.95 * core.number(raw.get("mass", 1), "mass")
-            if around and (e - float(np.mean(around))) > 0.01 * rest:
+            if rows[-1][k][3] > 0.01 * 510998.95 * core.number(raw.get("mass", 1), "mass"):
                 inside = False
                 warnings.append(f"state {k + 1} moves so fast that relativity changes it")
                 break

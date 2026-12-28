@@ -28,11 +28,5 @@
   "uncertain": {
     "constants.k": "5%",
     "start.u": "0.3 m/s"
-  },
-  "measured": {
-    "x": {
-      "value": 88.0,
-      "error": 2.0
-    }
   }
 }

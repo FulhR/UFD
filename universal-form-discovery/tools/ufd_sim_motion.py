@@ -33,7 +33,7 @@ ABOUT = {
     "values": "each variable at the end, its smallest and largest value on the way, end_time, and each formula of report",
     "assumes": ["The rules are the ones you wrote. The simulator cannot know whether nature follows them",
                 "No chance and no delays: the same start always gives the same end",
-                "Smallest and largest values are read at the steps, refined with a parabola"],
+                "Smallest and largest values are found where the slope changes sign, looking twice in each step"],
     "needs": "standard library",
 }
 
@@ -124,8 +124,8 @@ def _euler(f, t, y, h, scale):
 
 
 def integrate(f: Callable, y: list[float], end: float, tolerance: float, stop: Callable | None = None, look: Callable | None = None,
-              natural: list[float] | None = None) -> dict[str, Any]:
-    """Follow the rules from 0 to `end`. `look` sees both ends of each step and the rule used, and `stop(t, y)` ends it when it crosses zero."""
+              natural: list[float] | None = None, own: bool = False) -> dict[str, Any]:
+    """Follow the rules from 0 to `end`. With `own`, each value counts against itself and not against its largest one. `look` sees both ends of each step and the rule used, and `stop(t, y)` ends it when it crosses zero."""
     t, stiff, steps, refused = 0.0, False, 0, 0
     largest = [max(abs(a), n) for a, n in zip(y, natural or [0.0] * len(y))]
     speed = f(0.0, y)
@@ -142,7 +142,7 @@ def integrate(f: Callable, y: list[float], end: float, tolerance: float, stop: C
         h = min(h, end - t)
         if t + h <= t:
             raise core.Refused(f"the solution grows without limit or breaks near t = {t:g}")
-        if stiff:  # Reactions run down to tiny amounts that still matter, so each value counts against itself.
+        if stiff or own:  # Reactions run down to tiny amounts that still matter, so each value counts against itself.
             scale = [max(tolerance * abs(a), 1e-15 * big, 1e-300) for big, a in zip(largest, y)]
         else:
             scale = [tolerance * max(big, abs(a), 1e-300) for big, a in zip(largest, y)]
@@ -261,7 +261,7 @@ def prepare(raw: Any) -> dict[str, Any]:
             "units": {**units, **out_units}, "checked": checked}
 
 
-def _once(p: dict, tolerance: float) -> dict[str, Any]:
+def _once(p: dict, tolerance: float, own: bool = False) -> dict[str, Any]:
     n = len(p["names"])
     low, high = list(p["y"]), list(p["y"])
     start = {k: g(0.0, p["y"])[0] for k, g in p["conserved"].items()}
@@ -272,21 +272,30 @@ def _once(p: dict, tolerance: float) -> dict[str, Any]:
     f = p["f"]
 
     def look(t0, y0, t1, y1, step):
-        s0, s1, h = f(t0, y0), f(t1, y1), t1 - t0
+        h = t1 - t0
+        places = [(0.0, y0, f(t0, y0)), (h, y1, f(t1, y1))]
+        if step is _midpoint:  # Its steps are long enough to hide a rise and a fall.
+            middle = follow(t0, y0, h / 2, step)
+            places.insert(1, (h / 2, middle, f(t0 + h / 2, middle)))
         for i in range(n):
-            a, b = y0[i], y1[i]
-            low[i], high[i] = min(low[i], b), max(high[i], b)
-            if s0[i] * s1[i] < 0:  # A turn inside the step: the cubic through both ends and slopes, not the straight line.
-                c2 = (3 * (b - a) / h - 2 * s0[i] - s1[i]) / h
-                c3 = (s0[i] + s1[i] - 2 * (b - a) / h) / (h * h)
-                roots = [-s0[i] / (2 * c2)] if abs(c3) * h < 1e-12 * abs(c2) else []
-                inside = c2 * c2 - 3 * c3 * s0[i]
-                if not roots and inside >= 0 and c3:
-                    roots = [(-c2 + s * math.sqrt(inside)) / (3 * c3) for s in (1, -1)]
-                for r in roots:
-                    if 0 < r < h:
-                        got = follow(t0, y0, r, step)[i]
-                        low[i], high[i] = min(low[i], got), max(high[i], got)
+            for _, y, _ in places[1:]:
+                low[i], high[i] = min(low[i], y[i]), max(high[i], y[i])
+            for (a, _, sa), (b, _, sb) in zip(places, places[1:]):
+                sa, sb = sa[i], sb[i]
+                if sa * sb < 0:  # A turn: where the slope is zero. The value changes with the square of the error in time.
+                    for _ in range(30):
+                        r = b - sb * (b - a) / (sb - sa)
+                        y = follow(t0, y0, r, step)
+                        low[i], high[i] = min(low[i], y[i]), max(high[i], y[i])
+                        s = f(t0 + r, y)[i]
+                        if s * sb < 0:
+                            a, sa = b, sb
+                        else:
+                            sa /= 2
+                        near = abs(b - r) <= 1e-7 * h
+                        b, sb = r, s
+                        if near or not s:
+                            break
         for k, g in p["conserved"].items():
             drift[k] = max(drift[k], abs(g(t1, y1)[0] - start[k]))
         for k, g in p["valid"].items():
@@ -294,13 +303,12 @@ def _once(p: dict, tolerance: float) -> dict[str, Any]:
                 broken[k] = t1
 
     def follow(t0, y0, r, step):
-        # Newton on the slope is not needed: at a turn the value changes with the square of the error in time.
-        scale = [tolerance * max(abs(a), abs(b), 1e-300) for a, b in zip(low, high)]
+        scale = [tolerance * max(1e-12 * max(abs(a), abs(b)), abs(c), 1e-300) if own else tolerance * max(abs(a), abs(b), 1e-300) for a, b, c in zip(low, high, y0)]
         try:
             return step(f, t0, y0, r, scale)[0]
         except (ArithmeticError, ValueError):
             return y0
-    done = integrate(f, p["y"], p["until"], tolerance, (lambda t, y: p["stop"](t, y)[0]) if p["stop"] else None, look)
+    done = integrate(f, p["y"], p["until"], tolerance, (lambda t, y: p["stop"](t, y)[0]) if p["stop"] else None, look, own=own)
     values = dict(zip(p["names"], done["y"]))
     values.update({"end_time": done["t"]})
     values.update({k: g(done["t"], done["y"])[0] for k, g in p["report"].items()})
@@ -313,6 +321,12 @@ def simulate(raw: Any) -> dict[str, Any]:
     p = prepare(raw)
     try:
         loose, tight = _once(p, 1e-8), _once(p, 1e-11)
+        if any(abs(tight["values"][n] - loose["values"][n]) > 1e-3 * max(abs(tight["values"]["largest_" + n]), abs(tight["values"]["smallest_" + n])) for n in p["names"]):
+            # Something may fall almost to nothing and grow again, as a population does. Then what is left of it matters.
+            try:
+                loose, tight = _once(p, 1e-8, True), _once(p, 1e-11, True)
+            except (ArithmeticError, ValueError):
+                pass
     except (ArithmeticError, ValueError) as error:
         if isinstance(error, core.Refused):
             raise

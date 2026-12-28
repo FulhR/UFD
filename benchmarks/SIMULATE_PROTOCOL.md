@@ -30,3 +30,25 @@ The skill says that UFD "is not a scientific model, a simulator or a guarantee o
 The result of the first run of test 2 with seed 20261228, whatever it is. If a fault is found there and corrected, a second run uses a new seed and both are published.
 
 One model writes the simulators, the cases and the comparison. The reference programs are the independent part.
+
+## Changes made before the first run with seed 20261228
+
+These were decided while the simulators were developed with seeds 1 to 5, and committed before the final seed was used.
+
+- **Tolerance of the hand calculations of 1912.** Two mutual inductances of Rosa and Grover (1912) were calculated by hand with logarithms of seven digits. Exact arithmetic with other software differs from them by 5 parts in ten million, so their tolerance is wider than one unit of the last digit.
+- **Sources left out.** The second value of arXiv quant-ph/0305128 for a well with walls (10.2632444) is not used: an independent calculation in a basis of sines gives 10.263256, as UFD does. The table of a cryogenic coil in arXiv 2503.05459 is not used, because its field and its current are not consistent with each other.
+- **What a bar is compared with.** For a component of a vector, the size of the vector. For a movement, a reaction or a flow, the largest of its kind in the case. For the pressure of a liquid, the largest difference or that of its speed. Otherwise a value that is zero by accident would have an infinite relative error.
+- **Fields and flow.** The outlines compared with scikit-fem are made of rectangles, because the reference needs a mesh that is much finer at the corners. Other outlines are compared with exact solutions. Zones inside the region are tested with circles.
+- **Natural frequencies.** PyNite takes the torsion constant as the inertia against turning, so the sections of those cases have both equal.
+- **Closed regions of flow.** Only differences of pressure are compared, because its level is arbitrary.
+- **Refusals.** A case that UFD refuses counts as wrong. A case that it marks as outside its limits still counts, right or wrong.
+- **Also reported.** How many bars are wider than a tenth of the value, and how many values are right without the error of the reference.
+
+## Faults found with the development seeds and corrected
+
+- The largest and smallest values of a movement had bars that were too short. Now the place where the slope is zero is found.
+- A population that almost disappears and grows again could not be predicted. Now the calculation is repeated with each value counted against itself.
+- The constants of nature were those of 2018, and one had been rounded. Now they are those of 2022, and their uncertainty is part of the bar.
+- The pressure in a closed region hung from a single corner. Now its mean is zero.
+- One component of a speed or a force could look settled by accident. Now its bar is at least half that of the other.
+- Two magnets in the same place, and a region where more liquid enters than leaves, were not noticed. Now they are.

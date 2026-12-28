@@ -251,11 +251,15 @@ def _drop(m, x):
 
 _WISCOMBE = "Wiscombe's MIEV0 test cases, as listed in https://miepython.readthedocs.io/en/v2.4.0/10_basic_tests.html, case "
 CHECKS = [
-    {"name": f"Sphere with index {m} and size {x}", "input": _drop(m, x), "source": _WISCOMBE + str(case), "expect": expect}
-    for case, m, x, expect in (
+    *({"name": f"Sphere with index {m} and size {x}", "input": _drop(m, x), "source": _WISCOMBE + str(case), "expect": expect}
+      for case, m, x, expect in (
         (7, 0.75, 10.0, {"q_sca": (2.232265, 1e-6), "g": (0.896473, 1e-6)}), (8, 0.75, 1000.0, {"q_sca": (1.997908, 1e-6), "g": (0.844944, 1e-6)}),
         (9, [1.33, 1e-5], 1.0, {"q_sca": (0.093923, 1e-6), "g": (0.184517, 1e-6)}), (10, [1.33, 1e-5], 100.0, {"q_sca": (2.096594, 1e-6), "g": (0.868959, 1e-6)}),
         (11, [1.33, 1e-5], 10000.0, {"q_sca": (1.723857, 1e-6), "g": (0.907840, 1e-6)}), (14, [1.5, 1], 1.0, {"q_sca": (0.6634538, 1e-6), "g": (0.192136, 1e-6)}),
         (15, [1.5, 1], 100.0, {"q_ext": (2.097502, 1e-6), "q_sca": (1.283697, 1e-6), "g": (0.850252, 1e-6)}), (16, [1.5, 1], 10000.0, {"q_ext": (2.004368, 1e-6), "q_sca": (1.236575, 1e-6), "g": (0.846309, 1e-6)}),
-        (17, [10, 10], 1.0, {"q_sca": (2.049405, 1e-6), "g": (-0.110664, 1e-6)}), (18, [10, 10], 100.0, {"q_sca": (1.836785, 1e-6), "g": (0.556215, 1e-6)}))
+        (17, [10, 10], 1.0, {"q_sca": (2.049405, 1e-6), "g": (-0.110664, 1e-6)}), (18, [10, 10], 100.0, {"q_sca": (1.836785, 1e-6), "g": (0.556215, 1e-6)}))),
+    {"name": "Light that polished silicon reflects at 633 nm", "measured": True,
+     "input": {"layers": [], "wavelength": "633 nm", "onto": {"table": [["630 nm", 3.879, 0.016], ["640 nm", 3.861, 0.015]]}},
+     "source": "Measured 0.3454, within 1 %: https://pmc.ncbi.nlm.nih.gov/articles/PMC4930019/. Index of Green and Keevers (1995): https://www.pveducation.org/pvcdrom/materials/optical-properties-of-silicon",
+     "expect": {"reflected": (0.3454, 0.0001)}}
 ]

@@ -26,7 +26,7 @@ ABOUT = {
                    "A border without a rule is a wall",
         "points": "optional: name -> [x, y], where speed and pressure are wanted",
         "sound": "optional: speed of sound, 1500 m/s for water or 340 m/s for air, to check that the fluid does not compress"},
-    "values": "LABEL_fx, LABEL_fy (force on each hole, in N per metre of depth), NAME_u, NAME_v, NAME_p for each point, through_LABEL (m2/s that leave), fastest, reynolds (of the smallest body, or of the region), "
+    "values": "LABEL_fx, LABEL_fy (force on each hole, in N per metre of depth), NAME_u, NAME_v, NAME_p for each point (without an open border, the mean pressure is zero), through_LABEL (m2/s that leave), fastest, reynolds (of the smallest body, or of the region), "
               "and growth (1/s: when positive, a small push grows and the real flow is not steady)",
     "assumes": ["Nothing changes along the third direction", "The fluid keeps its density and its viscosity", "The flow is steady. The simulator checks it against small pushes in the plane, not against large ones or out of the plane"],
     "needs": "NumPy and SciPy",
@@ -111,6 +111,7 @@ class Flow:
         stiff = sparse.csr_matrix((np.einsum("tq,tqix,tqjx->tij", weight, slope, slope, optimize=True).ravel(), (i, j)), shape=(n, n))
         mass = sparse.csr_matrix((np.einsum("tq,qi,qj->tij", weight, value, value, optimize=True).ravel(), (i, j)), shape=(n, n))
         div = [sparse.csr_matrix((-np.einsum("tq,qk,tqj->tkj", weight, linear, slope[..., d], optimize=True).ravel(), (np.repeat(mesh.tri, 6, 1).ravel(), np.tile(mesh.six, 3).ravel())), shape=(corners, n)) for d in (0, 1)]
+        volume = np.bincount(mesh.tri.ravel(), (weight @ linear).ravel(), corners)
         known = np.full((n, 2), np.nan)
         order = sorted({v or "" for v in self.which.values()}, key=lambda v: {"slip": 0, "open": 0}.get(self.rules.get(v, "wall"), 2 if self.rules.get(v, "wall") == "wall" else 1) if isinstance(self.rules.get(v, "wall"), str) else 1)
         for name in order:  # Walls go last, so a corner with a moving lid belongs to the wall.
@@ -127,7 +128,7 @@ class Flow:
                     known[list(s[:3]), 1 if abs(c["b"][0] - c["a"][0]) > abs(c["b"][1] - c["a"][1]) else 0] = 0.0
             else:
                 known[nodes] = np.stack([r[0](mesh.points[nodes]), r[1](mesh.points[nodes])], 1)
-        return {"mesh": mesh, "n": n, "corners": corners, "slope": slope, "weight": weight, "value": value, "i": i, "j": j, "stiff": stiff, "mass": mass, "div": div, "known": known}
+        return {"mesh": mesh, "n": n, "corners": corners, "slope": slope, "weight": weight, "value": value, "i": i, "j": j, "stiff": stiff, "mass": mass, "div": div, "known": known, "volume": volume}
 
     def moving(self, s, u):
         """The terms of the flow that carries itself: the force, and its change with the flow."""
@@ -231,6 +232,8 @@ class Flow:
         np = self.np
         u, p, _, _, _ = got
         nu, n = self.mu / self.rho, s["n"]
+        if self.closed:  # Only differences of pressure mean something in a closed region: the mean is made zero.
+            p = p - float(s["volume"] @ p) / float(s["volume"].sum())
         force, _, _ = self.moving(s, u)
         rest = np.stack([nu * (s["stiff"] @ u[:, d]) + force[:, d] + s["div"][d].T @ p for d in (0, 1)], 1)
         out = {}
@@ -274,6 +277,9 @@ def simulate(raw: Any) -> dict[str, Any]:
                 raise core.Refused("no steady flow was found on the finer mesh: it is probably too fast")
         speed = float(np.nanmax(np.linalg.norm(np.nan_to_num(s["known"]), axis=1)))
         rows.append(f.read(s, got))
+        flows = [v for k, v in rows[-1].items() if k.startswith("through_")]
+        if f.closed and flows and abs(sum(flows)) > 0.01 * max(map(abs, flows)) and abs(sum(flows)) > 1e-3 * speed * f.length:
+            raise core.Refused("more fluid enters than leaves, or the reverse: open a border or balance the velocities")
         if level == 0:
             growth = f.growth(s, got, speed)
         before = mesh
@@ -291,6 +297,10 @@ def simulate(raw: Any) -> dict[str, Any]:
         values[name] = {"value": v, "error": error, "unit": unit}
         if not settled and error > 1e6 * floor:
             warnings.append(f"{name} has not settled: its error bar is a guess")
+    for name in list(values):  # One component can settle by accident, but hardly both at once.
+        for a, b in (("_u", "_v"), ("_v", "_u"), ("_fx", "_fy"), ("_fy", "_fx")):
+            if name.endswith(a) and name[:-len(a)] + b in values:
+                values[name]["error"] = max(values[name]["error"], 0.5 * values[name[:-len(a)] + b]["error"])
     re = speed * f.length / nu
     values["reynolds"] = {"value": re, "error": 1e-12 * re, "unit": {}}
     values["growth"] = {"value": growth, "error": 0.05 * abs(growth) + 1e-3 * speed / f.length, "unit": {"s": -1}}

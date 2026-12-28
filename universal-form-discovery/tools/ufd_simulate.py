@@ -18,6 +18,7 @@ import hashlib
 import importlib
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -54,6 +55,14 @@ def unit_text(dims: dict | None) -> str | None:
     return text + ("/" + ("(" + "*".join(down) + ")" if len(down) > 1 else down[0]) if down else "")
 
 
+def _named_unit(name: str, dims: dict | None) -> str | None:
+    """A torque is not an energy and a rate of growth is not a frequency, although their dimensions are the same."""
+    text = unit_text(dims)
+    if text == "J" and re.search(r"_[mt][xyz]$", name):
+        return "N*m"
+    return "1/s" if text == "Hz" and not name.startswith("frequency") else text
+
+
 def _simulate(name: str, given: Any) -> dict[str, Any]:
     try:
         found = model(name).simulate(given)
@@ -63,8 +72,8 @@ def _simulate(name: str, given: Any) -> dict[str, Any]:
         raise core.Refused(f"the input is not written as the model expects ({type(error).__name__}: {error}). See ufd_simulate.py list {name}") from error
     except (OverflowError, ZeroDivisionError) as error:
         raise core.Refused(f"the numbers of the input go beyond what can be calculated: {error}") from error
-    for row in found["values"].values():
-        row["unit"] = unit_text(row["unit"])
+    for key, row in found["values"].items():
+        row["unit"] = _named_unit(key, row["unit"])
         if not math.isfinite(row["value"]):
             raise core.Refused("the result is not a finite number")
         if not math.isfinite(row["error"]):

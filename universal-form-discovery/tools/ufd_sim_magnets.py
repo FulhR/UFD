@@ -14,7 +14,8 @@ try:
 except ImportError:
     import ufd_sim_core as core
 
-MU0 = 1.25663706212e-6
+MU0 = 1.25663706127e-6  # CODATA 2022.
+KNOWN = 2e-10  # How well it is known, as a fraction.
 T = {"kg": 1, "s": -2, "A": -1}
 N = {"kg": 1, "m": 1, "s": -2}
 NM = {"kg": 1, "m": 2, "s": -2}
@@ -274,6 +275,16 @@ class Part:
         x, y, z = self.local(p)
         return abs(z) < self.half * (1 - 1e-9) and self.inner * (1 + 1e-9) < math.hypot(x, y) < self.radius * (1 - 1e-9)
 
+    def body(self):
+        """Places spread over the material of the part."""
+        if self.kind in ("wire", "loop"):
+            return [p for p, _ in self.threads(4, 12)]
+        return [self.world(r * math.cos(a), r * math.sin(a), z * self.half) for r in (self.inner + (self.radius - self.inner) * q for q in (0.02, 0.35, 0.7, 0.98))
+                for z in (-0.98, -0.5, 0.0, 0.5, 0.98) for a in (2 * math.pi * (i + 0.5) / 12 for i in range(12))]
+
+    def reach(self):
+        return max(math.dist(p, self.at) for p in self.points) if self.kind == "wire" else math.hypot(self.radius, self.half)
+
     def moment(self):
         """Magnetic moment, only to know when a force is zero for practical purposes."""
         if self.kind == "wire":
@@ -366,16 +377,17 @@ def simulate(raw: Any) -> dict[str, Any]:
         raise core.Refused("ask for field_at, force_on or inductance")
     values, warnings, inside = {}, [], True
 
-    def add(name, levels, unit, floor=0.0):
+    def add(name, levels, unit, floor=0.0, constant=0.0):
         value, error, settled = core.settle(levels, floor)
-        values[name] = {"value": value, "error": error, "unit": unit}
+        values[name] = {"value": value, "error": error + constant, "unit": unit}
         if not settled:
             warnings.append(f"{name} has not settled: its error bar is a guess")
     for name, p in places.items():
         rows = [[sum(c) * MU0 for c in zip(*(part.field(p, n) for part in parts.values()))] for n in (8, 16, 32)]
         rows = [r + [math.sqrt(_dot(r, r))] for r in rows]
+        run = MU0 * math.sqrt(sum(sum(c) ** 2 for c in zip(*(part.field(p, 32) for part in parts.values() if part.kind != "magnet"))))
         for i, tail in enumerate(("bx", "by", "bz", "b")):
-            add(f"{name}_{tail}", [r[i] for r in rows], T, 1e-13 * rows[-1][3])
+            add(f"{name}_{tail}", [r[i] for r in rows], T, 1e-13 * rows[-1][3], KNOWN * run)
     for name in targets:
         if name not in parts:
             raise core.Refused(f"force_on: there is no part '{name}'")
@@ -386,12 +398,7 @@ def simulate(raw: Any) -> dict[str, Any]:
         big = max(max(abs(v) for v in rows[-1][:3]), 1e-30)
         arm = max(target.radius, target.half) if target.kind != "wire" else max(math.dist(p, target.at) for p in target.points)
         for i, tail in enumerate(("fx", "fy", "fz", "tx", "ty", "tz")):
-            add(f"{name}_{tail}", [r[i] for r in rows], N if i < 3 else NM, 1e-12 * (big if i < 3 else big * arm))
-        probe = [p for p, _ in target.threads(4, 12)]
-        for o in others:
-            if any(o.holds(p) for p in probe) or (target.kind != "wire" and o.kind != "wire" and any(target.holds(p) for p, _ in o.threads(4, 12))):
-                inside = False
-                warnings.append(f"{name} and {o.name} occupy the same space")
+            add(f"{name}_{tail}", [r[i] for r in rows], N if i < 3 else NM, 1e-12 * (big if i < 3 else big * arm), KNOWN * (big if i < 3 else big * arm))
     for pair in pairs:
         if not isinstance(pair, (list, tuple)) or len(pair) != 2 or any(p not in parts for p in pair) or pair[0] == pair[1]:
             raise core.Refused("inductance must be a list of pairs of different parts")
@@ -399,7 +406,13 @@ def simulate(raw: Any) -> dict[str, Any]:
         if a.kind not in ("loop", "coil") or b.kind not in ("loop", "coil"):
             raise core.Refused("inductance is only for loops and coils")
         rows = [_mutual(a, b, n, k) for n, k in ((3, 12), (6, 24), (12, 48))]
-        add(f"m_{a.name}_{b.name}", rows, H)
+        add(f"m_{a.name}_{b.name}", rows, H, 0.0, KNOWN * abs(rows[-1]))
+    every = list(parts.values())
+    for i, a in enumerate(every):
+        for b in every[:i]:
+            if math.dist(a.at, b.at) < a.reach() + b.reach() and (any(b.holds(p) for p in a.body()) or any(a.holds(p) for p in b.body())):
+                inside = False
+                warnings.append(f"{b.name} and {a.name} occupy the same space")
     for part in parts.values():
         if part.kind == "coil":
             values[part.name + "_current_density"] = {"value": part.density, "error": 1e-12 * abs(part.density), "unit": {"A": 1, "m": -2}}

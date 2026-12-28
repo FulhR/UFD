@@ -246,7 +246,7 @@ def simulate(raw: Any) -> dict[str, Any]:
     reach = max(abs(rows[-1].get("largest", 0)), abs(rows[-1].get("smallest", 0)))
     for name in rows[-1]:
         plain = name in p.points or name in ("mean", "largest", "smallest")
-        v, error, settled = core.settle([r[name] for r in rows], 1e-12 * (reach if plain else abs(rows[-1][name])))
+        v, error, settled = core.settle([r[name] for r in rows], 1e-12 * (reach if plain else abs(rows[-1][name])), 2.0)
         values[name] = {"value": v, "error": error, "unit": None}
         if not settled and error > 1e-6 * max(abs(v), reach if plain else 0):
             warnings.append(f"{name} has not settled" + (": two borders with different values touch, and what flows there is infinite" if p.steep and name.startswith(("through_", "energy")) else ""))
