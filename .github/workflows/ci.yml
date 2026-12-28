@@ -11,6 +11,19 @@ on:
         required: false
         default: false
 jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: universal-form-discovery
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy scipy jsonschema
+      - run: python -m unittest discover -s tests
+      - run: python tools/ufd_check.py
   tests:
     runs-on: ubuntu-latest
     defaults:
@@ -36,8 +49,11 @@ jobs:
           path: ${{ runner.temp }}/cosmic-history-canvas.html
           if-no-files-found: error
           retention-days: 7
-      - name: Install NumPy, needed only by the max-min search
-        run: python -m pip install numpy
+      # Python 3.10 stays without packages, to prove that the core needs only the standard library.
+      # The others run the tests that need optional packages, which were skipped everywhere before.
+      - name: Install the optional packages
+        if: ${{ matrix.python-version != '3.10' }}
+        run: python -m pip install numpy scipy jsonschema
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Package check

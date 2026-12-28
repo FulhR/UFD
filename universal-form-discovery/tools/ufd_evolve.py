@@ -976,9 +976,9 @@ def main(argv: list[str] | None = None) -> int:
             print(story(value))
             return 0
         issues = verify_law(value)
-        print("\n".join(issues) if issues else "verified: genealogy recomputed and search repeated")
+        print("\n".join(issues) if issues else "VERIFIED: genealogy recomputed and search repeated")
         return 1 if issues else 0
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
 

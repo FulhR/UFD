@@ -426,7 +426,7 @@ def main() -> int:
         for error in errors:
             print("- " + error)
         return 0 if not errors else 1
-    except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
+    except (OSError, ValueError, TypeError, ArithmeticError) as exc:
         print("ERROR: " + str(exc), file=sys.stderr)
         return 2
 

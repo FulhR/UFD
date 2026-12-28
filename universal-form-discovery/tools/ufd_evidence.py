@@ -14,6 +14,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
+try:
+    from .ufd_lock import exclusive
+except ImportError:
+    from ufd_lock import exclusive
+
 SCHEMA_VERSION = "ufd.evidence-graph.v2"
 LEGACY_SCHEMA_VERSION = "ufd.evidence-graph.v1"
 EVIDENCE_REVIEW_STATUSES = {"recorded", "reviewed"}
@@ -597,38 +602,41 @@ def command() -> int:
         if args.command == "report":
             print(report(graph))
             return 0 if not validate_graph(graph) else 1
-        if args.command == "add-claim":
-            add_claim(graph, claim_id=args.id, statement=args.statement, claim_type=args.type,
-                      scope=args.scope, uncertainty=args.uncertainty, reviewer_level=args.reviewer_level)
-        elif args.command == "add-evidence":
-            content_sha256 = args.content_sha256
-            if args.file:
-                file_path = Path(args.file)
-                calculated = sha256_file(file_path)
-                if content_sha256 is not None and content_sha256 != calculated:
-                    raise ValueError("provided content_sha256 does not match the file")
-                content_sha256 = calculated
-            add_evidence(graph, evidence_id=args.id, kind=args.kind, title=args.title, locator=args.locator,
-                         provider=args.provider, method=args.method, published_on=args.published_on,
-                         observed_on=args.observed_on, content_sha256=content_sha256,
-                         notes=args.notes, retrieved_at=args.retrieved_at)
-        elif args.command == "import-search":
-            payload = json.loads(Path(args.results_json).read_text(encoding="utf-8"), object_pairs_hook=_no_duplicate_keys)
-            imported, skipped, ids = import_source_results(graph, payload)
-            print(f"IMPORTED {imported}; SKIPPED_DUPLICATES {skipped}; IDS {','.join(ids)}")
-        elif args.command == "review-evidence":
-            review_evidence(graph, args.id, args.note)
-        elif args.command == "link":
-            relation_id = add_relation(graph, from_id=args.from_id, to_id=args.to_id, relation=args.relation, note=args.note)
-            print(relation_id)
-        elif args.command == "set-status":
-            set_claim_status(graph, args.id, args.status, args.rationale)
-        require_reviewed = args.command != "review-evidence"
-        _raise_if_invalid(graph, require_reviewed_evidence=require_reviewed)
-        save_graph(path, graph, require_reviewed_evidence=require_reviewed)
-        if args.command != "link":
-            print("UPDATED " + str(path))
-        return 0
+        # Read again under the lock: another agent may have saved the graph since then.
+        with exclusive(path):
+            graph = load_graph(path)
+            if args.command == "add-claim":
+                add_claim(graph, claim_id=args.id, statement=args.statement, claim_type=args.type,
+                          scope=args.scope, uncertainty=args.uncertainty, reviewer_level=args.reviewer_level)
+            elif args.command == "add-evidence":
+                content_sha256 = args.content_sha256
+                if args.file:
+                    file_path = Path(args.file)
+                    calculated = sha256_file(file_path)
+                    if content_sha256 is not None and content_sha256 != calculated:
+                        raise ValueError("provided content_sha256 does not match the file")
+                    content_sha256 = calculated
+                add_evidence(graph, evidence_id=args.id, kind=args.kind, title=args.title, locator=args.locator,
+                             provider=args.provider, method=args.method, published_on=args.published_on,
+                             observed_on=args.observed_on, content_sha256=content_sha256,
+                             notes=args.notes, retrieved_at=args.retrieved_at)
+            elif args.command == "import-search":
+                payload = json.loads(Path(args.results_json).read_text(encoding="utf-8"), object_pairs_hook=_no_duplicate_keys)
+                imported, skipped, ids = import_source_results(graph, payload)
+                print(f"IMPORTED {imported}; SKIPPED_DUPLICATES {skipped}; IDS {','.join(ids)}")
+            elif args.command == "review-evidence":
+                review_evidence(graph, args.id, args.note)
+            elif args.command == "link":
+                relation_id = add_relation(graph, from_id=args.from_id, to_id=args.to_id, relation=args.relation, note=args.note)
+                print(relation_id)
+            elif args.command == "set-status":
+                set_claim_status(graph, args.id, args.status, args.rationale)
+            require_reviewed = args.command != "review-evidence"
+            _raise_if_invalid(graph, require_reviewed_evidence=require_reviewed)
+            save_graph(path, graph, require_reviewed_evidence=require_reviewed)
+            if args.command != "link":
+                print("UPDATED " + str(path))
+            return 0
     except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
         print("ERROR: " + str(exc), file=sys.stderr)
         return 2

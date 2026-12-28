@@ -90,6 +90,7 @@ python tools/ufd_evolve.py verify ./research/law.json
 python tools/ufd_loading.py run templates/vehicle-loading.example.json --out ./research/loading.json
 python tools/ufd_loading.py verify ./research/loading.json
 python tools/ufd_evidence.py validate ./research/demo
+python tools/ufd_engine.py init templates/research-plan.example.json ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_protocol.py validate templates/experiment-protocol.example.json
 ~~~

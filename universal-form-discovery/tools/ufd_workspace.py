@@ -3,12 +3,17 @@
 import argparse,hashlib,json,sys
 from pathlib import Path
 from datetime import datetime,timezone
+try:from .ufd_lock import exclusive
+except ImportError:from ufd_lock import exclusive
 def canon(x):return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False)
 def sha(x):return hashlib.sha256(canon(x).encode()).hexdigest()
 def events(p):
  f=Path(p)/'events.jsonl';return [json.loads(x) for x in f.read_text(encoding='utf-8').splitlines() if x.strip()] if f.exists() else []
 def append(p,e):
- Path(p).mkdir(parents=True,exist_ok=True);old=events(p);x={'seq':len(old)+1,'timestamp':datetime.now(timezone.utc).isoformat(),'previous_hash':old[-1]['hash'] if old else '0'*64,**e};x['hash']=sha(x)
+ # Two writers must not take the same previous event, or the chain breaks.
+ with exclusive(Path(p)/'events.jsonl'):return _append(p,e)
+def _append(p,e):
+ old=events(p);x={'seq':len(old)+1,'timestamp':datetime.now(timezone.utc).isoformat(),'previous_hash':old[-1]['hash'] if old else '0'*64,**e};x['hash']=sha(x)
  with (Path(p)/'events.jsonl').open('a',encoding='utf-8') as f:f.write(canon(x)+'\n')
  return x
 def verify(p):

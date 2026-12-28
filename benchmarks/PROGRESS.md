@@ -494,3 +494,35 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** Every round brings ways of writing a simulator that the tool did not know. The general cause of round 4 was refusing right readings that are not word for word. They are now accepted as `proposed`, for the person to confirm.
 
 **Next priority.** Simulators and descriptions written by people, instead of more rounds written by the same model.
+
+## 2026-12-28 · The whole structure, reviewed from nothing
+
+**Question.** Which faults does UFD have that its own tests do not see?
+
+**Method.** Random problems for the decision engine against exact evaluation on a grid, one changed field at a time in the artifact of every tool, malformed specifications, several writers at once, every command of the documentation, and the stored data behind the main figures.
+
+**Result.** The solver gave no wrong answer in 6,784 small random problems. Its separate checker did have a fault: it accepted false proofs in which a constant equals the position of a variable. `ufd_freeform verify` claimed more than it checked, and simultaneous writers lost claims and broke the ledger. All are corrected and have tests. The figures that were recomputed agree with the stored data. The summary of the red team left out four false alarms and is corrected.
+
+**What went wrong.** The checker had been tested with mistakes placed in the solver, and never with mistakes of its own. The tests that need SciPy were always skipped in the automatic checks.
+
+**Next priority.** One model wrote the tools and this review, so an outside reviewer is still missing.
+
+## 2026-12-28 · Exact balance, sensors and gentle control
+
+**Question.** Do exact models for sensors, rate of change and torque add answers that UFD did not give?
+
+**Result.** [Results](EXACT_CONTROL.md). Yes, on small problems. They agree with HiGHS in 599 decided problems of 600. Ignoring torque fails in 75 of 199, looking at the middle of each reading range in 28 of 200 and comparing scenarios in pairs in 60 of 200.
+
+**What it does not show.** The problems are generated and small, and the ideas are known. No scientific result follows from them.
+
+**Next priority.** Use the worth of a sensor in a real design, where the scenarios come from measurements.
+
+## 2026-12-28 · A smaller engine for Starship
+
+**Question.** Is there an engine smaller than Raptor 3 with the same thrust that does not lose payload?
+
+**Result.** [Protocol](COMPACT_ENGINE_PROTOCOL.md) · [Results](COMPACT_ENGINE.md). Smaller, yes: a disc of 19 cells is 37% shorter with upright pumps. Better at carrying, no: it costs 1 to 3 tonnes. The goal needed both and was not met.
+
+**What went wrong.** The first version of the flow solver gave hexagonal exits a false advantage of 0.3%. Solving a round nozzle with the same grid showed it. The first final design also let the film of the wall travel twice as far as in Raptor 3, and correcting it cost about half a tonne.
+
+**Next priority.** A layout of the pumps, which decides between 37% and 57%, made by somebody who designs turbopumps.

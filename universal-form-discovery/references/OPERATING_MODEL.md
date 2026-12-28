@@ -45,6 +45,7 @@ Use the scalar or two-objective engine only when the objective is represented by
 Generate a Markdown snapshot consolidating the plan, rival hypotheses, success/failure criteria, validation state, full claim/evidence graph, decision log and event-ledger integrity:
 
 ```bash
+python tools/ufd_engine.py init templates/research-plan.example.json ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 ```
 

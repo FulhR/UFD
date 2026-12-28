@@ -1,0 +1,340 @@
+{
+  "cases": [
+    {
+      "id": "boundary",
+      "tool": "minimum_rate",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": 0,
+        "reading_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                1,
+                0
+              ]
+            ],
+            "target": [
+              0
+            ]
+          },
+          {
+            "matrix": [
+              [
+                2,
+                1
+              ]
+            ],
+            "target": [
+              1
+            ]
+          },
+          {
+            "matrix": [
+              [
+                0,
+                1
+              ]
+            ],
+            "target": [
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wide",
+      "tool": "minimum_rate",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": 0,
+        "reading_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                1,
+                0
+              ]
+            ],
+            "target": [
+              0
+            ]
+          },
+          {
+            "matrix": [
+              [
+                2,
+                1
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                0,
+                1
+              ]
+            ],
+            "target": [
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "contact",
+      "tool": "minimum_rate",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": 0,
+        "reading_intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1
+            ]
+          },
+          {
+            "matrix": [
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "constant",
+      "tool": "minimum_rate",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "1/2",
+        "reading_intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1
+            ]
+          },
+          {
+            "matrix": [
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tolerance",
+      "tool": "minimum_rate",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "1/7",
+        "reading_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              0
+            ]
+          },
+          {
+            "matrix": [
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tiny_gap",
+      "tool": "minimum_rate",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": 0,
+        "reading_intervals": [
+          [
+            0,
+            1
+          ],
+          [
+            "100000000000000000001/100000000000000000000",
+            2
+          ]
+        ],
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              0
+            ]
+          },
+          {
+            "matrix": [
+              [
+                1,
+                1
+              ]
+            ],
+            "target": [
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
