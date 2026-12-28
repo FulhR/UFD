@@ -136,6 +136,10 @@ Use tools/ufd_rivals.py to find the kinds of rival that nobody proposed, and too
 
 Use tools/ufd_simulate.py to calculate what a physical case does, in seven fields. Every value comes with an error bar, and a case outside the model is refused or marked. In 280 new cases an independent answer was inside the bar in 278. See references/SIMULATE.md.
 
+## Start from the wanted result
+
+Use tools/ufd_outcome.py when nobody has chosen the technology. It starts from the result and the limit that nature sets, not from an existing design, and finds what limits the best idea and what all of them take for granted. In its first test it gave a better design in 4 of 6 problems, below its target of 5. See references/OUTCOME.md.
+
 ## Begin from a simulator
 
 Use tools/ufd_begin.py to write the problem from an ordinary simulator and a description. It lists what it cannot know. It missed its targets in the last test, so review the plan. See references/BEGIN.md.

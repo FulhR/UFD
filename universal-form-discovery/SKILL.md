@@ -87,7 +87,7 @@ Turn terms such as "better", "revolutionary", "more efficient", "universal" or "
 
 ### Step 1.1 — Choose the principle before the form
 
-When the result matters and the technology is open, or the person wants something that does not start from existing designs, read `references/OUTCOME.md` before anything else and follow it with `tools/ufd_outcome.py`. Start from the result, the floor that nature sets and the chain of events that has to happen. Do not start from today's device: it enters at the end, as the rival. Put most of the effort into what limits the leader and what every idea takes for granted. The remaining steps then apply to the winner.
+When the result matters and the technology is open, or the person wants something that does not start from existing designs, read `references/OUTCOME.md` before anything else and follow it with `tools/ufd_outcome.py`. Start from the result, the floor that nature sets and the chain of events that has to happen. Do not start from today's device: it enters at the end, as the rival. Put most of the effort into what limits the leader and what every idea takes for granted. The remaining steps then apply to the winner. In its first test it missed its targets, so do not tell the person that it makes a design better: compare.
 
 ### Step 2 — Audit current knowledge
 

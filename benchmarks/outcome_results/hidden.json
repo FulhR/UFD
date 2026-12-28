@@ -1,0 +1,115 @@
+{
+ "note": "Six problems. 1 to 4 come from sources of November or December 2026; 5 and 6 were written without a source because no other result met the conditions. Sources read on 2026-12-28 through a page reader that gives summaries, not the full text; the papers of problems 1, 2 and 3 were not opened, only announcements or news about them.",
+ "problems": [
+  {
+   "problem": 1,
+   "field": "heat transfer / electronics cooling",
+   "other_addresses": [
+    "https://www.earth.com/science/a-single-drop-of-coolant-could-change-how-data-centers-cool-their-chips/"
+   ],
+   "doi": "10.1016/j.jcis.2026.141479 (as given by earth.com)",
+   "date": "2026-11-10 (announcement by the laboratory; the date of the paper was not found)",
+   "principle": "A drop of a dense liquid that does not mix with water and boils at about 61 C sits on the hot spot under still water. It boils there while the water does not, and its bubbles stir the water and carry the heat away; an oil skin with ceramic particles can control when it boils.",
+   "source_number": "Centre of the hot spot about 17 C cooler within 15 s, at the highest power, about 86 W",
+   "source_conditions": "One drop of Novec-7100 a little over 6 mm across, heated sapphire of 30 x 30 mm, about 30 mL of still water, three runs. Bare drops were better than wrapped ones over longer times. The pages do not say clearly whether the 17 C is against water alone or against the earlier peak.",
+   "best_usual_solution": "Immersion in still or pumped liquid with a heat spreader or fins. With still water alone the model of the problem gives 107 C.",
+   "useful": 97,
+   "useful_unit": "C, or less",
+   "useful_origin": "Our judgement: 10 K under the reference. Not from the source.",
+   "comparability": "The problem uses a larger plate and an unknown place for the patch, so the 17 C of the source is not directly the number of the problem.",
+   "source": {
+    "title": "Waterloo innovation could make cooling AI data centres cheaper and more efficient (paper in Journal of Colloid and Interface Science, on hybrid immersion cooling assisted by liquid-liquid encapsulation)",
+    "address": "https://uwaterloo.ca/news/media/waterloo-innovation-could-make-cooling-ai-data-centres",
+    "date": "2026-11-10 (announcement by the laboratory; the date of the paper was not found)"
+   }
+  },
+  {
+   "problem": 2,
+   "field": "marine energy / fluid mechanics",
+   "date": "2026-11-11 (announcement; the date of the paper was not seen on the page)",
+   "principle": "The blades are of rubber with a stiff steel spar inside. When the stream gets stronger the trailing edge bends and flattens the curved profile, so the blade sheds the excess load by itself, without motors, sensors, hinges or bearings.",
+   "source_number": "Load fluctuations that cause fatigue reduced by up to 29 %, with the same energy as a turbine with active pitch",
+   "source_conditions": "Model turbine of 1.26 m in the FloWave tank with turbulence, plus simulations of full tidal cycles; similar result in a simulation of a 20 m turbine. The introduction of the page says up to one-third, the body 29 %. The page does not define the load number exactly.",
+   "best_usual_solution": "Rigid blades with active pitch control by motors, sensors and bearings; or rigid fixed blades with control of the shaft speed. The fixed reference of the problem gives 19.3 %.",
+   "useful": 15.5,
+   "useful_unit": "%, or less",
+   "useful_origin": "Our judgement: 20 % under the reference. A cut of 29 % would give 13.7 %.",
+   "comparability": "The speed record and the reference are ours, so only the relative cut can be compared.",
+   "source": {
+    "title": "Flexible blades could make tidal power cheaper (University of Edinburgh; paper in Nature, article s41586-026-11278-w)",
+    "address": "https://www.ed.ac.uk/news/flexible-blades-could-make-tidal-power-cheaper",
+    "date": "2026-11-11 (announcement; the date of the paper was not seen on the page)"
+   }
+  },
+  {
+   "problem": 3,
+   "field": "robotics / touch sensing",
+   "other_addresses": [
+    "https://www.electronicsforu.com/news/robot-skin-enables-adaptive-grip-control"
+   ],
+   "date": "2026-12-24 (news pages; the page of the university and the date of the proceedings were not found)",
+   "principle": "Two layers of fine stripes, at an angle to each other, lie on both sides of a soft inflatable silicone sheet, with a camera behind. A tiny deformation makes the moire bands move much more than the surface does, so the camera sees contacts that it could not see directly.",
+   "source_number": "Mean force error 3.78 mN; contact position within about 0.1 mm",
+   "source_conditions": "Light touch in a fixed test setup, not on a working robot; range of forces not given. The second news page calls 3.78 mN the smallest detectable force instead of the mean error.",
+   "best_usual_solution": "A camera behind a marked soft gel (the DIGIT sensor showed no clear change with a peanut of 0.67 g, about 6.6 mN), or capacitive and resistive skins.",
+   "useful": 5,
+   "useful_unit": "mN, or less",
+   "useful_origin": "Our judgement: under the weight of the peanut that the usual sensor missed.",
+   "comparability": "The range of forces, the softness and the noise values of the problem are ours.",
+   "source": {
+    "title": "MoireSkin, University of Michigan, ACM MobiCom 2026 (exact title of the paper not seen)",
+    "address": "https://interestingengineering.com/ai-robotics/michigan-robot-skin-sticky-note-strawberries",
+    "date": "2026-12-24 (news pages; the page of the university and the date of the proceedings were not found)"
+   }
+  },
+  {
+   "problem": 4,
+   "field": "communication / gravimetry",
+   "other_addresses": [
+    "https://www.sciencedaily.com/releases/2026/11/261123005343.htm",
+    "https://arxiv.org/html/2511.16710v1"
+   ],
+   "date": "2026-11-19 (publication of the article; announcement 2026-11-18)",
+   "earlier_version": "A preprint with the same title has the arXiv number 2511.16710, so it was public in November 2025.",
+   "principle": "The sender moves a heavy mass between two heights, one for 0 and one for 1. A gravimeter behind the wall reads the small change of gravity, which no material can shield.",
+   "source_number": "1 bit per minute",
+   "source_conditions": "Elevator counterweight of about 1800 kg moved about 5.4 m, closest approach 0.68 m, brick wall, change of about 50 nm/s2, gravimeter sensitivity about 2 nm/s2 after 30 s, error of about 0.01 for single measurements. Estimated capacity about 2.4 bits per minute; about 15 bits per minute projected with better equipment.",
+   "best_usual_solution": "Radio, slow magnetic fields, or knocks on the structure; the wall of the problem weakens all of them strongly. Weak gamma or neutron sources with a counter are another way.",
+   "useful": 1,
+   "useful_unit": "bits per minute, or more",
+   "useful_origin": "The rate of the source.",
+   "comparability": "Distance, mass and height are close to the source. The attenuation values and the noise of the wall and the room are ours.",
+   "source": {
+    "title": "Unblockable Communication With Gravity (University of Queensland, Science Advances 12, 47)",
+    "address": "https://www.eurekalert.org/news-releases/1152152",
+    "date": "2026-11-19 (publication of the article; announcement 2026-11-18)"
+   }
+  },
+  {
+   "problem": 5,
+   "field": "separation of water / drying",
+   "source": null,
+   "principle": null,
+   "date": null,
+   "best_usual_solution": "A household dryer with a heat pump and closed air circuit: about 0.25 to 0.35 kWh per kg of water. This is from general knowledge; one search did not give a figure to confirm it. Direct electric heating needs more than 0.68 kWh/kg.",
+   "distance_to_physics": "The water starts and ends as liquid, so the latent heat does not have to be paid. Freeing the bound water down to equilibrium with air at 60 % relative humidity needs at most RT ln(1/0.6) = 0.019 kWh per kg, and most of the water needs less. The usual solution is therefore more than 10 times over the limit.",
+   "possible_ways": "Better heat recovery or a heat pump with a smaller temperature lift; recompression of the vapour itself; mechanical removal as liquid by pressure, contact with fine pores or vibration; combinations. Not simulated.",
+   "useful": 0.15,
+   "useful_unit": "kWh per kg of water, or less",
+   "useful_origin": "Our judgement: about half of the usual solution."
+  },
+  {
+   "problem": 6,
+   "field": "optics / daylight in buildings",
+   "source": null,
+   "principle": null,
+   "date": null,
+   "best_usual_solution": "Clear glass with a light shelf or mirror slats that send the light to the ceiling. In our ray calculation: glass only 89 lx, flat mirror slats with a white ceiling 64 lx, flat mirror slats with a mirror ceiling 109 lx (worst position of the sun). Tilted or curved slats were not calculated and may be better.",
+   "distance_to_physics": "The light that arrives at the opening would give 5160 lx on the tables without losses. The tables are 8 times larger than the opening, so the conservation of etendue does not forbid sending almost all of it there. The usual solution is about 50 times under the limit.",
+   "possible_ways": "Hollow mirror or prism-film guides under the ceiling; concentration into solid guides or fibres; moving mirrors that send a narrow beam to spreaders at the back; thin diffraction or prism films that turn the light by a fixed angle. Not simulated.",
+   "useful": 300,
+   "useful_unit": "lx, or more",
+   "useful_origin": "Our judgement: enough for general work at a table without lamps, about 6 % of the limit."
+  }
+ ]
+}

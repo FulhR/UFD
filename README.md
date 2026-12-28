@@ -75,6 +75,7 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 | Check that an advantage is real | [Reality filter](universal-form-discovery/references/FREE_FORM_DESIGN.md#reality-filter) | Label: robust, fragile, simple-only, numerical, undecided or not an advantage |
 | Find the mistakes in a claimed advantage | [Red team](universal-form-discovery/references/RED_TEAM.md) | Gain left after ten attacks, and what was not checked |
 | Find a kind of rival that nobody proposed | [Missing rivals](universal-form-discovery/references/AUTONOMY.md) | Best score for each count of free numbers |
+| Start from a wanted result, without an existing design | [Outcome](universal-form-discovery/references/OUTCOME.md) | The limit of nature, different principles, and what holds back the best one |
 | Write the problem from a simulator and a description | [Begin](universal-form-discovery/references/BEGIN.md) | Goal, rules and kinds of part, and a list of what is missing |
 | Go from questions to a conclusion without help | [Whole investigation](universal-form-discovery/references/AUTONOMY.md#a-whole-investigation) | Frozen protocol, audited conclusion and a report of each step |
 | Recall earlier results | [Discovery memory](universal-form-discovery/references/DISCOVERY_MEMORY.md) | Ranked records and conflicting outcomes |

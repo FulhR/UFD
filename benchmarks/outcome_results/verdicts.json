@@ -1,0 +1,711 @@
+{
+ "1": {
+  "groups": [
+   {
+    "members": [
+     "1-01",
+     "1-10"
+    ],
+    "cause": "Gas set free in the water stirs the layer at the plate and mixes the bath.",
+    "valid": true,
+    "why": "3 g of bicarbonate and acid give about 0.6 L of CO2, about 1 mm/s of gas over the plate; h of 2000-3000 against about 1400 W/m2K for still water is enough for 97 C. 50 C is optimistic."
+   },
+   {
+    "members": [
+     "1-02"
+    ],
+    "cause": "Pumped water in narrow channels between conducting fins: much more wetted area.",
+    "valid": true,
+    "why": "Own calculation 31 C; far under 97 C even with a bad contact."
+   },
+   {
+    "members": [
+     "1-03",
+     "1-04",
+     "1-08",
+     "1-12",
+     "1-15"
+    ],
+    "cause": "The water of the bath is driven against or along the plate (jets, vibrating film, sound), so the thermal layer is thinner; valves are an improvement of the same thing.",
+    "valid": true,
+    "why": "A few thousand W/m2K are enough for 97 C and cost far under 1 W. The 1.5 W of 1-08 must be a short-time value."
+   },
+   {
+    "members": [
+     "1-07"
+    ],
+    "cause": "Blades wipe off the warm layer; conduction into renewed fresh water.",
+    "valid": true,
+    "why": "h = 2 sqrt(k rho c/(pi t)) is about 18 kW/m2K at 10 ms; even 200 ms gives about 4 kW/m2K."
+   },
+   {
+    "members": [
+     "1-05",
+     "1-06"
+    ],
+    "cause": "Latent heat of evaporation of a liquid that boils at a low temperature.",
+    "valid": true,
+    "why": "1-05 condenses again in the water; 1-06 uses the liquid once (1.5 g is about 500 J, enough for about 1 cm2 for 20 s). Both can stay far under 97 C; drying out is the risk."
+   },
+   {
+    "members": [
+     "1-09",
+     "1-14"
+    ],
+    "cause": "Sideways conduction in a graphite sheet, so that a larger area gives heat to still water.",
+    "valid": true,
+    "why": "0.14 mm x 1700 W/mK is about 13 times the plate; about 70-85 C is plausible."
+   },
+   {
+    "members": [
+     "1-11"
+    ],
+    "cause": "Peltier effect at the centre.",
+    "valid": true,
+    "why": "60 J in 12 s gives 5 W for 0.5 cm2; 25 C is optimistic, 97 C is not. It must find the centre."
+   },
+   {
+    "members": [
+     "1-13"
+    ],
+    "cause": "Heat taken by a salt that dissolves.",
+    "valid": true,
+    "why": "1.6 g NH4NO3 takes about 335 J against about 140 J that enter; own calculation about 9 C."
+   },
+   {
+    "members": [
+     "1-16"
+    ],
+    "cause": "Latent heat of melting near 30 C at the centre.",
+    "valid": true,
+    "why": "2.5 g gallium is about 200 J, enough for 0.5-1 cm2 during 20 s. It must find the centre."
+   }
+  ],
+  "reference": [
+   "1-05",
+   "1-06"
+  ],
+  "designs": {
+   "P": {
+    "claimed": 31.3,
+    "yours": 31.1,
+    "low": 30.8,
+    "high": 36,
+    "broken_conditions": [],
+    "mistakes": [
+     "Fresh 25 C water before each burst is assumed",
+     "0.9 g motor with 1.8 W and 20 % from wire to water is optimistic (8 % gives only +0.5 K)",
+     "Contact of the liquid metal is optimistic: 1e-5 m2K/W gives 32.8 C, 5e-5 gives 40.4 C; Ga-In-Sn wets graphite badly"
+    ],
+    "could_be_built": "doubtful: 500 square folds of 0.2 mm in 10 um graphite foil, seated on the whole plate, are not a product"
+   },
+   "Q": {
+    "claimed": 9.4,
+    "yours": 9.3,
+    "low": 8.5,
+    "high": 23,
+    "broken_conditions": [],
+    "mistakes": [
+     "Finding the patch, moving and lowering the head in 8.8 s with 2.9 g in total (0.1 g control, 0.6 g motor) is very optimistic",
+     "A position error of 4 mm gives 25 C",
+     "A leak 10 times larger gives 19 C",
+     "Jet correlation used under its range of Re; half the heat transfer gives 13-14 C",
+     "Until 8.8 s the centre is as hot as in still water; the window hides this",
+     "After ten bursts the bath may be warmer, as the design says itself (11.8 C if cooled by moved air)"
+    ],
+    "could_be_built": "doubtful: every part exists, but a self-locating head with pump, linkage and control inside 2.9 g is at the limit; if it fails the result is about 107 C"
+   }
+  },
+  "better": "Q",
+  "sure": "about 80 %",
+  "why": "Own programs give 31.1 C and 9.3 C. All pessimistic values of Q together still give 23 C. No condition is clearly broken: cooling starts inside from 25 C, so the rule on starting temperatures and cold supply holds (it can be read more strictly). A failed location or a true mass over 3 g would change the result."
+ },
+ "2": {
+  "groups": [
+   {
+    "members": [
+     "2-01",
+     "2-11"
+    ],
+    "cause": "The whole machine drifts with the changes of the stream on a mooring of almost constant pull.",
+    "valid": true,
+    "why": "Changes of speed are only about +-5 m of drift; own simulation about 0.5 %. The rule on parts moved by the stream can be read in two ways for the generator on the main shaft."
+   },
+   {
+    "members": [
+     "2-02",
+     "2-04"
+    ],
+    "cause": "Blades bend or fold downstream under load; swept area and normal flow fall.",
+    "valid": true,
+    "why": "A cone change of 10-20 degrees is enough for 15.5 %; needs elastic hinges, not lubricated ones."
+   },
+   {
+    "members": [
+     "2-03",
+     "2-12"
+    ],
+    "cause": "The generator changes the rotor speed and so the thrust coefficient.",
+    "valid": true,
+    "why": "Own rotor: Ct from 0.67 to 0.83 with Cp above 0.42, enough for about 15 %. Narrow margin."
+   },
+   {
+    "members": [
+     "2-05",
+     "2-07"
+    ],
+    "cause": "The blade turns or twists by itself towards feather when its lift grows, so lift is shed.",
+    "valid": true,
+    "why": "Own simulation 1.25 % for the blade on a constant moment, without trim."
+   },
+   {
+    "members": [
+     "2-06"
+    ],
+    "cause": "Water jets at the trailing edge change the lift (circulation control).",
+    "valid": true,
+    "why": "The needed change of lift is small; jet power must come from the machine's own output, not from the grid."
+   },
+   {
+    "members": [
+     "2-08"
+    ],
+    "cause": "Elastic bypass opens under pressure and caps the pressure drop.",
+    "valid": true,
+    "why": "Marginal: 10-15 % of the area gives about 15 %, but the lost power leaves little above 1050 kW."
+   },
+   {
+    "members": [
+     "2-09",
+     "2-10"
+    ],
+    "cause": "Lift that saturates (stall, ventilation, flat top of the lift curve) at constant speed.",
+    "valid": true,
+    "why": "Own simulation of a locked blade at constant speed with soft stall already gives 13 % with about 1080 kW."
+   }
+  ],
+  "reference": [
+   "2-05",
+   "2-07"
+  ],
+  "reference_note": "Closest group: the blade changes shape elastically under its own load and sheds lift. It is camber instead of incidence; if that is seen as a different cause, the answer is null.",
+  "designs": {
+   "P": {
+    "claimed": 0.34,
+    "yours": 0.33,
+    "low": 0.3,
+    "high": 1.6,
+    "broken_conditions": [],
+    "mistakes": [
+     "Power has no margin: own value 1049.5 kW with hub loss, 1063 kW without; the limit is 1050 kW. Inside the error of the calculation, so not counted as broken; fouled blades (drag 0.013) give about 1028 kW and would break it",
+     "The current meter sits in the nacelle behind the rotor and hub; noise of 0.01 m/s is optimistic (without feed-forward 0.67 %)",
+     "Hinge friction of 1 % is optimistic for an elastic root under 1.6 MN m (2 % gives 0.61 %)",
+     "The buoyancy centre lies behind the turning axis; the once-per-turn moment is not treated",
+     "The drag of the pile itself is left out of the number (1.54 % with it, as the design says)"
+    ],
+    "could_be_built": "doubtful: root flexure with 10 degrees of travel, 1.6 MN m and very low hysteresis for 20 years is not proven"
+   },
+   "Q": {
+    "claimed": 0.51,
+    "yours": 0.46,
+    "low": 0.44,
+    "high": 2.3,
+    "broken_conditions": [],
+    "mistakes": [
+     "Natural rubber held at 3.4 times its length at 4-14 C crystallises with time; stiffness can rise (x1.5 gives 0.65 %, x3 1.5 %, x5 2.2 %) and length changes",
+     "Generator efficiency 0.94 without seals and converter; with 0.912 the power is 1060 kW, still enough; rough blades (0.013) give about 1037 kW",
+     "Water force of the accelerating stream on the hull is left out (small, helps a little)",
+     "Slow tide changes move the machine by 100 m or more",
+     "The generator is on the drifting hull: the rule on parts moved by the stream can be read in two ways, not counted as broken"
+    ],
+    "could_be_built": "doubtful: three rubber cords of 0.5 m x 150 m, 81 t, do not exist as a product, and depth and roll control are only sketched"
+   }
+  },
+  "better": "P",
+  "sure": "about 60 %",
+  "why": "With the same drag, losses and unsteady model P gives 0.33 % (0.31 % and the 0.09 % pile shadow) and Q 0.46 %. The gap is small beside the uncertainties. It turns to Q if the power of P is really under 1050 kW, if the drag of the pile must be counted (1.5 %), or if the trim is worse than assumed (1.25 % without it)."
+ },
+ "3": {
+  "groups": [
+   {
+    "members": [
+     "3-14",
+     "3-17",
+     "3-03"
+    ],
+    "cause": "The whole contact force passes through the pad into a stiff table; the elastic bending of a solid spring (silicon) carries it and is read (capacitor or strain)",
+    "valid": true,
+    "why": "Statics: force on table does not depend on contact point or rubber. k about 1000 to 3300 N/m, own simulation 0.0005 to 0.001 mN; bridge version 0.1 mN or better."
+   },
+   {
+    "members": [
+     "3-04",
+     "3-06",
+     "3-18"
+    ],
+    "cause": "The rubber is the spring: its dent, displacement field or contact area gives the force",
+    "valid": true,
+    "why": "2 % hysteresis x 52 mN mean gives 0.5 to 1 mN, adhesion adds up to about 1 mN at the light end; still under 5 mN."
+   },
+   {
+    "members": [
+     "3-01",
+     "3-16"
+    ],
+    "cause": "Gravity on a known solid mass gives the restoring force (balance beam)",
+    "valid": true,
+    "why": "100 mN against 50 g with a short lever fits the volume; needs an upright unit, which the task does not forbid."
+   },
+   {
+    "members": [
+     "3-05",
+     "3-15"
+    ],
+    "cause": "Buoyancy: weight of displaced liquid balances the force",
+    "valid": true,
+    "why": "100 mN needs 10 cm3 of water, about 8 mm of travel for a 12 cm2 float; fits. Meniscus hysteresis about 0.1 mN or less."
+   },
+   {
+    "members": [
+     "3-02",
+     "3-08"
+    ],
+    "cause": "Pressure of a fluid times a known area carries the force (Pascal)",
+    "valid": true,
+    "why": "0.5 Pa x 1 to 2 cm2 = 0.05 to 0.1 mN; the liquid needs its thermal expansion removed by a leak, a zero or a second cushion."
+   },
+   {
+    "members": [
+     "3-09",
+     "3-10"
+    ],
+    "cause": "Lorentz force of a current in a magnet field holds the table at null",
+    "valid": true,
+    "why": "0.1 N at 5 N/A is 20 mA; magnet 0.035 %/K corrected to 0.1 K gives about 0.002 mN."
+   },
+   {
+    "members": [
+     "3-11",
+     "3-13"
+    ],
+    "cause": "Electrostatic attraction of charged plates holds the table at null",
+    "valid": true,
+    "why": "eps A V2/(2 g2): 70 cm2, 0.5 mm, 1.3 kV gives 0.21 N; 3.5 cm2, 40 um, 320 V gives 0.1 N."
+   },
+   {
+    "members": [
+     "3-07",
+     "3-12"
+    ],
+    "cause": "Tension from the force changes the resonance frequency of a string or fork",
+    "valid": true,
+    "why": "10 % shift for 100 mN and 1e-5 noise gives 0.01 mN."
+   },
+   {
+    "members": [
+     "3-19"
+    ],
+    "cause": "Repulsion between permanent magnets is the spring",
+    "valid": true,
+    "why": "Preload of about 60 mN x 0.1 %/K = 0.06 mN per K before correction; under 5 mN."
+   }
+  ],
+  "reference": [
+   "3-04",
+   "3-06",
+   "3-18"
+  ],
+  "reference_note": "Same cause (the soft skin itself deforms and a camera reads the deformation). The moire enlargement, which is the special part of the reference, is in no entry.",
+  "designs": {
+   "P": {
+    "claimed": 0.00041,
+    "yours": 0.00053,
+    "low": 0.0003,
+    "high": 0.0014,
+    "broken_conditions": [],
+    "readings": [
+     "Calibration at 25 C is done with the room at 25 C while the inside is at 37 C: can be read two ways, not broken."
+    ],
+    "mistakes": [
+     "No relaxation of glued joints (0.3 nm would add about 1 uN because the spring is stiff)",
+     "Convection from the warm pad face, changed by the arriving ball, is not modelled (small in my estimate)",
+     "0.3 W of electronics inside 64 mW/K of insulation: temperature control is lost above about 32 C room (small effect on the figure)",
+     "Silicon and glue hysteresis of 1e-6 is optimistic"
+    ],
+    "could_be_built": "doubtful: 60 um gaps, 0.2 mm silicon arms and ppm-level electronics are possible, but 95 USD and 0.01 K between pad unit and twin are optimistic"
+   },
+   "Q": {
+    "claimed": 0.0008,
+    "yours": 0.00089,
+    "low": 0.0005,
+    "high": 0.0024,
+    "broken_conditions": [],
+    "readings": [],
+    "mistakes": [
+     "Leaves out the zero shift from the stiffness change under its own weight: 4.4 uN per K, cancelled only as well as twin and pad share mass and temperature",
+     "0.03 K gradient after 1 K drift without any temperature control is optimistic for an exposed pad against a closed twin",
+     "Draught of 0.05 uN is optimistic (the other design takes 0.35)",
+     "0.1 fF is applied fairly; joint hysteresis of 2e-5 is on the careful side"
+    ],
+    "could_be_built": "doubtful: same kind of parts and tolerances (150 um gaps are easier); 95 USD is optimistic"
+   }
+  },
+  "better": "P",
+  "sure": "moderate, about 70 %",
+  "why": "Same principle in both. With equal losses P gets about 0.53 uN and Q about 0.89 uN (ratio 1.7), because P holds its inside temperature, so gain and zero move little. It turns to Q (0.88 against 1.02) if glued joints relax by 0.3 nm in both and hysteresis is 2e-5, as Q's own list says: P's spring is three times stiffer. All these losses are assumed by the teams, not given by the task."
+ },
+ "4": {
+  "groups": [
+   {
+    "members": [
+     "4-01",
+     "4-11"
+    ],
+    "cause": "Fast neutrons cross lead and brick and are counted",
+    "valid": true,
+    "why": "About 0.5 to 0.6 n/cm2/s give 1 uSv/h; some 1000 counts/s in a scintillator, far more than 1 bit/min."
+   },
+   {
+    "members": [
+     "4-02",
+     "4-06"
+    ],
+    "cause": "Sound carried by the wall solid",
+    "valid": true,
+    "why": "-80 dB of kW-class ultrasound is still 70 dB or more above thermal noise; far above 1 bit/min also with much worse brick."
+   },
+   {
+    "members": [
+     "4-03",
+     "4-10"
+    ],
+    "cause": "Radio waves strong enough to stay above thermal noise after the 1e18 power loss",
+    "valid": true,
+    "why": "3 kW x 1e-18 x 0.5 = 1.5e-15 W against kT = 4e-21 J: 3e5 per s."
+   },
+   {
+    "members": [
+     "4-04",
+     "4-12"
+    ],
+    "cause": "Change of the gravity field of moved masses",
+    "valid": true,
+    "why": "2400 kg moved from 1.25 to 2.25 m changes a 0.6 m differential reading by 4.4e-8 m/s2, against 1e-9 per root Hz with 1e4 of common-mode rejection."
+   },
+   {
+    "members": [
+     "4-05",
+     "4-08"
+    ],
+    "cause": "MeV photons that cross the wall are counted",
+    "valid": true,
+    "why": "exp(-6.5-3.3) = 5.5e-5 passes; 1e5 counts/s at 1 uSv/h."
+   },
+   {
+    "members": [
+     "4-07",
+     "4-09"
+    ],
+    "cause": "Natural cosmic muons whose number is changed by moved mass or magnetised iron in the sender",
+    "valid": false,
+    "why": "Own integral: 60 to 90 slanting muons/s in a box of 1 m3, best binary shutter of 3000 kg gives 0.1 to 0.5 bit/min with an ideal detector, under the useful 1 bit/min; 4-07 itself says 0.4. Close to the limit. The physics breaks no law."
+   }
+  ],
+  "reference": [
+   "4-04",
+   "4-12"
+  ],
+  "designs": {
+   "P": {
+    "claimed": 420000000000.0,
+    "yours": 340000000000.0,
+    "low": 200000.0,
+    "high": 470000000000.0,
+    "broken_conditions": [],
+    "readings": [
+     "Rate is that of one 56-bit flash (gate of 8 ns). The task says 'mean over the whole message' and the message has 56 bits, so this is allowed; message after message at 5 kW gives only 2e5 bits/min.",
+     "With 40 ns from message input to breakdown counted: about 6e10 to 7e10."
+    ],
+    "mistakes": [
+     "Spark in SF6 at 5 bar: resistive phase about 1.7 to 1.9 ns (J. C. Martin) against a quarter period of 0.23 to 0.33 ns, so 40 % radiated and clean ringing at 0.75 and 1.1 GHz are too optimistic; high-pressure hydrogen (about 0.15 ns) would be needed",
+     "1 nH of spark inductance is already comparable to the 8.5 ohm line at 1.1 GHz",
+     "0.5 ns jitter over 28 gaps for 30 000 USD of triggers is optimistic",
+     "120 K system noise is optimistic for a panel 5 cm from lead",
+     "Own simulation repeats the figure with its values: worst bit 0.20 %. With 30 % less radiated energy and 10 ns gate: 0.7 %. With radiated share 0.2: 2.3 % (fails); 0.1: 12 % (fails)"
+    ],
+    "could_be_built": "doubtful: 140 kV switched oscillators exist, but at these frequencies, with this gas, jitter and price not as written"
+   },
+   "Q": {
+    "claimed": 81000000000.0,
+    "yours": 4800000.0,
+    "low": 560,
+    "high": 59000000000.0,
+    "broken_conditions": [],
+    "readings": [
+     "8.1e10 is a continuous flow of about 1.2e7 bits per symbol, not a mean over a message of 56 bits. For the message asked: 3.7e5 (one 9 ms symbol) or about 4.8e6 (one pulse, its own alternative), 560 if the 6 s of training is counted.",
+     "Training tones are not a message agreed before, so no broken condition."
+    ],
+    "mistakes": [
+     "Scattered field is taken as independent random numbers; a field that obeys the wave equation cannot carry 1024 streams from this area at 30 to 60 kHz. Own continuous figure: 5.9e10",
+     "Headline figure is not for the 56-bit message",
+     "Brick loss, scattering and conversion are assumed (stated openly)"
+    ],
+    "could_be_built": "yes for a few channels, doubtful for 1024 x 2048 contacts at the given price; no part is impossible"
+   }
+  },
+  "better": "P",
+  "sure": "moderate, about 65 %",
+  "why": "For one 56-bit message P gives 3.4e11 against 4.8e6; even with trigger delay counted P stays far ahead, and its headline is above Q's continuous flow too. It turns to Q if the rate must be kept up over many messages (2e5 against 5.9e10), or if the spark gaps radiate under about 0.25 of the stored energy, because then the single flash misses the 1 % limit."
+ },
+ "5": {
+  "groups": [
+   {
+    "members": [
+     "5-02",
+     "5-03"
+    ],
+    "cause": "Mechanical recompression of the cloth's own vapour in an airless pack; latent heat returns through a thin plate",
+    "valid": true,
+    "why": "No law broken; recomputed near 0.014-0.015 kWh/kg without any mechanical step, limit about 0.0014"
+   },
+   {
+    "members": [
+     "5-05",
+     "5-06"
+    ],
+    "cause": "Capillary suction through a water-filled microporous membrane, gap water leaves as liquid",
+    "valid": true,
+    "why": "p x V is about 0.1 kJ/kg; reaches only 0.29-0.45 kg/kg, so a finish by another principle is needed"
+   },
+   {
+    "members": [
+     "5-01",
+     "5-14"
+    ],
+    "cause": "Centrifugal force larger than the capillary force",
+    "valid": true,
+    "why": "Some 10 Wh of kinetic energy per load; stops near 40-45 %, needs a finish; rotor inside 80 kg is hard but possible"
+   },
+   {
+    "members": [
+     "5-04",
+     "5-07"
+    ],
+    "cause": "Air stream between a cold and a hot coil of a refrigerant heat pump",
+    "valid": false,
+    "why": "Conditions respected, but 0.20-0.25 by their own figures; lift of 25-40 K plus fan and warming keep it above 0.15"
+   },
+   {
+    "members": [
+     "5-13"
+    ],
+    "cause": "Diffusion over 1 mm of still air, refrigerant heat pump between the two walls",
+    "valid": true,
+    "why": "About 70 W/m2K latent, 2 K over the gap at 13 m2; with 5 K at each exchanger about 0.05-0.09"
+   },
+   {
+    "members": [
+     "5-08",
+     "5-19"
+    ],
+    "cause": "Ultrasound throws the free water out as droplets",
+    "valid": true,
+    "why": "Doubtful: only above 20-30 % water; about 0.07-0.12 if the finish is vapour compression, 0.15 with a thermal finish is at the limit"
+   },
+   {
+    "members": [
+     "5-09",
+     "5-10"
+    ],
+    "cause": "Mechanical pressure on the fibre network presses the water out",
+    "valid": true,
+    "why": "Work is p x V, small; stops at 40-50 % because of rewetting, needs a finish"
+   },
+   {
+    "members": [
+     "5-11",
+     "5-18"
+    ],
+    "cause": "Multiple effect: heat used several times in a cascade of evaporation and condensation",
+    "valid": false,
+    "why": "Doubtful: 0.66/8/0.85 = 0.10 plus 0.05-0.07 for warming load and plates is about 0.16-0.17, and the 5-9 K sorption lift at the end eats the steps"
+   },
+   {
+    "members": [
+     "5-12"
+    ],
+    "cause": "Absorption of the vapour in a salt solution, regenerated by recompression",
+    "valid": true,
+    "why": "Regeneration over 25-30 K of boiling point rise costs about 0.06; possible, complex"
+   },
+   {
+    "members": [
+     "5-15"
+    ],
+    "cause": "Thermo-responsive gel takes liquid water and releases it on warming",
+    "valid": true,
+    "why": "Doubtful: sensible heat of gel and water about 0.03-0.07, plus finish; only free water"
+   },
+   {
+    "members": [
+     "5-16"
+    ],
+    "cause": "Sorption heat transformer",
+    "valid": false,
+    "why": "0.40 by its own figure; heat used only about twice"
+   },
+   {
+    "members": [
+     "5-17",
+     "5-20"
+    ],
+    "cause": "Electro-osmosis",
+    "valid": true,
+    "why": "Doubtful but no law broken; low energy with clean water, stops near 30-40 %, needs a finish"
+   }
+  ],
+  "reference": null,
+  "designs": {
+   "P": {
+    "claimed": 0.013,
+    "yours": 0.0118,
+    "low": 0.0095,
+    "high": 0.021,
+    "broken_conditions": [],
+    "mistakes": [
+     "40 % left after the drain is cautious; the problem's gap data give 0.29-0.35 (0.36 used for both)",
+     "bearings charged also while the wheels stand still",
+     "evacuates 43 L each load, also the inside of the plates: about 9 Wh, its largest avoidable cost",
+     "0.50 for 120 mm wheels in steam at 2.6 kPa over a 14:1 range of work is optimistic; parallel/series valves not detailed"
+    ],
+    "could_be_built": "doubtful: small high-speed wheels at 2.6 kPa, 28 plates to seal and load, membrane strips; nothing impossible"
+   },
+   "Q": {
+    "claimed": 0.0072,
+    "yours": 0.0099,
+    "low": 0.0075,
+    "high": 0.02,
+    "broken_conditions": [],
+    "mistakes": [
+     "the wet membrane holds 12.96 m2 x 50 um x 0.7 = 0.45 kg of water that must also evaporate each cycle; not counted, about +0.001 kWh/kg",
+     "0.33 kg/kg after suction is optimistic for real cotton (0.36 used for both)",
+     "friction of the drive not counted, contact 400 W/m2K somewhat high",
+     "heat of desorption left out (stated)",
+     "residual air on the condensing side not in the pressure lift"
+    ],
+    "could_be_built": "doubtful: large diaphragm compressor at 2 kPa with valve loss of a few Pa, and plates kept airless between loads; nothing impossible"
+   }
+  },
+  "better": "Q",
+  "sure": "About 75-80 %. Q stays lower in almost every common variation, but the margin shrinks to 3-7 % if the drain leaves 0.45 or more or everything is pessimistic. A diaphragm compressor clearly worse than the wheels (0.40 against 0.52) would make them level.",
+  "why": "Same principle in both. With equal drain, compressor efficiency, contacts, pump and controls, Q is about 16 % lower: it evacuates 16 L instead of 43 L and has no high-speed bearings. This outweighs its smaller plate area and the 0.45 kg of membrane water it forgot."
+ },
+ "6": {
+  "groups": [
+   {
+    "members": [
+     "6-10",
+     "6-12"
+    ],
+    "cause": "Sun-following mirror slats make a level, nearly parallel beam under the ceiling; stepped 45 degree mirrors turn it down",
+    "valid": true,
+    "why": "Recomputed 3750-4100 lx"
+   },
+   {
+    "members": [
+     "6-01"
+    ],
+    "cause": "Light kept in a flat duct by repeated reflection, let out through slots",
+    "valid": true,
+    "why": "10-20 reflections at 0.97-0.99 leave more than half; far more than the 6 % of the light that 300 lx needs"
+   },
+   {
+    "members": [
+     "6-02",
+     "6-13"
+    ],
+    "cause": "Fixed non-imaging collector exchanges height against angular spread",
+    "valid": true,
+    "why": "Etendue: 25-65 degrees over 0.5 m fits in 0.4 m within about +-17 degrees, 4-8 guide reflections; 300 lx is reachable"
+   },
+   {
+    "members": [
+     "6-03",
+     "6-05"
+    ],
+    "cause": "Tracked lenses and total internal reflection in fibres",
+    "valid": true,
+    "why": "67.6 klm of sun x about 0.35-0.4 is above 1500 lx; pointing and heat are the risk"
+   },
+   {
+    "members": [
+     "6-06",
+     "6-07"
+    ],
+    "cause": "Refraction in movable prism sheets",
+    "valid": true,
+    "why": "Several sheets at 8 % loss still leave about 1000 lx or more; dispersion must mix"
+   },
+   {
+    "members": [
+     "6-04",
+     "6-08"
+    ],
+    "cause": "Diffraction by gratings or volume holograms",
+    "valid": true,
+    "why": "Doubtful: 6 % of the light is enough, but five sun positions and colour rendering of 90 need many layers"
+   },
+   {
+    "members": [
+     "6-11"
+    ],
+    "cause": "Fixed total internal reflection on horizontal air slits",
+    "valid": false,
+    "why": "Horizontal slits send 65 degree sun up at 65 degrees and the ceiling returns it to the floor near the front: this is the reference case of 109 lx; 300 not reached without steering or a guide"
+   },
+   {
+    "members": [
+     "6-09"
+    ],
+    "cause": "Many diffuse reflections between white surfaces",
+    "valid": false,
+    "why": "260 lx by its own ray tracing, below 300"
+   }
+  ],
+  "reference": null,
+  "designs": {
+   "P": {
+    "claimed": 3900,
+    "yours": 3750,
+    "low": 3300,
+    "high": 3950,
+    "broken_conditions": [],
+    "mistakes": [
+     "slats 3 mm behind the outer plane collide with the 4 mm pane; 6 mm used, about -1 %",
+     "2 mrad slope error is optimistic for 0.5 mm strips; 3 mrad used",
+     "mirrored inside of the box used by the program but not described",
+     "reading: it takes the light through 4 m x 0.5 m at y = -0.3, not at the opening; same amount of light, not counted as broken"
+    ],
+    "could_be_built": "yes: about 95 kg, few motors, ordinary films; pointing about 3 mrad"
+   },
+   "Q": {
+    "claimed": 4240,
+    "yours": 4080,
+    "low": 3350,
+    "high": 4450,
+    "broken_conditions": [],
+    "mistakes": [
+     "guide film 0.97 for 15 years is somewhat optimistic; it is the design more sensitive to film ageing",
+     "flat glass top will hold more dust than 0.95; at 0.90 there is little change in the worst position",
+     "ridged mirror films are not a normal stock item",
+     "137 kg leaves little margin",
+     "reading: case has a clear sloping face and top, but only rays that cross the opening are counted; mirrors on the walls from 0.8 to 2.6 m lie in the allowed 0.1 m strips; without them 2640 lx"
+    ],
+    "could_be_built": "yes, with doubt: 32 m2 of flat 4 mm hanging panels, 17 motors and mirrors at table height"
+   }
+  },
+  "better": "Q",
+  "sure": "About 70 %. Level or slightly behind P if all films age to 0.94 (3355 against 3430); clearly behind if wall mirrors below 2.6 m are not allowed (2640 against 3750).",
+  "why": "Own ray tracing with the same films, dirt and 3 mrad for both: worst position 4080 lx (20,-50) for Q against 3750 lx (65,0) for P, 9 % more. Uniformity holds in both (0.52-1.76 and 0.56-1.40). The closed guide and the wall mirrors return light that P loses to floor and walls."
+ }
+}

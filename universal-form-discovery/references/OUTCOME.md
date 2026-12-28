@@ -12,17 +12,17 @@ python tools/ufd_outcome.py verify ideas.json
 
 ## The steps
 
-**1. The result.** Write it without a technology: "keep the roof below the air temperature", not "design a better air conditioner". If the request names a device, ask what the device is for and write that. Say what the number to improve is: a mean, the worst case, or what 95 % of the devices keep. Fill in `need` only if somebody asked for a number.
+**1. The result.** Write it without a technology: "keep the roof below the air temperature", not "design a better air conditioner". If the request names a device, ask what the device is for and write that. Copy the number to improve word by word, and say what it is: a mean, the worst case, or what 95 % of the devices keep. One message is not a continuous flow. Read again each rule that has two readings and choose the strict one, or give both results. Then ask what the number does not see, such as the time before it starts to count or the area around the point, and report it. Fill in `need` only if somebody asked for a number.
 
 **2. The floor.** Compute the least that nature demands, or the most that it allows, from conservation laws, entropy, diffusion, breakdown or noise, for any device whatever. Write it in `floor` with its law. The distance between today and the floor is the room that you have. If there is no such law, say so.
 
 **3. The chain of events, not of machines.** List what has to happen in the matter itself for the result to exist, in order. Then list what today's process does. Every step of today's process that is not in the first list exists only to serve another step: a design from nothing does not have it. Do the same with materials: write the property that is needed, not the usual material.
 
-**4. Ideas.** Write your own list first, before you deal any card: every principle that could work, wild ones included. Then deal two hands of cards. For each card write the strongest idea in which that effect is the main cause of the result, or one line with the law that forbids it. Two ideas are the same principle if the same cause does the work, even if they look different. Most cards give nothing, and that is cheap: spend minutes here, not hours.
+**4. Ideas.** Write your own list first, before you deal any card: every principle that could work, wild ones included. Then deal one hand of cards, and another only if the first gave something. For each card write the strongest idea in which that effect is the main cause of the result, or one line with the law that forbids it. Two ideas are the same principle if the same cause does the work, even if they look different. Most cards give nothing, and that is cheap: spend minutes here, not hours.
 
-**5. A simulator with every loss.** Write one that can compare the best ideas of different kinds, with everything that spends the number, down to the controls, the start, the cleaning, the supports and the leaks. Check it with a second method or a published case before you optimize with it: a simple model often puts the best point in the wrong place. Put the results in `measured`.
+**5. A simulator with every loss.** Write one that can compare the best ideas of different kinds, with everything that spends the number, down to the controls, the start, the cleaning, the supports and the leaks. `tools/ufd_simulate.py` has seven kinds of tested simulators ([SIMULATE.md](SIMULATE.md)). Check it with a second method or a published case before you optimize with it: a simple model often puts the best point in the wrong place. Put the results in `measured`.
 
-**6. Attack what limits the leader.** In the trials this step gave the largest gains, so give it the most effort.
+**6. Attack what limits the leader.** In the tests this step gave the largest gains, so give it the most effort.
 
 - In `without`, write each cause that spoils the number and the number that the design would give if that cause disappeared. Compute it: do not guess it. The largest one is often something that nobody was looking at.
 - For the largest one, write three ways of making it stop mattering: remove the step that causes it, let something that is already there do that step, or turn it into something useful. A better part only makes it smaller, so it is the last resort.
@@ -74,6 +74,8 @@ The tool ranks the ideas, drops those whose ideal limit misses the number asked,
 - "Nothing reaches this" is a valid answer. Say what would have to change.
 
 ## Limits
+
+- **It is not proved that this helps.** With six new problems, the same model with this guide gave a better design in 4 and proposed 7 valid principles that it did not propose without it, against 5 in the other direction. Both targets were missed. See [the results](https://github.com/FulhR/UFD/blob/main/benchmarks/OUTCOME.md).
 
 - The tool does not know whether a formula describes the real thing. Check conservation of energy, momentum and mass by hand, above all when the result is far better than anything known.
 - The catalog, `integrations/PHYSICAL_EFFECTS.json`, has 258 effects written from general knowledge. It is not complete, it matches words and not physics, and its numbers are orders of magnitude.
