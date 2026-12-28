@@ -1,6 +1,7 @@
 # A larger rigorous exclusion for no-slip spherical dynamos
 
 Status: computer-assisted proof written and run by the same AI model. No human expert or outside team has reviewed it.
+On 28 December 2026 a separate review tried to break it, with programs written from the argument and not from the code. It found no gap (see Second program).
 The low-frequency bound is Petkov's method and code (hexagonmath.org 2612.05960; github.com/SamPetkov/spherical-dynamo-bounds, commit 3acdeac),
 run again here. What is added is the treatment of everything above the low block.
 
@@ -12,11 +13,11 @@ Pieces: mu_LL <= 0.037921, R_mid <= 0.00539936, R_tail <= 0.0039394; mu_LL^2 + R
 Previous published value found: 8.07920 (Petkov, 21 December 2026).
 
 ## Argument
-1. d/dt |B|^2/2 = -|curl B|^2 + T(u,B), T = int u.(B x curl B) = - int B.D(u)B, D = symmetric gradient. Let V = 4 pi/3 and
+1. d/dt |B|^2/2 = -|curl B|^2 + T(u,B), T = int u.(B x curl B) = int B.D(u)B, D = symmetric gradient. Let V = 4 pi/3 and
    kappa(u) = sup T/|curl B|^2 for |curl u| = 1 (L2 norms). Energy decays when Rm < 1/(sqrt(V) kappa).
 2. Let E_a be the eigenfields of curl curl with this wall, curl curl E_a = k_a^2 E_a, normalised by |curl E_a| = 1, so |E_a| = 1/k_a.
    They are complete (toroidal: j_l(k)=0; poloidal: (y j_l)'(k)=0; k^2 > l(l+1)). With B = sum b_a E_a, |curl B|^2 = sum b_a^2 and T = b.e(u).b,
-   e_ab = - int E_a.D(u)E_b.
+   e_ab = int E_a.D(u)E_b.
 3. Split at K0 = sqrt(Lambda). Low-low block: |T| <= m |b_low|^2, m sqrt(V) <= mu_LL (Petkov). If beta, c bound the operator norms of the mixed and high blocks,
    the largest eigenvalue is at most that of [[m,beta],[beta,c]], hence at most its Frobenius norm sqrt(m^2+2 beta^2+c^2), and
    2 beta^2 + c^2 <= sum of e_ab^2 over ordered pairs with max(k_a,k_b) > K0. So V kappa^2 <= mu_LL^2 + R_mid(K0,K) + R_tail(K):
@@ -44,8 +45,22 @@ The programs are in [spherical_dynamo](spherical_dynamo/) and the outputs in its
 * An earlier program with different basis code (double precision, not included) gives the same R_mid to six decimals for every degree tested
   (K=60: toroidal 1, 2, 3, 5, 8, 14, 30, poloidal 1; K=100: 1, 2, 3, 5).
 * `tail2.py`: closed kernels against numerical Green integrals, worst relative difference 3.8e-13; SciPy modes give R_tail slightly below the certified value.
-* Petkov's low block was checked with his own auditor only; it has not been rewritten independently.
 * An energy proof cannot exceed about 26.7 (numerical), so this does not settle the critical value; the best known dynamo flow is at about 62.04.
+
+## Second program (not a proof: plain double precision)
+[second_program](spherical_dynamo/second_program/) shares no code with the proof. It has its own Bessel functions, zeros, couplings and velocity basis, and needs only numpy.
+It was written by the same AI model, so it is a check against program faults and slips in the algebra, not an outside review.
+
+| Piece | Proof | Second program |
+|---|---|---|
+| `mid.py`, R_mid, all 190 degrees and both types | 0.00539936 | 0.00539935; the 1140 values (380 cases, three cutoffs) lie 1e-8 to 2e-8 below the proved ones, as the added 1e-8 implies |
+| `tail.py`, R_tail, 13 radii, modes up to k = 400 plus an estimate of the rest | 0.0039394 | about 0.0034 to 0.0036 at the worst radius, so the proved value has some slack |
+| `low.py`, low block, 44 symmetry blocks | 0.037921 | 0.037904878 with the stored certificate, equal to the value stated by Petkov's solver to nine decimals |
+
+`low.py` also checks that the certificate adds nothing on real magnetic fields (5e-16 or less of mu^2 on six random fields, against 8e-4 on a field that is not real), and a search
+finds fields with 0.037463, so the low block cannot be improved by more than 1.3%. The pieces were joined again: 1/sqrt(0.037921^2 + 0.00539936 + 0.0039394) = 9.6328.
+The search value also puts the limit of any energy proof at or below 1/0.037463 = 26.69, above 9.632, so there is no conflict with known fields.
+The first version of this page had the wrong sign in front of int B.D(u)B. Only squares and both signs of u are used, so no number changes.
 
 ## Reproduce
 Needs numpy, scipy, sympy and python-flint. From `benchmarks/spherical_dynamo`:
@@ -56,9 +71,15 @@ python mid_cert.py 100 300 0 4 > mid_0.log            # parts 0..3 of 4, about a
 python tail.py 100 0 1 .00025 > tail.log              # about 10 minutes
 python combine.py 100 192 'mid_*.log' 'tail.log'      # Rm >= 9.632
 ```
+Second program, from `spherical_dynamo/second_program`: `python mid.py 100 0 1` (under an hour of one core), `python tail.py 100 400`, `python low.py cert200.bin 200`.
+
 The low block needs Petkov's repository: `so3_sos_solver --lambda 200 --Nu 28 --iters 200 --save cert200.bin`, then
 `audit_certificate.py 200 cert200.bin`. Our auditor output is `logs/low_block_L200.log`; the 9 MB certificate is not stored.
 
 ## Literature
-Searched on 28 December 2026: web searches found nothing above 8.07920, and Petkov's repository had no newer commit. The discussion page of the problem
-(physics-commons issue 5120) could not be opened that day, so a very recent improvement cannot be excluded.
+Searched twice on 28 December 2026. Nothing above 8.07920 was found for this norm and these walls.
+* Petkov's submission (physics-commons issue 5120, accepted on 23 December as checked by AI) was read, with its comments: no larger value. His repository had no newer commit.
+* `radiatus-generis/physics-commons-problem-38` is a working flow at 62.0399, not an exclusion.
+* The related problem PC-1301 (vacuum outside, a different magnetic wall) has 3^(7/4) pi/4 = 5.37 for the sphere.
+* Classical bounds such as Backus and Childress (arXiv 2510.05884) limit the largest strain or speed, not the rms vorticity, and are not comparable.
+* Not read: the earlier issue 1097 (5.30), known only through Petkov's paper. Work that is not indexed cannot be excluded.

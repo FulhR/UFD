@@ -2,7 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
-- Raised the proved lower limit for spherical dynamos with a no-slip wall from 8.079 (Petkov, December 2026) to 9.632, with a new bound for the high magnetic frequencies.
+- Raised the proved lower limit for spherical dynamos with a no-slip wall from 8.079 (Petkov, December 2026) to 9.632, with a new bound for the high magnetic frequencies. A second program written from the argument reproduces the three pieces and found no gap.
 - The rival search now shares numbers between different kinds of part, such as a coil and another with the opposite current, and follows many chains of simplifications. It also tries every symmetric family of rivals and searches whole designs from nothing. In two rounds of 24 reserved cases of six new fields UFD is right in 19 and 18, and the version before in 9 and 7. The target of 21 was not met.
 - Corrected the levitation gain with 1 g from 2.8% to 1.5%, because the new search found a stronger simple rival.
 - Reviewed the whole structure again and corrected what could be reproduced:
