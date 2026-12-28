@@ -6,6 +6,8 @@
 
 [Protocol of the three rounds](AUTONOMY_PROTOCOL.md) · [How to use both tools](../universal-form-discovery/references/AUTONOMY.md)
 
+**Correction, 2026-12-28.** The referee was weak with coils. Two coil conclusions that counted as right were wrong, so the rounds are 30, 27 and 33 of 36. The tables below keep the figures as they were judged. The cause is corrected for problems that give their errors: [18 of 18 in six new fields](CANCELLATION.md).
+
 ## Rivals that are missing
 
 18 subjects written after the tool was frozen, from coils to doses and prices. The tool receives a simple family of designs, such as one beam of constant height. It does not receive the better kind that the literature knows. A kind counts as found if it recovers at least 90% of the known improvement with the same count of free numbers.

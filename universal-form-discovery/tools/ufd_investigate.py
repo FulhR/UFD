@@ -13,9 +13,11 @@ FIELD.py is your own Python file, and it is run. It defines `field`, a dictionar
     optimum        [{name, compute, bounds, value, tolerance}]: where a known optimum lies. Optional
     second_score   the score of a design by another method that shares no code. Optional
     build          [{name, margin}]: margin(design) must not be negative for a design that can be made. Optional
-    samples        [{name, score(design)}]: the score with data that the search does not see. Optional, [] if it uses none
+    samples        [{name, score(design)}]: the score with data that the search does not see. Optional, [] if it uses none. Better still,
+                   a function: samples(k) gives sample number k with new data, and the audit asks for as many as it needs
+    samples_budget the most samples that the audit may ask for. Optional
     rules          [{name, score(design, mesh)}]: the score without a rule that you chose. Optional, [] if you chose none.
-                   If the problem has terms, add the terms without that rule
+                   If the problem has terms or errors, add them without that rule
     ceiling        a proven upper limit of the score. Optional: a rival that reaches it leaves nothing to look for
 
 Steps
@@ -52,12 +54,13 @@ except ImportError:
     import ufd_rivals as rivals
 
 SCHEMA = "ufd.investigation.v1"
-FIELDS = {"name", "problem", "published", "optimum", "second_score", "build", "samples", "rules", "ceiling"}
+FIELDS = {"name", "problem", "published", "optimum", "second_score", "build", "samples", "samples_budget", "rules", "ceiling"}
 SHARES = {"choose": 0.1, "rivals": 0.08, "design": 0.08, "duel": 0.62, "audit": 0.12}
 RUNS = 3      # independent searches of the design
 DUELS = 5     # rounds in which the design and the rivals answer each other, each with twice the effort. They stop when neither improves
 HUNT = 100_000  # evaluations of each search of rivals in a duel
 STILL = 1e-3  # relative improvement that counts in a duel
+FOLD = 0.35  # with rules as constraints, part of the duel that is kept to fold the final design into a simple rival
 ROUNDS = 3    # audits, each with the rivals that the earlier ones found
 
 
@@ -167,6 +170,20 @@ def _judged(problem: dict) -> dict:
     return problem | {"meshes": meshes[:-1] if len(meshes) > 2 else meshes}
 
 
+def _finer(question: dict, designs: list) -> dict | None:
+    """The question searched on the next mesh, if some design has fooled the coarse one: a free design can pass exactly through a few points
+    and fail between them. None if the meshes agree. The list keeps its length, so the last mesh is still kept for the audit."""
+    space = rivals.Space(_judged(question["problem"]))
+    if len(space.meshes) < 2 or space.meshes[0] == space.meshes[1]:
+        return None
+    for design in designs:
+        coarse, fine = space.score(design, space.meshes[0]), space.score(design, space.meshes[1])
+        if coarse > -math.inf and abs(coarse - fine) > space.margin * abs(fine):
+            meshes = list(question["problem"]["meshes"])
+            return question | {"problem": question["problem"] | {"meshes": [meshes[1], *meshes[1:]]}}
+    return None
+
+
 def _known(question: dict) -> list[str]:
     """Known results that the program does not give."""
     case = {"published": question.get("published"), "optimum": question.get("optimum")}
@@ -188,7 +205,7 @@ def _look(question: dict, budget: int, seed: int) -> dict[str, Any]:
     top = max(design[0], strong["score"]) if design else strong["score"]
     if question.get("ceiling") is not None:
         top = min(top, question["ceiling"])
-    return {"rival": strong["score"], "design": top, "gain": redteam.gain(top, strong["score"])}
+    return {"rival": strong["score"], "design": top, "gain": redteam.gain(top, strong["score"]), "best": space.place(*design[1:]) if design else None}
 
 
 def _open(space, design):
@@ -239,15 +256,23 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
 
     # 2 choose
     looks: dict[int, dict] = {}
+    questions = list(field["questions"])
     rounds = max(1, math.ceil(math.log2(len(alive))))
     for k in range(rounds):
         each = int(budget * SHARES["choose"] / rounds / len(alive))
         for i in alive:
-            looks[i] = _look(field["questions"][i], each, seed + 1000 * k + i)
+            looks[i] = _look(questions[i], each, seed + 1000 * k + i)
+            best = looks[i].pop("best")
+            finer = _finer(questions[i], [best] if best else [])
+            if finer:  # its own search on the next mesh, so that the questions are compared fairly
+                questions[i] = finer
+                log.append({"step": "coarse", "question": finer["name"], "mesh": finer["problem"]["meshes"][0]})
+                looks[i] = _look(finer, each, seed + 1000 * k + i)
+                looks[i].pop("best")
             log.append({"step": "choose", "round": k + 1, "question": field["questions"][i]["name"], **looks[i]})
         alive = sorted(alive, key=lambda i: -looks[i]["gain"])[:max(1, len(alive) // 2)]
     chosen = alive[0]
-    question = field["questions"][chosen]
+    question = questions[chosen]
     space = rivals.Space(_judged(question["problem"]), seed + 1)
 
     # 3 freeze
@@ -261,7 +286,7 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         save("protocol", protocol)
 
     # 4 rivals, first from the starting ones and then by simplifying the best design
-    found = rivals.hunt(space, int(budget * SHARES["rivals"] / 2), seed)
+    found = rivals.hunt(space, max(1000, int(budget * SHARES["rivals"] / 2)), seed)
     best = found["strongest"]
     log.append({"step": "rivals", "families": found["families"], "missing": found["missing"], "given": found["given"], "strongest": best, "front": found["front"]})
 
@@ -273,9 +298,13 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         if one:
             designs.append((one[0], own.place(one[1], one[2])))
     log.append({"step": "design", "scores": [d[0] for d in designs]})
+    finer = _finer(question, [d for _, d in designs])
+    if finer:
+        question = finer
+        log.append({"step": "coarse", "question": finer["name"], "mesh": finer["problem"]["meshes"][0]})
     top = max(designs, key=lambda d: d[0], default=None)
     if top:
-        again = rivals.hunt(_judged(question["problem"]) | {"design": top[1], "numbers": space.numbers}, int(budget * SHARES["rivals"] / 2), seed + 2)
+        again = rivals.hunt(_judged(question["problem"]) | {"design": top[1], "numbers": space.numbers}, max(1000, int(budget * SHARES["rivals"] / 2)), seed + 2)
         log.append({"step": "simplify", "families": again["families"], "strongest": again["strongest"], "front": again["front"]})
         if again["strongest"]["score"] > best["score"]:
             best = again["strongest"]
@@ -283,14 +312,18 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
     # 6 duel
     calm, largest = 0, space.most * max(map(len, space.names.values()))
     pool = rivals.Space(_judged(question["problem"]), seed + 3) if space.terms else None  # it remembers every family between rounds
+    duel = budget * SHARES["duel"] * (1 - FOLD if pool else 1)
     for k in range(DUELS if top else 0):
-        each, before = int(budget * SHARES["duel"] * 2 ** k / (2 ** DUELS - 1) / 2), (top[0], best["score"])
+        each, before = int(duel * 2 ** k / (2 ** DUELS - 1) / 2), (top[0], best["score"])
         own = rivals.Space(_judged(question["problem"]), seed + 5003 * (k + 1))
         first = _flat(own, best) if best["score"] > top[0] else _open(own, top[1])  # a rival can also be the start of a design
         # Equal and mirrored parts are a ladder towards the free design: families with twice the numbers of a rival, then every number free
         ladder = rivals.hunt(_judged(question["problem"]) | {"numbers": min(2 * space.numbers, largest), "rivals": [space_spec(space, best["layout"])]},
                              max(1000, each // 4), seed + 5003 * (k + 1) + 1)["strongest"]
         tries = [grow(own, each // 8, first), grow(own, each // 8, _flat(own, ladder)), grow(own, each // 2, None)]
+        wide = rivals.widen(rivals.Space(_judged(question["problem"]), seed + 5003 * (k + 1) + 2), best["layout"], largest, each // 4)
+        if wide:
+            tries.append(grow(own, each // 8, _flat(own, wide)))
         for one in filter(None, tries):
             if one[0] > top[0]:
                 top = (one[0], own.place(one[1], one[2]))
@@ -311,10 +344,19 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
             if again["score"] > best["score"]:
                 best = again
         moved = [(now - old) / abs(old) if old else 0.0 for now, old in zip((top[0], best["score"]), before)]
-        log.append({"step": "duel", "round": k + 1, "design": top[0], "rival": best["score"]})
+        log.append({"step": "duel", "round": k + 1, "design": top[0], "rival": best["score"], "alone": tries[2][0] if tries[2] else None})
         calm = 0 if max(moved) > STILL else calm + 1
-        if calm == 2 and k >= 3:
+        if calm == 2 and k >= 3 and not space.errors:  # with the errors known, the last and longest round often finds more
             break
+    if pool and top:
+        again = rivals.shortest(pool, top[1], int(budget * SHARES["duel"] * FOLD * 0.75))
+        if again and again["score"] > best["score"]:
+            best = again
+        own = rivals.Space(_judged(question["problem"]), seed + 9001)  # what folding found can also improve the design
+        one = grow(own, int(budget * SHARES["duel"] * FOLD * 0.25), _flat(own, best))
+        if one and one[0] > top[0]:
+            top = (one[0], own.place(one[1], one[2]))
+        log.append({"step": "fold", "design": top[0], "rival": best["score"]})
 
     # 7 audit
     fine, audits, exact = space.meshes[-1], [], False
@@ -323,6 +365,10 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         claim = redteam.gain(top[0], best["score"]) if top else 0.0
         if not claim > space.margin:
             text = "a simple rival does as well as the best free design found"
+            alone = max((e["alone"] for e in log if e["step"] == "duel" and e["alone"] is not None), default=-math.inf)
+            if top and alone > -math.inf and redteam.gain(best["score"], alone) > space.margin:  # a free design can copy the rival, so this search is not good enough
+                text = "the searches of a free design from nothing did not even reach the best simple rival, so they can also miss better designs"
+                return result | {"conclusion": "undecided", "gain": 0.0, "why": text, "design": top[1], "rival": best, "audits": audits}
             return result | {"conclusion": "no advantage", "gain": max(0.0, claim) if claim == claim else 0.0, "why": text, "design": top and top[1], "rival": best, "audits": audits}
         report = redteam.audit(_case(question, space, found, top[1], best, claim, [d[0] for d in designs], int(budget * SHARES["audit"] / ROUNDS)),
                                max(400, budget // 1000), seed + 7919 * (k + 1))
@@ -380,7 +426,7 @@ def _case(question, space, found, design, rival, claim, runs, budget) -> dict[st
     def score(d, mesh=None):
         return space.score(d, mesh)
     def free(rule, layout, u):  # the best without a rule, when the rule comes with its own terms
-        own = rivals.Space(problem | {"score": rule["score"], "terms": rule["terms"], "meshes": meshes[-1:]}, len(u))
+        own = rivals.Space(problem | {"score": rule["score"], "terms": rule.get("terms"), "errors": rule.get("errors"), "meshes": meshes[-1:]}, len(u))
         return own.patrol(layout, u, max(2000, budget // 4), 0.1)[0]
     build = question.get("build") and [b | {"margin": lambda v, b=b: b["margin"](whole(v))} for b in question["build"]]
     case = {"name": question["name"], "claim": claim, "design": w, "design_bounds": [[0, 1]] * len(w), "rival": u, "design_score": plain(score, whole), "rival_score": plain(score),
@@ -391,10 +437,15 @@ def _case(question, space, found, design, rival, claim, runs, budget) -> dict[st
     if question.get("second_score"):
         case |= {"second_design": lambda v: question["second_score"](whole(v)), "second_rival": lambda v: question["second_score"](place(v))}
     if question.get("samples") is not None:
-        case["samples"] = [{"name": s["name"], "design_score": lambda v, s=s: s["score"](whole(v)), "rival_score": lambda v, s=s: s["score"](place(v))} for s in question["samples"]]
+        def sample(s):
+            return {"name": s["name"], "design_score": lambda v: s["score"](whole(v)), "rival_score": lambda v: s["score"](place(v))}
+        given = question["samples"]
+        case["samples"] = (lambda k: sample(given(k))) if callable(given) else [sample(s) for s in given]
+        if question.get("samples_budget"):
+            case["samples_budget"] = question["samples_budget"]
     if question.get("rules") is not None:
         case["rules"] = [{"name": r["name"], "design_score": plain(r["score"], whole), "rival_score": plain(r["score"])} |
-                         ({"best": lambda r=r: (free(r, shape, w), free(r, layout, u))} if r.get("terms") else {}) for r in question["rules"]]
+                         ({"best": lambda r=r: (free(r, shape, w), free(r, layout, u))} if r.get("terms") or r.get("errors") else {}) for r in question["rules"]]
     return case
 
 
@@ -455,6 +506,9 @@ def explain(r: dict[str, Any]) -> str:
     duels = [e for e in r["log"] if e["step"] == "duel"]
     if duels:
         lines.append(f"6. **Duel.** {len(duels)} rounds. They end with {duels[-1]['design']:.6g} for the design and {duels[-1]['rival']:.6g} for the best rival.")
+    folded = next((e for e in r["log"] if e["step"] == "fold"), None)
+    if folded:
+        lines[-1] += f" Folding the final design into simple rivals leaves {folded['design']:.6g} and {folded['rival']:.6g}."
     adopted = [e for e in r["log"] if e["step"] == "audit"]
     lines.append(f"{6 + bool(duels)}. **Audit.** {len(r['audits'])} audits" + (f", which found {len(adopted)} stronger rivals. Each one was adopted." if adopted else ", with no stronger rival.") +
                  (" Not checked, for lack of data: " + ", ".join(r["not_checked"]) + "." if r.get("not_checked") else ""))
