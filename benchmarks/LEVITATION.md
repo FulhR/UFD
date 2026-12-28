@@ -2,9 +2,11 @@
 
 **Question.** A body floats at room temperature without power, air, cooling or control. Which fixed magnets leave the most free space around it, and is an unusual arrangement clearly better than the best simple one?
 
-**Answer.** The goal, 20% more than the strongest simple rival with a payload of 1 g, was **not met**. Five free magnets leave 21.1 mm, and a simple rival with four leaves 20.5 mm: **2.8% more**. The useful result is the simple family: calculated, two wide rings and two cylinders leave 20.5 mm in a device of 100 mm by 150 mm.
+**Answer.** The goal, 20% more than the strongest simple rival with a payload of 1 g, was **not met**. Five free magnets leave 21.1 mm, and a simple rival with four leaves 20.8 mm: **1.5% more**. The useful result is the simple family: calculated, two wide rings and two cylinders leave 20.8 mm in a device of 100 mm by 150 mm.
 
 **Correction, 2026-12-27.** The first version of this page gave 19.8 mm against 18.9 mm, 4.9% more. Both searches had missed a better arrangement. UFD found it alone after a change in its engine, [see below](#how-ufd-did-alone). The figures in the table did not come from UFD alone.
+
+**Correction, 2026-12-28.** The rival with 1 g rose from 20.5 to 20.8 mm, so the gain fell from 2.8% to 1.5%. A new version of `ufd_rivals` found it by folding the design that UFD had found alone. The same family was not better with 0.1 g and 10 g.
 
 [Protocol](LEVITATION_PROTOCOL.md) · [Program](levitation.py) · [Second program](levitation_second.py) · [Designs](levitation/designs.json)
 
@@ -19,10 +21,10 @@ Free gap in mm between any part of the body and any fixed magnet, with the same 
 | Payload | One magnet | Two magnets | Three magnets, 12 free numbers | Four magnets, 12 free numbers | Five free magnets | Against two | Against the strongest rival |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 0.1 g | 12.1 | 18.9 | 20.8 | **22.9** | 23.6 | 24.8% | **2.9%** |
-| 1 g | 10.3 | 16.7 | 18.9 | **20.5** | 21.1 | 26.1% | **2.8%** |
+| 1 g | 10.3 | 16.7 | 18.9 | **20.8** | 21.1 | 26.1% | **1.5%** |
 | 10 g | 6.3 | 11.8 | 13.9 | **15.1** | 15.7 | 33.8% | **3.8%** |
 
-- **The best simple family.** Two equal rings as wide as the device, magnetized in opposite directions and placed as mirror images, and two solid cylinders on the axis, a tall one below and a short one above. The same family wins with the three payloads. The free designs are close to it.
+- **The best simple family.** Two rings as wide as the device, magnetized in opposite directions, and two solid cylinders on the axis, a tall one below and a short one above. With 0.1 g and 10 g the best rings found are equal and placed as mirror images. With 1 g the upper ring is about twice as tall as the lower one. The free designs are close to it.
 - **The usual design cannot reach this.** A magnet that floats between two wide graphite plates stays below 6.4 mm with these rules, whatever its shape and the magnet above it. The best plain disc reaches about 4.6 mm without any payload.
 - **Pushes.** With 1 g the body can be pushed 15 mm, the most that we tried, up, down or sideways and it still returns, with two, four or five magnets. With the three magnets of the table it escapes after 1.75 mm downwards, and with four and only 0.1 g after 3.5 mm. Two rings remain the simplest good device, with 16.7 mm.
 - **Errors.** The rules already include 1% in the strength and 0.2 mm in the height of each magnet. One magnet 0.1 mm off the axis is not in the rules. It moves the body at most 0.12 mm with up to three magnets, and up to 0.8 mm with four or five, which need better centring.
@@ -52,8 +54,8 @@ This was the first subject chosen by another person. `ufd_investigate` ran nine 
 
 - Without the rules as constraints the changed engine also says `advantage`, but of 7% to 25%, with a design and a rival far below the best.
 - UFD alone found the better arrangement, 20.76 mm, which our own searches had missed. That is the source of the new table.
-- **It still misses the strongest rival.** It says 18.9 mm and the simplified version of its own arrangement gives 20.5 mm. So the word `advantage` is right and the size is not: 1.4% to 10%, when the best value known is 2.8%.
-- The table comes from [levitation_settle.py](levitation_settle.py), which started from the designs of UFD, and [levitation_ties.py](levitation_ties.py), which tried 12-number versions of them. None of this was in the protocol.
+- **It still misses the strongest rival.** It says 18.9 mm and a simplified version of its own arrangement gives 20.8 mm, more than any of its three designs. So its three claims of `advantage` were not justified: they are right only because better designs exist, and the gain known today is 1.5%.
+- The table comes from [levitation_settle.py](levitation_settle.py), which started from the designs of UFD, and [levitation_ties.py](levitation_ties.py), which tried 12-number versions of them. The rival with 1 g comes from the last command below. None of this was in the protocol.
 
 ## Is it new?
 
@@ -67,7 +69,7 @@ This was the first subject chosen by another person. `ufd_investigate` ran nine 
 - Magnetization that is not parallel to the axis was not calculated. A device would need screws to centre its magnets.
 - One degree of heating changes the lift by about 0.24% and moves the body about 0.3 to 0.5 mm.
 - The graphite would be a stack of thin pieces, and its susceptibility changes between suppliers.
-- The designs are the best found, not proven optima. This page was already corrected once because a better arrangement existed, and the gain can change again.
+- The designs are the best found, not proven optima. This page was already corrected twice because better arrangements existed, and the gain can change again.
 
 ## Reproduce
 
@@ -78,7 +80,8 @@ python -m benchmarks.levitation                     # known field, and both prog
 python -m benchmarks.levitation_report              # the table
 python -m benchmarks.levitation_settle 1 2 100 1    # payload, magnets, seconds, seed
 python -m benchmarks.levitation_rivals 1 2 100 1    # the same with another method
-python -m benchmarks.levitation_ties 1              # the strongest simple rival, five minutes
+python -m benchmarks.levitation_ties 1              # simple rivals with four magnets, five minutes
+python -m benchmarks.levitation_ties 1 fold         # the strongest one with 1 g: folds the design of UFD, three minutes
 python universal-form-discovery/tools/ufd_investigate.py benchmarks/levitation/field_1g.py --out study --budget 3000000 --seed 1
 ~~~
 
