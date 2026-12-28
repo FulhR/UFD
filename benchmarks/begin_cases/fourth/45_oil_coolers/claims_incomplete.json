@@ -1,0 +1,80 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "yearly_cost",
+   "way": "min",
+   "quote": "the total cost per year, so choose whatever makes that the lowest"
+  },
+  {
+   "of": "condition",
+   "name": "oil_inlet",
+   "low": "95 °C",
+   "high": "95 °C",
+   "quote": "The oil comes in at 95 °C"
+  },
+  {
+   "of": "result",
+   "name": "outlet_temp",
+   "high": "20 °C",
+   "quote": "has to be at 20 °C or below when it reaches the filling station"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "4",
+   "quote": "no more than four exchangers"
+  },
+  {
+   "of": "result",
+   "name": "return_temp",
+   "high": "45 °C",
+   "quote": "Water going back must not be hotter than 45 °C"
+  },
+  {
+   "of": "none",
+   "quote": "the old line spent 61,000 euro a year"
+  },
+  {
+   "of": "none",
+   "quote": "had coolers from 2009"
+  }
+ ],
+ "units": [
+  {
+   "name": "area",
+   "unit": "m2",
+   "quote": "area: float            # m2"
+  },
+  {
+   "name": "water",
+   "unit": "kg/s",
+   "quote": "water: float           # kg/s"
+  },
+  {
+   "name": "oil_flow",
+   "unit": "kg/s",
+   "quote": "oil_flow   kg/s"
+  },
+  {
+   "name": "oil_inlet",
+   "unit": "degC",
+   "quote": "oil_inlet  degC"
+  },
+  {
+   "name": "outlet_temp",
+   "unit": "degC",
+   "quote": "oil leaving the last exchanger, degC"
+  },
+  {
+   "name": "return_temp",
+   "unit": "degC",
+   "quote": "hottest water sent back by any exchanger, degC"
+  },
+  {
+   "name": "duty",
+   "unit": "kW",
+   "quote": "heat removed, kW"
+  }
+ ]
+}

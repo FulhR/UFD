@@ -1,0 +1,96 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "concrete",
+   "way": "min",
+   "quote": "using as little concrete in the piles as we can get away with"
+  },
+  {
+   "of": "condition",
+   "name": "load",
+   "low": "2400 kN",
+   "high": "2400 kN",
+   "quote": "The column brings down 2400 kN"
+  },
+  {
+   "of": "condition",
+   "name": "moment",
+   "low": "3000 kNm",
+   "high": "3000 kNm",
+   "quote": "a wind moment of 3000 kNm"
+  },
+  {
+   "of": "property",
+   "name": "diameter",
+   "high": "0.9 m",
+   "quote": "drills diameters up to 0.9 m"
+  },
+  {
+   "of": "property",
+   "name": "length",
+   "high": "25 m",
+   "quote": "goes down to 25 m"
+  },
+  {
+   "of": "result",
+   "name": "spacing",
+   "low": "3",
+   "quote": "Put the centres no closer than three diameters"
+  },
+  {
+   "of": "property",
+   "name": "x",
+   "low": "-4 m",
+   "high": "4 m",
+   "quote": "no pile further than 4 m from the column on either side"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "8",
+   "quote": "Eight piles is the maximum"
+  },
+  {
+   "of": "none",
+   "quote": "stiff clay to 32 m"
+  }
+ ],
+ "units": [
+  {
+   "name": "x",
+   "unit": "m",
+   "quote": "units: kN, m, kPa"
+  },
+  {
+   "name": "diameter",
+   "unit": "m",
+   "quote": "units: kN, m, kPa"
+  },
+  {
+   "name": "length",
+   "unit": "m",
+   "quote": "units: kN, m, kPa"
+  },
+  {
+   "name": "load",
+   "unit": "kN",
+   "quote": "vertical load on the cap, kN"
+  },
+  {
+   "name": "moment",
+   "unit": "kNm",
+   "quote": "overturning moment along the row, kNm"
+  },
+  {
+   "name": "concrete",
+   "unit": "m3",
+   "quote": "volume of all the piles, m3"
+  },
+  {
+   "name": "settlement",
+   "unit": "mm",
+   "quote": "settlement of the cap centre, mm"
+  }
+ ]
+}

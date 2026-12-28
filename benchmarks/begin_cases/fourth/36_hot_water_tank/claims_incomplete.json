@@ -1,0 +1,82 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "heat_loss",
+   "way": "min",
+   "quote": "Lose as little heat as possible"
+  },
+  {
+   "of": "result",
+   "name": "volume",
+   "low": "3000 litres",
+   "quote": "Has to hold 3000 litres at least"
+  },
+  {
+   "of": "condition",
+   "name": "water_temp",
+   "low": "75 degrees",
+   "high": "75 degrees",
+   "quote": "kept at 75 degrees"
+  },
+  {
+   "of": "condition",
+   "name": "room_temp",
+   "low": "12",
+   "high": "12",
+   "quote": "in a cellar that sits at 12"
+  },
+  {
+   "of": "property",
+   "name": "height",
+   "high": "1.4 m",
+   "quote": "Inside height not over 1.4 m"
+  },
+  {
+   "of": "none",
+   "quote": "loses 12 kWh a day"
+  }
+ ],
+ "units": [
+  {
+   "name": "diameter",
+   "unit": "m",
+   "quote": "diameter, height: inside, m"
+  },
+  {
+   "name": "height",
+   "unit": "m",
+   "quote": "diameter, height: inside, m"
+  },
+  {
+   "name": "insulation",
+   "unit": "m",
+   "quote": "insulation: wool thickness, m"
+  },
+  {
+   "name": "room_temp",
+   "unit": "degrees C",
+   "quote": "Temperatures in degrees C"
+  },
+  {
+   "name": "volume",
+   "unit": "litres",
+   "quote": "volume in litres"
+  },
+  {
+   "name": "heat_loss",
+   "unit": "kWh per day",
+   "quote": "heat loss in kWh per day"
+  },
+  {
+   "name": "price",
+   "unit": "euro",
+   "quote": "price in euro"
+  },
+  {
+   "name": "water_temp",
+   "unit": "degrees",
+   "quote": "Temperatures in degrees C"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "transmissibility",
+   "way": "min",
+   "quote": "pass as little of the shaking to the floor as possible"
+  },
+  {
+   "of": "condition",
+   "name": "machine_mass",
+   "low": "900 kg",
+   "high": "900 kg",
+   "quote": "It weighs 900 kg"
+  },
+  {
+   "of": "condition",
+   "name": "frequency",
+   "low": "49 Hz",
+   "high": "49 Hz",
+   "quote": "shakes at 49 Hz"
+  },
+  {
+   "of": "result",
+   "name": "height",
+   "high": "200 mm",
+   "quote": "the pipework gives us 200 mm of height under the machine"
+  },
+  {
+   "of": "result",
+   "name": "sag",
+   "high": "15 mm",
+   "quote": "it may settle 15 mm at most under its own weight"
+  },
+  {
+   "of": "result",
+   "name": "plate_mass",
+   "high": "300 kg",
+   "quote": "the floor can take no more than 300 kg of plates"
+  },
+  {
+   "of": "property",
+   "name": "thickness",
+   "low": "10 mm",
+   "high": "50 mm",
+   "kind": "rubber",
+   "quote": "Rubber is sold from 10 to 50 mm thick"
+  },
+  {
+   "of": "property",
+   "name": "thickness",
+   "low": "5 mm",
+   "high": "40 mm",
+   "kind": "steel",
+   "quote": "steel plate from 5 to 40 mm"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "6",
+   "quote": "no more than six layers"
+  },
+  {
+   "of": "none",
+   "quote": "The offices are 3.1 m high"
+  }
+ ],
+ "units": [
+  {
+   "name": "thickness",
+   "unit": "m",
+   "quote": "{\"type\": \"rubber\", \"thickness\": m}"
+  },
+  {
+   "name": "frequency",
+   "unit": "Hz",
+   "quote": "`frequency` (Hz)"
+  },
+  {
+   "name": "sag",
+   "unit": "m",
+   "quote": "sag               static, m"
+  },
+  {
+   "name": "height",
+   "unit": "m",
+   "quote": "height            m"
+  },
+  {
+   "name": "plate_mass",
+   "unit": "kg",
+   "quote": "plate_mass        kg"
+  }
+ ]
+}

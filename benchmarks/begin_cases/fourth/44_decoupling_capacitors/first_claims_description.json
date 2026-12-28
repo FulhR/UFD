@@ -1,0 +1,94 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "area",
+   "way": "min",
+   "quote": "get the area they take down as far as possible"
+  },
+  {
+   "of": "result",
+   "name": "z_peak",
+   "high": "30 milliohm",
+   "quote": "Impedance has to stay at or under 30 milliohm"
+  },
+  {
+   "of": "condition",
+   "name": "f_lo",
+   "low": "100 kHz",
+   "high": "100 kHz",
+   "quote": "from 100 kHz up to 20 MHz"
+  },
+  {
+   "of": "condition",
+   "name": "f_hi",
+   "low": "20 MHz",
+   "high": "20 MHz",
+   "quote": "from 100 kHz up to 20 MHz"
+  },
+  {
+   "of": "total",
+   "name": "uF",
+   "low": "80 uF",
+   "quote": "The capacitors together must hold no less than 80 uF"
+  },
+  {
+   "of": "property",
+   "name": "case",
+   "low": "1.0 mm",
+   "high": "3.2 mm",
+   "quote": "cases from 1.0 mm to 3.2 mm long, nothing else"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "10",
+   "quote": "at most 10 capacitors fit under the chip"
+  },
+  {
+   "of": "none",
+   "quote": "1.0 V core rail"
+  },
+  {
+   "of": "none",
+   "quote": "6 layers"
+  }
+ ],
+ "units": [
+  {
+   "name": "uF",
+   "unit": "uF",
+   "quote": "{\"uF\": 4.7, \"case\": 1.6}"
+  },
+  {
+   "name": "case",
+   "unit": "mm",
+   "quote": "case = body length in mm"
+  },
+  {
+   "name": "f_lo",
+   "unit": "Hz",
+   "quote": "f_lo, f_hi: band to look at, Hz"
+  },
+  {
+   "name": "f_hi",
+   "unit": "Hz",
+   "quote": "f_lo, f_hi: band to look at, Hz"
+  },
+  {
+   "name": "z_peak",
+   "unit": "ohm",
+   "quote": "z_peak  highest impedance seen by the chip in the band, ohm"
+  },
+  {
+   "name": "f_peak",
+   "unit": "Hz",
+   "quote": "f_peak  where that is, Hz"
+  },
+  {
+   "name": "area",
+   "unit": "mm2",
+   "quote": "board area taken by all the capacitors with their pads, mm^2"
+  }
+ ]
+}
