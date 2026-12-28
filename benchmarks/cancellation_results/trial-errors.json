@@ -1,0 +1,810 @@
+{
+ "schema": "ufd.benchmark.cancellation.v1",
+ "engine": "new-errors",
+ "budget": 2000000,
+ "rows": [
+  {
+   "field": "decay",
+   "case": 101,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 8.460679711093811e-09,
+   "design": 2.124001672054488,
+   "rival": 2.124001672054488,
+   "family": "mode(weight=a, rate=b) + mode(weight=c, rate=d)",
+   "parts": [
+    [
+     "mode",
+     [
+      0.6835259624804816,
+      -1.408926750496599
+     ]
+    ],
+    [
+     "mode",
+     [
+      0.6828263821205943,
+      -0.14792384426651095
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "mode",
+     [
+      0.6828263754122302,
+      -0.14792385641118466
+     ]
+    ],
+    [
+     "mode",
+     [
+      0.6835259567731521,
+      -1.4089267599091062
+     ]
+    ]
+   ],
+   "seconds": 24.8732178690002
+  },
+  {
+   "field": "lamps",
+   "case": 101,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "design": 1.1407122100449185,
+   "rival": 1.1407122100449185,
+   "family": "lamp(place=a, height=b, power=1) + lamp(place=mirror of a, height=b, power=1)",
+   "parts": [
+    [
+     "lamp",
+     [
+      -0.9986008350197828,
+      1.5,
+      1.0
+     ]
+    ],
+    [
+     "lamp",
+     [
+      0.9986008350197828,
+      1.5,
+      1.0
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "lamp",
+     [
+      -0.9986008350197826,
+      1.5,
+      1.0
+     ]
+    ],
+    [
+     "lamp",
+     [
+      0.9986008350197828,
+      1.5,
+      1.0
+     ]
+    ]
+   ],
+   "seconds": 31.888628285999857
+  },
+  {
+   "field": "filter",
+   "case": 101,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "design": 0.9596138491668874,
+   "rival": 0.9596138491668874,
+   "family": "copy(late=a, weight=b) + copy(late=c, weight=d)",
+   "parts": [
+    [
+     "copy",
+     [
+      0.0,
+      0.49967413428399055
+     ]
+    ],
+    [
+     "copy",
+     [
+      0.5254698066737853,
+      0.6094265385292537
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "copy",
+     [
+      0.0,
+      0.49967413428399055
+     ]
+    ],
+    [
+     "copy",
+     [
+      0.5254698066737853,
+      0.6094265385292537
+     ]
+    ]
+   ],
+   "seconds": 28.181256576000123
+  },
+  {
+   "field": "decay",
+   "case": 100,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.804701678492062,
+   "design": 5.3752190846112775,
+   "rival": 2.9782052205806306,
+   "family": "mode(weight=a, rate=b) + mode(weight=a, rate=c) + mode(weight=a, rate=d) + mode(weight=a, rate=mirror of b)",
+   "parts": [
+    [
+     "mode",
+     [
+      0.48734327408124795,
+      -1.8488063546441336
+     ]
+    ],
+    [
+     "mode",
+     [
+      0.3137256282572701,
+      -0.19626283828104585
+     ]
+    ],
+    [
+     "mode",
+     [
+      0.3226693272987912,
+      -0.7159713175566109
+     ]
+    ],
+    [
+     "mode",
+     [
+      0.3615974647114686,
+      0.19726108723203684
+     ]
+    ],
+    [
+     "mode",
+     [
+      0.48411342571903004,
+      0.5639096093689173
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "mode",
+     [
+      0.4040084532060975,
+      -2.2870373514263607
+     ]
+    ],
+    [
+     "mode",
+     [
+      0.4040084532060975,
+      -0.8127806409698608
+     ]
+    ],
+    [
+     "mode",
+     [
+      0.4040084532060975,
+      -0.12968493973466622
+     ]
+    ],
+    [
+     "mode",
+     [
+      0.4040084532060975,
+      0.28703735142636067
+     ]
+    ]
+   ],
+   "seconds": 69.11616264900022
+  },
+  {
+   "field": "delay",
+   "case": 101,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0015050772056191097,
+   "design": 2.248832246012817,
+   "rival": 2.2432067363459347,
+   "family": "section(centre=a, width=b) + section(centre=c, width=b)",
+   "parts": [
+    [
+     "section",
+     [
+      0.3659757116049529,
+      1.0851889508302741
+     ]
+    ],
+    [
+     "section",
+     [
+      -0.6809048074532482,
+      1.0813297770026438
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "section",
+     [
+      -0.683783783840541,
+      1.0861026079788718
+     ]
+    ],
+    [
+     "section",
+     [
+      0.3629402182025232,
+      1.0861026079788718
+     ]
+    ]
+   ],
+   "seconds": 32.20777888900011
+  },
+  {
+   "field": "delay",
+   "case": 100,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 3 free numbers",
+   "gain": 0.687232685542405,
+   "design": 4.924492063387725,
+   "rival": 2.9186798629405515,
+   "family": "section(centre=a, width=b) + section(centre=a, width=b) + section(centre=c, width=b) + section(centre=c, width=b) + section(centre=mirror of a, width=mirror of b)",
+   "parts": [
+    [
+     "section",
+     [
+      -0.6152169135901193,
+      0.9931146856269351
+     ]
+    ],
+    [
+     "section",
+     [
+      0.4296975904387894,
+      1.0021565856798884
+     ]
+    ],
+    [
+     "section",
+     [
+      -0.09200841906379287,
+      1.0009676278913036
+     ]
+    ],
+    [
+     "section",
+     [
+      -1.211860579270017,
+      0.9668926732961791
+     ]
+    ],
+    [
+     "section",
+     [
+      1.0172351445847867,
+      0.9854981791216337
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "section",
+     [
+      -0.8726505323957406,
+      1.2036462764163356
+     ]
+    ],
+    [
+     "section",
+     [
+      -0.8726505323957406,
+      1.2036462764163356
+     ]
+    ],
+    [
+     "section",
+     [
+      0.0768698253673814,
+      1.2036462764163356
+     ]
+    ],
+    [
+     "section",
+     [
+      0.0768698253673814,
+      1.2036462764163356
+     ]
+    ],
+    [
+     "section",
+     [
+      0.8726505323957405,
+      0.9963537235836644
+     ]
+    ]
+   ],
+   "seconds": 68.6453249670003
+  },
+  {
+   "field": "lamps",
+   "case": 100,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.45873189897874517,
+   "design": 4.159936196804337,
+   "rival": 2.8517482888505414,
+   "family": "lamp(place=a, height=b, power=1) + lamp(place=a, height=b, power=c) + lamp(place=d, height=b, power=1) + lamp(place=mirror of a, height=b, power=1) + lamp(place=mirror of a, height=b, power=c) + lamp(place=mirror of d, height=b, power=1)",
+   "parts": [
+    [
+     "lamp",
+     [
+      -1.9996422269580951,
+      0.8285017191825457,
+      0.2523556390699586
+     ]
+    ],
+    [
+     "lamp",
+     [
+      1.3412649839084314,
+      1.4914574738008546,
+      1.0
+     ]
+    ],
+    [
+     "lamp",
+     [
+      0.3853605731631835,
+      1.4981755055437915,
+      0.6361262987075407
+     ]
+    ],
+    [
+     "lamp",
+     [
+      -0.4545793644785505,
+      1.4982758383344246,
+      0.6927094341860193
+     ]
+    ],
+    [
+     "lamp",
+     [
+      2.0,
+      0.8009233327633227,
+      0.20504460145404135
+     ]
+    ],
+    [
+     "lamp",
+     [
+      -1.3232927248761839,
+      1.3502974969470065,
+      0.6919504676232092
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "lamp",
+     [
+      -1.872107514054198,
+      1.4999982681226607,
+      1.0
+     ]
+    ],
+    [
+     "lamp",
+     [
+      -1.872107514054198,
+      1.4999982681226607,
+      0.7317026931682988
+     ]
+    ],
+    [
+     "lamp",
+     [
+      -0.544069461138573,
+      1.4999982681226607,
+      1.0
+     ]
+    ],
+    [
+     "lamp",
+     [
+      1.872107514054198,
+      1.4999982681226607,
+      1.0
+     ]
+    ],
+    [
+     "lamp",
+     [
+      1.872107514054198,
+      1.4999982681226607,
+      0.7317026931682988
+     ]
+    ],
+    [
+     "lamp",
+     [
+      0.544069461138573,
+      1.4999982681226607,
+      1.0
+     ]
+    ]
+   ],
+   "seconds": 143.19734213699985
+  },
+  {
+   "field": "images",
+   "case": 101,
+   "conclusion": "no advantage",
+   "why": "a simple rival does as well as the best free design found",
+   "gain": 0.0,
+   "design": 1.5363496894424227,
+   "rival": 1.5363496894424227,
+   "family": "charge(place=a, amount=b) + charge(place=c, amount=b)",
+   "parts": [
+    [
+     "charge",
+     [
+      -0.4987270658462196,
+      0.9767940904166449
+     ]
+    ],
+    [
+     "charge",
+     [
+      0.4987270659437677,
+      0.9767940904166449
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "charge",
+     [
+      -0.4987270658462196,
+      0.9767940904166449
+     ]
+    ],
+    [
+     "charge",
+     [
+      0.4987270659437677,
+      0.9767940904166449
+     ]
+    ]
+   ],
+   "seconds": 29.471322083999894
+  },
+  {
+   "field": "images",
+   "case": 100,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.317224517786067,
+   "design": 5.00837850091308,
+   "rival": 3.8022208312148202,
+   "family": "charge(place=a, amount=b) + charge(place=c, amount=b) + charge(place=d, amount=b) + charge(place=mirror of a, amount=b) + charge(place=mirror of d, amount=b) + charge(place=mirror of c, amount=b)",
+   "parts": [
+    [
+     "charge",
+     [
+      -0.5918610360382911,
+      0.36941947396025987
+     ]
+    ],
+    [
+     "charge",
+     [
+      0.20177288855790554,
+      0.4018181563246117
+     ]
+    ],
+    [
+     "charge",
+     [
+      -0.9053112318558247,
+      0.22874763049408797
+     ]
+    ],
+    [
+     "charge",
+     [
+      0.5918523625231797,
+      0.3694247949650522
+     ]
+    ],
+    [
+     "charge",
+     [
+      -0.20178519850477905,
+      0.40181631196494577
+     ]
+    ],
+    [
+     "charge",
+     [
+      0.9053086521990112,
+      0.22875338794820665
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "charge",
+     [
+      -0.4808651844983468,
+      0.3332932103936254
+     ]
+    ],
+    [
+     "charge",
+     [
+      -0.1855728419653433,
+      0.3332932103936254
+     ]
+    ],
+    [
+     "charge",
+     [
+      -0.855301503605514,
+      0.3332932103936254
+     ]
+    ],
+    [
+     "charge",
+     [
+      0.4808651844983469,
+      0.3332932103936254
+     ]
+    ],
+    [
+     "charge",
+     [
+      0.8553015036055143,
+      0.3332932103936254
+     ]
+    ],
+    [
+     "charge",
+     [
+      0.18557284196534352,
+      0.3332932103936254
+     ]
+    ]
+   ],
+   "seconds": 85.78045515799977
+  },
+  {
+   "field": "springs",
+   "case": 101,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.09401651670511979,
+   "design": 1.9348180080647894,
+   "rival": 1.7684266685888888,
+   "family": "spring(place=a, stiffness=b, rest=1) + spring(place=c, stiffness=b, rest=d)",
+   "parts": [
+    [
+     "spring",
+     [
+      0.39718099233010173,
+      0.7483386988802848,
+      2.0
+     ]
+    ],
+    [
+     "spring",
+     [
+      2.0,
+      0.6963729879854638,
+      0.3
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "spring",
+     [
+      2.0,
+      1.1938919225845823,
+      1.0
+     ]
+    ],
+    [
+     "spring",
+     [
+      0.36321058631646297,
+      1.1938919225845823,
+      1.957598128240026
+     ]
+    ]
+   ],
+   "seconds": 34.68647099999998
+  },
+  {
+   "field": "filter",
+   "case": 100,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 5 free numbers",
+   "gain": 0.056976367022718535,
+   "design": 2.176261681900798,
+   "rival": 2.058950180722462,
+   "family": "copy(late=a, weight=b) + copy(late=c, weight=d) + copy(late=mirror of a, weight=e) + copy(late=mirror of c, weight=e)",
+   "parts": [
+    [
+     "copy",
+     [
+      2.1044264101676546,
+      -0.5009998078714262
+     ]
+    ],
+    [
+     "copy",
+     [
+      0.2869931215256703,
+      0.7612006918122871
+     ]
+    ],
+    [
+     "copy",
+     [
+      0.8429494261436599,
+      0.33826915927685675
+     ]
+    ],
+    [
+     "copy",
+     [
+      2.2370365870538382,
+      0.8050674779482359
+     ]
+    ],
+    [
+     "copy",
+     [
+      2.4293741603286163,
+      -0.9939941318649521
+     ]
+    ],
+    [
+     "copy",
+     [
+      2.5,
+      0.5839100973065834
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "copy",
+     [
+      0.9608583942135924,
+      0.30546242241529775
+     ]
+    ],
+    [
+     "copy",
+     [
+      0.3182894523509988,
+      0.8257711203214526
+     ]
+    ],
+    [
+     "copy",
+     [
+      1.5391416057864076,
+      -0.06972050299554955
+     ]
+    ],
+    [
+     "copy",
+     [
+      2.181710547649001,
+      -0.06972050299554955
+     ]
+    ]
+   ],
+   "seconds": 175.2985644419996
+  },
+  {
+   "field": "springs",
+   "case": 100,
+   "conclusion": "advantage",
+   "why": "it beats every rival found with at most 4 free numbers",
+   "gain": 0.694478494092444,
+   "design": 5.736322614157705,
+   "rival": 3.3853026958775634,
+   "family": "spring(place=a, stiffness=b, rest=c) + spring(place=d, stiffness=b, rest=c) + spring(place=a, stiffness=b, rest=mirror of c) + spring(place=d, stiffness=mirror of b, rest=c)",
+   "parts": [
+    [
+     "spring",
+     [
+      1.0914639922567129,
+      1.3958939580392487,
+      1.997296695093546
+     ]
+    ],
+    [
+     "spring",
+     [
+      -0.47843493577037033,
+      1.4310249100547334,
+      1.9989816874311932
+     ]
+    ],
+    [
+     "spring",
+     [
+      1.9998756320022024,
+      0.7362339200497371,
+      0.3005119724927215
+     ]
+    ],
+    [
+     "spring",
+     [
+      0.30935025341102307,
+      0.7848363188312943,
+      2.0
+     ]
+    ]
+   ],
+   "simple": [
+    [
+     "spring",
+     [
+      0.8341107164187092,
+      2.5463543559361757,
+      1.9202040690232278
+     ]
+    ],
+    [
+     "spring",
+     [
+      -0.21470289629612305,
+      2.5463543559361757,
+      1.9202040690232278
+     ]
+    ],
+    [
+     "spring",
+     [
+      0.8341107164187092,
+      2.5463543559361757,
+      0.3797959309767722
+     ]
+    ],
+    [
+     "spring",
+     [
+      -0.21470289629612305,
+      0.5036456440638245,
+      1.9202040690232278
+     ]
+    ]
+   ],
+   "seconds": 66.52017054899989
+  }
+ ]
+}

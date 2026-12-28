@@ -44,7 +44,7 @@ You give a field with several questions. The tool checks each program against kn
 |---|---|
 | `advantage` | The free design beats every rival found within the limit of free numbers, after the audit |
 | `no advantage` | A simple rival does as well |
-| `undecided` | The programs fail their known results, or the audit found an error that a stronger rival does not correct |
+| `undecided` | The programs fail their known results, the audit found an error that a stronger rival does not correct, or the searches of a free design from nothing did not reach the best simple rival |
 
 `report.md` explains each step. Report the checks that were not made, and supply what they need: a second method, rules about what can be made, new samples.
 With three meshes or more, the last one is kept for the audit. If it changes the gain, both are settled and measured on it.
@@ -53,5 +53,15 @@ With three meshes or more, the last one is kept for the audit. If it changes the
 
 **Rules that conflict.** If the best designs lie where several rules are just met, a score with penalties has a sharp ridge and a search that sees only the score stops on it. Give the problem its `terms`: the values whose minimum is the score, and the rules as numbers that must not be negative (`ufd_rivals.py --help`). It needs SciPy; prefer 1.15, because 1.16 to 1.18 can crash, and on Windows the tool cannot protect itself. In [passive levitation](https://github.com/FulhR/UFD/blob/main/benchmarks/LEVITATION.md) UFD failed alone without them and reached the best arrangement with them, but still missed its strongest simple rival. In [18 easier problems](https://github.com/FulhR/UFD/blob/main/benchmarks/CONFLICTING_RULES.md) they did not improve the conclusions. Before you trust a gain, simplify the final design by hand too: make its numbers equal or mirrored until it is as simple as a rival, and settle it again.
 
-It does not replace a review: in our last test 33 of 36 conclusions were correct, after two rounds below the target. It misses some advantages, above all with coils. That test allowed 3,000,000 evaluations, so use `--budget 3000000` for the same effort. [Results](https://github.com/FulhR/UFD/blob/main/benchmarks/AUTONOMY.md).
+**Errors to cancel.** If the score says how small some errors are, as in an even field, a flat filter or a constant force, give the problem its `errors` instead of `terms`: a function that returns each error with its sign, always as many and in the same order. The score still decides. In [18 new problems](https://github.com/FulhR/UFD/blob/main/benchmarks/CANCELLATION.md) UFD was right in 18 with them and in 8 without them.
+
+~~~python
+def errors(coils, mesh):
+    middle = field(coils, 0.0)
+    return [field(coils, x) / middle - 1 for x in points(mesh)]
+~~~
+
+**New data.** If the score depends on random data, `samples` can be a function: `samples(k)` returns `{"name", "score"}` with data number k. The audit asks for as many as it needs, up to `samples_budget`.
+
+It does not replace a review: in our last general test 33 of 36 conclusions were correct, after two rounds below the target. It misses advantages when only a score is given and many errors must cancel. That test allowed 3,000,000 evaluations, so use `--budget 3000000` for the same effort. [Results](https://github.com/FulhR/UFD/blob/main/benchmarks/AUTONOMY.md).
 

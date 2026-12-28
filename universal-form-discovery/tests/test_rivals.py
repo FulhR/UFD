@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tools import ufd_cancel
 from tools import ufd_investigate as investigate
 from tools import ufd_redteam as redteam
 from tools import ufd_rivals as rivals
@@ -54,6 +55,67 @@ def corner_terms(d, mesh):
     return [x + y, 2 * x], [0.72 - x * x - y * y, 1.8 - 2 * x - y]
 
 
+def ring_errors(d, mesh):
+    """Relative error of the field of some rings at points of their axis."""
+    def field(z):
+        return sum(r * r / (r * r + (z - at) ** 2) ** 1.5 for _, (r, at) in d)
+    middle = field(0.0)
+    return [field(side * 0.3 * i / (4 * mesh)) / middle - 1 for side in (1, -1) for i in range(1, 4 * mesh + 1)]
+
+
+def rings(**changes):
+    return {"name": "rings", "parts": {"ring": {"radius": [0.5, 1.5], "place": [-1.5, 1.5]}}, "errors": ring_errors, "most": 4, "numbers": 3,
+            "score": lambda d, mesh: -math.log10(max(map(abs, ring_errors(d, mesh))) + 1e-9), "rivals": [[["ring", {}], ["ring", {"radius": "=1", "place": "~1"}]]]} | changes
+
+
+class ErrorsTests(unittest.TestCase):
+    def test_the_errors_lead_to_the_helmholtz_pair(self):
+        space = rivals.Space(rings(meshes=[8]), 1)
+        value, u = space.patrol(space.rivals[0], None, 1500, 1.0)
+        (_, (radius, place)), _ = space.place(space.rivals[0], u)
+        self.assertAlmostEqual(abs(place) / radius, 0.5, delta=0.02)
+        self.assertLessEqual(space.used, 1500)
+
+    def test_many_errors_are_cancelled_from_random_points(self):
+        space = rivals.Space(rings(meshes=[4]), 1)
+        value, _ = space.patrol(space.read([["ring", {}]] * 4), None, 8000, 1.0)
+        self.assertGreater(value, 4.5)
+
+    def test_errors_and_terms_exclude_each_other(self):
+        with self.assertRaises(ValueError):
+            rivals.Space(rings(terms=corner_terms))
+
+    def test_errors_that_fail_leave_the_point_as_it_was(self):
+        def broken(d, mesh):
+            raise ValueError("not allowed")
+        space = rivals.Space(rings(errors=broken), 1)
+        start = [0.5, 0.9]
+        self.assertEqual(space.ridge(space.rivals[0], start, 100)[1], start)
+
+    def test_the_largest_error_gets_smaller_than_with_least_squares(self):
+        # A line against x squared at 0, 0.1 ... 1: the largest error of the best line is 1/8, and least squares leaves more
+        def errors(u):
+            return [u[0] * x + (u[1] - 0.5) - x * x for x in (i / 10 for i in range(11))]
+        seen = []
+        ufd_cancel.cancel(errors, [0.2, 0.9], 400, seen.append)
+        self.assertAlmostEqual(min(max(map(abs, errors(u))) for u in seen), 0.12, delta=0.006)
+
+
+class RepeatTests(unittest.TestCase):
+    def test_a_pair_is_repeated_with_its_own_ties(self):
+        space = rivals.Space(rings(), 1)
+        found = {space.tidy(c)[0] for name, c in space.changes(space.rivals[0]) if name.startswith("repeat")}
+        two = space.read([["ring", {}], ["ring", {"radius": "=1", "place": "~1"}], ["ring", {"radius": "=1"}], ["ring", {"radius": "=1", "place": "~3"}]])
+        apart = space.read([["ring", {}], ["ring", {"radius": "=1", "place": "~1"}], ["ring", {}], ["ring", {"radius": "=3", "place": "~3"}]])
+        self.assertIn(two, found)
+        self.assertIn(apart, found)
+
+    def test_two_pairs_of_one_radius_are_also_two_groups(self):
+        space = rivals.Space(rings(most=6), 1)
+        two = space.read([["ring", {}], ["ring", {"radius": "=1", "place": "~1"}], ["ring", {"radius": "=1"}], ["ring", {"radius": "=1", "place": "~3"}]])
+        self.assertEqual(sorted(map(len, rivals._groups(list(two)))), [2, 2, 4])
+
+
 @unittest.skipUnless(scipy, "needs SciPy")
 class TermsTests(unittest.TestCase):
     def problem(self, **changes):
@@ -72,6 +134,12 @@ class TermsTests(unittest.TestCase):
             raise ValueError("a mistake in the terms")
         with self.assertRaises(ValueError):
             rivals.hunt(self.problem(terms=broken), 5000)
+
+    def test_a_broken_rule_is_repaired(self):
+        space = rivals.Space(self.problem(), 1)
+        layout = space.read([["point", {}]])
+        value, _ = space.ridge(layout, [0.99, 0.99], 400)
+        self.assertGreater(value, 1.19)
 
     @unittest.skipUnless(hasattr(os, "fork"), "a copy of the process needs fork")
     def test_a_crash_of_the_library_loses_only_one_trip(self):
@@ -95,6 +163,35 @@ class TermsTests(unittest.TestCase):
 
     def test_the_versions_that_can_crash(self):
         self.assertEqual([rivals.guarded(v) for v in ("1.15.3", "1.16.0", "1.18.1", "1.19.0")], [False, hasattr(os, "fork"), hasattr(os, "fork"), False])
+
+
+class OppositePartsTests(unittest.TestCase):
+    """The best simple design has a number shared by two kinds of part."""
+    PARTS = {"up": {"size": [0, 1], "place": [-1, 1]}, "down": {"size": [0, 1], "place": [-1, 1]}}
+
+    @staticmethod
+    def score(d, mesh):
+        up, down = [v for k, v in d if k == "up"], [v for k, v in d if k == "down"]
+        if len(up) != 1 or len(down) != 1:
+            return 0.0
+        return 1 - (up[0][0] - 0.37) ** 2 - (down[0][0] - 0.37) ** 2 - (up[0][1] - 0.61) ** 2 - (down[0][1] + 0.61) ** 2
+
+    def test_two_kinds_share_and_mirror_their_numbers(self):
+        found = rivals.hunt({"name": "opposite", "parts": self.PARTS, "score": self.score, "numbers": 2, "rivals": [[["up", {}]]],
+                              "design": [("up", [0.4, 0.6]), ("down", [0.3, -0.7])]}, 20_000)
+        self.assertAlmostEqual(found["strongest"]["score"], 1, places=6)
+
+    def test_different_bounds_are_not_shared(self):
+        parts = {"up": self.PARTS["up"], "down": {"size": [0, 2], "place": [-1, 1]}}
+        space = rivals.Space({"name": "opposite", "parts": parts, "score": self.score, "rivals": [[["up", {}]]]})
+        self.assertEqual(space.twins["up", "down"], [None, 1])
+
+    def test_a_chain_of_ties_gives_the_family_that_it_says(self):
+        space = rivals.Space({"name": "opposite", "parts": self.PARTS, "score": self.score, "rivals": [[["up", {}]]]}, 1)
+        for _ in range(50):
+            layout, u = rivals._chain(space, [("up", [0.37, 0.805]), ("down", [0.37, 0.195])], 2)
+            self.assertEqual((rivals.size(layout), len(u)), (2, 2))
+            self.assertTrue(all(0 <= v <= 1 for v in u))
 
 
 class RivalTests(unittest.TestCase):
@@ -212,6 +309,32 @@ class InvestigationTests(unittest.TestCase):
     def test_no_advantage_when_a_simple_rival_is_as_good(self):
         r = investigate.investigate({"name": "shop", "questions": self.field()["questions"][1:2]}, 30_000)
         self.assertEqual((r["conclusion"], r["gain"]), ("no advantage", 0.0))
+
+    def test_new_data_can_come_from_a_function(self):
+        asked = []
+
+        def samples(k):
+            asked.append(k)
+            return {"name": f"day {k}", "score": lambda d: prices(d, 1) * (1 + 0.01 * math.sin(k + 1))}
+        r = investigate.investigate(self.field(samples=samples, samples_budget=16), 40_000)
+        self.assertEqual(r["conclusion"], "advantage")
+        self.assertGreaterEqual(len(set(asked)), 8)
+        self.assertLess(max(asked), 16)
+
+    def test_a_search_that_does_not_reach_the_rival_decides_nothing(self):
+        def needle(d, mesh):  # a hidden summit that only the given rival knows
+            return 2.0 if any(abs(v[0] - 0.123456789) < 1e-9 for _, v in d) else prices(d, mesh)
+        only = [{"name": "needle", "problem": problem(score=needle, rivals=[[["price", {"level": 0.123456789}]]], numbers=1)}]
+        r = investigate.investigate({"name": "shop", "questions": only}, 20_000)
+        self.assertEqual(r["conclusion"], "undecided")
+        self.assertIn("from nothing", r["why"])
+
+    def test_a_coarse_mesh_that_is_fooled_is_left(self):
+        question = {"name": "prices", "problem": problem(meshes=[1, 4, 16], score=lambda d, mesh: prices(d, mesh) + (0.1 if mesh == 1 and len(d) > 2 else 0))}
+        fair, poor = [("price", [0.5])], [("price", [level]) for level in (0.2, 0.5, 0.7)]
+        self.assertIsNone(investigate._finer(question, [fair]))
+        self.assertEqual(investigate._finer(question, [poor])["problem"]["meshes"], [4, 4, 16])
+        self.assertEqual(question["problem"]["meshes"], [1, 4, 16])
 
     def test_an_impossible_design_leaves_the_question_open(self):
         r = investigate.investigate(self.field(build=[{"name": "two labels", "margin": lambda d: 2 - len(d)}]), 40_000)
