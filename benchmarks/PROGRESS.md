@@ -454,3 +454,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The new problems were too easy. SciPy 1.16 to 1.18 can crash, which cost one case. In levitation UFD still misses the strongest rival, 20.5 mm, so its gain is wrong in size. The figures of the previous entry were corrected: 21.1 mm against 20.5 mm, 2.8%.
 
 **Next priority.** Look for the rival by making the numbers of the best design equal or mirrored in pairs, and measure it on new problems as hard as levitation.
+
+## 2026-12-28 · Designs adjusted to their own data
+
+**Question.** Can the red team flag at least 90% of the designs that only win on the data that the search saw?
+
+**Result.** [Protocol](REDTEAM_PROTOCOL.md) · [Results](REDTEAM.md). Yes, if it can ask for new data: 67 of 67, with 32 of them in four new fields, and none of 57 clean designs flagged by that check. With a fixed list of 24 scenarios, 57 of 67.
+
+**What we learned.** The limit was the amount of data and not the rule. A better rule with the same data found no more mistakes.
+
+**Next priority.** Use it on a real design with random data, and let `ufd_investigate` pass such a function to the red team.
