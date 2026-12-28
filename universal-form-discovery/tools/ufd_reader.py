@@ -34,15 +34,16 @@ WORDS = {"kilogram": "kg", "gram": "g", "milligram": "mg", "metre": "m", "meter"
          "microsecond": "us", "minute": "min", "hour": "h", "hr": "h", "day": "day", "newton": "N", "kilonewton": "kN", "pascal": "Pa", "kilopascal": "kPa", "megapascal": "MPa", "joule": "J",
          "kilojoule": "kJ", "watt": "W", "kilowatt": "kW", "megawatt": "MW", "volt": "V", "amp": "A", "ampere": "A", "milliamp": "mA", "tesla": "T", "millitesla": "mT", "kelvin": "K",
          "hertz": "Hz", "litre": "L", "liter": "L", "radian": "rad", "degree": "deg", "euro": "eur", "dollar": "usd", "wavelength": "wavelength", "ton": "t", "decibel": "dB",
-         "celsius": "°C", "hectare": "ha"}
-UNIT = r"(?:°C|[A-Za-zµ°Ω%€$]+)(?:\s?(?:\^|\*\*)\s?-?\d|[²³]|[234](?!\d|\.\d))?(?:\s?[/·*]\s?\(?[A-Za-zµ°]+(?:(?:\^|\*\*)-?\d|[²³]|[234](?!\d|\.\d))?\)?|\sper\s[a-z]+)*"
+         "celsius": "°C", "centigrade": "°C", "hectare": "ha"}
+UNIT = r"(?:°C|[Dd]egrees? (?:[Cc]elsius|C\b)|(?:[Ss]quare|[Cc]ubic) [a-z]+|[A-Za-zµ°Ω%€$]+)(?:\s?(?:\^|\*\*)\s?-?\d|[²³]|[234](?!\d|\.\d))?(?:\s?[/·*]\s?\(?[A-Za-zµ°]+(?:(?:\^|\*\*)-?\d|[²³]|[234](?!\d|\.\d))?\)?|\sper\s(?:square |cubic )?[a-z]+)*"
 
 
 def unit(text: str | None) -> tuple[float, dict] | None:
     """The factor and dimensions of a unit, or None if it is not one that is known."""
     if not text:
         return None
-    text = re.sub(r"\bsquare (\w+)", r"\1^2", re.sub(r"\bcubic (\w+)", r"\1^3", text.strip())).replace("²", "^2").replace("³", "^3").replace("**", "^").replace("·", "*").replace(" per ", "/")
+    text = re.sub(r"\bsquare (\w+)", r"\1^2", re.sub(r"\bcubic (\w+)", r"\1^3", text.strip(), flags=re.I), flags=re.I).replace("²", "^2").replace("³", "^3").replace("**", "^").replace("·", "*").replace(" per ", "/")
+    text = re.sub(r"\bdegrees? (?:celsius|centigrade|C)\b|\bdeg C\b", "°C", text, flags=re.I)
     if text in ("1", "-", "dimensionless", "unitless", "none"):
         return 1.0, {}
     factor, dims, sign = 1.0, {}, 1
@@ -201,7 +202,7 @@ class Names:
 # ------------------------------------------------------------------ sentences
 
 COUNTS = {w: i + 1 for i, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split())}
-NUMBER = re.compile(r"(?<![\w.])(?:(?<![\d)])[-+−])?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?(?<=\d)(?:[eE][-+]?\d+)?(?:\s?[x×*]\s?10\s?\^?\s?([-+−]?\d+))?(?![\w]*\d)|\b(?:" + "|".join(COUNTS) + r")\b")
+NUMBER = re.compile(r"(?<![\w.])(?:(?<![\d)])[-+−])?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?(?<=\d)(?:[eE][-+]?\d+)?(?:\s?[x×*]\s?10\s?\^?\s?([-+−]?\d+))?(?![\w]*\d)|\b(?:" + "|".join(COUNTS) + r")\b", re.I)
 MOST = r"at most|exceeds?|exceeding|go(?:es)? (?:over|above)|rises? above|up to|below|under|" \
        r"max(?:imum)?(?: of| is|:)?|(?:is |are )?limited to|within|<=|≤|<|capped at|upper limit of|budget of|budget is"
 LEAST = r"at least|above|over|beyond|min(?:imum)?(?: of| is|:)?|>=|≥|>|reach(?:es)?|lower limit of|falls? below|drops? below"
@@ -247,7 +248,7 @@ def numbers(sentence: str) -> list[dict]:
     for m in NUMBER.finditer(sentence):
         if not m[0].strip("+- "):
             continue
-        after = re.match(r"\s?-?(square \w+|cubic \w+|" + UNIT + ")", sentence[m.end():])
+        after = re.match(r"\s?-?(" + UNIT + ")", sentence[m.end():])
         name, end = None, m.end()
         if after:
             text = after[1]
@@ -451,3 +452,159 @@ def _goal(sentence, mentions, roles, limited, names) -> list[dict]:
             found = [n for n in found if any(w in pieces(n) for w in words[:1])] or found
             rows.append({"names": found, "way": way, "strong": False, "quote": sentence})
     return rows[:1]
+
+
+# ------------------------------------------------------------------ the plain form
+
+FILLER = set("""the a an each every any all has have having is are be must may can cannot not to should of total overall between and from up with its it stay stays kept keep at for than more less same
+design consists made largest smallest greatest highest lowest maximum minimum most least find as possible in or no per part parts under below above over within limited amount we want number""".split())
+
+
+def plain(text: str, names: Names, goals: bool = True) -> dict[str, list[dict]]:
+    """Only the sentences written in the plain form, such as "The mass is at most 3 kg" or "Maximize the stiffness for the same mass".
+
+    A sentence with any word that is not a name, a unit, a comparison or a filler is returned in `prose`, because a rule for reading free
+    text gives false facts: in our first test 14 of 37 were wrong.
+    """
+    out: dict[str, list[dict]] = {k: [] for k in ("goals", "limits", "same", "chosen", "unplaced", "vague", "prose")}
+    for sentence in sentences(text):
+        rest = list(sentence)
+        spans = [(m["start"], m["end"]) for m in names.find(sentence)] + [(n["start"], n["end"]) for n in numbers(sentence)]
+        spans += [m.span() for r in (COMPARE, VERBS, SAME) for m in r.finditer(sentence)]
+        for a, b in spans:
+            rest[a:b] = " " * (b - a)
+        strange = [w for w in re.findall(r"[A-Za-z]+", "".join(rest)) if w.lower() not in FILLER]
+        found = read(sentence, names, goals)
+        if strange or found["unplaced"] or len(re.findall(r"[,;]", sentence)) > 1:
+            out["prose"].append({"quote": sentence, "why": "words outside the plain form: " + ", ".join(dict.fromkeys(strange))} if strange else {"quote": sentence, "why": "it is not clear what a number is about"})
+            continue
+        if not any(found.values()):
+            out["prose"].append({"quote": sentence, "why": "nothing was understood"})
+        for k, rows in found.items():
+            out[k] += rows
+    return out
+
+
+# ------------------------------------------------------------------ what an agent read
+
+OF = ("goal", "result", "property", "total", "count", "condition", "same", "none", "unclear")
+
+
+def squeeze(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def verify(raw: Any, text: str) -> tuple[list[dict], list[dict]]:
+    """Check what an agent read against the text: the quote must be there word for word and contain the numbers. Returns (accepted, refused)."""
+    if not isinstance(raw, list) or not all(isinstance(c, dict) for c in raw):
+        raise ValueError("the claims must be a list of objects")
+    good, bad, whole = [], [], squeeze(text)
+    for c in raw:
+        def refuse(why, c=c):
+            bad.append({"claim": c, "why": why})
+        quote = squeeze(str(c.get("quote") or ""))
+        extra = set(c) - {"of", "name", "kind", "low", "high", "unit", "way", "quote"}
+        if extra or c.get("of") not in OF:
+            refuse(f"a claim has of ({', '.join(OF)}), name, kind, low, high, unit, way and quote")
+        elif not quote or quote not in whole:
+            refuse("the quote is not in the description, word for word")
+        elif c["of"] in ("none", "unclear"):
+            good.append(c | {"quote": quote})
+        elif c["of"] == "goal":
+            if c.get("way") not in ("max", "min") or not c.get("name"):
+                refuse("a goal needs name and way, max or min")
+            else:
+                good.append(c | {"quote": quote})
+        elif c["of"] != "count" and not c.get("name"):
+            refuse("it needs a name")
+        elif c["of"] == "same":
+            good.append(c | {"quote": quote})
+        else:
+            c = _written(c)
+            values = [c.get("low"), c.get("high")]
+            if values == [None, None] or any(v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))) for v in values) or None not in values and values[0] > values[1] and "ends" not in c:
+                refuse("it needs low, high or both, as written in the text: 5 or \"5 mm\"")
+                continue
+            here = numbers(quote)
+            lone = [v for v in values if v is not None and not any(abs(n["value"] - v) <= 1e-9 * max(1.0, abs(v)) for n in here)]
+            if lone and not (lone == [0] and re.search(r"negative|positive", quote, re.I)):
+                refuse(f"{lone[0]:g} is not in the quote")
+            elif c.get("unit") and unit(c["unit"]) is None:
+                refuse(f"the unit {c['unit']} is not known")
+            elif not c.get("unit") and any((unit(n["unit"]) or (1, {}))[1] and n["value"] in values for n in here) and c["of"] != "count":
+                refuse("the number has a unit in the text and the claim does not")
+            elif (other := _other_unit(c, here)):
+                refuse(other)
+            elif (wrong := _against(c, quote)):
+                refuse(wrong)
+            else:
+                ends = c.pop("ends", {})
+                for i, e in enumerate(("low", "high")):  # one unit for both ends
+                    if values[i] is not None and ends.get(e) and ends[e] != c["unit"]:
+                        values[i] = convert(values[i], ends[e], c["unit"])[0]
+                if None not in values and values[0] > values[1]:
+                    refuse("low is larger than high")
+                    continue
+                good.append(c | {"quote": quote, "low": values[0], "high": values[1], "raw": [c.get("low"), c.get("high")]})
+    return good, bad
+
+
+def _written(claim: dict) -> dict:
+    """Ends written as text, "5 mm" and "10 cm", become numbers in one unit."""
+    ends = {}
+    for e in ("low", "high"):
+        if isinstance(claim.get(e), str):
+            rows = numbers(claim[e])
+            if len(rows) != 1:
+                return claim | {"low": None, "high": None}
+            ends[e] = rows[0]
+    if not ends:
+        return claim
+    own = [ends[e]["unit"] if e in ends else claim.get("unit") for e in ("low", "high") if claim.get(e) is not None]
+    out = claim | {e: r["value"] for e, r in ends.items()} | {"ends": {e: r["unit"] or next((u for u in own if u), None) for e, r in ends.items()}}
+    out["unit"] = claim.get("unit") or next((u for u in own if u), None)
+    return out
+
+
+def _other_unit(claim: dict, rows: list[dict]) -> str | None:
+    """Each number must have in the text the unit that the claim gives it. "40 to 160 mm" gives its unit to both."""
+    for e in ("low", "high"):
+        value = claim.get(e)
+        if value is None or not any(n["value"] == value for n in rows):
+            continue
+        wanted = claim.get("ends", {}).get(e, claim.get("unit"))
+        found = [n["unit"] or next((m["unit"] for m in rows[i + 1:i + 2]), None) for i, n in enumerate(rows) if n["value"] == value]
+        if not any(unit(f) == unit(wanted) for f in found):
+            return f"{value:g} is in {found[0]} in the text, and the claim says {wanted}. Write each end with its unit, as in \"low\": \"5 mm\", \"high\": \"10 cm\""
+    return None
+
+
+def _against(claim: dict, quote: str) -> str | None:
+    """Whether the words beside the number say the opposite: "at most" claimed as the lowest value."""
+    low, high = claim.get("low"), claim.get("high")
+    if (low is None) == (high is None):
+        return None
+    value = high if low is None else low
+    rows = numbers(quote)
+    at = [i for i, n in enumerate(rows) if n["value"] == value]
+    if len(at) != 1:
+        return None
+    before = quote[rows[at[0] - 1]["end"] if at[0] else 0:rows[at[0]]["start"]][-25:].lower()
+    most = re.search(r"\b(?:at most|up to|no more than|not more than|maximum of|must not exceed|cannot exceed|no higher than)\W*$", before)
+    least = re.search(r"\b(?:at least|no less than|not less than|minimum of|no fewer than|never (?:fall|drop) below)\W*$", before)
+    if most and low is not None or least and high is not None:
+        return f"the text says \"{(most or least)[0].strip()}\" and the claim gives it as the {'lowest' if low is not None else 'highest'} value"
+    return None
+
+
+def forgotten(claims: list[dict], text: str) -> list[dict]:
+    """Numbers of the text that no claim explains."""
+    out = []
+    for sentence in sentences(text):
+        for n in numbers(sentence):
+            if n["word"]:
+                continue
+            about = [c for c in claims if c["quote"] in squeeze(sentence) or squeeze(sentence) in c["quote"] or any(c["quote"] in squeeze(text) and squeeze(sentence)[:30] in c["quote"] for _ in (0,))]
+            if not any(c["of"] in ("none", "unclear") and any(m["value"] == n["value"] for m in numbers(c["quote"])) or n["value"] in c.get("raw", (c.get("low"), c.get("high"))) for c in about):
+                out.append({"value": n["value"], "unit": n["unit"], "quote": sentence})
+    return out

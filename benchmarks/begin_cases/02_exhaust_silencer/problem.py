@@ -27,7 +27,7 @@ def score(d, mesh=None):
         return 0.0
     elements = [dict(zip(PARTS[kind], p), type=kind) for kind, p in d]
     try:
-        r = simulator.silencer(elements, 350, 120, 480, points=mesh or 101)
+        r = simulator.silencer(elements, 350, 120, 480, points=101)
     except ValueError:
         return 0.0
     broken = (over(sum(e.get("length", 0.0) for e in elements), 0.7) + over(len(d), 5)

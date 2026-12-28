@@ -25,7 +25,7 @@ def score(d, mesh=None):
     lengths = [p[0] * 3000.0 / total for _, p in d]
     diameters = [p[1] for _, p in d]
     try:
-        r = simulator.gravity_main(lengths, diameters, 0.095, points=mesh or 121)
+        r = simulator.gravity_main(lengths, diameters, 0.095, points=121)
     except ValueError:
         return 0.0
     broken = (under(r["delivery_head"], 18) + under(r["lowest_head"], 3)

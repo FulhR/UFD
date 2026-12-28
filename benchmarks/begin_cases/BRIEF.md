@@ -40,6 +40,7 @@ problem = {"name": "beam",
 - Properties have the names of the simulator (a list `lengths` may be `length`), and the kinds the names of the classes or of the words that select them. With one kind of part any name is good.
 - The score is positive for good designs, for example one over the mass if the mass has to be small. A broken rule multiplies it by `exp(-50 * sum of the relative violations)`. ValueError means that the design is not allowed. A total that is exact is reached by scaling the property inside the score.
 - The ranges that the description does not give are chosen so that the best design is not at their ends.
+- `mesh` is always 1. Ignore it, and do not use it as the number of points.
 - Check it: run a random search and a local one, and see that the best design makes sense and obeys the rules.
 
 Write also `CHECKS.md` in this folder: one line for each problem with what you checked in its physics and the best score that you found.

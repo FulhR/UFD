@@ -97,6 +97,7 @@ class Simulator:
         self.whole: set[tuple[str, str]] = set()
         self.settings: dict[str, Any] = {}
         self.calls, self.seconds, self.refusals = 0, 0.0, {}
+        self.without: tuple | None = None
 
     # how the parts are written in the call -----------------------------------------
 
@@ -104,7 +105,7 @@ class Simulator:
         """The ways in which the parts may enter, the most likely first."""
         out, needed = [], [n for n, p in self.parameters.items() if p.default is p.empty]
         for name in self.parameters:  # one list of tuples, dictionaries or objects
-            classes = self._classes(self.hints.get(name))
+            classes = self._classes(self.hints.get(name)) or self._items(name)
             if classes:
                 out.append({"shape": "objects", "parameter": name, "classes": classes})
                 continue
@@ -129,6 +130,26 @@ class Simulator:
             return []
         options = typing.get_args(inner[0]) if typing.get_origin(inner[0]) in (types.UnionType, typing.Union) else inner
         return [c for c in options if inspect.isclass(c) and c.__module__ not in ("builtins", "typing") and not issubclass(c, enum.Enum)] if all(inspect.isclass(c) for c in options) else []
+
+    def _items(self, name: str) -> list[type]:
+        """Classes of the file whose objects the function goes through: the ones it asks about by name, or the ones with every attribute it uses."""
+        own = {n: c for n, c in vars(self.module).items() if inspect.isclass(c) and c.__module__ == self.module.__name__ and not issubclass(c, enum.Enum) and (dataclasses.is_dataclass(c) or hasattr(c, "_fields") or "__init__" in vars(c))}
+        asked, used = {}, set()
+        for tree, target in self._loops(name):
+            if not isinstance(target, ast.Name):
+                continue
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == target.id:
+                    used.add(node.attr)
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "isinstance" and isinstance(node.args[0], ast.Name) and node.args[0].id == target.id:
+                    asked |= {n.id: own[n.id] for n in ast.walk(node.args[1]) if isinstance(n, ast.Name) and n.id in own}
+
+        def has(c):
+            return set(inspect.signature(c).parameters)
+        if not used and not asked:
+            return []
+        rest = used - {a for c in asked.values() for a in has(c)}
+        return list(asked.values()) + [c for c in own.values() if c not in asked.values() and has(c) & used and (used <= has(c) if not asked else has(c) & rest)]
 
     def _trees(self) -> list[ast.AST]:
         """The function and the ones that receive its lists with the same names."""
@@ -168,16 +189,47 @@ class Simulator:
                 if len(names) > len(best) or sum(n.startswith("_") for n in names) < sum(n.startswith("_") for n in best) or sum(map(len, names)) > sum(map(len, best)):
                     best = names
         if best:
+            for m in re.finditer(rf"\b{re.escape(name)}\b[^()]*?\(([^()]+)\)", ast.get_docstring(self.tree) or ""):  # the documentation has better names: (thickness [m], density [kg/m3])
+                told = [re.match(r"\s*([A-Za-z_]\w*)", p) for p in m[1].split(",")]
+                if len(told) == len(best) and all(told) and max(map(len, best)) < 4:
+                    best = [t[1] for t in told]
+                    break
             return [n.strip("_") or f"value_{i + 1}" for i, n in enumerate(best)], "tuples"
         for tree, target in self._loops(name):
             if isinstance(target, ast.Name):
                 keys = {}
-                for node in ast.walk(tree):
-                    if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id == target.id and isinstance(node.slice, ast.Constant) and isinstance(node.slice.value, str):
+                for node in self._reach(tree, target.id):
+                    if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and isinstance(node.slice, ast.Constant) and isinstance(node.slice.value, str):
                         keys[node.slice.value] = True
                 if keys:
                     best += [k for k in keys if k not in best]
         return best, "dictionaries"
+
+    def _reach(self, tree, name: str):
+        """Every use of a variable as `name[...]`, also in the functions that receive it."""
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id == name:
+                yield node
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                other = vars(self.module).get(node.func.id)
+                at = next((i for i, a in enumerate(node.args) if isinstance(a, ast.Name) and a.id == name), None)
+                if at is not None and inspect.isfunction(other) and other.__module__ == self.module.__name__ and at < len(inspect.signature(other).parameters):
+                    yield from self._reach(ast.parse(textwrap.dedent(inspect.getsource(other))).body[0], list(inspect.signature(other).parameters)[at])
+
+    def needed(self, probe: "Probe") -> None:
+        """Dictionaries of different kinds may have different keys: the ones without which the simulator still gives the same result are not of that kind."""
+        if self.shape["shape"] != "dictionaries" or not self.labels:
+            return
+        for kind in list(self.kinds):
+            rows = [d for d, _ in probe.some(6, None, 60, [kind])]
+            idle = []
+            for n in self.kinds[kind]:
+                self.without = (kind, n)
+                same = [probe.works(d) for d in rows]
+                self.without = None
+                if rows and all(b is not None and close(probe.works(d), b) for d, b in zip(rows, same)):
+                    idle.append(n)
+            self.kinds[kind] = [n for n in self.kinds[kind] if n not in idle]
 
     def _listed(self, name: str) -> bool:
         hint = str(self.hints.get(name, ""))
@@ -190,6 +242,8 @@ class Simulator:
                 return True
             for node in ast.walk(tree):
                 if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id == name:
+                    return True
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("asarray", "array", "atleast_1d", "cumsum", "asfarray") and node.args and isinstance(node.args[0], ast.Name) and node.args[0].id == name:
                     return True
                 if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("len", "sum", "zip", "min", "max", "sorted", "enumerate") and any(isinstance(a, ast.Name) and a.id == name for a in node.args) \
                         and not (node.func.id in ("min", "max") and len(node.args) > 1):
@@ -268,7 +322,9 @@ class Simulator:
         rows = []
         for kind, values in design:
             values = [round(v) if (kind, n) in self.whole else v for n, v in zip(self.kinds[kind], values)]
-            if self.labels:
+            if shape == "dictionaries":
+                values = {n: v for n, v in zip(self.kinds[kind], values) if (kind, n) != self.without} | ({self.shape["fields"][self.label]: kind} if self.labels else {})
+            elif self.labels:
                 values.insert(self.label, kind)
             rows.append((kind, values))
         if shape == "objects":
@@ -283,7 +339,7 @@ class Simulator:
             elif shape == "tuples":
                 given[self.shape["parameter"]] = [tuple(v) for _, v in rows]
             elif shape == "dictionaries":
-                given[self.shape["parameter"]] = [dict(zip(self.shape["fields"], v)) for _, v in rows]
+                given[self.shape["parameter"]] = [v for _, v in rows]
             elif shape == "lists":
                 given.update({f: [v[i] for _, v in rows] for i, f in enumerate(self.shape["fields"])})
             else:
@@ -335,33 +391,43 @@ class Simulator:
 
     # documentation ------------------------------------------------------------------
 
+    def unit_in(self, kind: str, name: str) -> str | None:
+        """The unit of a number that depends on the kind of part: a line that begins with the kind and says it."""
+        for m in re.finditer(rf"^[ \t]*[-*]?[ \t]*[\"'`]{re.escape(kind)}[\"'`][ \t:-]+([^\n]*)", self.source, re.M):
+            found = re.search(rf"\b{re.escape(name)}\b[^,;\n]*?(?:\bin |[\[(])({reader.UNIT})", m[1])
+            if found and _shorten(found[1]):
+                return _shorten(found[1])
+        return None
+
     def about(self, name: str) -> dict[str, str | None]:
-        """What the source says of a name: a few words and its unit."""
-        texts = [self.source]
-        singular = [n for n in {name, *(f for f in self.shape.get("fields", []) if reader_singular(f) == name)}]
-        words, unit = None, None
-        for n in singular:
-            tail = re.search(r"_([A-Za-z0-9]+)$", n)
-            if tail and reader.unit(tail[1]) and len(tail[1]) <= 3 and reader.unit(tail[1])[1]:
-                unit = tail[1]
-        for text, n in itertools.product(texts, singular):
+        """What the documentation says of a name: a few words and its unit. Only lines that are about that name are read."""
+        docs = [ast.get_docstring(n) or "" for n in ast.walk(ast.parse(self.source)) if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef))]
+        comments = [line for line in self.source.splitlines() if "#" in line]
+        words, unit, u = None, None, reader.UNIT
+        for n in {name, *(f for f in self.shape.get("fields", []) if reader_singular(f) == name)}:
             e = re.escape(n)
-            for pattern in (rf"^[ \t]*(?:[-*] |:param |:return )?[\"'`]*{e}[\"'`]*[ \t]*(?:\([^)\n]*\)|\[[^\]\n]*\])?[ \t]*(?::|--?|–)[ \t]*(?:(?:float|int|list|array|Sequence)[^,\n#]*?(?:[,#]|\n[ \t]+|$)[ \t]*)?([^\n]*)",
-                            rf"^[ \t]*[\"']?{e}[\"']?[ \t]*[:=,)][^#\n]*#[ \t]*([^\n]*)", rf"[\"']{e}[\"'][ \t]*:[^#\n]*#[ \t]*([^\n]*)"):
-                for m in re.finditer(pattern, text, re.M):
-                    if m[1].strip() and re.match(r"[A-Za-z(\[]", m[1].strip()) and not re.search(r"[=*+]|\w\(|^\w+[,)]?$", m[1].split("#")[0]) or "#" in m[0]:
-                        words = words or m[1].strip()
-            near = [rf"^[ \t]*(?:[-*] |:param )?[\"'`]*{e}[\"'`]*[ \t]*[\[(]({reader.UNIT})[\])]", rf"\b{e}\b[\"'`]*(?:[ \t]*:)?[ \t]*(?:\w+[ \t]+){{0,3}}[\[(]({reader.UNIT})[\])]",
-                    rf"\b{e}\b[^.\n;()#]{{0,60}}?\bin ({reader.UNIT})"]
-            for pattern in near:
-                for m in re.finditer(pattern, text, re.M):
-                    unit = unit or _shorten(m[1])
-        if words and not unit:
-            m = re.search(rf"[\[(]({reader.UNIT})[\])]|\bin ({reader.UNIT})|,\s*({reader.UNIT})\s*[.;]?$|^({reader.UNIT})$", words)
-            if m:
-                unit = next((_shorten(g) for g in m.groups() if g), None)
-        if words and reader.unit(words.strip(" .")):
-            words = None
+            tail = re.search(r"_([A-Za-z0-9]+)$", n)
+            if tail and len(tail[1]) <= 3 and reader.unit(tail[1]) and reader.unit(tail[1])[1]:
+                unit = unit or tail[1]
+            rows = []
+            for doc in docs:  # "name: words", "name   words" and "a, b: words", with the lines that follow further to the right
+                for m in re.finditer(rf"^([ \t]*)(?:[-*] |:param |:return )?[\"'`]*(?:[\w\"'`]+, *)*{e}[\"'`]*(?:, *[\w\"'`]+)*(?: *\([^)\n]*\)| *\[[^\]\n]*\])?(?: *:| *--| *–|[ \t]{{2,}})(.*(?:\n\1[ \t]+\S.*)*)", doc, re.M):
+                    head = m[0][:m.start(2) - m.start()]
+                    rows.append((re.search(r"[\[(][^\])]*[\])]", head) or [""])[0] + " " + m[2])
+            for line in comments:
+                code, _, note = line.partition("#")
+                if re.search(rf"[\"']{e}[\"'] *:|^\s*{e} *[:=,)]|\b{e} *=", code):
+                    rows.append(note)
+            for row in rows:
+                row = re.sub(r"\s+", " ", row).strip()
+                found = re.findall(rf"[\[(]({u})(?: of \w+)?[\])]", row) or re.findall(rf"^({u})(?=[.,;]|$)", row) or re.findall(rf"\bin ({u})", row)
+                unit = unit or next((x for x in map(_shorten, found) if x), None)
+                plain = re.sub(r"[\[(].*?[\])]", "", row).strip()
+                if plain and reader.unit(plain.strip(" .")) is None and not plain.startswith("in "):
+                    words = words or plain
+            for doc in docs:  # in the middle of the text: "thickness [m]", "focal_length in mm", {"length": m}
+                for pattern in (rf"\b{e}\b[\"'`]*[ \t]*[\[(]({u})[\])]", rf"\b{e}\b[\"'`]*:?(?:(?: and |, |\.\.)\w+)?(?: is| are)?(?: given)? in ({u})", rf"[\"']{e}[\"'] *: *({u}) *[,}}]", rf"\b{e}: [^;:\n]*? in ({u})"):
+                    unit = unit or next((x for x in map(_shorten, re.findall(pattern, doc)) if x), None)
         return {"words": words, "unit": unit}
 
 
@@ -436,12 +502,12 @@ class Probe:
         except Refused:
             return None
 
-    def some(self, wanted: int, count=None, tries: int = 400) -> list[tuple[list, dict]]:
+    def some(self, wanted: int, count=None, tries: int = 400, kinds=None) -> list[tuple[list, dict]]:
         """Designs that run, looking further away if none does."""
         out = []
         for width in (0.5, 1.5, 3, 6, 9):
             for _ in range(tries):
-                d = self.design(count, width)
+                d = self.design(count, width, kinds)
                 r = self.works(d)
                 if r:
                     out.append((d, r))
@@ -486,6 +552,7 @@ def adopt_shape(sim: Simulator, probe: Probe, fixed: dict[str, float]) -> bool:
                         good = [w for w in trial if _accepts(sim, probe, w)]
                         sim.adopt(shape, None)
                         sim.label_by(word, good)
+                        sim.needed(probe)
                     sim.placeholders = {n: sim.settings[n] for n in loose}
                     return True
                 if not loose:
@@ -608,8 +675,13 @@ def scorer(sim: Simulator, plan: dict) -> tuple[Callable, Callable]:
             rows = [v * size ** -same["power"] for v in rows]
         rules = []
         for rule in plan["rules"]:
+            if rule["of"] == "count":  # of one kind
+                here = sum(k == rule["name"] for k, _ in d)
+                if not (rule["low"] or 0) <= here <= (math.inf if rule["high"] is None else rule["high"]):
+                    raise ValueError("the count of parts of a kind is not allowed")
+                continue
             if rule["of"] == "sum":
-                values = [sum(v[sim.kinds[k].index(rule["name"])] for k, v in d if rule["name"] in sim.kinds[k])]
+                values = [sum(v[sim.kinds[k].index(rule["name"])] for k, v in d if rule["name"] in sim.kinds[k] and k in rule.get("kinds", [k]))]
             else:
                 values = found[rule["name"]]
             for limit, sign in ((rule["low"], 1), (rule["high"], -1)):
@@ -651,7 +723,7 @@ def load(path: str | Path) -> dict[str, Any]:
     sim.adopt(shape, call["kind"])
     if call["label"]:
         sim.label_by(call["label"], call["labels"])
-    sim.settings = call["settings"]
+    sim.kinds, sim.settings = call["kinds"], call["settings"]
     try:
         import scipy  # noqa: F401
         terms = True
@@ -710,11 +782,17 @@ def tell(value: float) -> str:
 class Beginning:
     """All the steps, from the files to a plan."""
 
-    def __init__(self, sim: Simulator, text: str, budget: int, seed: int):
+    def __init__(self, sim: Simulator, text: str, budget: int, seed: int, claims: list | dict | None = None):
         self.sim, self.text, self.budget, self.seed = sim, clean(text), budget, seed
         self.plan, self.probe = Plan(), Probe(sim, seed)
         self.data: dict[str, Any] = {"rules": [], "same": [], "shares": {}, "mesh": None}
         self.noted: list[dict] = []
+        self.stated = []
+        if isinstance(claims, dict):
+            if set(claims) - {"claims", "units"} or not isinstance(claims.get("units", []), list) or not all(isinstance(u, dict) for u in claims.get("units", [])):
+                raise ValueError("the file of claims has claims and, if needed, units")
+            claims, self.stated = claims.get("claims"), claims.get("units", [])
+        self.claims, self.refused = reader.verify(claims, self.text) if claims is not None else (None, [])
 
     # 1 ------------------------------------------------------------------ how to call it
     def call(self) -> bool:
@@ -723,14 +801,20 @@ class Beginning:
         sim.shape = {"shape": "none"}
         for n in scalars:
             scalars[n] |= sim.about(n)
-        first = reader.read(self.text, reader.Names(scalars), goals=False)["limits"]
         fixed, ranged = {}, set()
-        for f in first:
-            if f["kind"] in ("exact", "plain"):
-                fixed.setdefault(f["name"], f["low"])
-            else:
-                ranged.add(f["name"])
-        fixed = {n: v for n, v in fixed.items() if n not in ranged}
+        if self.claims is not None:
+            fixed = {c["name"]: c["low"] for c in self.claims if c["of"] == "condition" and c["low"] == c["high"] and c["name"] in scalars}
+            ranged = {c["name"] for c in self.claims if c["of"] == "property" and c["name"] in scalars}
+        else:
+            for f in reader.plain(self.text, reader.Names(scalars), goals=False)["limits"]:
+                if f["kind"] in ("exact", "plain"):
+                    fixed.setdefault(f["name"], f["low"])
+                else:
+                    ranged.add(f["name"])
+        for n, v in list(fixed.items()):
+            fixed[n] = float(v) or 1.0
+            if n in ranged:
+                del fixed[n]
         if not adopt_shape(sim, self.probe, fixed):
             why = max(sim.refusals, key=sim.refusals.get, default="no answer")
             plan.lack("simulator", f"No call of {sim.name} was found that works. The most frequent answer is: {why}", None)
@@ -752,13 +836,11 @@ class Beginning:
         self.outputs = list(base[0][1])
         taken = {w for n in [*self.outputs, *(n for row in sim.kinds.values() for n in row), *sim.settings] for w in reader.pieces(n)}
         doc = inspect.getdoc(sim.function) or ""
-        self.noun = noun_of_parts(self.text, taken) or noun_of_parts(doc, taken) if sim.shape["shape"] != "numbers" else None
+        self.noun = noun_of_parts(self.text, taken) or noun_of_parts(doc, taken) if sim.shape["shape"] != "numbers" and self.claims is None else None
         if self.noun and list(sim.kinds) == ["part"]:
             sim.adopt(sim.shape, self.noun)
         self.names = vocabulary(sim, self.outputs, self.noun)
-        self.lexicon = reader.Names(self.names)
-        self.read = reader.read(self.text, self.lexicon)
-        self.documented = reader.read(_doc_sentences(doc), self.lexicon, goals=False)
+        self.units()
         shape = {"lists": "one list for each property", "tuples": f"a list of tuples in `{sim.shape.get('parameter')}`", "dictionaries": f"a list of dictionaries in `{sim.shape.get('parameter')}`",
                  "objects": f"a list of objects in `{sim.shape.get('parameter')}`", "numbers": "plain numbers, one whole design"}[sim.shape["shape"]]
         plan.add("parts", f"{sim.name} receives {shape}: " + "; ".join(f"{k} ({', '.join(v)})" for k, v in sim.kinds.items()), "measured")
@@ -767,89 +849,144 @@ class Beginning:
             plan.add("parts", "The simulator takes one whole design, so UFD can tune it but not add or remove parts", "measured")
         return True
 
+    def units(self) -> None:
+        """Units that an agent found in the simulator. The words must be there, and they do not replace a unit that this tool read."""
+        for row in self.stated:
+            name, unit, where = str(row.get("name")), str(row.get("unit")), reader.squeeze(str(row.get("quote") or ""))
+            mine = [k for k, a in self.names.items() if a["name"] in (name, reader_singular(name))]
+            if not where or where not in reader.squeeze(self.sim.source) or unit not in where or reader.unit(unit) is None or not mine:
+                self.plan.lack("claims", f"The unit of {name} was refused: the quote must be in the simulator, word for word, and contain the unit", None, [name])
+                continue
+            for k in mine:
+                if self.names[k]["unit"] is None:
+                    self.names[k]["unit"] = unit
+                elif reader.unit(self.names[k]["unit"]) != reader.unit(unit) and len(self.sim.kinds) < 2:
+                    self.plan.lack("units", f"{name}: the documentation was read as {self.names[k]['unit']} and the agent says {unit}", None, [name])
+
     # 2 ------------------------------------------------------------------ what the text says
+    def statements(self) -> list[dict]:
+        """Every fact of the text in one form, from the claims of an agent or from sentences in the plain form."""
+        sim, plan, out = self.sim, self.plan, []
+        lexicon = reader.Names(self.names)
+        self.goals, self.equal = [], []
+        numbers = {n for row in sim.kinds.values() for n in row}
+        if self.claims is not None:
+            for r in self.refused:
+                plan.lack("claims", f"A claim was refused: {r['why']}. Claim: {json.dumps(r['claim'])[:300]}", "Correct the claim, or leave it out if the text does not say it", [str(r["claim"].get("name") or "")])
+            for f in reader.forgotten(self.claims, self.text):
+                plan.lack("claims", f"No claim explains {tell(f['value'])}{' ' + f['unit'] if f['unit'] else ''} in \"{f['quote']}\"", "Add a claim for it, with of: none if it is not a rule")
+            for c in self.claims:
+                of, name, quote = c["of"], c.get("name"), c["quote"]
+                if of == "none":
+                    self.noted.append({"quote": quote, "why": "the agent says that it is not a rule"})
+                    continue
+                if of == "unclear":
+                    plan.lack("rules", f"A rule could not be expressed with the numbers of the simulator: \"{quote}\"", None, [name] if name else [])
+                    continue
+                if name and of in ("property", "total"):
+                    name = next((n for n in (name, reader_singular(name)) if n in numbers), name)
+                kind = next((k for k in sim.kinds if c.get("kind") and _same(k, c["kind"])), None)
+                known = {"goal": self.outputs, "result": self.outputs, "same": self.outputs, "property": numbers, "total": numbers, "condition": sim.settings, "count": [name]}[of]
+                if name not in known or c.get("kind") and kind is None and len(sim.kinds) > 1:
+                    plan.lack("claims", f"The simulator has no {of} called {name if name not in known else c['kind']}. Claim: {json.dumps(c)[:300]}", "Use one of: " + ", ".join(sorted(map(str, known))) + ("" if len(sim.kinds) < 2 else ". Kinds: " + ", ".join(sim.kinds)), [str(name)])
+                elif of == "goal":
+                    self.goals.append({"names": [name], "way": c["way"], "strong": True, "quote": quote})
+                elif of == "same":
+                    self.equal.append({"names": [name], "quote": quote})
+                else:
+                    out.append({"of": of, "name": name, "kinds": [kind] if kind else [k for k in sim.kinds if of not in ("property", "total") or name in sim.kinds[k]], "one": kind if len(sim.kinds) > 1 else None,
+                                "low": c["low"], "high": c["high"], "unit": c.get("unit"), "quote": quote, "source": "text", "by": ""})
+        else:
+            read = reader.plain(self.text, lexicon)
+            self.goals, self.equal = read["goals"], read["same"]
+            for f in read["prose"]:
+                if reader.numbers(f["quote"]) or reader.MUST.search(f["quote"]) or reader.VERBS.search(f["quote"]) or reader.SUPER.search(f["quote"]):
+                    plan.lack("text", f"This was not understood, {f['why']}: \"{f['quote']}\"", "Write it in the plain form, such as \"The mass is at most 3 kg\", begin it with \"Note:\" if it is not a rule, or give the claims of an agent (--claims)")
+                else:
+                    self.noted.append(f)
+            out += [self._plain(f, "text") for f in read["limits"]]
+        doc = reader.plain(_doc_sentences(inspect.getdoc(sim.function) or ""), lexicon, goals=False)["limits"]
+        return out + [self._plain(f, "documentation") for f in doc if f["role"] in ("number", "kind") and f["kind"] not in ("exact", "plain")]
+
+    def _plain(self, f: dict, source: str) -> dict:
+        about, sim = self.names[f["name"]], self.sim
+        name, of = about["name"], {"output": "result", "setting": "condition", "kind": "count", "number": "total" if f["total"] and sim.shape["shape"] != "numbers" else "property"}[f["role"]]
+        named = [k for k in sim.kinds if len(sim.kinds) > 1 and re.search(rf"\b{re.escape(k.replace('_', ' '))}\w{{0,3}}\b", f["quote"], re.I)]
+        one = name if of == "count" and not about.get("any") and len(sim.kinds) > 1 else named[0] if len(named) == 1 else None
+        if of == "property" and f["kind"] in ("exact", "plain") and not f["each"] and sim.shape["shape"] != "numbers":
+            of = "unclear"
+        return {"of": of, "name": "count" if of == "count" else name, "kinds": [one] if one else [k for k in sim.kinds if f["role"] != "number" or name in sim.kinds[k]], "one": one, "low": f["low"], "high": f["high"], "unit": f["unit"],
+                "quote": f["quote"], "source": source, "by": f" (recognized by {f['by']})" if f.get("by") else ""}
+
     def facts(self) -> None:
         sim, plan, data = self.sim, self.plan, self.data
         self.said: dict[tuple[str, str], dict] = {}
         count: list = [None, None]
-        for source, rows in (("text", self.read["limits"]), ("documentation", self.documented["limits"])):
-            for f in rows:
-                about, name = self.names[f["name"]], self.names[f["name"]]["name"]
-                if source == "documentation" and (f["role"] == "output" or f["kind"] in ("exact", "plain")):
-                    continue
-                values = []
-                for v in (f["low"], f["high"]):
-                    if v is not None and f["unit"] in ("%", "percent") and about["unit"] is None and f["role"] == "output":  # its size shows how it is written
-                        seen = [x for _, r in self.base for x in r[name]]
-                        changed, why = (v / 100 if max(map(abs, seen)) <= 1.0 + 1e-9 else v), ""
-                    else:
-                        changed, why = (None, "") if v is None else reader.convert(v, f["unit"], about["unit"]) if f["role"] != "kind" else (v, "")
-                    if v is not None and changed is None:
-                        plan.lack("units", f"{name}: {why}", f"State the unit of {name} in the simulator, for example in its documentation: \"{name}: in {f['unit']}\"", [name])
-                    values.append(changed)
-                if values == [None, None]:
-                    continue
-                low, high = values
-                quote, by = f["quote"], f" (recognized by {f['by']})" if f.get("by") else ""
-                if f["role"] == "kind":
-                    if not about.get("any") and len(sim.kinds) > 1:
-                        self.noted.append({"quote": quote, "why": f"a count of {name} alone cannot be given to the search"})
-                        plan.lack("parts", f"A limit for the count of {name} alone was read, and the search only limits the count of all parts", None, [name])
-                        continue
+        for f in self.statements():
+            of, name, quote, exact = f["of"], f["name"], f["quote"], f["low"] == f["high"]
+            unit = None if of == "count" else (sim.unit_in(f["kinds"][0], name) if f["one"] else None) or self.names.get(name if of not in ("condition",) or f"{name} (setting)" not in self.names else f"{name} (setting)", {}).get("unit")
+            if of in ("property", "total") and f"{name} (number)" in self.names:
+                unit = self.names[f"{name} (number)"]["unit"] or unit
+            values, failed = [], False
+            for v in (f["low"], f["high"]):
+                if v is not None and f["unit"] in ("%", "percent") and unit is None and of == "result":  # its size shows how it is written
+                    changed, why = (v / 100 if max(abs(x) for _, r in self.base for x in r[name]) <= 1.0 + 1e-9 else v), ""
+                else:
+                    changed, why = (None, "") if v is None else reader.convert(v, f["unit"], unit) if of != "count" else (v, "")
+                if v is not None and changed is None and of == "condition" and unit is None and self.defaults.get(name):  # the usual value shows in which unit it is
+                    usual, size = self.defaults[name], reader.unit(f["unit"])
+                    changed = next((x for x in (v, v * size[0]) if abs(x - usual) <= 1e-9 * abs(usual)), None)
+                if v is not None and changed is None:
+                    plan.lack("units", f"{name}: {why}", f"State the unit of {name} in the documentation of the simulator, for example \"{name}: in {f['unit']}\"", [name])
+                    failed = True
+                values.append(changed)
+            if failed:
+                continue
+            low, high = values
+            only = f" of {f['one']}" if f["one"] else ""
+            same = {"name": name, "low": low, "high": high} | ({"kind": f["one"]} if f["one"] else {})
+            if of == "unclear":
+                plan.lack("rules", f"{name} is {tell(low)}: it is not clear whether this is each part or the total", f"The total {_words(name)} is {tell(low)}.  or  Each {self.noun or 'part'} has a {_words(name)} of {tell(low)}.", [name])
+            elif of == "count":
+                if f["one"]:
+                    data["rules"].append({"of": "count", "name": f["one"], "low": low, "high": high})
+                else:
                     count = [low if low is not None else count[0], high if high is not None else count[1]]
-                    plan.add("parts", f"Count of parts: {_range(low, high)}", "said", quote, name="count", low=low, high=high)
-                elif f["role"] == "setting":
-                    if f["kind"] not in ("exact", "plain"):
-                        if source == "text":
-                            plan.lack("settings", f"{name} is one value for the whole design, and the text gives {_range(low, high)}", f"The {_words(name)} is ....", [name])
-                        continue
-                    sim.settings[name] = int(low) if sim.hints.get(name) is int else low
-                    sim.placeholders.pop(name, None)
-                    plan.add("settings", f"{name} = {tell(low)}" + by, "said", quote, name=name, value=low)
-                elif f["role"] == "output":
-                    if f["kind"] == "plain":
-                        self.noted.append({"quote": quote, "why": f"{tell(low)} beside {name}, without saying whether it is a limit"})
-                        continue
-                    exact = f["kind"] == "exact"
-                    rule = {"of": "output", "name": name, "low": low * (1 - 5e-3 * math.copysign(1, low)) if exact else low, "high": high * (1 + 5e-3 * math.copysign(1, high)) if exact else high}
-                    if rule not in data["rules"]:
-                        data["rules"].append(rule)
-                        plan.add("rules", f"{name} {_range(low, high)}" + (", within 0.5%" if exact else "") + by, "said", quote, name=name, low=low, high=high)
+                plan.add("parts", f"Count of parts{only}: {_range(low, high)}", "said", quote, **(same | {"name": "count"}))
+            elif of == "condition":
+                if not exact:
+                    plan.lack("settings", f"{name} is one value for the whole design, and the text gives {_range(low, high)}", f"The {_words(name)} is ....", [name])
+                    continue
+                sim.settings[name] = int(low) if sim.hints.get(name) is int else low
+                sim.placeholders.pop(name, None)
+                plan.add("settings", f"{name} = {tell(low)}" + f["by"], "said", quote, name=name, value=low)
+            elif of == "result":
+                rule = {"of": "output", "name": name, "low": low * (1 - 5e-3 * math.copysign(1, low)) if exact else low, "high": high * (1 + 5e-3 * math.copysign(1, high)) if exact else high}
+                if rule not in data["rules"]:
+                    data["rules"].append(rule)
+                    plan.add("rules", f"{name} {_range(low, high)}" + (", within 0.5%" if exact else "") + f["by"], "said", quote, **same)
+            elif of == "total":
+                if exact:
+                    data["shares"][name] = low
+                    self.share_kinds = f["kinds"]
+                    plan.add("rules", f"The {name}{only} of all parts adds up to {tell(low)}. Each part receives its share", "said", quote, total=low, **{k: v for k, v in same.items() if k not in ("low", "high")})
+                    if any(name in row for k, row in sim.kinds.items() if k not in f["kinds"]):
+                        plan.lack("rules", f"The total {name} of one kind of part only cannot be fixed when others have a {name} too", None, [name])
                 else:
-                    keys = [(k, name) for k, row in sim.kinds.items() if name in row]
-                    named = [k for k in sim.kinds if len(sim.kinds) > 1 and re.search(rf"\b{re.escape(k.replace('_', ' '))}\w{{0,3}}\b", quote, re.I)]
-                    keys = [k for k in keys if k[0] in named] or keys
-                    exact = f["kind"] in ("exact", "plain")
-                    if f["total"] and sim.shape["shape"] != "numbers":
-                        if exact:
-                            data["shares"][name] = low
-                            plan.add("rules", f"The {name} of all parts adds up to {tell(low)}. Each part receives its share", "said", quote, name=name, total=low)
-                        else:
-                            data["rules"].append({"of": "sum", "name": name, "low": low, "high": high})
-                            plan.add("rules", f"Sum of {name} {_range(low, high)}", "said", quote, name=name, low=low, high=high, sum=True)
-                        continue
-                    if exact and not f["each"] and sim.shape["shape"] != "numbers":
-                        plan.lack("rules", f"{name} is {tell(low)}: it is not clear whether this is each part or the total", f"The total {_words(name)} is {tell(low)}.  or  Each {self.noun or 'part'} has a {_words(name)} of {tell(low)}.", [name])
-                        continue
-                    for key in keys:
-                        old = self.said.get(key, {"low": None, "high": None})
-                        if source == "documentation" and key in self.said and self.said[key]["source"] == "text":
-                            low_, high_ = old["low"] if old["low"] is not None else low, old["high"] if old["high"] is not None else high
-                        else:
-                            low_, high_ = low if low is not None else old["low"], high if high is not None else old["high"]
-                        self.said[key] = {"low": low_, "high": high_, "source": source, "exact": exact}
-                    plan.add("ranges", f"{name} {_range(low, high)}" + (f" for {', '.join(k[0] for k in keys)}" if named else ""), "said", quote, name=name, low=low, high=high)
-        for rows in (self.read["unplaced"],):
-            for f in rows:
-                if f["kind"] in ("most", "least", "range"):
-                    plan.lack("rules", f"A limit was read but {f['why']}: \"{f['quote']}\"", "Write it with the name that the simulator uses. If it is not a rule, begin the line with \"Note:\"", f.get("names"))
-                else:
-                    self.noted.append({"quote": f["quote"], "why": f"{tell(f['low'])} was not used: {f['why']}"})
-        for f in self.read["vague"]:
-            if f["names"]:
-                plan.lack("rules", f"A rule about {', '.join(f['names'])} has no number: \"{f['quote']}\"", f"The {_words(f['names'][0])} must be at most (or at least) ....", f["names"])
+                    data["rules"].append({"of": "sum", "name": name, "low": low, "high": high, "kinds": f["kinds"]})
+                    plan.add("rules", f"Sum of {name}{only} {_range(low, high)}", "said", quote, sum=True, **same)
             else:
-                self.noted.append({"quote": f["quote"], "why": "it sounds like a rule and was not understood"})
+                for kind in f["kinds"]:
+                    key, new = (kind, name), {"low": low, "high": high}
+                    old = self.said.get(key)
+                    if old:
+                        first, second = (old, new) if f["source"] == "documentation" else (new, old)
+                        new = {e: first[e] if first[e] is not None else second[e] for e in ("low", "high")}
+                    self.said[key] = new | {"source": f["source"], "exact": exact}
+                plan.add("ranges", f"{name}{only} {_range(low, high)}", "said", quote, **same)
+        for r in data["rules"]:
+            if r["low"] is not None and r["high"] is not None and r["low"] > r["high"]:
+                plan.lack("rules", f"The limits of {r['name']} contradict each other", None, [r["name"]])
         # settings that nobody gave
         self.count = count
         for n in list(sim.placeholders):
@@ -935,23 +1072,31 @@ class Beginning:
         said = [t for t in sim.refusals if t.startswith(("ValueError", "AssertionError")) and "math domain" not in t and "refused" not in t.lower() and len(t) > 14]
         for t in sorted(said, key=lambda t: -sim.refusals[t])[:4]:
             plan.add("rules", "The simulator refuses some designs with: " + t.split(": ", 1)[1], "measured")
-        # does the order matter?
-        data["ordered"] = False
-        if sim.shape["shape"] != "numbers" and data["count"][1] > 1:
-            tried = 0
-            for _ in range(60):
-                d = probe.design(probe.rng.choice([n for n in (2, 3, 4) if data["count"][0] <= n <= data["count"][1]] or [data["count"][0]]), 0.5)
-                a, b = probe.works(d), probe.works(d[1:] + d[:1])
-                if a is None and b is None:
-                    continue
-                tried += 1
-                if a is None or b is None or not close(a, b, tolerance=1e-7):
-                    data["ordered"] = True
-                    break
-                if tried >= 12:
-                    break
-            plan.add("parts", "The order of the parts " + ("matters" if data["ordered"] else "does not matter"), "measured", ordered=data["ordered"])
+        data["ordered"] = sim.shape["shape"] != "numbers" and data["count"][1] > 1
         self.mesh()
+
+    def order(self, found: dict | None) -> None:
+        """Whether the order of the parts matters. A difference proves it. No difference counts only in the ranges of the search."""
+        sim, probe, data = self.sim, self.probe, self.data
+        if sim.shape["shape"] == "numbers" or data["count"][1] < 2:
+            return
+        if found:
+            probe.ranges = {k: (w["low"], w["high"]) for k, w in found["windows"].items()}
+        same = 0
+        for _ in range(200):
+            d = probe.design(probe.rng.choice([n for n in (2, 3, 4, 5) if data["count"][0] <= n <= data["count"][1]] or [data["count"][0]]), 0.5)
+            a, b = probe.works(d), probe.works(d[1:] + d[:1])
+            if a is None and b is None:
+                continue
+            if a is None or b is None or not close(a, b, tolerance=1e-7):
+                self.plan.add("parts", "The order of the parts matters", "measured", ordered=True)
+                return
+            same += 1
+            if same == 30:
+                break
+        if found and same >= 12:
+            data["ordered"] = found["plan"]["ordered"] = False
+            self.plan.add("parts", "The order of the parts does not matter", "measured", ordered=False)
 
     def mesh(self) -> None:
         """A whole number that only sets the level of detail: the results settle when it grows."""
@@ -979,7 +1124,7 @@ class Beginning:
     # 4 ------------------------------------------------------------------ the goal
     def goal(self) -> bool:
         plan, rows = self.plan, []
-        for g in self.read["goals"]:
+        for g in self.goals:
             if g not in rows:
                 rows.append(g)
         strong = [g for g in rows if g["strong"]] or rows
@@ -1299,7 +1444,7 @@ class Beginning:
             if any(w.get("share") or w["signed"] or not w["open_high"] for w in rows):
                 continue
             least = best["score"] - FLAT * abs(best["score"])
-            good = [scaled(n, 4.0 ** p) >= least for p in range(-7, 5)]
+            good = [scaled(n, 4.0 ** p) >= least for p in range(-24, 5)]
             first = good.index(True) if True in good else 0
             if first > 0 and len(good) > first + 2 and all(good[first:first + 3]):
                 out |= {k: "larger" for k in windows if k[1] == n}
@@ -1309,6 +1454,19 @@ class Beginning:
         """The goal improves without end. Look for the result that should be limited. True if a rule is proposed."""
         sim, data, goal = self.sim, self.data, self.data["goal"]
         ways = sorted({(n, way) for (_, n), way in found["touched"].items()})
+        score, _ = scorer(sim, found["plan"] | {"rules": [], "count": [1, 10 ** 9]})
+        for n in dict.fromkeys(n for (_, n), w in found["windows"].items() if (w["open_low"] or w["open_high"]) and not w.get("share") and not w["signed"]):
+            if n in dict(ways) or found["state"] == "flat":
+                continue
+            for way, s in (("larger", 3.0), ("smaller", 1 / 3.0)):  # another number may be the real cause: moving it alone also improves every design
+                rows = []
+                for d, _ in self.base:
+                    try:
+                        rows.append([score([(k, [v * s ** p if m == n else v for m, v in zip(sim.kinds[k], values)]) for k, values in d]) for p in (0, 1, 2)])
+                    except (ValueError, ArithmeticError):
+                        continue
+                if len(rows) >= 6 and all(a < b < c for a, b, c in rows):
+                    ways.append((n, way))
         words = " and ".join(f"{n} gets {way}" for n, way in ways)
         used = {goal["name"]} | {r["name"] for r in data["rules"] if r["of"] == "output"} | {s["name"] for s in data["same"]}
         candidates = []
@@ -1335,8 +1493,8 @@ class Beginning:
                 self.plan.add("rules", f"Designs are compared at the same {growing[0]}. Without this the {goal['name']} improves without end when {words}, and {growing[0]} is the only other result that grows. "
                               f"The amount does not matter: {goal['name']} grows as {growing[0]} to the power {power[0]:.4g} when {power[1]} is scaled", "proposed", name=growing[0])
                 return True
-        if found["state"] == "flat" and not growing:
-            return False  # going further changes nothing that anybody asked for
+        if found["state"] == "flat" and not growing and not any(w == "larger" for _, w in ways):
+            return False  # making it smaller changes nothing that anybody asked for
         text = f"Nothing stops the goal: it keeps improving as {words}. A rule is missing" if found["state"] != "flat" else f"The goal approaches its best value as {words}, and nothing says how far to go. A rule is missing"
         if candidates:
             text += ". " + ", ".join(f"{n} {w}" for n, w in candidates) + " at the same time"
@@ -1349,7 +1507,7 @@ class Beginning:
 
     def power(self, name: str) -> tuple[float, str] | None:
         """The exponent that makes the goal free of the amount of another result, if scaling one number changes both as pure powers."""
-        goal, inverse = self.data["goal"]["name"], self.data["goal"]["way"] == "min"
+        goal, inverse, found = self.data["goal"]["name"], self.data["goal"]["way"] == "min", []
         for n in dict.fromkeys(n for row in self.sim.kinds.values() for n in row):
             if any(k[1] == n and (r["low"] is not None or r["high"] is not None) for k, r in self.said.items()) or any(r["name"] == n for r in self.data["rules"]) or n in self.data["shares"]:
                 continue
@@ -1368,8 +1526,10 @@ class Beginning:
             others = [r for r in self.data["rules"] if r["of"] == "output"]
             if others:  # a limit in absolute terms makes the amount matter
                 return None
-            return round((-1 if inverse else 1) * rows[0][0] / rows[0][1], 9), n
-        return None
+            power = round((-1 if inverse else 1) * rows[0][0] / rows[0][1], 9)
+            if power > 0:  # with a negative power more of it makes the goal worse: it is not what limits the design
+                found.append((power, n))
+        return found[0] if found and all(abs(f[0] - found[0][0]) < 1e-6 for f in found) else None
 
     def look(self) -> dict | None:
         plan, data = self.plan, self.data
@@ -1377,7 +1537,7 @@ class Beginning:
         if started * self.budget > 240:
             self.budget = max(4000, int(240 / started))
             plan.add("search", f"The simulator takes {started:.3g} s, so the first look uses only {self.budget} runs", "measured")
-        for s in self.read["same"]:
+        for s in self.equal:
             names = [n for n in s["names"] if self.names[n]["role"] == "output"]
             if any(r["name"] in s["names"] for r in data["rules"]) or any(n in data["shares"] for n in s["names"]):
                 continue
@@ -1431,6 +1591,13 @@ class Beginning:
                 if w["signed"] and any(v[sim.kinds[k].index(n)] < 0 for q, v in found["best"]["design"] if q == k):
                     plan.add("ranges", f"The best design uses a negative {n}. Nobody said whether that is allowed", "proposed", name=n)
             goal, results = self.data["goal"], self.probe.works(self.placed(found["best"]["design"])) or {}
+            design = self.placed(found["best"]["design"])
+            for n in dict.fromkeys(n for (_, n), w in found["windows"].items() if (w["open_low"] or w["open_high"]) and not w["signed"]):
+                if n not in self.data["shares"] and n not in found["relative"] and not any(r["name"] == n for r in self.data["rules"]):
+                    values = [v[sim.kinds[k].index(n)] for k, v in design if n in sim.kinds[k]]
+                    if values:
+                        unit = f" {self.names[n]['unit']}" if self.names.get(n, {}).get("unit") else ""
+                        plan.add("ranges", f"Nobody limits {n}. In the best simple design it goes from {tell(min(values))} to {tell(max(values))}{unit}" + (f" and adds up to {tell(sum(values))}" if len(values) > 1 else "") + ". Check that this can be made", "proposed", name=n)
             limited = {r["name"] for r in self.data["rules"]} | {s["name"] for s in self.data["same"]} | {goal["name"]}
             for n in [n for n in self.outputs if n not in limited]:
                 plan.add("rules", f"Nobody limits {n}. In the best simple design it is {tell(max(results[n]))}" if n in results else f"Nobody limits {n}", "measured", name=n)
@@ -1444,17 +1611,25 @@ class Beginning:
         if sim.labels:
             label = next(n for n in reader_fields(sim) if n not in next(iter(sim.kinds.values())))
         return {"schema": SCHEMA, "ready": ready, "simulator": {"file": str(sim.path), "function": sim.name, "sha256": hashlib.sha256(sim.path.read_bytes()).hexdigest(),
-                                                               "call": {"shape": shape, "kind": None if sim.labels or shape["shape"] == "objects" else next(iter(sim.kinds)), "label": label, "labels": sim.labels, "settings": sim.settings}},
+                                                               "call": {"shape": shape, "kind": None if sim.labels or shape["shape"] == "objects" else next(iter(sim.kinds)), "label": label, "labels": sim.labels, "kinds": sim.kinds, "settings": sim.settings}},
                 "facts": plan.facts, "missing": plan.missing, "not_used": self.noted, "plan": body, "runs": sim.calls,
                 "first_look": {"score": found["best"]["score"], "design": found["best"]["design"], "family": found["best"]["family"], "widenings": found["log"]} if ready else None}
 
     def placed(self, design):
         out = [(k, list(v)) for k, v in design]
         for name, total in self.data["shares"].items():
-            whole = sum(v[self.sim.kinds[k].index(name)] for k, v in out)
-            for k, v in out:
-                v[self.sim.kinds[k].index(name)] *= total / whole
+            rows = [(v, self.sim.kinds[k].index(name)) for k, v in out if name in self.sim.kinds[k]]
+            whole = sum(v[i] for v, i in rows)
+            for v, i in rows:
+                v[i] *= total / whole
         return out
+
+
+def _same(a: str, b: str) -> bool:
+    """The same kind, whatever its capitals and underscores."""
+    def bare(n):
+        return re.sub(r"[^a-z0-9]", "", reader_singular(str(n)).lower())
+    return bare(a) == bare(b)
 
 
 def reader_fields(sim: Simulator) -> list[str]:
@@ -1477,17 +1652,19 @@ def _range(low, high) -> str:
     return f"at most {tell(high)}" if low is None else f"at least {tell(low)}"
 
 
-def begin(simulator: str | Path, text: str = "", function: str | None = None, budget: int = 40_000, seed: int = 0) -> dict[str, Any]:
+def begin(simulator: str | Path, text: str = "", function: str | None = None, budget: int = 40_000, seed: int = 0, claims: list | dict | None = None) -> dict[str, Any]:
     """From a simulator and a description to a plan. `ready` says whether an investigation can start."""
     if isinstance(budget, bool) or not isinstance(budget, int) or budget < 4000:
         raise ValueError("budget must be a whole number, 4000 or more")
-    work = Beginning(Simulator(simulator, function), text, budget, seed)
+    work = Beginning(Simulator(simulator, function), text, budget, seed, claims)
     if not work.call():
         return {"schema": SCHEMA, "ready": False, "simulator": {"file": str(work.sim.path), "function": work.sim.name}, "facts": work.plan.facts, "missing": work.plan.missing, "not_used": [], "plan": None, "runs": work.sim.calls, "first_look": None}
     work.facts()
     work.measure()
     aimed = work.goal()
-    return work.finish(work.look() if aimed and not work.plan.missing else None)
+    found = work.look() if aimed and not work.plan.missing else None
+    work.order(found)
+    return work.finish(found)
 
 
 # ---------------------------------------------------------------- without a simulator
@@ -1505,7 +1682,7 @@ def outline(text: str) -> dict[str, Any]:
     for m in re.finditer(r"\b(?:each|every)(?: \w+)?,? (?:with|has|having|is described by|is defined by|needs)\s+(.+?)[.;]|\bwhose\s+(.+?)\s+(?:can|may|is|are|must)", flat, re.I):
         for p in re.split(r",| and | or ", m[1] or m[2]):
             words = re.findall(r"[a-z]+", re.split(r"\b(?:between|from|of|in|at|up)\b", p, maxsplit=1)[0], re.I)
-            words = [w for w in words if w.lower() not in reader.DULL | {"own"}]
+            words = [w for w in words if w.lower() not in reader.DULL | {"own"} and reader.unit(w) is None]
             if words and len(words) <= 3 and not re.search(r"\d", " ".join(words)):
                 numbers.append("_".join(reader.stem(w) for w in words))
     for pattern in (r"\b(?:maximi[sz]e|minimi[sz]e|(?:largest|smallest|highest|lowest|greatest|least|most))\s+(?:the |its )?([a-z]+(?: [a-z]+){0,2}?)(?= of | for | with | while | without | under | that | per | subject | and |[.,;]|$)",
@@ -1587,6 +1764,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("simulator", nargs="?", help="your own Python file. It is executed")
     parser.add_argument("--function", help="the function to use, if the file has several")
     parser.add_argument("--about", help="a text file with the description")
+    parser.add_argument("--claims", help="a JSON file with what an agent read in the description. Every claim is checked against the text")
     parser.add_argument("--out", required=True, help="a new folder")
     parser.add_argument("--budget", type=int, default=40_000, help="runs of the simulator for the first look")
     parser.add_argument("--seed", type=int, default=0)
@@ -1597,7 +1775,7 @@ def main(argv: list[str] | None = None) -> int:
         text = Path(args.about).read_text(encoding="utf-8") if args.about else ""
         if not args.simulator and not text.strip():
             raise ValueError("give a simulator, a description or both")
-        result = begin(args.simulator, text, args.function, args.budget, args.seed) if args.simulator else outline(text)
+        result = begin(args.simulator, text, args.function, args.budget, args.seed, json.loads(Path(args.claims).read_text(encoding="utf-8")) if args.claims else None) if args.simulator else outline(text)
         write(result, Path(args.out))
         print(explain(result))
         return 0 if result["ready"] else 1

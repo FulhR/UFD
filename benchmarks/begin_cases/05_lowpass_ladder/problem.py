@@ -24,7 +24,7 @@ def score(d, mesh=None):
     if not d:
         return 0.0
     try:
-        r = simulator.ladder_losses([(kind, p[0]) for kind, p in d], 30, 58, points=mesh or 60)
+        r = simulator.ladder_losses([(kind, p[0]) for kind, p in d], 30, 58, points=60)
     except ValueError:
         return 0.0
     broken = (over(r.passband_loss, 0.4) + over(len(d), 5)

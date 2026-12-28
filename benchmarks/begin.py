@@ -38,6 +38,7 @@ def claims(result: dict) -> list[dict]:
     for f in result["facts"]:
         if f["label"] == "proposed":
             continue
+        kind = {"kind": f["kind"]} if f.get("kind") else {}
         if f["topic"] == "goal" and "way" in f:
             out.append({"of": "goal", "name": f["name"], "way": f["way"]})
         elif "ordered" in f:
@@ -45,15 +46,15 @@ def claims(result: dict) -> list[dict]:
         elif f["label"] != "said":
             continue
         elif f.get("name") == "count":
-            out.append({"of": "count", "name": "count", "low": f["low"], "high": f["high"]})
+            out.append({"of": "count", "name": "count", "low": f["low"], "high": f["high"]} | kind)
         elif f["topic"] == "settings" and not f["quote"].startswith(f["name"] + "="):
             out.append({"of": "condition", "name": f["name"], "low": f["value"], "high": f["value"]})
         elif f["topic"] == "ranges":
-            out.append({"of": "property", "name": f["name"], "low": f["low"], "high": f["high"]})
+            out.append({"of": "property", "name": f["name"], "low": f["low"], "high": f["high"]} | kind)
         elif f["topic"] == "rules" and "total" in f:
-            out.append({"of": "total", "name": f["name"], "low": f["total"], "high": f["total"]})
+            out.append({"of": "total", "name": f["name"], "low": f["total"], "high": f["total"]} | kind)
         elif f["topic"] == "rules" and f.get("sum"):
-            out.append({"of": "total", "name": f["name"], "low": f["low"], "high": f["high"]})
+            out.append({"of": "total", "name": f["name"], "low": f["low"], "high": f["high"]} | kind)
         elif f["topic"] == "rules" and "low" in f:
             out.append({"of": "result", "name": f["name"], "low": f["low"], "high": f["high"]})
         elif f["topic"] == "rules" and f["text"].startswith("The same"):
@@ -71,21 +72,21 @@ def match(a: dict, b: dict) -> bool:
         return False
     if a["of"] == "ordered":
         return a["value"] == b["value"]
-    if not same_name(a["name"], b["name"]):
+    if not same_name(a["name"], b["name"]) or a.get("kind") and b.get("kind") and not same_name(a["kind"], b["kind"]):
         return False
     return a["way"] == b["way"] if a["of"] == "goal" else a["of"] == "same" or equal(a["low"], b["low"]) and equal(a["high"], b["high"])
 
 
 def partial(claim: dict, rows: list[dict]) -> bool:
     """One end of a range that the truth gives whole. It is not false, and the range counts as recovered only if both ends are there."""
-    return any(claim["of"] == t["of"] and "low" in claim and "low" in t and same_name(claim["name"], t["name"]) and all(claim[e] is None or equal(claim[e], t[e]) for e in ("low", "high")) for t in rows)
+    return any(claim["of"] == t["of"] and "low" in claim and "low" in t and same_name(claim["name"], t["name"]) and not (claim.get("kind") and t.get("kind") and not same_name(claim["kind"], t["kind"])) and all(claim[e] is None or equal(claim[e], t[e]) for e in ("low", "high")) for t in rows)
 
 
 def joined(rows: list[dict]) -> list[dict]:
     """Two halves of one range, read in different sentences, are one range."""
     out: list[dict] = []
     for r in rows:
-        half = next((o for o in out if "low" in r and "low" in o and o["of"] == r["of"] and o["name"] == r["name"] and ((o["low"] is None) != (r["low"] is None)) and ((o["high"] is None) != (r["high"] is None))), None)
+        half = next((o for o in out if "low" in r and "low" in o and o["of"] == r["of"] and o["name"] == r["name"] and o.get("kind") == r.get("kind") and ((o["low"] is None) != (r["low"] is None)) and ((o["high"] is None) != (r["high"] is None))), None)
         if half:
             half["low"], half["high"] = half["low"] if half["low"] is not None else r["low"], half["high"] if half["high"] is not None else r["high"]
         else:
@@ -99,15 +100,16 @@ def measure(folder: Path, result: dict, scratch: Path) -> dict:
     best = rivals.hunt(dict(hand), EFFORT, 0)["strongest"]["score"]
     begin.write(result, scratch)
     field = begin.load(scratch / "plan.json")
-    own = field["questions"][0]["problem"] | {"terms": None, "numbers": rivals.Space(dict(hand)).numbers}
+    own = field["questions"][0]["problem"] | {"terms": None, "meshes": [(result["plan"]["mesh"] or {"levels": [1]})["levels"][0]], "numbers": rivals.Space(dict(hand)).numbers}
     found = rivals.hunt(own, EFFORT, 0)["strongest"]
     sim, plan = begin.Simulator(folder / "simulator.py", result["simulator"]["function"]), result["plan"]
     design = [(k, list(v)) for k, v in found["design"]]
     for name, total in plan["shares"].items():
         at = {k: list(row).index(name) for k, row in plan["parts"].items() if name in row}
-        whole = sum(v[at[k]] for k, v in design)
+        whole = sum(v[at[k]] for k, v in design if k in at)
         for k, v in design:
-            v[at[k]] *= total / whole
+            if k in at:
+                v[at[k]] *= total / whole
     del sim
     kinds, moved = list(hand["parts"]), []
     for k, v in design:
@@ -127,7 +129,9 @@ def one(job):
     row, started = {"case": folder.name}, time.perf_counter()
     for text in ("description", "incomplete"):
         try:
-            result = begin.begin(folder / "simulator.py", (folder / f"{text}.txt").read_text(encoding="utf-8"))
+            read = folder / f"claims_{text}.json"
+            raw = json.loads(read.read_text(encoding="utf-8")) if read.exists() else None
+            result = begin.begin(folder / "simulator.py", (folder / f"{text}.txt").read_text(encoding="utf-8"), claims=raw)
         except Exception as error:  # noqa: BLE001  a crash is a failure of the tool, and is counted
             row[text] = {"crash": f"{type(error).__name__}: {error}"}
             continue
@@ -148,8 +152,37 @@ def one(job):
                 row[text]["search"] = measure(folder, result, scratch / folder.name)
             except Exception as error:  # noqa: BLE001
                 row[text]["search"] = {"good": False, "crash": f"{type(error).__name__}: {error}"}
+    row["agent"] = unchecked(folder)
     row["seconds"] = time.perf_counter() - started
     return row
+
+
+def unchecked(folder: Path) -> dict:
+    """The claims of the agent as they came, before this tool checks them: how many are false."""
+    truth, out = wanted(json.loads((folder / "truth.json").read_text(encoding="utf-8"))), {}
+    for text in ("description", "incomplete"):
+        path = folder / f"claims_{text}.json"
+        if path.exists():
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            rows = [c for c in (raw["claims"] if isinstance(raw, dict) else raw) if c["of"] not in ("none", "unclear")]
+
+            def fits(c):
+                for t in truth:
+                    if t["of"] != c["of"] or not same_name(str(t.get("name")), str(c.get("name"))):
+                        continue
+                    if c["of"] in ("goal", "same"):
+                        return c["of"] == "same" or c.get("way") == t["way"]
+                    c = begin.reader._written(c)
+                    ends = c.get("ends", {})
+                    if len({begin.reader.unit(u) and begin.reader.unit(u)[0] for u in ends.values()}) > 1:
+                        c = c | {e: c[e] * begin.reader.unit(ends[e])[0] for e in ends}
+                    size = begin.reader.unit(c.get("unit")) or (1.0, {})  # the unit of the simulator is not known here, so any common factor is accepted
+                    pairs = [(c.get(e), t[e]) for e in ("low", "high") if c.get(e) is not None]
+                    if all(b is not None for _, b in pairs) and ("celsius" in size[1] or not pairs or all(a == b == 0 or a and abs(b / a / ((pairs[0][1] / pairs[0][0]) if pairs[0][0] else 1) - 1) < 1e-6 for a, b in pairs)):
+                        return True
+                return False
+            out[text] = {"claims": len(rows), "false": [c for c in rows if not fits(c)]}
+    return out
 
 
 def summary(rows: list[dict]) -> dict:
@@ -177,6 +210,9 @@ def show(rows: list[dict]) -> None:
         print(f"{name}: {a} of {b} ({a / max(1, b):.1%}), target {least:.0%}: {'met' if a >= least * b else 'missed'}")
     a, b = s["false"]
     print(f"false facts: {a} of {b} ({a / max(1, b):.1%}), target at most 2%: {'met' if a <= 0.02 * b else 'missed'}\ncrashes: {s['crashes']}")
+    raw = [v for r in rows for v in r.get("agent", {}).values()]
+    if raw:
+        print(f"claims of the agent before the checks: {sum(len(v['false']) for v in raw)} false of {sum(v['claims'] for v in raw)}")
 
 
 def main() -> None:
