@@ -1,0 +1,14 @@
+radial modes 39742 Weyl leading term (2l+1 weighted) 9054147.873672267 counted 9052992
+r 0.00200 hR 5.8874e-04 hT 5.8870e-04 k<=K2 only 0.0024661 with bulk rest 0.0028197 with wall rest (2,0) 0.0029376
+r 0.02000 hR 5.8859e-04 hT 5.8858e-04 k<=K2 only 0.0024655 with bulk rest 0.0028191 with wall rest (2,0) 0.0029370
+r 0.10000 hR 5.8864e-04 hT 5.8858e-04 k<=K2 only 0.0024656 with bulk rest 0.0028193 with wall rest (2,0) 0.0029372
+r 0.30000 hR 5.8889e-04 hT 5.8822e-04 k<=K2 only 0.0024658 with bulk rest 0.0028195 with wall rest (2,0) 0.0029374
+r 0.50000 hR 5.8953e-04 hT 5.8726e-04 k<=K2 only 0.0024662 with bulk rest 0.0028199 with wall rest (2,0) 0.0029378
+r 0.80000 hR 5.9551e-04 hT 5.8127e-04 k<=K2 only 0.0024746 with bulk rest 0.0028283 with wall rest (2,0) 0.0029462
+r 0.94450 hR 6.3509e-04 hT 5.5605e-04 k<=K2 only 0.0025499 with bulk rest 0.0029036 with wall rest (2,0) 0.0030215
+r 0.98030 hR 7.5744e-04 hT 4.9113e-04 k<=K2 only 0.0028009 with bulk rest 0.0031546 with wall rest (2,0) 0.0032725
+r 0.99000 hR 9.0518e-04 hT 3.3925e-04 k<=K2 only 0.0030014 with bulk rest 0.0033551 with wall rest (2,0) 0.0034730
+r 0.99500 hR 1.0298e-03 hT 1.6355e-04 k<=K2 only 0.0031041 with bulk rest 0.0034578 with wall rest (2,0) 0.0035757
+r 0.99800 hR 1.0936e-03 hT 3.3940e-05 k<=K2 only 0.0031013 with bulk rest 0.0034550 with wall rest (2,0) 0.0035729
+r 0.99975 hR 1.1036e-03 hT 5.5799e-07 k<=K2 only 0.0030825 with bulk rest 0.0034362 with wall rest (2,0) 0.0035541
+r 1.00000 hR 1.1027e-03 hT 8.2079e-32 k<=K2 only 0.0030795 with bulk rest 0.0034331 with wall rest (2,0) 0.0035510
