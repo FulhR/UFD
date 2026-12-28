@@ -64,6 +64,17 @@ class ReaderTests(unittest.TestCase):
             self.assertFalse(ok(wrong), wrong)
 
 
+    def test_a_reading_with_its_reason(self):
+        text = "No pile further than 4 m on either side, at most 30 milliohm, and 12 furlongs."
+        side = {"of": "property", "name": "x", "low": "-4 m", "high": "4 m", "quote": "No pile further than 4 m on either side"}
+        self.assertFalse(reader.verify([side], text)[0])
+        good, _ = reader.verify([side | {"why": "either side"}], text)
+        self.assertEqual((good[0]["low"], good[0]["high"], good[0]["unit"]), (-4, 4, "m"))
+        self.assertEqual(reader.convert(30, "milliohm", "ohm")[0], 0.03)
+        _, bad = reader.verify([{"of": "result", "name": "z", "high": "12 furlongs", "quote": "12 furlongs"}], text)
+        self.assertIn("not known", bad[0]["why"])
+
+
 class BeginTests(unittest.TestCase):
     def simulator(self, code):
         folder = tempfile.TemporaryDirectory()
@@ -164,6 +175,43 @@ class BeginTests(unittest.TestCase):
         sim = begin.Simulator(path)
         self.assertTrue(begin.adopt_shape(sim, begin.Probe(sim, 0), {}))
         self.assertEqual({k: sorted(v) for k, v in sim.kinds.items()}, {"pipe": ["length"], "bend": ["angle", "radius"]})
+
+    def test_a_kind_that_needs_another_one(self):
+        path = self.simulator("""
+            def mount(layers, mass):
+                soft = weight = 0.0
+                for layer in layers:
+                    if layer["type"] == "rubber":
+                        soft += layer["thickness"]
+                    elif layer["type"] == "steel":
+                        weight += layer["thickness"]
+                    else:
+                        raise ValueError("unknown layer")
+                if not soft:
+                    raise ValueError("at least one rubber layer")
+                return {"shake": 1 / (soft * (mass + weight))}
+            """)
+        sim = begin.Simulator(path)
+        self.assertTrue(begin.adopt_shape(sim, begin.Probe(sim, 0), {}))
+        self.assertEqual(set(sim.kinds), {"rubber", "steel"})
+
+    def test_the_documentation_names_the_numbers_of_each_kind(self):
+        path = self.simulator("""
+            def trace(elements):
+                \"\"\"elements: ("lens", P) a lens of power P, ("gap", d) d mm of air\"\"\"
+                total = 0.0
+                for what, value in elements:
+                    if what == "lens":
+                        total += value ** 2
+                    elif what == "gap":
+                        total += 3 * value
+                    else:
+                        raise ValueError("unknown")
+                return {"total": total}
+            """)
+        sim = begin.Simulator(path)
+        self.assertTrue(begin.adopt_shape(sim, begin.Probe(sim, 0), {}))
+        self.assertEqual(sim.kinds, {"lens": ["P"], "gap": ["d"]})
 
     def test_objects_named_two_calls_away(self):
         path = self.simulator("""

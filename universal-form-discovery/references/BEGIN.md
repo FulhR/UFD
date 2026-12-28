@@ -50,8 +50,8 @@ A list of objects, or `{"claims": [...], "units": [...]}`:
 - `low` and `high` are written as in the text, with their unit: `"5 mm"`. The tool converts them. Give only one of them for "at most" and "at least".
 - `quote` is copied word for word. Keep it short, but include the number and the words that say what kind of limit it is.
 - `kind` is needed when a limit is only for one kind of part. Use the name of the class or the word that selects it.
-- `why` is for a limit of a result that the text gives in words without the number, such as "no layer may be stressed beyond what it can carry" when the simulator returns stress over strength. Write the number and, in `why`, how it follows from the words. The plan labels it `proposed`, so that the person confirms it.
-- `units` is for a unit that the tool does not find: `{"name": "loss", "unit": "dB", "quote": "transmission loss over the band [dB]"}`, copied from the simulator.
+- `why` is for a number that follows from the words but is not in them as the simulator needs it. Write the number as the simulator uses it and, in `why`, how it follows. The plan labels it `proposed`, so that the person confirms it. Examples: "4 m on either side" gives `"low": "-4 m"`, a diameter gives a radius, "40 %" gives 0.4 if the simulator returns a fraction, and "no layer may be stressed beyond what it can carry" gives a ratio of at most 1.
+- `units` is for a unit that the tool does not find: `{"name": "loss", "unit": "dB", "quote": "transmission loss over the band [dB]"}`, copied from the simulator. Your unit replaces the one that the tool read. If the words do not contain it, add `why`.
 - If the text does not give something, leave it out. The tool asks for it.
 
 Read what the tool answers before you go to the person. A refused claim, a number that is not explained or a unit that is not found are yours to correct, if the words of the text or of the simulator allow it. A fact that nobody gave is for the person.

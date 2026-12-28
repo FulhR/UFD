@@ -1285,18 +1285,25 @@ class Beginning:
                 return -sum(math.log1p(-r) if r > -1 else 1 + math.log(-r) for r in terms(d)[1] if r < 0)
             except (ValueError, ArithmeticError):
                 return -math.inf
+        turns = self.alternating()
         drawn = []
         for _ in range(max(600, self.budget // 10)):
             bases: dict = {}
-            drawn.append([(k, [draw((k, n), bases) for n in sim.kinds[k]]) for k in (rng.choice(list(sim.kinds)) for _ in range(rng.choice(counts)))])
+            row = rng.choice(turns) if turns and rng.random() < 0.4 else [rng.choice(list(sim.kinds)) for _ in range(rng.choice(counts))]
+            drawn.append([(k, [draw((k, n), bases) for n in sim.kinds[k]]) for k in row])
 
-        def best_of(aim, designs):
-            pool = sorted(((v, i, d) for i, d in enumerate(designs) if (v := aim(d)) > -math.inf), key=lambda p: -p[0])
-            return [p for i, p in enumerate(pool) if sum(len(q[2]) == len(p[2]) for q in pool[:i]) < max(2, 6 // len(counts))]  # a few of each count, so that one simple design does not hide the rest
+        def best_of(aim, designs, group, most):
+            """The best few of each group, so that one simple design does not hide the rest."""
+            pool, seen, out = sorted(((v, i, d) for i, d in enumerate(designs) if (v := aim(d)) > -math.inf), key=lambda p: -p[0]), {}, []
+            for v, _, d in pool:
+                seen[group(d)] = seen.get(group(d), 0) + 1
+                if seen[group(d)] <= most:
+                    out.append((v, d))
+            return out
 
-        def climb(aim, best, d, enough=math.inf):
+        def climb(aim, best, d, enough=math.inf, steps=1):
             width = 0.5
-            for _ in range(max(100, self.budget // 200)):
+            for _ in range(steps * max(100, self.budget // 200)):
                 if best >= enough:
                     break
                 trial = []
@@ -1316,10 +1323,11 @@ class Beginning:
                 else:
                     width = max(0.02, width * 0.97)
             return best, d
-        pool = [climb(value, v, d) for v, _, d in best_of(value, drawn)]
+        pool = [climb(value, v, d) for v, d in best_of(value, drawn, len, max(2, 6 // len(counts)))]
         if pool and all(order_kept(d) < 0 for _, d in pool):  # no design keeps the rules yet: look for one that does, whatever its goal
-            kept = [climb(order_kept, v, d, 0.0) for v, _, d in best_of(order_kept, drawn)]
-            pool += [climb(value, value(d), d) for v, d in kept if v >= 0]
+            kept = [climb(order_kept, v, d, 0.0, 3) for v, d in best_of(order_kept, drawn, lambda d: tuple(k for k, _ in d), 1)[:20]]
+            good = [climb(value, value(d), d) for v, d in kept if v >= 0]
+            pool = [p for p in good if order_kept(p[1]) >= 0] or [(value(d), d) for v, d in kept if v >= 0] or pool
         return max(pool, key=lambda p: p[0])[1] if pool else None
 
     def idle(self, score, windows) -> dict[str, str]:
@@ -1351,8 +1359,15 @@ class Beginning:
                 out[n] = "proportions"
         return out
 
+    def alternating(self) -> list[list[str]]:
+        """Two kinds of part in turns, short and as long as allowed: a stage and a cooler, a lens and a gap."""
+        kinds, (low, high) = list(self.sim.kinds), self.data["count"]
+        lengths = {n for n in (3, high if high % 2 else high - 1) if max(low, 2) <= n <= high}
+        rows = [[(a, b)[i % 2] for i in range(n)] for n in sorted(lengths) for a, b in itertools.permutations(kinds, 2)]
+        return rows[:6]
+
     def families(self, windows, score) -> list:
-        """The plainest rivals: one part of each kind, or the smallest count with equal parts."""
+        """The plainest rivals: one part of each kind, or the smallest count with equal parts, and two kinds in turns with equal parts of each."""
         out, low = [], self.data["count"][0]
         for kind, names in self.sim.kinds.items():
             fixed = {}
@@ -1363,6 +1378,8 @@ class Beginning:
                 elif low == 1 and self.sim.shape["shape"] != "numbers" and self.no_effect(kind, n, w, score):
                     fixed[n] = w["high"]
             out.append([[kind, fixed]] + [[kind, {n: fixed.get(n, "=1") for n in names}]] * (low - 1))
+        for row in self.alternating():
+            out.append([[k, {n: "=" + str(i % 2 + 1) for n in self.sim.kinds[k]} if i > 1 else {}] for i, k in enumerate(row)])
         return out
 
     def no_effect(self, kind, name, w, score) -> bool:
@@ -1414,6 +1431,10 @@ class Beginning:
         first = self.scout(windows, score, terms)
         if first is None:
             return {"state": "none"}
+        rows, rules = terms(first)
+        if rules and min(rules) >= 0 and min(rows) < -plan["unit"]:  # a broken rule has to cost more than the goal of a design that keeps them
+            plan["unit"] = -min(rows)
+            score, terms = scorer(sim, plan)
 
         def alike(key, d):
             """The sizes in a design that have the same unit as a number."""
@@ -1492,8 +1513,8 @@ class Beginning:
         free = {}
         if state == "settled":
             best, free = self.smaller(plan, windows, best, each)
-        idle = 0
-        for turn in range(8):  # each better design can narrow the ranges again
+        idle, again_at = 0, best["score"]
+        for turn in range(12):  # each better design can narrow the ranges again
             before = best["score"]
             limits = {k: dict(w) for k, w in windows.items()}
             for key, w in windows.items():  # a range much wider than needed makes every later search weaker
@@ -1525,6 +1546,9 @@ class Beginning:
                 else:
                     windows = limits
             idle = 0 if best["score"] - before > 0.01 * abs(before) else idle + 1
+            if state == "settled" and idle == 2 and not free and best["score"] - again_at > 0.1 * abs(again_at):  # it moved far, so the sizes deserve another look
+                best, free = self.smaller(plan, windows, best, each)
+                idle, again_at = 0, best["score"]
             if state != "settled" or idle == 2 or not any((w["open_high"] or w["open_low"]) and not w.get("share") for w in windows.values()):
                 break
         try:  # the best simple family of the first look is a better start than the plainest one
@@ -1539,6 +1563,14 @@ class Beginning:
         stuck = self.saturated(best, windows, score) | free
         if state in ("settled", "flat") and stuck:
             touched, state = stuck, "flat"
+        if data["rules"] and min(terms(best["design"])[1], default=0.0) < -1e-3:  # settle it a little deeper before saying that the rules cannot be kept
+            try:
+                spec = investigate.space_spec(rivals.Space(problem(sim, plan | {"mesh": None}), 0), best["layout"])
+                again = rivals.hunt(problem(sim, plan | {"mesh": None, "steep": 10 * STEEP, "rivals": plan["rivals"] + [spec]}), 3 * each, self.seed + 400)["strongest"]
+                if min(terms(again["design"])[1], default=0.0) >= -1e-3:
+                    best = again | {"score": score(again["design"])}
+            except (ValueError, KeyError, OverflowError):
+                pass
         # does the best design respect the rules?
         rows, rules = terms(best["design"])
         if rules and min(rules) < -1e-3:
@@ -1556,6 +1588,9 @@ class Beginning:
         while queue and tried < 8 * len(names):
             n, tried = queue.pop(0), tried + 1
             top = max((v[sim.kinds[k].index(n)] for k, v in best["design"] if n in sim.kinds[k]), default=0.0) / 10
+            floor, whole = max((windows[k, n]["low"] for k in plan["parts"] if n in plan["parts"][k] and not windows[k, n]["open_low"]), default=0.0), True
+            if top < 1.5 * floor and 10 * top > 2 * floor:  # not a tenth, but part of the way to the smallest size allowed
+                top, whole = math.sqrt(10 * top * floor), False
             parts = {k: {m: list(r) for m, r in row.items()} for k, row in plan["parts"].items()}
             for k, row in parts.items():
                 w = windows.get((k, n))
@@ -1588,12 +1623,17 @@ class Beginning:
                 elif gain > -2e-4:  # it costs nothing, so the modest size is as good, and smaller ones may be too
                     best = found if gain > 0 else best | {q: found[q] for q in ("design", "layout", "numbers", "family")}
                     queue.append(n)
-                elif gain > -0.01 and self.larger(plan, windows, best, n, each, tried):
+                elif gain > -0.01 and whole and self.larger(plan, windows, best, n, each, tried):
                     free |= {k: "larger" for k, w in windows.items() if k[1] == n and w["open_high"]}
+        for i, n in enumerate(names):
+            if any(k[1] == n for k in free) or any(w["low"] == 0 and not w["open_low"] for k, w in windows.items() if k[1] == n) or not any(n in self.sim.kinds[k] for k, _ in best["design"]):
+                continue
+            if self.larger(plan, windows, best, n, each, 50 + i):  # no size is large enough
+                free |= {k: "larger" for k, w in windows.items() if k[1] == n and w["open_high"]}
         return best, free
 
     def larger(self, plan, windows, best, n, each, seed) -> bool:
-        """Whether designs with a number from two to twenty times larger are at least as good."""
+        """Whether designs with a number from two to twenty times larger in every part are at least as good, and only a little better."""
         top = max(v[self.sim.kinds[k].index(n)] for k, v in best["design"] if n in self.sim.kinds[k])
         parts = {k: {m: list(r) for m, r in row.items()} for k, row in plan["parts"].items()}
         for k, row in parts.items():
@@ -1607,7 +1647,8 @@ class Beginning:
             found = rivals.hunt(problem(self.sim, plan | {"parts": parts, "rivals": [[[k, {}] for k, _ in best["design"]]], "mesh": None}), each, self.seed + 300 + seed)["strongest"]
         except (ValueError, OverflowError):
             return False
-        return found["score"] >= best["score"] - 2e-4 * abs(best["score"])
+        gain = (found["score"] - best["score"]) / max(abs(best["score"]), 1e-300)
+        return -2e-4 <= gain <= 0.05
 
     def reach(self) -> dict | None:
         """An exact result that is a pure power of a common factor of one number that nobody limits, for each count of parts."""
@@ -1778,10 +1819,12 @@ class Beginning:
         elif found["state"] == "none":
             plan.lack("rules", "No design that respects every rule was found. A rule or a range may be wrong, or the allowed designs are very few", None)
         elif found["state"] in ("settled", "flat"):
+            margins = scorer(self.sim, found["plan"])[1](found["best"]["design"])[1]
+            pushed = bool(margins) and min(margins) < 1e-2  # a rule is just met, so something does push back
             for n in dict.fromkeys(n for _, n in found["windows"]):
                 rows = [(v[self.sim.kinds[k].index(n)], found["windows"][k, n]) for k, v in found["best"]["design"] if n in self.sim.kinds[k]]
                 own = all(self.domain[k][e] > -math.inf for k in self.domain if k[1] == n for e in ("low",)) and not any(k[1] == n and r["low"] is not None for k, r in self.said.items())
-                if rows and own and not any(w.get("share") for _, w in rows) and all(v <= w["low"] + 1e-3 * (w["high"] - w["low"]) for v, w in rows) and n not in data["shares"]:
+                if rows and own and not pushed and not any(w.get("share") for _, w in rows) and all(v <= w["low"] + 1e-3 * (w["high"] - w["low"]) for v, w in rows) and n not in data["shares"]:
                     plan.lack("rules", f"The best design makes every {n} as small as the simulator accepts, {tell(rows[0][1]['low'])}, so it does nothing. A rule about what the design must achieve is missing",
                               "  or  ".join(f"The {_words(o)} must be at least (or at most) ... {self.names[o]['unit'] or ''}".rstrip() + "." for o in self.outputs if o != data["goal"]["name"]) or None, [n] + [o for o in self.outputs if o != data["goal"]["name"]])
         if found["state"] == "broken":
