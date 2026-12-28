@@ -481,6 +481,7 @@ For short tasks, answer directly and keep only the necessary controls. Never inf
 Generate a consolidated Markdown snapshot with the plan, rival hypotheses, success and failure criteria, the full claim/evidence graph, decisions and the ledger's integrity state:
 
 ```bash
+python tools/ufd_engine.py init templates/research-plan.example.json ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 ```
 
@@ -568,6 +569,15 @@ specification and --out, then check the report against that same input
 using --verify. Inspect the modeling assumptions separately. Never infer
 an impossibility from a resource limit or extend the result to an
 undeclared physical or biological system.
+
+### Exact balance, sensors and gentle control
+
+When a decision depends on a measurement, read references/EXACT_CONTROL.md.
+Use sensor_value for the least worst error with and without a sensor,
+ambiguous_control for a fixed tolerance, minimum_rate for the control that
+changes most slowly with its reading, and beam_wrench for force and torque of
+ideal beams. They are models of tools/ufd_certify.py. Do not check only the
+middle of a reading range or scenarios in pairs: both can give a wrong answer.
 
 ### Automatic reformulation
 

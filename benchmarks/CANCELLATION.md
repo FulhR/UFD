@@ -4,6 +4,8 @@
 
 **Answer.** Goal met. In 18 reserved cases of six new fields the new version is right in **18** and the published one in **6**. The new version needs the signed error of each point. Without it, it is right in 8.
 
+**Correction, 2026-12-28.** The [final engine](TWO_KINDS.md) found a stronger rival in `springs 2`: the gain is 53.7%, not 84.0%. With it the 18 below would be 17. The final engine is also right in 17, with `springs 0` wrong ([rows](cancellation_results/again.json)).
+
 [Protocol](CANCELLATION_PROTOCOL.md) · [Program](cancellation.py) · [How to use it](../universal-form-discovery/references/AUTONOMY.md)
 
 ## Why coils failed

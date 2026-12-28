@@ -266,7 +266,7 @@ def main() -> int:
             return 1
         print("Representation tournament artifact: PASS")
         return 0
-    except (OSError, ValueError, TypeError, KeyError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as exc:
         print("ERROR: " + str(exc), file=sys.stderr)
         return 2
 

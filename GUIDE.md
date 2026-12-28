@@ -31,7 +31,8 @@ Run `python tools/ufd_certify.py --out checks.json` to solve seven examples.
 Then use `python tools/ufd_certify.py --verify checks.json` to check witnesses
 and contradictions without running the solver. For custom cases, pass the
 same original input file before either option. The command covers bounded
-shared controls, uncertain scalar gains and ideal planar beam balance.
+shared controls, uncertain scalar gains and ideal planar beam balance. It also
+finds [the worth of a sensor, the gentlest control and 3D beam balance](universal-form-discovery/references/EXACT_CONTROL.md).
 [Guide, proofs and limits](universal-form-discovery/references/CERTIFICATES.md).
 
 ## Mathematical checks
@@ -75,6 +76,7 @@ and [raw results](benchmarks/results/) for evaluation costs and limitations.
 python -m unittest discover -s tests -v
 python tools/ufd_check.py
 python tools/ufd_engine.py validate templates/research-plan.example.json
+python tools/ufd_engine.py init templates/research-plan.example.json ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_search.py compare templates/optimization.example.json --out ./research/scalar-comparison.json
 python tools/ufd_search.py verify ./research/scalar-comparison.json

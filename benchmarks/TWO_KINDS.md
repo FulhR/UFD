@@ -66,9 +66,10 @@ All of them are cases already seen, so they only show whether something got wors
 | Test | Before | Now |
 |---|---:|---:|
 | [Rules that conflict](CONFLICTING_RULES.md), with `terms` | 16 of 18 | 18 of 18 |
-| [Problems that cancel errors](CANCELLATION.md) | 18 of 18 | CANC of 18 |
+| [Problems that cancel errors](CANCELLATION.md) | 17 of 18 | 17 of 18 |
 | [Missing rivals](AUTONOMY.md), third round | 52 of 53 | 52 of 53, no false alarm in 27 |
 
+- In `springs 2`, of the problems that cancel errors, it finds a stronger rival, and the gain falls from 84.0% to 53.7%. So the published 18 of 18 is 17 with what is known today. The final engine is right there, but it misses the best rival in `springs 0`.
 - In `antenna 0` it finds a stronger rival than all those known, and the gain falls from 4.2% to 2.4%. So the published result of that test, 17 of 18, is 16 with what is known today, and 17 instead of 18 without `terms`.
 - The missing rivals were run with the first engine joined with the change for coils. The later steps do not touch that search.
 - Of the 36 whole investigations of [the older test](AUTONOMY.md) only 6 were repeated, because each one takes more than ten minutes with its referee. Two reactors keep their right answer. Two coatings keep the verdict, but the gain is too low: 14.9% where the best known is 19.4%, and 10.3% where it is 19.3%. Coatings already failed in 3 of 6 cases before. Two coils have no errors declared and are still wrong or undecided.

@@ -340,7 +340,7 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("; ".join(issues))
         print(explain(artifact))
         return 0
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, ArithmeticError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
 

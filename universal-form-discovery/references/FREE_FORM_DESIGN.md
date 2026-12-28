@@ -20,7 +20,7 @@ python tools/ufd.py verify research/cage.json
 7. **Carve.** Removes blocks while the total loss stays below `simplify`.
 8. **Recheck and tolerance.** Measures on a third mesh, and with small errors in every current.
 
-Each step is stored with its score and the reason for the decision. `verify` computes the ideal fields, the certificate and the coils again. It does not repeat the search.
+Each step is stored with its score and the reason for the decision. `verify` computes the ideal fields, the certificate, the coils, their real units and the rival again. It does not repeat the search, the trials with wrong currents or the loss without each part.
 
 ## Laws
 

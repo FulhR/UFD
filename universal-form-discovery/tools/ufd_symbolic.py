@@ -1090,7 +1090,7 @@ def main() -> int:
         else:
             print(payload, end="")
         return 0
-    except (OSError, json.JSONDecodeError, ValueError, TypeError) as exc:
+    except (OSError, ValueError, TypeError, ArithmeticError) as exc:
         print("ERROR: " + str(exc), file=sys.stderr)
         return 2
 

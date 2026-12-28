@@ -1,0 +1,528 @@
+{
+  "cases": [
+    {
+      "id": "separated",
+      "tool": "ambiguous_control",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "0",
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              2
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ],
+        "reading_intervals": [
+          [
+            "-49999999999999999999/100000000000000000000",
+            "49999999999999999999/100000000000000000000"
+          ],
+          [
+            "50000000000000000001/100000000000000000000",
+            "149999999999999999999/100000000000000000000"
+          ],
+          [
+            "150000000000000000001/100000000000000000000",
+            "249999999999999999999/100000000000000000000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "contact_fails",
+      "tool": "ambiguous_control",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "49999999999999999999/100000000000000000000",
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              2
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ],
+        "reading_intervals": [
+          [
+            "-1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "3/2"
+          ],
+          [
+            "3/2",
+            "5/2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "contact_limit",
+      "tool": "ambiguous_control",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "1/2",
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              2
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ],
+        "reading_intervals": [
+          [
+            "-1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "3/2"
+          ],
+          [
+            "3/2",
+            "5/2"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "overlap",
+      "tool": "ambiguous_control",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "1/2",
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              2
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ],
+        "reading_intervals": [
+          [
+            "-99999999999999999999/100000000000000000000",
+            "99999999999999999999/100000000000000000000"
+          ],
+          [
+            "1/100000000000000000000",
+            "199999999999999999999/100000000000000000000"
+          ],
+          [
+            "100000000000000000001/100000000000000000000",
+            "299999999999999999999/100000000000000000000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "triple_fails",
+      "tool": "ambiguous_control",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "99999999999999999999/100000000000000000000",
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              2
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ],
+        "reading_intervals": [
+          [
+            "-1",
+            "1"
+          ],
+          [
+            "0",
+            "2"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "triple_limit",
+      "tool": "ambiguous_control",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "1",
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              2
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ],
+        "reading_intervals": [
+          [
+            "-1",
+            "1"
+          ],
+          [
+            "0",
+            "2"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "perfect",
+      "tool": "ambiguous_control",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "0",
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              2
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ],
+        "possible_signals": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ambiguous",
+      "tool": "ambiguous_control",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "0",
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              2
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ],
+        "possible_signals": [
+          [
+            "A"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ambiguous_limit",
+      "tool": "ambiguous_control",
+      "input": {
+        "bounds": [
+          [
+            0,
+            1
+          ]
+        ],
+        "tolerance": "1/2",
+        "scenarios": [
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              3
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              2
+            ]
+          },
+          {
+            "matrix": [
+              [
+                4
+              ]
+            ],
+            "target": [
+              1
+            ]
+          }
+        ],
+        "possible_signals": [
+          [
+            "A"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B"
+          ]
+        ]
+      }
+    }
+  ]
+}
