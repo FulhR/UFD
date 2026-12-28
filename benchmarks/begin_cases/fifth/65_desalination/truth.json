@@ -1,0 +1,13 @@
+{"goal": {"result": "specific_energy", "way": "min"},
+ "limits": [
+  {"of": "result", "name": "product_flow", "low": 75, "high": null},
+  {"of": "result", "name": "product_salinity", "low": null, "high": 0.4},
+  {"of": "result", "name": "peak_pressure", "low": null, "high": 60},
+  {"of": "total", "name": "area", "low": null, "high": 3000},
+  {"of": "count", "name": "count", "low": null, "high": 3},
+  {"of": "condition", "name": "feed_flow", "low": 100, "high": 100},
+  {"of": "condition", "name": "feed_salinity", "low": 10, "high": 10},
+  {"of": "condition", "name": "temperature", "low": 20, "high": 20}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "condition", "name": "feed_salinity"}}

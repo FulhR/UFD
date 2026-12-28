@@ -1,0 +1,9 @@
+{"goal": {"result": "phase_error", "way": "min"},
+ "limits": [
+  {"of": "count", "name": "count", "low": null, "high": 4},
+  {"of": "condition", "name": "f_start", "low": 20, "high": 20},
+  {"of": "condition", "name": "f_stop", "low": 5000, "high": 5000},
+  {"of": "condition", "name": "wanted_phase", "low": -45, "high": -45}],
+ "same": ["total_capacitance"],
+ "ordered": false,
+ "removed": {"topic": "condition", "name": "f_stop"}}

@@ -1,0 +1,13 @@
+{"goal": {"result": "hoop_mass", "way": "min"},
+ "limits": [
+  {"of": "condition", "name": "inner_radius", "low": 0.05, "high": 0.05},
+  {"of": "condition", "name": "outer_radius", "low": 0.07, "high": 0.07},
+  {"of": "condition", "name": "pressure", "low": 250e6, "high": 250e6},
+  {"of": "result", "name": "barrel_stress", "low": null, "high": 360e6},
+  {"of": "result", "name": "hoop_stress", "low": null, "high": 480e6},
+  {"of": "result", "name": "heating", "low": null, "high": 200.0},
+  {"of": "property", "name": "thicknesses", "low": 0.008, "high": null},
+  {"of": "count", "name": "count", "low": 1, "high": 3}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "goal", "name": "hoop_mass"}}

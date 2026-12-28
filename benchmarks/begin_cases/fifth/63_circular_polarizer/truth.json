@@ -1,0 +1,9 @@
+{"goal": {"result": "wrong_hand", "way": "min"},
+ "limits": [
+  {"of": "property", "name": "thickness", "low": 0.2, "high": 0.8},
+  {"of": "count", "name": "count", "low": null, "high": 3},
+  {"of": "condition", "name": "band_start", "low": 450, "high": 450},
+  {"of": "condition", "name": "band_end", "low": 700, "high": 700}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "count"}}

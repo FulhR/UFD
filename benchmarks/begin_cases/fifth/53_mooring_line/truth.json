@@ -1,0 +1,12 @@
+{"goal": {"result": "cost", "way": "min"},
+ "limits": [
+  {"of": "condition", "name": "pull", "low": 400.0, "high": 400.0},
+  {"of": "condition", "name": "water_depth", "low": 110.0, "high": 110.0},
+  {"of": "result", "name": "grounded", "low": 20.0, "high": null},
+  {"of": "result", "name": "rope_grounded", "low": null, "high": 0.0},
+  {"of": "result", "name": "safety", "low": 3.0, "high": null},
+  {"of": "property", "name": "diameter", "kind": "Chain", "low": 0.03, "high": 0.09},
+  {"of": "property", "name": "diameter", "kind": "Rope", "low": 0.05, "high": 0.16}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "condition", "name": "water_depth"}}
