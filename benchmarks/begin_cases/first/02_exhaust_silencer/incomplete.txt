@@ -1,0 +1,7 @@
+Silencer for the generator set
+- What we want: as much transmission loss as possible at the worst frequency between 120 and 480 Hz (not the average, the worst one).
+- Exhaust gas is at 350 degC when it gets there.
+- Space under the canopy: the tubes and chambers together may be at most 0.70 m long.
+- Side resonators are allowed. Necks 10 to 40 mm in diameter and 10 to 60 mm long, cavities from 0.1 to 1.5 litres.
+- No more than 5 elements in all, the welder charges for each one.
+- For information: the engine is a four-cylinder running at 1500 rpm and the pipe before and after is the usual 50 mm.

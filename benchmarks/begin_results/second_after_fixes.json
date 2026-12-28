@@ -1,0 +1,607 @@
+[
+ {
+  "case": "11_stepped_strut",
+  "description": {
+   "ready": true,
+   "wanted": 5,
+   "lost": [],
+   "claims": 5,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "length between 0.05 and 1: it was widened until the best design no longer leaned on an end that nobody gave",
+    "diameter between 0.005 and 1: it was widened until the best design no longer leaned on an end that nobody gave",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The rods we sell today are 28 mm thick",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "cost about 40 euros",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 1.2613055093974457,
+    "own": 1.2660411277704982,
+    "design": [
+     [
+      "step",
+      [
+       0.14673210175080348,
+       0.05
+      ]
+     ],
+     [
+      "step",
+      [
+       0.22606421903516705,
+       0.06852154335818048
+      ]
+     ],
+     [
+      "step",
+      [
+       1.0798167562162215,
+       0.08246984091069673
+      ]
+     ],
+     [
+      "step",
+      [
+       0.21271123501204808,
+       0.06583284449388026
+      ]
+     ],
+     [
+      "step",
+      [
+       0.13467568798575977,
+       0.05
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "lengths"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as length gets smaller. A rule is missing. squash_stress grows at the same time"
+   ],
+   "false": [],
+   "claims": 4
+  },
+  "agent": {
+   "description": {
+    "claims": 4,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 3,
+    "false": []
+   }
+  },
+  "seconds": 17.50516578099996
+ },
+ {
+  "case": "12_road_pavement",
+  "description": {
+   "ready": false,
+   "wanted": 9,
+   "lost": [
+    {
+     "of": "result",
+     "name": "stress_ratio",
+     "low": null,
+     "high": 1
+    }
+   ],
+   "claims": 8,
+   "false": [],
+   "missing": [
+    "A claim was refused: 1 is not in the quote. Claim: {\"of\": \"result\", \"name\": \"stress_ratio\", \"high\": \"1\", \"quote\": \"no layer may be stressed beyond what it can carry\"}"
+   ],
+   "proposed": [],
+   "not_used": [
+    {
+     "quote": "The road is 1.2 km long and 7 m wide",
+     "why": "the agent says that it is not a rule"
+    }
+   ]
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "subgrade_modulus"
+   },
+   "missing": [
+    "A claim was refused: 1 is not in the quote. Claim: {\"of\": \"result\", \"name\": \"stress_ratio\", \"high\": \"1\", \"quote\": \"no layer may be stressed beyond what it can carry\"}",
+    "The value of subgrade_modulus is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 8,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 7,
+    "false": []
+   }
+  },
+  "seconds": 0.2732987890003642
+ },
+ {
+  "case": "13_antireflection_coating",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "below 8 nm a film comes out patchy",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The window is a disc of 40 mm, 3 mm thick",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 5.516010656996642,
+    "own": 5.516010656996642,
+    "design": [
+     [
+      "magnesium_fluoride",
+      [
+       95.40098908661386
+      ]
+     ],
+     [
+      "titania",
+      [
+       118.73852533971967
+      ]
+     ],
+     [
+      "magnesium_fluoride",
+      [
+       35.235649818950414
+      ]
+     ],
+     [
+      "titania",
+      [
+       12.212908802882229
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "mean_reflectance"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 10.589858981999896
+ },
+ {
+  "case": "14_wall_absorber",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The wall itself is 8 m by 3 m",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.881374549974692,
+    "own": 0.8767684020373292,
+    "design": [
+     [
+      "Wool",
+      [
+       0.022499999998361934,
+       14000.0
+      ]
+     ],
+     [
+      "Wool",
+      [
+       0.022499999998361934,
+       14000.0
+      ]
+     ],
+     [
+      "Wool",
+      [
+       0.022499999998361934,
+       14000.0
+      ]
+     ],
+     [
+      "Wool",
+      [
+       0.022499999998361934,
+       25000.0
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "mean_absorption"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 19.989343794999968
+ },
+ {
+  "case": "15_air_compressor",
+  "description": {
+   "ready": true,
+   "wanted": 7,
+   "lost": [],
+   "claims": 7,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "A design may have up to 6 parts. Nobody gave a limit",
+    "Nobody limits ratio. In the best simple design it goes from 2.28172 to 2.28172 and adds up to 9.12689. Check that this can be made",
+    "Nobody limits area. In the best simple design it goes from 13.6866 to 13.6866 m2 and adds up to 54.7465. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "Our old machine ran with two stages and used 330 kW",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.5073918088231946,
+    "own": 0.5073922251763868,
+    "design": [
+     [
+      "stage",
+      [
+       2.2817020524468985,
+       14.870312923813454
+      ]
+     ],
+     [
+      "stage",
+      [
+       2.2817020524468985,
+       14.659411721403037
+      ]
+     ],
+     [
+      "stage",
+      [
+       2.2817020524468985,
+       14.659411721403037
+      ]
+     ],
+     [
+      "stage",
+      [
+       2.2817020524468985,
+       5.389450808856943
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "delivery_pressure"
+   },
+   "missing": [
+    "The best design makes every ratio as small as the simulator accepts, 1, so it does nothing. A rule about what the design must achieve is missing"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 4.218454137000208
+ },
+ {
+  "case": "16_transistor_amplifier",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits current. In the best simple design it goes from 0.000128179 to 0.000270247 A and adds up to 0.000548463. Check that this can be made",
+    "Nobody limits resistor. In the best simple design it goes from 1477.38 to 3599.07 ohm and adds up to 6820.43. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The probe itself works at 1 MHz",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 1.8412489007419195,
+    "own": 2.221378072671822,
+    "design": [
+     [
+      "stage",
+      [
+       0.0002710938484345432,
+       3432.7548582971076
+      ]
+     ],
+     [
+      "stage",
+      [
+       9.379689457949533e-05,
+       1477.378458817568
+      ]
+     ],
+     [
+      "stage",
+      [
+       0.00013529926281180112,
+       2858.030209583858
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "source_resistance"
+   },
+   "missing": [
+    "The value of source_resistance is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 7
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 2.7892803699996875
+ },
+ {
+  "case": "17_heat_sink",
+  "description": {
+   "ready": true,
+   "wanted": 7,
+   "lost": [],
+   "claims": 7,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits spacing. In the best simple design it goes from 0.00925591 to 0.00925591 m. Check that this can be made",
+    "Nobody limits fin_thickness. In the best simple design it goes from 0.0012 to 0.0012 m. Check that this can be made",
+    "Nobody limits fin_height. In the best simple design it goes from 0.045 to 0.045 m. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The electronics are rated for 85 \u00b0C, but any reasonable design is far from that",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.3106631134892486,
+    "own": 0.3106631134892486,
+    "design": [
+     [
+      "heat_sink",
+      [
+       0.009255888962409626,
+       0.0012,
+       0.045
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "fin_height"
+   },
+   "missing": [
+    "The goal approaches its best value as fin_height gets larger, and nothing says how far to go. A rule is missing. mass grows, fin_efficiency falls at the same time"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 1.9271911199998613
+ },
+ {
+  "case": "18_footbridge_dampers",
+  "description": {
+   "ready": true,
+   "wanted": 7,
+   "lost": [],
+   "claims": 7,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits frequency. In the best simple design it goes from 1.86087 to 1.86087 Hz. Check that this can be made",
+    "Nobody limits damping_ratio. In the best simple design it goes from 0.0862121 to 0.0862121. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "Joggers run between 2.2 and 2.8 steps per second and the span is 52 m",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 1.2038368901630623,
+    "own": 1.1999824943080695,
+    "design": [
+     [
+      "damper",
+      [
+       177.18962080154415,
+       1.7867937313935993,
+       0.06145778307239359
+      ]
+     ],
+     [
+      "damper",
+      [
+       177.18962080154415,
+       1.7867937313935993,
+       0.057383741738011626
+      ]
+     ],
+     [
+      "damper",
+      [
+       404.84497404641945,
+       1.9387429107827925,
+       0.06145778307239359
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "mass"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as mass gets larger. A rule is missing"
+   ],
+   "false": [],
+   "claims": 5
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 15.4690020070002
+ }
+]

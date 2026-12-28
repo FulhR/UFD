@@ -1,0 +1,11 @@
+{"goal": {"result": "cost", "way": "min"},
+ "limits": [{"of": "condition", "name": "wheel_load", "low": 50000, "high": 50000},
+            {"of": "condition", "name": "subgrade_modulus", "low": 4e7, "high": 4e7},
+            {"of": "result", "name": "rutting_life", "low": 2e7, "high": null},
+            {"of": "result", "name": "stress_ratio", "low": null, "high": 1},
+            {"of": "total", "name": "thickness", "low": 0.55, "high": null},
+            {"of": "property", "name": "thickness", "low": 0.04, "high": null},
+            {"of": "count", "name": "count", "low": null, "high": 4}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "condition", "name": "subgrade_modulus"}}

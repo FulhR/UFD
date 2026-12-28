@@ -1,0 +1,6 @@
+[{"of": "goal", "name": "buckling_load", "way": "max", "quote": "takes the highest load before it buckles"},
+ {"of": "same", "name": "volume", "quote": "compared for the same volume of steel"},
+ {"of": "total", "name": "lengths", "low": "1.8 m", "high": "1.8 m", "quote": "The rod is 1.8 m from pin to pin, all steps added together"},
+ {"of": "count", "name": "count", "high": "five", "quote": "the lathe shop accepts five steps at most"},
+ {"of": "none", "quote": "The rods we sell today are 28 mm thick"},
+ {"of": "none", "quote": "cost about 40 euros"}]

@@ -1,0 +1,11 @@
+{"goal": {"result": "spot_radius", "way": "min"},
+ "limits": [{"of": "condition", "name": "wavelength", "low": 1064, "high": 1064},
+            {"of": "condition", "name": "waist", "low": 0.7, "high": 0.7},
+            {"of": "total", "name": "length", "low": 520, "high": 520, "kind": "Space"},
+            {"of": "result", "name": "working_distance", "low": 110, "high": null},
+            {"of": "result", "name": "widest_on_lens", "low": null, "high": 6},
+            {"of": "count", "name": "count", "low": null, "high": 3, "kind": "Lens"},
+            {"of": "property", "name": "focal_length", "low": 30, "high": 400, "kind": "Lens"}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "condition", "name": "wavelength"}}

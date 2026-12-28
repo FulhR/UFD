@@ -1,0 +1,10 @@
+{"goal": {"result": "mean_reflectance", "way": "min"},
+ "limits": [{"of": "condition", "name": "glass_index", "low": 1.52, "high": 1.52},
+            {"of": "condition", "name": "band_start", "low": 420, "high": 420},
+            {"of": "condition", "name": "band_end", "low": 680, "high": 680},
+            {"of": "count", "name": "count", "low": null, "high": 4},
+            {"of": "property", "name": "thickness_nm", "low": 8, "high": null},
+            {"of": "total", "name": "thickness_nm", "low": null, "high": 350}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "goal", "name": "mean_reflectance"}}

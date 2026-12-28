@@ -1,0 +1,6 @@
+{"goal": {"result": "discharge", "way": "max"},
+ "limits": [{"of": "condition", "name": "bed_slope", "low": 0.0004, "high": 0.0004},
+            {"of": "property", "name": "side_slope", "low": 1.5, "high": 3}],
+ "same": ["area"],
+ "ordered": null,
+ "removed": {"topic": "limit", "name": "area"}}

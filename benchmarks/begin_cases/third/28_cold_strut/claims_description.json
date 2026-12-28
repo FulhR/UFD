@@ -1,0 +1,77 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "power",
+   "way": "min",
+   "quote": "What we pay for is the electricity of the refrigerators, so make that as small as you can"
+  },
+  {
+   "of": "condition",
+   "name": "length",
+   "low": "30 cm",
+   "high": "30 cm",
+   "quote": "Each one is 30 cm long"
+  },
+  {
+   "of": "condition",
+   "name": "section",
+   "low": "4 cm2",
+   "high": "4 cm2",
+   "quote": "has 4 cm2 of steel"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "2",
+   "quote": "We may put cooled clamps on it, two at most"
+  },
+  {
+   "of": "property",
+   "name": "temperatures",
+   "low": "15 K",
+   "quote": "The machines we have in mind for the clamps do not go below 15 K"
+  },
+  {
+   "of": "none",
+   "quote": "There are eight identical struts, one is enough for the calculation"
+  }
+ ],
+ "units": [
+  {
+   "name": "positions",
+   "unit": "m",
+   "quote": "distance of each clamp from the warm end (m)"
+  },
+  {
+   "name": "temperatures",
+   "unit": "K",
+   "quote": "temperature at which each clamp is held (K)"
+  },
+  {
+   "name": "length",
+   "unit": "m",
+   "quote": "of the strut between the warm and the cold end (m)"
+  },
+  {
+   "name": "section",
+   "unit": "m2",
+   "quote": "area of steel (m2)"
+  },
+  {
+   "name": "cold_leak",
+   "unit": "W",
+   "quote": "'cold_leak' in W"
+  },
+  {
+   "name": "clamp_heat",
+   "unit": "W",
+   "quote": "'clamp_heat' in W"
+  },
+  {
+   "name": "power",
+   "unit": "W",
+   "quote": "'power' in W"
+  }
+ ]
+}

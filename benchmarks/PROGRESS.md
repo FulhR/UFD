@@ -464,3 +464,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What we learned.** The limit was the amount of data and not the rule. A better rule with the same data found no more mistakes.
 
 **Next priority.** Use it on a real design with random data, and let `ufd_investigate` pass such a function to the red team.
+
+## 2026-12-28 · Begin from a simulator
+
+**Question.** Can UFD write its own problem from an ordinary simulator and a description, and say what it cannot know?
+
+**Result.** [Protocol](BEGIN_PROTOCOL.md) · [Results](BEGIN.md). Not reliably. In the third round 0 of 75 facts were false (target met), but 41 of 52 were recovered, 6 of 8 missing facts named and 3 of 8 starts as good as the problem written by hand.
+
+**What went wrong.** Reading free text by rules invented facts, so an agent reads and the tool checks. The third round failed on classes behind two calls, exact results, and ranges that shrank too early. All but the coils and one missing limit are corrected on the same cases, without new evidence.
+
+**Next priority.** Measure the corrected tool on problems written by people.

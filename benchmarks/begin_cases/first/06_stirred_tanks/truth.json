@@ -1,0 +1,8 @@
+{"goal": {"result": "conversion", "way": "max"},
+ "limits": [{"of": "count", "name": "count", "low": null, "high": 3},
+            {"of": "total", "name": "volumes", "low": null, "high": 5},
+            {"of": "condition", "name": "flow", "low": 2.5, "high": 2.5},
+            {"of": "property", "name": "temperatures", "low": 293.15, "high": 403.15}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "volumes"}}

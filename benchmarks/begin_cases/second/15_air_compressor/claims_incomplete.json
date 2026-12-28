@@ -1,0 +1,38 @@
+[
+ {
+  "of": "goal",
+  "name": "yearly_cost",
+  "way": "min",
+  "quote": "the lowest total cost per year"
+ },
+ {
+  "of": "condition",
+  "name": "flow",
+  "low": "0.6 kg/s",
+  "high": "0.6 kg/s",
+  "quote": "compressed air, 0.6 kg/s of it"
+ },
+ {
+  "of": "condition",
+  "name": "inlet_temperature",
+  "low": "20 °C",
+  "high": "20 °C",
+  "quote": "taken from the yard at 20 °C"
+ },
+ {
+  "of": "result",
+  "name": "hottest",
+  "high": "160 °C",
+  "quote": "does not tolerate more than 160 °C at the outlet of any stage"
+ },
+ {
+  "of": "result",
+  "name": "delivery_temperature",
+  "high": "35 °C",
+  "quote": "the dryer downstream takes air at up to 35 °C"
+ },
+ {
+  "of": "none",
+  "quote": "Our old machine ran with two stages and used 330 kW"
+ }
+]

@@ -721,6 +721,8 @@ def _leap(space: Space, limit: int, deadline: int) -> None:
         parent = layout
         for _ in range(space.rng.randint(2, 3)):
             options = [(name, c) for name, c in space.changes(layout)]
+            if not options:  # one part, no usual values: there is nothing to change
+                break
             name, changed = space.rng.choice(options)
             new, origin = space.tidy(changed)
             u, layout = space.starts(new, layout, u, origin, 1)[0], new

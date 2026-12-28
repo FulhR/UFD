@@ -1,0 +1,575 @@
+[
+ {
+  "case": "21_canal",
+  "description": {
+   "ready": true,
+   "wanted": 4,
+   "lost": [],
+   "claims": 4,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits bottom_width. In the best simple design it goes from 6.70662 to 6.70662 m. Check that this can be made",
+    "Nobody limits depth. In the best simple design it goes from 11.0752 to 11.0752 m. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "some 3 km of it",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The old canal next door is about 2 m deep",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "to 1 vertical",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "to 1. The old canal",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 8.471260738954307,
+    "own": 8.471260738954296,
+    "design": [
+     [
+      "section",
+      [
+       9.077421953108006,
+       14.990344294200463,
+       1.5
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "area"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as depth gets larger and bottom_width gets larger. A rule is missing. velocity grows, area grows, perimeter grows, froude grows at the same time"
+   ],
+   "false": [],
+   "claims": 3
+  },
+  "agent": {
+   "description": {
+    "claims": 5,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 4,
+    "false": []
+   }
+  },
+  "seconds": 2.8438703309998346
+ },
+ {
+  "case": "22_gearbox",
+  "description": {
+   "ready": true,
+   "wanted": 7,
+   "lost": [],
+   "claims": 7,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "ratio between 1 and 100: it was widened until the best design no longer leaned on an end that nobody gave",
+    "Nobody limits pinion_diameter. In the best simple design it goes from 57.8831 to 100.52 mm and adds up to 228.147. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "at 1450 rpm",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "to 1.",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 1.6822745788236968,
+    "own": 1.679284987485982,
+    "design": [
+     [
+      "stage",
+      [
+       2.6516166399132937,
+       57.88309412682243,
+       25.603737725211886
+      ]
+     ],
+     [
+      "stage",
+      [
+       3.193350165592153,
+       69.74361297426937,
+       43.69937303237097
+      ]
+     ],
+     [
+      "stage",
+      [
+       2.9524512092386375,
+       113.26817279699584,
+       52.857829159883536
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "contact_stress"
+   },
+   "missing": [
+    "Nothing stops the goal: it keeps improving as pinion_diameter gets smaller. A rule is missing. contact_stress grows at the same time"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 7.585444611999719
+ },
+ {
+  "case": "23_achromat",
+  "description": {
+   "ready": true,
+   "wanted": 6,
+   "lost": [],
+   "claims": 6,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "The best design uses a negative power. Nobody said whether that is allowed",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "a plain single lens misses by nearly 8 mm",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The detector has 3.45 micron pixels",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 1.749136577027386,
+    "own": 1.7491365755926924,
+    "design": [
+     [
+      "crown",
+      [
+       4.175536829688153
+      ]
+     ],
+     [
+      "flint",
+      [
+       -2.1755368296881534
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "mass"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 4
+  },
+  "agent": {
+   "description": {
+    "claims": 5,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 4,
+    "false": []
+   }
+  },
+  "seconds": 3.1793929519999438
+ },
+ {
+  "case": "24_catalyst_bed",
+  "description": {
+   "ready": true,
+   "wanted": 6,
+   "lost": [],
+   "claims": 6,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "A design may have up to 6 parts. Nobody gave a limit",
+    "Nobody limits pellet. In the best simple design it goes from 5.11998 to 5.11998 mm. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "one size per layer",
+     "why": "the agent says that it is not a rule"
+    },
+    {
+     "quote": "The present charge is a single layer of 4 mm pellets and was loaded in 2019",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 4.279265636867129,
+    "own": 4.27926564064846,
+    "design": [
+     [
+      "layer",
+      [
+       2.999999999658607,
+       5.1730174923408025
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": true,
+   "named": false,
+   "good": false,
+   "removed": {
+    "topic": "limit",
+    "name": "depth"
+   },
+   "missing": [],
+   "false": [],
+   "claims": 5
+  },
+  "agent": {
+   "description": {
+    "claims": 5,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 4,
+    "false": []
+   }
+  },
+  "seconds": 3.3050502669998423
+ },
+ {
+  "case": "25_partition",
+  "description": {
+   "ready": true,
+   "wanted": 7,
+   "lost": [],
+   "claims": 7,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "A design may have up to 6 parts. Nobody gave a limit",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The flat is 62 m2 and has one window to the street",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 42.67101985289143,
+    "own": 42.67102543721427,
+    "design": [
+     [
+      "leaf",
+      [
+       24.999999996500172
+      ]
+     ],
+     [
+      "cavity",
+      [
+       0.24999999980812854
+      ]
+     ],
+     [
+      "leaf",
+      [
+       24.999999996500172
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "limit",
+    "name": "mass"
+   },
+   "missing": [
+    "The goal approaches its best value as mass gets larger, and nothing says how far to go. A rule is missing"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 6,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 5,
+    "false": []
+   }
+  },
+  "seconds": 25.45874654499994
+ },
+ {
+  "case": "26_storm_basin",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits invert. In the best simple design it goes from 0.26751 to 0.26751 m and adds up to 0.535021. Check that this can be made",
+    "Nobody limits crest. In the best simple design it goes from 0.00730631 to 0.00730631 m. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "The park has 340 parking spaces",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.8415131136031049,
+    "own": 0.8506603007397885,
+    "design": [
+     [
+      "Orifice",
+      [
+       0.39794681225318795,
+       0.2536809450283404
+      ]
+     ],
+     [
+      "Orifice",
+      [
+       0.39794681225318795,
+       0.2536809450283404
+      ]
+     ],
+     [
+      "Weir",
+      [
+       0.2529910460779018,
+       0.02826037672989359
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "floor_area"
+   },
+   "missing": [
+    "The value of floor_area is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 43.79916925799989
+ },
+ {
+  "case": "27_field_coils",
+  "description": {
+   "ready": true,
+   "wanted": 8,
+   "lost": [],
+   "claims": 8,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "The best design uses a negative position. Nobody said whether that is allowed",
+    "Nobody limits radius. In the best simple design it goes from 0.334166 to 0.334166 m and adds up to 0.668332. Check that this can be made",
+    "Nobody limits turns. In the best simple design it goes from 1138.9 to 1138.9 and adds up to 2277.8. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "A first Helmholtz pair that somebody built in 2015 had 300 turns on each side",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 5.186898921181156,
+    "own": 3.411092928007918,
+    "design": [
+     [
+      "Coil",
+      [
+       0.07362914525188755,
+       0.03813518991516829,
+       316.84497667284535
+      ]
+     ],
+     [
+      "Coil",
+      [
+       0.07362914525188755,
+       -0.03813518991516829,
+       316.84497667284535
+      ]
+     ]
+    ],
+    "good": false
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "condition",
+    "name": "current"
+   },
+   "missing": [
+    "The value of current is not given and it changes which design is best"
+   ],
+   "false": [],
+   "claims": 6
+  },
+  "agent": {
+   "description": {
+    "claims": 7,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 6,
+    "false": []
+   }
+  },
+  "seconds": 7.759795173999919
+ },
+ {
+  "case": "28_cold_strut",
+  "description": {
+   "ready": true,
+   "wanted": 6,
+   "lost": [],
+   "claims": 6,
+   "false": [],
+   "missing": [],
+   "proposed": [
+    "Nobody limits position. In the best simple design it goes from 0.142542 to 0.242483 m and adds up to 0.385025. Check that this can be made",
+    "Nobody limits temperature. In the best simple design it goes from 21.8681 to 82.3184 K and adds up to 104.187. Check that this can be made",
+    "No known result was supplied, so the investigation cannot check the simulator. Add `published` to the question if you have one"
+   ],
+   "not_used": [
+    {
+     "quote": "There are eight identical struts, one is enough for the calculation",
+     "why": "the agent says that it is not a rule"
+    }
+   ],
+   "search": {
+    "hand": 0.4757045972756221,
+    "own": 0.47570459727561976,
+    "design": [
+     [
+      "clamp",
+      [
+       0.14254283298412473,
+       82.31816893213048
+      ]
+     ],
+     [
+      "clamp",
+      [
+       0.2424829950052903,
+       21.868104043410323
+      ]
+     ]
+    ],
+    "good": true
+   }
+  },
+  "incomplete": {
+   "ready": false,
+   "named": true,
+   "good": true,
+   "removed": {
+    "topic": "goal",
+    "name": "power"
+   },
+   "missing": [
+    "The text does not say what should be as large or as small as possible"
+   ],
+   "false": [],
+   "claims": 4
+  },
+  "agent": {
+   "description": {
+    "claims": 5,
+    "false": []
+   },
+   "incomplete": {
+    "claims": 4,
+    "false": []
+   }
+  },
+  "seconds": 1.0956990690001476
+ }
+]
