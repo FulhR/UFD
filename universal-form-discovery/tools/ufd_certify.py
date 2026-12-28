@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import argparse
 import json
+from copy import deepcopy
 from fractions import Fraction
 from pathlib import Path
 
 if __package__:
-    from . import ufd_certificate, ufd_models, ufd_reformulate, ufd_reduce
+    from . import ufd_ambiguity, ufd_certificate, ufd_models, ufd_rate, ufd_rate_check, ufd_reformulate, ufd_reduce, ufd_value
 else:
-    import ufd_certificate, ufd_models, ufd_reformulate, ufd_reduce
+    import ufd_ambiguity, ufd_certificate, ufd_models, ufd_rate, ufd_rate_check, ufd_reformulate, ufd_reduce, ufd_value
 
 EXAMPLE = Path(__file__).resolve().parents[1]/"templates"/"certify.example.json"
 SCHEMA = "ufd.feasibility.v1"
@@ -18,6 +19,10 @@ SCOPES = {
     "shared_control": "One bounded control for the listed linear scenarios only.",
     "gain_interval": "One linear selector for all signed targets and gains in the declared static intervals.",
     "beam_balance": "Planar outgoing ideal beams only. No torque, stability, source or gravity model.",
+    "beam_wrench": "Ideal outgoing beams in 3D with fixed positions. Force and torque only. No stability, source or other loads.",
+    "ambiguous_control": "One action per reading, valid for every listed scenario that can produce it. Static. No limit on how fast the action changes.",
+    "sensor_value": "Least worst error over the listed scenarios only, with one free action per reading. Static.",
+    "minimum_rate": "Least max-norm rate of a static policy of one reading under affine bands. No delays, dynamics or smoothness claim.",
 }
 
 
@@ -44,10 +49,47 @@ def _gain_problem(spec):
                      "tolerance_sufficient": eps >= optimum}
 
 
+def _ambiguous(spec, proof, checking):
+    """Rebuild the groups from the input, never from the report."""
+    if checking and not isinstance(proof, dict):
+        raise ValueError("expected a certificate per distinct group")
+    groups, solutions, audits, by_indices = {}, {}, {}, {}
+    decisions = {"common": [], "observed": [], "individual": []}
+    for key, indices, subset, reading in ufd_ambiguity.groups(spec):
+        source = by_indices.setdefault(tuple(indices), key)
+        if source == key:
+            local = _evaluate({"tool": "shared_control", "input": subset},
+                              proof[source] if checking else None, checking=checking)
+            solutions[source] = local["certificate"]
+            audits[source] = {"row_labels": local["row_labels"], **local["audit"]}
+        groups[key] = {"indices": indices, "source": source}
+        if reading is not None:
+            groups[key]["reading"] = reading
+        decisions[key.split("[")[0]].append(solutions[source]["status"])
+
+    def aggregate(states):
+        for state in ("inconclusive", "infeasible"):
+            if state in states:
+                return state
+        return "feasible"
+
+    statuses = {k: aggregate(v) for k, v in decisions.items()}
+    return {"scope": SCOPES["ambiguous_control"], "groups": groups, "statuses": statuses,
+            "diagnosis": ufd_ambiguity.classify(*statuses.values()), "certificate": solutions,
+            "audit": {"checked": all(a["checked"] for a in audits.values()), "groups": audits}}
+
+
 def _evaluate(case, proof=None, *, checking=False, reduction=None):
     tool, spec = case["tool"], case["input"]
     if not isinstance(tool, str) or tool not in SCOPES:
         raise ValueError("unsupported tool")
+    if tool == "ambiguous_control":
+        return _ambiguous(spec, proof, checking)
+    if tool in ("minimum_rate", "sensor_value"):
+        solver, checker = (ufd_rate, ufd_rate_check) if tool == "minimum_rate" else (ufd_value, ufd_value)
+        if not checking:
+            proof = solver.solve(spec)
+        return {"scope": SCOPES[tool], "certificate": proof, "audit": checker.check(spec, proof)}
     model, analytic = tool, None
     if tool == "gain_interval":
         spec, analytic = _gain_problem(spec)
@@ -115,7 +157,7 @@ def _batch(spec, previous=None):
             results[name] = _evaluate(case, proof, checking=previous is not None, reduction=reduction)
         except (KeyError, TypeError, ValueError, ArithmeticError) as exc:
             raise ValueError(f"{name}: {exc}") from exc
-    return {"schema": SCHEMA, "spec": spec, "results": results}
+    return {"schema": SCHEMA, "spec": deepcopy(spec), "results": results}
 
 
 def analyze(spec):
@@ -142,25 +184,72 @@ def load(path):
             raise ValueError("duplicate field")
         if isinstance(fields.get("id"), DecimalToken):
             raise ValueError("numeric identifier")
+        signals = fields.get("possible_signals")
+        if isinstance(signals, list) and any(isinstance(x, DecimalToken)
+                                             for cell in signals if isinstance(cell, list) for x in cell):
+            raise ValueError("signal labels must be strings")
         return fields
 
     def reject(value):
         raise ValueError(f"nonfinite literal {value}")
 
-    def normalize(item):
+    def normalize(item, in_results=False):
         if isinstance(item, dict):
-            return {k: normalize(v) for k, v in item.items()}
+            return {k: normalize(v, in_results) for k, v in item.items()}
         if isinstance(item, list):
-            return [normalize(v) for v in item]
+            return [normalize(v, in_results) for v in item]
+        if isinstance(item, DecimalToken) and in_results:
+            # A decimal must not pass for a text label or an exact fraction.
+            raise ValueError("unexpected decimal number in certificate results")
         return str(item) if isinstance(item, DecimalToken) else item
 
-    return normalize(json.loads(path.read_text(encoding="utf-8-sig"), parse_float=DecimalToken,
-                                parse_constant=reject, object_pairs_hook=unique))
+    raw = json.loads(path.read_text(encoding="utf-8-sig"), parse_float=DecimalToken,
+                     parse_constant=reject, object_pairs_hook=unique)
+    if isinstance(raw, dict) and raw.get("schema") == SCHEMA:
+        return {k: normalize(v, k == "results") for k, v in raw.items()}
+    return normalize(raw)
+
+
+DIAGNOSES = {
+    "common_suffices": "one fixed action is enough",
+    "observations_suffice": "the sensor is enough",
+    "more_information_needed": "the sensor is not enough, but identifying each scenario is",
+    "individual_impossible": "some scenario is impossible even when identified",
+    "inconclusive": "inconclusive",
+}
+
+
+def _reading(group):
+    region = group["reading"]
+    if "point" in region:
+        return "reading = " + region["point"]
+    if "open" in region:
+        return "reading in (" + ", ".join(region["open"]) + ")"
+    return "signal " + json.dumps(region["signal"], ensure_ascii=False)
 
 
 def summary(report):
     for name, row in report["results"].items():
         proof, audit = row["certificate"], row["audit"]
+        if "diagnosis" in row:
+            print(name, "-", DIAGNOSES[row["diagnosis"]])
+            for group in row["groups"].values():
+                if "reading" in group:
+                    item = proof[group["source"]]
+                    print("  " + _reading(group), group["indices"], "-", item["status"],
+                          "| u = (" + ", ".join(item["witness"]) + ")" if "witness" in item else "")
+            continue
+        if "least_error" in audit:
+            least = audit["least_error"]
+            print(name, "- least worst error | no sensor", least["common"], "| sensor", least["observed"],
+                  "| every scenario identified", least["individual"])
+            continue
+        if proof["status"] == "optimal":
+            print(name, "- minimum rate", audit["minimum"], "| proved lower bound", audit["lower_bound"])
+            continue
+        if proof["status"] == "infeasible" and "intercept" in audit:
+            print(name, "- no rate works | contradiction 0 <=", audit["intercept"])
+            continue
         if proof["status"] == "feasible":
             detail = "feasible | " + ", ".join(f"{k}={v}" for k, v in zip(row["variables"], proof["witness"]))
         elif proof["status"] == "infeasible":
