@@ -2,9 +2,11 @@
 
 **A closed superconducting coil can hold 5 T in a 20 mm hole at room temperature with a mean of about 7 W, in calculation.** One small cooler visits first a cold shield and then the coil, and is taken away for 34 hours. The best ordinary design found needs 21 W. That advantage of 3 times is not solid: it is 1.8 times if a cooler that is off leaks half of what was assumed, and with every datum pessimistic at once the ordinary design wins.
 
+**A second round tried to make it solid and missed both targets.** In 300 random combinations of the uncertain data our design spends less than the best ordinary one in 292, but half or less in only 149. [See below](#second-round).
+
 Calculated, not built, not reviewed by a person and not called new.
 
-[Protocol](COLD_COAST_PROTOCOL.md) · [Programs and results](coldcoast)
+[Protocol](COLD_COAST_PROTOCOL.md) · [Second protocol](COLD_COAST_PROTOCOL_2.md) · [Programs and results](coldcoast)
 
 ## Targets
 
@@ -94,6 +96,33 @@ The red team says "overstated", for that datum. It reproduced the gain of 202% a
 - Removable cooler joints are in patents of the 1980s, and [one](https://patents.google.com/patent/US4930318A/en) covers the interface of a cold head.
 - No publication was found of one single-stage cooler that visits the shield and the coil by turns. The search was short and several patents could not be opened.
 
+## Second round
+
+Two other ways to join the cooler were calculated, at 5 T: one keeps its tip parked against the shield, and the other has no moving parts and uses argon and neon, which carry heat only in their own range of temperature.
+
+| Mean watts | Nominal | All data pessimistic |
+|---|---|---|
+| Cooler taken away | **7.0** | 31.6 |
+| Tip parked on the shield | 9.1 | 29.3 |
+| Two fluids | 9.6 | 33.2 |
+| Best ordinary design | 21.0 | **26.6** |
+
+**First target, half of the power with all the pessimistic data: missed.** The ordinary design still wins.
+
+**Second target, half in 90% of 300 random combinations: missed.** Every design was optimized again in each one. The rival is the better of the bolted cooler and the one that is always on.
+
+| | Spends less than the rival | Spends half or less | Rival / ours, median (5% to 95%) |
+|---|---|---|---|
+| Cooler taken away, the kind chosen beforehand | 292 of 300 | 149 of 300 | 2.0 (1.1 to 4.2) |
+| Tip parked on the shield | 297 | 108 | 1.8 (1.1 to 2.9) |
+| Two fluids | 236 | 88 | 1.5 (0.8 to 3.1) |
+
+These counts depend on the ranges chosen in the protocol. They are not the probability that a real device wins.
+
+**One datum explains almost everything:** the leak of a cooler that is off but joined. Half of the power or less was reached in 93% of the combinations above 2 mW/K, in 51% between 1 and 2, and in 2% below 1. No other datum matters as much, so it has to be measured before anything is built. No published value was found for this cooler.
+
+The second program was run on 12 of the combinations and gives 3% to 12% less power than the model. In one the coil passes its limit by about 0.01 K. The fluid joint comes from formulas for films and boiling, and nobody tested it here. A tube whose nitrogen freezes and stops carrying heat between two stages of a cooler was [already built in Korea](https://koasas.kaist.ac.kr/handle/10203/91995).
+
 ## Repeat
 
 ~~~sh
@@ -101,4 +130,6 @@ python -m benchmarks.coldcoast.search OUT.json nominal 20 5
 python -m benchmarks.coldcoast.second OUT.json benchmarks/coldcoast/results/nominal-20mm-5T.json
 python -m benchmarks.coldcoast.sensitivity OUT.json
 python -m benchmarks.coldcoast.extras OUT.json
+python -m benchmarks.coldcoast.draws OUT.jsonl 0 300 4
+python -m benchmarks.coldcoast.second_draws OUT.json
 ~~~
