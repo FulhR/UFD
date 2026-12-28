@@ -1,0 +1,9 @@
+{"goal": {"result": "mass", "way": "min"},
+ "limits": [{"of": "condition", "name": "furnace_temperature", "low": 1000, "high": 1000},
+            {"of": "condition", "name": "room_temperature", "low": 25, "high": 25},
+            {"of": "result", "name": "outside_temperature", "low": null, "high": 70},
+            {"of": "total", "name": "thickness", "low": null, "high": 0.2},
+            {"of": "count", "name": "count", "low": null, "high": 4}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "thickness"}}

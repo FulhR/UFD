@@ -1,0 +1,7 @@
+{"goal": {"result": "voltage_drop", "way": "min"},
+ "limits": [{"of": "total", "name": "length", "low": 240, "high": 240},
+            {"of": "condition", "name": "amps_per_metre", "low": 0.05, "high": 0.05},
+            {"of": "count", "name": "count", "low": null, "high": 4}],
+ "same": ["copper"],
+ "ordered": true,
+ "removed": {"topic": "limit", "name": "length"}}

@@ -1,0 +1,11 @@
+{"goal": {"result": "stopband_loss", "way": "max"},
+ "limits": [{"of": "condition", "name": "passband_edge", "low": 30, "high": 30},
+            {"of": "condition", "name": "stopband_edge", "low": 58, "high": 58},
+            {"of": "condition", "name": "resistance", "low": 50, "high": 50},
+            {"of": "result", "name": "passband_loss", "low": null, "high": 0.4},
+            {"of": "count", "name": "count", "low": null, "high": 5},
+            {"of": "property", "name": "value", "low": 20, "high": 1500, "kind": "L"},
+            {"of": "property", "name": "value", "low": 5, "high": 600, "kind": "C"}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "goal", "name": "stopband_loss"}}

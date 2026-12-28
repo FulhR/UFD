@@ -1,0 +1,1 @@
+The lining of the bogie furnace has to be as light as we can make it, because the door is lifted by hand. The inside works at 1000 degC and the shell must not get hotter than 70 degC when the hall is at 25. Four layers at most; each may have its own density, which the supplier can press to order. The present lining weighs 31 kg per square metre and has two layers of 128 kg/m3.

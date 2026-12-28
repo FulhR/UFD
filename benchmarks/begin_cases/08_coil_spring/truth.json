@@ -1,0 +1,10 @@
+{"goal": {"result": "mass", "way": "min"},
+ "limits": [{"of": "condition", "name": "force", "low": 600, "high": 600},
+            {"of": "result", "name": "rate", "low": 28, "high": 32},
+            {"of": "result", "name": "stress", "low": null, "high": 800},
+            {"of": "result", "name": "outside", "low": null, "high": 36},
+            {"of": "result", "name": "free_length", "low": null, "high": 56},
+            {"of": "result", "name": "index", "low": 5, "high": null}],
+ "same": [],
+ "ordered": null,
+ "removed": {"topic": "goal", "name": "mass"}}

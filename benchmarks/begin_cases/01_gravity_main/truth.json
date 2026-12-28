@@ -1,0 +1,11 @@
+{"goal": {"result": "cost", "way": "min"},
+ "limits": [{"of": "total", "name": "lengths", "low": 3000, "high": 3000},
+            {"of": "condition", "name": "flow", "low": 0.095, "high": 0.095},
+            {"of": "result", "name": "delivery_head", "low": 18, "high": null},
+            {"of": "result", "name": "lowest_head", "low": 3, "high": null},
+            {"of": "result", "name": "top_velocity", "low": null, "high": 3},
+            {"of": "count", "name": "count", "low": null, "high": 3},
+            {"of": "property", "name": "diameters", "low": 0.15, "high": 0.6}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "condition", "name": "flow"}}
