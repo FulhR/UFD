@@ -1,0 +1,28 @@
+{
+  "model": "quantum",
+  "input": {
+    "potential": [
+      {
+        "from": -20,
+        "to": -4,
+        "potential": 0.3
+      },
+      {
+        "from": -4,
+        "to": 4,
+        "potential": 0
+      },
+      {
+        "from": 4,
+        "to": 20,
+        "potential": 0.3
+      }
+    ],
+    "between": [
+      -20,
+      20
+    ],
+    "mass": 0.067,
+    "states": 3
+  }
+}

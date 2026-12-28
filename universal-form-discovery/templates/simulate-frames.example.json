@@ -1,0 +1,98 @@
+{
+  "model": "frames",
+  "input": {
+    "nodes": {
+      "a": [
+        0,
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0,
+        3
+      ],
+      "c": [
+        4,
+        0,
+        3
+      ],
+      "d": [
+        4,
+        0,
+        0
+      ]
+    },
+    "members": [
+      {
+        "from": "a",
+        "to": "b",
+        "section": "post",
+        "material": "steel",
+        "up": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "section": "beam",
+        "material": "steel",
+        "load": [
+          0,
+          0,
+          -5000
+        ]
+      },
+      {
+        "from": "c",
+        "to": "d",
+        "section": "post",
+        "material": "steel",
+        "up": [
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "sections": {
+      "post": {
+        "box": [
+          "100 mm",
+          "100 mm",
+          "5 mm"
+        ]
+      },
+      "beam": {
+        "box": [
+          "80 mm",
+          "160 mm",
+          "5 mm"
+        ]
+      }
+    },
+    "materials": {
+      "steel": {
+        "young": "210 GPa",
+        "density": 7850,
+        "strength": "235 MPa"
+      }
+    },
+    "supports": {
+      "a": "fixed",
+      "d": "fixed"
+    },
+    "loads": {
+      "b": [
+        3000,
+        0,
+        0
+      ]
+    },
+    "modes": 3,
+    "buckling": true
+  }
+}

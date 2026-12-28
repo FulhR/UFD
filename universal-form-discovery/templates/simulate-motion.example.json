@@ -1,0 +1,38 @@
+{
+  "question": "How far does a ball fly with the drag of the air?",
+  "model": "motion",
+  "input": {
+    "start": {
+      "x": "0 m",
+      "y": "0 m",
+      "u": "30 m/s",
+      "v": "20 m/s"
+    },
+    "constants": {
+      "g": "9.80665 m/s^2",
+      "k": "0.0053 1/m",
+      "fast": "100 m/s"
+    },
+    "rates": {
+      "x": "u",
+      "y": "v",
+      "u": "-k*u*hypot(u, v)",
+      "v": "-g - k*v*hypot(u, v)"
+    },
+    "until": "10 s",
+    "stop": "y",
+    "valid": {
+      "well below the speed of sound": "fast - hypot(u, v)"
+    }
+  },
+  "uncertain": {
+    "constants.k": "5%",
+    "start.u": "0.3 m/s"
+  },
+  "measured": {
+    "x": {
+      "value": 88.0,
+      "error": 2.0
+    }
+  }
+}
