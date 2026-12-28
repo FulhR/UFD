@@ -310,6 +310,32 @@ class InvestigationTests(unittest.TestCase):
         r = investigate.investigate({"name": "shop", "questions": self.field()["questions"][1:2]}, 30_000)
         self.assertEqual((r["conclusion"], r["gain"]), ("no advantage", 0.0))
 
+    def test_new_data_can_come_from_a_function(self):
+        asked = []
+
+        def samples(k):
+            asked.append(k)
+            return {"name": f"day {k}", "score": lambda d: prices(d, 1) * (1 + 0.01 * math.sin(k + 1))}
+        r = investigate.investigate(self.field(samples=samples, samples_budget=16), 40_000)
+        self.assertEqual(r["conclusion"], "advantage")
+        self.assertGreaterEqual(len(set(asked)), 8)
+        self.assertLess(max(asked), 16)
+
+    def test_a_search_that_does_not_reach_the_rival_decides_nothing(self):
+        def needle(d, mesh):  # a hidden summit that only the given rival knows
+            return 2.0 if any(abs(v[0] - 0.123456789) < 1e-9 for _, v in d) else prices(d, mesh)
+        only = [{"name": "needle", "problem": problem(score=needle, rivals=[[["price", {"level": 0.123456789}]]], numbers=1)}]
+        r = investigate.investigate({"name": "shop", "questions": only}, 20_000)
+        self.assertEqual(r["conclusion"], "undecided")
+        self.assertIn("from nothing", r["why"])
+
+    def test_a_coarse_mesh_that_is_fooled_is_left(self):
+        question = {"name": "prices", "problem": problem(meshes=[1, 4, 16], score=lambda d, mesh: prices(d, mesh) + (0.1 if mesh == 1 and len(d) > 2 else 0))}
+        fair, poor = [("price", [0.5])], [("price", [level]) for level in (0.2, 0.5, 0.7)]
+        self.assertIsNone(investigate._finer(question, [fair]))
+        self.assertEqual(investigate._finer(question, [poor])["problem"]["meshes"], [4, 4, 16])
+        self.assertEqual(question["problem"]["meshes"], [1, 4, 16])
+
     def test_an_impossible_design_leaves_the_question_open(self):
         r = investigate.investigate(self.field(build=[{"name": "two labels", "margin": lambda d: 2 - len(d)}]), 40_000)
         self.assertEqual(r["conclusion"], "undecided")

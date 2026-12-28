@@ -13,7 +13,9 @@ FIELD.py is your own Python file, and it is run. It defines `field`, a dictionar
     optimum        [{name, compute, bounds, value, tolerance}]: where a known optimum lies. Optional
     second_score   the score of a design by another method that shares no code. Optional
     build          [{name, margin}]: margin(design) must not be negative for a design that can be made. Optional
-    samples        [{name, score(design)}]: the score with data that the search does not see. Optional, [] if it uses none
+    samples        [{name, score(design)}]: the score with data that the search does not see. Optional, [] if it uses none. Better still,
+                   a function: samples(k) gives sample number k with new data, and the audit asks for as many as it needs
+    samples_budget the most samples that the audit may ask for. Optional
     rules          [{name, score(design, mesh)}]: the score without a rule that you chose. Optional, [] if you chose none.
                    If the problem has terms or errors, add them without that rule
     ceiling        a proven upper limit of the score. Optional: a rival that reaches it leaves nothing to look for
@@ -52,7 +54,7 @@ except ImportError:
     import ufd_rivals as rivals
 
 SCHEMA = "ufd.investigation.v1"
-FIELDS = {"name", "problem", "published", "optimum", "second_score", "build", "samples", "rules", "ceiling"}
+FIELDS = {"name", "problem", "published", "optimum", "second_score", "build", "samples", "samples_budget", "rules", "ceiling"}
 SHARES = {"choose": 0.1, "rivals": 0.08, "design": 0.08, "duel": 0.62, "audit": 0.12}
 RUNS = 3      # independent searches of the design
 DUELS = 5     # rounds in which the design and the rivals answer each other, each with twice the effort. They stop when neither improves
@@ -284,7 +286,7 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         save("protocol", protocol)
 
     # 4 rivals, first from the starting ones and then by simplifying the best design
-    found = rivals.hunt(space, int(budget * SHARES["rivals"] / 2), seed)
+    found = rivals.hunt(space, max(1000, int(budget * SHARES["rivals"] / 2)), seed)
     best = found["strongest"]
     log.append({"step": "rivals", "families": found["families"], "missing": found["missing"], "given": found["given"], "strongest": best, "front": found["front"]})
 
@@ -302,7 +304,7 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         log.append({"step": "coarse", "question": finer["name"], "mesh": finer["problem"]["meshes"][0]})
     top = max(designs, key=lambda d: d[0], default=None)
     if top:
-        again = rivals.hunt(_judged(question["problem"]) | {"design": top[1], "numbers": space.numbers}, int(budget * SHARES["rivals"] / 2), seed + 2)
+        again = rivals.hunt(_judged(question["problem"]) | {"design": top[1], "numbers": space.numbers}, max(1000, int(budget * SHARES["rivals"] / 2)), seed + 2)
         log.append({"step": "simplify", "families": again["families"], "strongest": again["strongest"], "front": again["front"]})
         if again["strongest"]["score"] > best["score"]:
             best = again["strongest"]
@@ -435,7 +437,12 @@ def _case(question, space, found, design, rival, claim, runs, budget) -> dict[st
     if question.get("second_score"):
         case |= {"second_design": lambda v: question["second_score"](whole(v)), "second_rival": lambda v: question["second_score"](place(v))}
     if question.get("samples") is not None:
-        case["samples"] = [{"name": s["name"], "design_score": lambda v, s=s: s["score"](whole(v)), "rival_score": lambda v, s=s: s["score"](place(v))} for s in question["samples"]]
+        def sample(s):
+            return {"name": s["name"], "design_score": lambda v: s["score"](whole(v)), "rival_score": lambda v: s["score"](place(v))}
+        given = question["samples"]
+        case["samples"] = (lambda k: sample(given(k))) if callable(given) else [sample(s) for s in given]
+        if question.get("samples_budget"):
+            case["samples_budget"] = question["samples_budget"]
     if question.get("rules") is not None:
         case["rules"] = [{"name": r["name"], "design_score": plain(r["score"], whole), "rival_score": plain(r["score"])} |
                          ({"best": lambda r=r: (free(r, shape, w), free(r, layout, u))} if r.get("terms") or r.get("errors") else {}) for r in question["rules"]]
