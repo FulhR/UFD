@@ -24,6 +24,8 @@ PROBLEM.py is your own Python file, and it is run. It defines `problem`, a dicti
                    must not be negative. Each list keeps its length and order for the same parts. The score must still be given, with a
                    steep penalty for each broken rule. Without this, a search stops where several rules are just met. Needs SciPy.
                    Versions 1.16 to 1.18 can close Python in rare cases: there each trip runs in a copy of the process where the system allows it
+  errors(d, mesh)  optional, instead of terms, for a score that rises when many errors shrink, such as a uniform field, a flat filter or a
+                   precise sum. It returns them with their signs, always as many and in the same order. The score still decides
 
 Changes tried on a family
   add     a part of any kind, everywhere if the order matters
@@ -54,12 +56,13 @@ from pathlib import Path
 from typing import Any, Callable, Iterator
 
 try:
-    from . import ufd_hybrid as hybrid
+    from . import ufd_cancel, ufd_hybrid as hybrid
 except ImportError:
+    import ufd_cancel
     import ufd_hybrid as hybrid
 
 SCHEMA = "ufd.rivals.v1"
-FIELDS = {"name", "parts", "score", "rivals", "numbers", "most", "ordered", "meshes", "design", "margin", "terms"}
+FIELDS = {"name", "parts", "score", "rivals", "numbers", "most", "ordered", "meshes", "design", "margin", "terms", "errors"}
 WIDTH = 3  # families of each size whose changes are tried
 SCREEN, FIT = 20, 150  # evaluations per free number to compare families, and to settle the promising ones
 SMALL = 8, 40  # the same with a small budget, so that slow programs also see several families
@@ -67,6 +70,7 @@ REUSE = True
 SAME = 1e-4  # families with scores closer than this are not explored twice
 SCATTER = 0.1  # part of the budget for families drawn at random
 NEAR = 16  # changes that are settled at each step when a design with rules as constraints is simplified
+FRESH = 0.7  # trips from random points when the errors are known: they have many separate minima
 LEAPS = 40  # random combinations of changes tried after each family
 
 # A layout is a tuple of (kind, slots). A slot is ("free", id), ("mirror", id) or ("fixed", unit value).
@@ -176,9 +180,12 @@ class Space:
         self.rng, self.seed, self.used, self.effort = random.Random(seed), seed, 0, 1000  # effort: evaluations to settle on the finest mesh
         self.screen, self.settling = SCREEN, FIT
         self.known: dict[Layout, dict] = {}
-        self.terms = raw.get("terms")
+        self.errors = raw.get("errors")
+        if self.errors and raw.get("terms"):
+            raise ValueError("a problem has terms or errors, not both")
+        self.terms = raw.get("terms") or self.errors  # both are searched with many short trips. Only `ridge` tells them apart
         self.guard, self.crashes = False, 0
-        if self.terms:
+        if self.terms and not self.errors:
             try:
                 import scipy
                 from scipy.optimize import minimize
@@ -240,6 +247,8 @@ class Space:
         """Improve a point along the edge of the rules. The score is one more variable, and every rule a constraint."""
         n, mesh, end = len(u), self.meshes[0] if mesh is None else mesh, self.used + budget
         best = (self.score(self.place(layout, u), mesh), list(u))
+        if self.errors:
+            return self._cancel(layout, u, budget - 1, mesh, best)
         first = self._terms(layout, u, mesh)
         if first is None and best[0] > -math.inf:
             raise TermsError("terms fail for a design that the score accepts")
@@ -284,6 +293,26 @@ class Space:
         value = self.score(self.place(layout, final), mesh)
         return (value, final) if value > best[0] else best
 
+    def _cancel(self, layout, u, budget, mesh, best):
+        """Improve a point by making its errors small. The score chooses among the points of the trip."""
+        end = self.used + budget
+
+        def errors(x):
+            self.used += 1
+            try:
+                return [float(v) for v in self.errors(self.place(layout, x), mesh)]
+            except (ArithmeticError, ValueError):
+                return None
+
+        def see(x):
+            nonlocal best
+            value = self.score(self.place(layout, x), mesh)
+            if value > best[0]:
+                best = value, list(x)
+        # looking at the score costs one evaluation for each step, which needs at least n + 1
+        ufd_cancel.cancel(errors, list(u), (end - self.used) * (len(u) + 1) // (len(u) + 2), see)
+        return best
+
     def _terms(self, layout, u, mesh):
         self.used += 1
         try:
@@ -301,6 +330,7 @@ class Space:
     def patrol(self, layout: Layout, u: list[float] | None, budget: int, fresh: float = 0.4) -> tuple[float, list[float] | None]:
         """Many short trips along the edge of the rules, from pushes to the best point and from random points."""
         n, end, best = size(layout), self.used + budget, (-math.inf, u)
+        fresh = max(fresh, FRESH) if self.errors else fresh
         if u is not None:
             best = self.ridge(layout, u, min(budget, 60 * (n + 2)))
         while end - self.used > 5 * (n + 2):

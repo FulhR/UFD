@@ -15,7 +15,7 @@ FIELD.py is your own Python file, and it is run. It defines `field`, a dictionar
     build          [{name, margin}]: margin(design) must not be negative for a design that can be made. Optional
     samples        [{name, score(design)}]: the score with data that the search does not see. Optional, [] if it uses none
     rules          [{name, score(design, mesh)}]: the score without a rule that you chose. Optional, [] if you chose none.
-                   If the problem has terms, add the terms without that rule
+                   If the problem has terms or errors, add them without that rule
     ceiling        a proven upper limit of the score. Optional: a rival that reaches it leaves nothing to look for
 
 Steps
@@ -380,7 +380,7 @@ def _case(question, space, found, design, rival, claim, runs, budget) -> dict[st
     def score(d, mesh=None):
         return space.score(d, mesh)
     def free(rule, layout, u):  # the best without a rule, when the rule comes with its own terms
-        own = rivals.Space(problem | {"score": rule["score"], "terms": rule["terms"], "meshes": meshes[-1:]}, len(u))
+        own = rivals.Space(problem | {"score": rule["score"], "terms": rule.get("terms"), "errors": rule.get("errors"), "meshes": meshes[-1:]}, len(u))
         return own.patrol(layout, u, max(2000, budget // 4), 0.1)[0]
     build = question.get("build") and [b | {"margin": lambda v, b=b: b["margin"](whole(v))} for b in question["build"]]
     case = {"name": question["name"], "claim": claim, "design": w, "design_bounds": [[0, 1]] * len(w), "rival": u, "design_score": plain(score, whole), "rival_score": plain(score),
@@ -394,7 +394,7 @@ def _case(question, space, found, design, rival, claim, runs, budget) -> dict[st
         case["samples"] = [{"name": s["name"], "design_score": lambda v, s=s: s["score"](whole(v)), "rival_score": lambda v, s=s: s["score"](place(v))} for s in question["samples"]]
     if question.get("rules") is not None:
         case["rules"] = [{"name": r["name"], "design_score": plain(r["score"], whole), "rival_score": plain(r["score"])} |
-                         ({"best": lambda r=r: (free(r, shape, w), free(r, layout, u))} if r.get("terms") else {}) for r in question["rules"]]
+                         ({"best": lambda r=r: (free(r, shape, w), free(r, layout, u))} if r.get("terms") or r.get("errors") else {}) for r in question["rules"]]
     return case
 
 
