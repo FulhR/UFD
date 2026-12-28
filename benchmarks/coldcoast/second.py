@@ -48,8 +48,9 @@ def field(d, r, z, segments=720, nr=24, nz=32):
     return total
 
 
-def follow(d, cycles=12, dt=20.0):
-    """Mean wall power and highest coil temperature. The control only looks at the coil thermometer."""
+def follow(d, cycles=12, dt=20.0, strength=1.0, contact=1.0):
+    """Mean wall power and highest coil temperature. The control only looks at the coil thermometer.
+    strength: lift of the cooler against the published one. contact: W/K of the pressed joint."""
     copper, ice, shield_ice = d["mass"] + 0.5, d["ice"], d["shield_ice"]
     # leaks of the design at its reference temperatures, split by how they change with temperature
     p, s = d["parts"], d["shield_parts"]
@@ -73,17 +74,17 @@ def follow(d, cycles=12, dt=20.0):
         out_shield = out_coil = 0.0
         if phase == "tip":                        # cools the bare tip and its block, 0.3 kg
             # above 150 K the lift stays at its last published value
-            tip -= cold_power(tip) * step / (0.3 * heat(CU, tip))
+            tip -= strength * cold_power(tip) * step / (0.3 * heat(CU, tip))
             if tip <= shield:
                 phase = "shield"
         elif phase == "shield":
-            tip += (shield - tip - cold_power(tip)) * step / (0.3 * heat(CU, tip) + step)
-            out_shield = shield - tip             # 1 W/K
+            tip += (contact * (shield - tip) - strength * cold_power(tip)) * step / (0.3 * heat(CU, tip) + contact * step)
+            out_shield = contact * (shield - tip)
             if shield <= ts1:
                 phase = "coil"
         elif phase == "coil":
-            tip += ((coil - tip if tip < coil else 0) - cold_power(tip)) * step / (0.3 * heat(CU, max(tip, 28)) + step)
-            out_coil = max(0.0, coil - tip)
+            tip += ((contact * (coil - tip) if tip < coil else 0) - strength * cold_power(tip)) * step / (0.3 * heat(CU, max(tip, 28)) + contact * step)
+            out_coil = contact * max(0.0, coil - tip)
             if coil <= t1:
                 phase, tip = "off", 300.0
                 done += 1
