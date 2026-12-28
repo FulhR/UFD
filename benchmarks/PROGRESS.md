@@ -484,3 +484,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The referee of the earlier test was weak with coils. Two conclusions that counted as right were not, and the figures were corrected.
 
 **Next priority.** Let the tool that writes problems from a simulator find the errors by itself, and judge the other subjects again with a stronger referee.
+
+## 2026-12-28 · Begin from a simulator, rounds 4 and 5
+
+**Question.** After correcting the coils and the missing limits, does `ufd_begin` meet its targets on new problems?
+
+**Result.** [Results](BEGIN.md). No. Round 4: 83 of 97 facts, 8 of 12 missing facts named, 3 of 12 good starts, 2 false of 165. Round 5: 90 of 105, 8 of 12, 6 of 12 and 4 false of 174.
+
+**What went wrong.** Every round brings ways of writing a simulator that the tool did not know. The general cause of round 4 was refusing right readings that are not word for word. They are now accepted as `proposed`, for the person to confirm.
+
+**Next priority.** Simulators and descriptions written by people, instead of more rounds written by the same model.

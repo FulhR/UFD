@@ -213,6 +213,44 @@ class BeginTests(unittest.TestCase):
         self.assertTrue(begin.adopt_shape(sim, begin.Probe(sim, 0), {}))
         self.assertEqual(sim.kinds, {"lens": ["P"], "gap": ["d"]})
 
+    def test_a_tuple_unpacked_inside_the_loop(self):
+        path = self.simulator("""
+            def line(zones, speed):
+                total = 0.0
+                for zone in zones:
+                    length, flow = zone
+                    total += length * flow / speed
+                return {"total": total}
+            """)
+        sim = begin.Simulator(path)
+        self.assertTrue(begin.adopt_shape(sim, begin.Probe(sim, 0), {}))
+        self.assertEqual(list(sim.kinds.values()), [["length", "flow"]])
+
+    def test_a_share_keeps_the_limits_of_each_part(self):
+        path = self.simulator("""
+            def wall(courses):
+                \"\"\"courses: list of (width, height)\"\"\"
+                volume = push = 0.0
+                for width, height in courses:
+                    if width <= 0 or height <= 0:
+                        raise ValueError("no size")
+                    volume += width * height
+                    push += width ** 2 * height ** 2
+                return {"volume": volume, "hold": push}
+            """)
+        text = "Least volume, hold at least 3, 4 high in all, each course between 0.5 and 1 high and between 0.5 and 4 wide, at most 6 courses."
+        claims = [{"of": "goal", "name": "volume", "way": "min", "quote": "Least volume"}, {"of": "result", "name": "hold", "low": "3", "quote": "hold at least 3"},
+                  {"of": "total", "name": "height", "low": "4", "high": "4", "quote": "4 high in all"}, {"of": "property", "name": "height", "low": "0.5", "high": "1", "quote": "between 0.5 and 1 high"},
+                  {"of": "property", "name": "width", "low": "0.5", "high": "4", "quote": "between 0.5 and 4 wide"}, {"of": "count", "name": "count", "high": "6", "quote": "at most 6 courses"}]
+        result = begin.begin(path, text, budget=20000, claims=claims)
+        self.assertTrue(result["ready"], result["missing"])
+        with tempfile.TemporaryDirectory() as folder:
+            begin.write(result, Path(folder) / "out")
+            design = begin.real_design(Path(folder) / "out" / "plan.json", result["first_look"]["design"])
+        heights = [v[1] for _, v in design]
+        self.assertAlmostEqual(sum(heights), 4)
+        self.assertTrue(all(0.499 <= h <= 1.001 for h in heights), heights)
+
     def test_objects_named_two_calls_away(self):
         path = self.simulator("""
             from dataclasses import dataclass

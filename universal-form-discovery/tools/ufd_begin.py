@@ -186,13 +186,15 @@ class Simulator:
 
     def _fields(self, name: str) -> tuple[list[str], str]:
         best: list[str] = []
-        for tree, target in self._loops(name):
+        unpacked = [(tree, node.targets[0]) for tree, target in self._loops(name) if isinstance(target, ast.Name) for node in ast.walk(tree)  # for zone in zones: medium, length, setting = zone
+                    if isinstance(node, ast.Assign) and isinstance(node.value, ast.Name) and node.value.id == target.id and isinstance(node.targets[0], ast.Tuple)]
+        for tree, target in [*self._loops(name), *unpacked]:
             if isinstance(target, ast.Tuple) and all(isinstance(e, ast.Name) for e in target.elts):
                 names = [e.id for e in target.elts]
-                if len(names) > len(best) or sum(n.startswith("_") for n in names) < sum(n.startswith("_") for n in best) or sum(map(len, names)) > sum(map(len, best)):
+                if len(names) > len(best) or len(names) == len(best) and (sum(n.startswith("_") for n in names) < sum(n.startswith("_") for n in best) or sum(map(len, names)) > sum(map(len, best))):
                     best = names
         if best:
-            for m in re.finditer(rf"\b{re.escape(name)}\b[^()]*?\(([^()]+)\)", ast.get_docstring(self.tree) or ""):  # the documentation has better names: (thickness [m], density [kg/m3])
+            for m in re.finditer(rf"\b{re.escape(name)}\b[^()]*?\(([^()]+)\)", (ast.get_docstring(self.tree) or "") + "\n" + " ".join(re.findall(r"^\s*#(.*)$", inspect.getsource(self.function), re.M))):  # the documentation has better names: (thickness [m], density [kg/m3])
                 told = [re.match(r"\s*([A-Za-z_]\w*)", p) for p in m[1].split(",")]
                 if len(told) == len(best) and all(told):
                     best = [t[1] for t in told]
@@ -319,7 +321,7 @@ class Simulator:
         self.kinds = {w: list(rest) for w in words}
         if self.shape["shape"] == "tuples" and self.label == 0:  # the documentation may name the numbers of each kind: ("lens", P)
             for w in words:
-                told = re.search(rf"\(\s*[\"'`]{re.escape(w)}[\"'`]\s*,([^()\"']+)\)", inspect.getdoc(self.function) or "")
+                told = re.search(rf"\(\s*[\"'`]{re.escape(w)}[\"'`]\s*,([^()\"']+)\)", (inspect.getdoc(self.function) or "") + "\n" + (self.module.__doc__ or ""))
                 own = [n.strip() for n in told[1].split(",")] if told else []
                 if len(own) == len(rest) and all(re.fullmatch(r"[A-Za-z_]\w*", n) for n in own):
                     self.kinds[w] = own
@@ -737,6 +739,14 @@ def scorer(sim: Simulator, plan: dict) -> tuple[Callable, Callable]:
                 if limit is not None:
                     rules += [sign * (v - limit) / (abs(limit) or rule.get("scale") or 1.0) for v in values]
                     signs += [sign * (1 if limit > 0 else -1 if limit < 0 else 0)] * len(values)
+        for kind, name, low, high in plan.get("inside", []):  # a part keeps its own limits after it receives its share of a total
+            for k, v in d:
+                if k == kind:
+                    x = v[sim.kinds[k].index(name)]
+                    for limit, sign in ((low, 1), (high, -1)):
+                        if limit is not None:
+                            rules.append(sign * (x - limit) / (abs(limit) or 1.0))
+                            signs.append(sign * (1 if limit > 0 else -1 if limit < 0 else 0))
         return rows, rules, signs
 
     def score(d, mesh=None):
@@ -754,7 +764,7 @@ def problem(sim: Simulator, plan: dict, terms: bool = False) -> dict[str, Any]:
     score, parts = scorer(sim, plan)
     out = {"name": plan["name"], "parts": plan["parts"], "score": score, "rivals": plan["rivals"], "most": plan["count"][1], "numbers": plan.get("numbers"), "ordered": plan["ordered"],
            "meshes": plan["mesh"]["levels"] if plan.get("mesh") else [1]}
-    if terms and plan["rules"]:
+    if terms and (plan["rules"] or plan.get("inside")):
         out["terms"] = parts
     return out
 
@@ -864,7 +874,11 @@ class Beginning:
             scalars[n] |= sim.about(n)
         fixed, ranged = {}, set()
         if self.claims is not None:
-            fixed = {c["name"]: c["low"] for c in self.claims if c["of"] == "condition" and c["low"] == c["high"] and c["name"] in scalars}
+            for c in self.claims:
+                if c["of"] == "condition" and c["low"] == c["high"] and c["name"] in scalars:
+                    changed = reader.convert(c["low"], c.get("unit"), scalars[c["name"]]["unit"])[0]
+                    size = reader.unit(c.get("unit"))
+                    fixed[c["name"]] = changed if changed is not None else c["low"] * size[0] if size else c["low"]  # only to find a call that works
             ranged = {c["name"] for c in self.claims if c["of"] == "property" and c["name"] in scalars}
         else:
             for f in reader.plain(self.text, reader.Names(scalars), goals=False)["limits"]:
@@ -1410,6 +1424,7 @@ class Beginning:
                 way = self.data["reach"]
                 self.plan.add("search", f"{way['result']} is a pure power of a common factor of every {way['number']}, so each design is scaled to give exactly {tell(way['value'])}", "measured")
         plan["reach"] = self.data["reach"]
+        plan["inside"] = [[k, n, r["low"], r["high"]] for (k, n), r in self.said.items() if n in data["shares"]]
         plan["unit"] = sorted(rows)[len(rows) // 2] or 1.0
         for r in plan["rules"]:
             if r["of"] == "output":
@@ -1563,7 +1578,7 @@ class Beginning:
         stuck = self.saturated(best, windows, score) | free
         if state in ("settled", "flat") and stuck:
             touched, state = stuck, "flat"
-        if data["rules"] and min(terms(best["design"])[1], default=0.0) < -1e-3:  # settle it a little deeper before saying that the rules cannot be kept
+        if (data["rules"] or plan["inside"]) and min(terms(best["design"])[1], default=0.0) < -1e-3:  # settle it a little deeper before saying that the rules cannot be kept
             try:
                 spec = investigate.space_spec(rivals.Space(problem(sim, plan | {"mesh": None}), 0), best["layout"])
                 again = rivals.hunt(problem(sim, plan | {"mesh": None, "steep": 10 * STEEP, "rivals": plan["rivals"] + [spec]}), 3 * each, self.seed + 400)["strongest"]

@@ -66,11 +66,12 @@ When the text fixes a total or a result exactly, such as a ratio of 25, the tool
 
 ## Limits
 
-- In the last test with new problems it recovered 79% of the facts and gave a good start in 3 of 8. We corrected most of those failures, but nobody has measured it again on new problems. Review the plan.
+- In the last test with new problems it recovered 86% of the facts, named 8 of 12 missing facts and gave a good start in 6 of 12. Review the plan.
 
 - It does not know whether the simulator is right. Add `published` results to the question, as [AUTONOMY.md](AUTONOMY.md) explains.
 - It cannot see a wrong reading that the words allow, such as taking the limit of one result for another with the same unit.
 - It cannot notice a missing limit when the goal has a best value at an absurd size. It shows the size of every part that nobody limits: read it.
+- If a simulator is written in a way that it does not understand, it says that no call works. Pass the parts as one list of tuples, dictionaries or objects, and name their numbers in the documentation.
 - A range can stop too early if the first look does not see a better region far away.
 - Whole numbers are searched as continuous ones and rounded.
 
