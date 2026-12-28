@@ -516,3 +516,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What it does not show.** The problems are generated and small, and the ideas are known. No scientific result follows from them.
 
 **Next priority.** Use the worth of a sensor in a real design, where the scenarios come from measurements.
+
+## 2026-12-28 · A smaller engine for Starship
+
+**Question.** Is there an engine smaller than Raptor 3 with the same thrust that does not lose payload?
+
+**Result.** [Protocol](COMPACT_ENGINE_PROTOCOL.md) · [Results](COMPACT_ENGINE.md). Smaller, yes: a disc of 19 cells is 37% shorter with upright pumps. Better at carrying, no: it costs 1 to 3 tonnes. The goal needed both and was not met.
+
+**What went wrong.** The first version of the flow solver gave hexagonal exits a false advantage of 0.3%. Solving a round nozzle with the same grid showed it. The first final design also let the film of the wall travel twice as far as in Raptor 3, and correcting it cost about half a tonne.
+
+**Next priority.** A layout of the pumps, which decides between 37% and 57%, made by somebody who designs turbopumps.

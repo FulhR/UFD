@@ -9,6 +9,7 @@
   - ufd.py now lists, runs and verifies the law and loading tools, and mentions ufd_begin.
   - Absurd numbers in a specification give a message instead of a trace in six tools.
   - The tests that need SciPy never ran in the automatic checks. Now they do, also on Windows, and one version of Python stays without packages.
+- Studied a compact engine for Starship. A disc of 19 small nozzles is 37% shorter than Raptor 3 with the same thrust, but it costs 1 to 3 tonnes of payload, so the goal was not met. The 2,908 designs tested are stored.
 - Added four exact models to tools/ufd_certify.py: the least worst error with and without a sensor, one action per ambiguous reading, the slowest control that satisfies every rule, and force and torque balance of beams in 3D. They agree with HiGHS in 599 decided problems of 600.
 - A decimal number in the results of a certificate file is now rejected, because it could pass for a text label.
 - UFD can now receive the signed errors that a design must cancel, as in coils, filters or lamps. On 18 reserved cases of six new fields it is right in 18, and the version before in 6. With only the score it is right in 8.
