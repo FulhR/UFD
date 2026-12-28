@@ -2,6 +2,8 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added four exact models to tools/ufd_certify.py: the least worst error with and without a sensor, one action per ambiguous reading, the slowest control that satisfies every rule, and force and torque balance of beams in 3D. They agree with HiGHS in 599 decided problems of 600.
+- A decimal number in the results of a certificate file is now rejected, because it could pass for a text label.
 - UFD can now receive the signed errors that a design must cancel, as in coils, filters or lamps. On 18 reserved cases of six new fields it is right in 18, and the version before in 6. With only the score it is right in 8.
 - Corrected the figures of the whole investigations: 30, 27 and 33 of 36, because the referee was weak with coils.
 - The autonomous investigation leaves a mesh that a design has fooled, repeats groups of parts with their own ties, accepts a function that generates new samples, and says "undecided" when its searches from nothing do not reach the best simple rival.
