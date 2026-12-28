@@ -576,3 +576,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first rival had the same poor thermal joint as our design, although its cooler can be bolted. The correction took its power from 28 to 21 W. The first search also used the tape formula up to 63 K, beyond its data.
 
 **Next priority.** Measure the leak of the real cooler when it is off, and its lift between 35 and 50 K. Those two numbers decide.
+
+## 2026-12-28 · Is the low-power magnet better whatever the data?
+
+**Question.** Does a design exist that spends half of the best ordinary one without depending on one uncertain datum?
+
+**Result.** [Protocol](COLD_COAST_PROTOCOL_2.md) · [Results](COLD_COAST.md#second-round). Not found. Two new ways to join the cooler do not win with all the data pessimistic. In 300 random combinations the first design spends less in 292 and half or less in 149, against a target of 270.
+
+**What it showed.** One datum decides, the leak of a cooler that is off.
+
+**Next priority.** Measure it in a real cooler. More calculation will not settle it.
