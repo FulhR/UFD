@@ -43,7 +43,7 @@ In 6 of the 18 cases, one of each field, a design has two parts at most. In five
 ## Corrections to earlier figures
 
 The referee of the [earlier test](AUTONOMY.md) was weak with coils too. In the first question the best design known had 6.19 digits of uniformity. SciPy with the signed errors reaches 8.80, against 6.29 for the best simple rival.
-Two coil conclusions that counted as right were wrong. The rounds are 30, 27 and 33 of 36, and not 31, 28 and 33. The other subjects were not judged again.
+Two coil conclusions that counted as right were wrong. The rounds are 30, 27 and 33 of 36, and not 31, 28 and 33. Later all the other subjects were [judged again too](AUTONOMY.md) with a stricter referee, and the rounds are 27, 26 and 32.
 
 ## What it does not show
 

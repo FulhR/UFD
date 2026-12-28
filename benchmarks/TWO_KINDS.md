@@ -67,7 +67,7 @@ All of them are cases already seen, so they only show whether something got wors
 |---|---:|---:|
 | [Rules that conflict](CONFLICTING_RULES.md), with `terms` | 16 of 18 | 18 of 18 |
 | [Problems that cancel errors](CANCELLATION.md) | 17 of 18 | 17 of 18 |
-| [Missing rivals](AUTONOMY.md), third round | 52 of 53 | 52 of 53, no false alarm in 27 |
+| [Missing rivals](AUTONOMY.md), third round | 52 of 53 | 52 of 53, no false alarm in 27. Both against the first reference, which was weak with coils: [50 of 53 before](AUTONOMY.md) with a better one |
 
 - In `springs 2`, of the problems that cancel errors, it finds a stronger rival, and the gain falls from 84.0% to 53.7%. So the published 18 of 18 is 17 with what is known today. The final engine is right there, but it misses the best rival in `springs 0`.
 - In `antenna 0` it finds a stronger rival than all those known, and the gain falls from 4.2% to 2.4%. So the published result of that test, 17 of 18, is 16 with what is known today, and 17 instead of 18 without `terms`.

@@ -5,6 +5,7 @@
   python -m benchmarks.autonomy_recheck deeper FILE --out FILE                    two more, where the first two may not be enough
   python -m benchmarks.autonomy_recheck references --out FILE                     the better kinds of the first test, optimized again
   python -m benchmarks.autonomy_recheck report FILE                               confirmed, corrected or doubtful
+  python -m benchmarks.autonomy_recheck legal FILE                                every rival found keeps the definition of simple
 
 It needs gcc, NumPy and SciPy. The searches share no code with the tool: only the problems and the rule of what is correct are the same.
 """
@@ -611,6 +612,32 @@ def report(data: dict) -> str:
 
 # -------------------------------------------------------------- checks
 
+def legal_again(data: dict) -> None:
+    """Counts the free numbers of every rival found from its values alone, and measures it with the original score."""
+    count = 0
+    for r in data["rows"]:
+        p = next(q for q in autonomy.catalogue(False, r["group"], False, r["catalogue"])["questions"] if q["name"] == r["question"])["problem"]
+        given: dict = {}
+        for kind, name, v in ((k, a, v) for family in p["rivals"] for k, g in family for a, v in g.items() if isinstance(v, (int, float))):
+            given.setdefault((kind, name), set()).add(float(v))
+        for run in r["runs"] + r.get("deeper", []):
+            if run.get("simple") is None:
+                continue
+            free: dict = {}
+            for kind, values in run["simple"]:
+                for (name, b), v in zip(p["parts"][kind].items(), values):
+                    near, both = 1e-7 * (b[1] - b[0]), b[0] + b[1]
+                    assert b[0] - near <= v <= b[1] + near
+                    fixed = given.get((kind, name), set()) | ({b[2], both - b[2]} if len(b) > 2 else set())
+                    seen = free.setdefault((name, *b[:2]), [])
+                    if all(abs(v - c) > near for c in fixed) and all(abs(v - c) > near and abs(both - v - c) > near for c in seen):
+                        seen.append(v)
+            value = p["score"]([(k, v) for k, v in run["simple"]], (p.get("meshes") or [1])[-1])
+            assert sum(map(len, free.values())) <= r["numbers"] and len(run["simple"]) <= p.get("most", 6) and abs(value / run["rival"] - 1) < 1e-9, (r["group"], r["catalogue"])
+            count += 1
+    print(count, "rivals are simple by the definition and have the score that is written")
+
+
 def check() -> None:
     rng = random.Random(4)
     for name in CODES:
@@ -664,7 +691,7 @@ def check() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("check", "judge", "deeper", "references", "report"))
+    parser.add_argument("command", choices=("check", "judge", "deeper", "references", "report", "legal"))
     parser.add_argument("file", nargs="?")
     parser.add_argument("--rounds", type=int, nargs="+", default=[1, 2, 3])
     parser.add_argument("--only", nargs="+")
@@ -674,6 +701,9 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "check":
         check()
+        return 0
+    if args.command == "legal":
+        legal_again(json.loads(Path(args.file).read_text(encoding="utf-8")))
         return 0
     if args.command == "report":
         print(report(json.loads(Path(args.file).read_text(encoding="utf-8"))))

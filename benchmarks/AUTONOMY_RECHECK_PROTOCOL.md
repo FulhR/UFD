@@ -33,7 +33,7 @@ That pass was discarded and everything was judged again, because the new referee
 - **Rivals that were not allowed.** One of its steps could make two different numbers equal, such as the place of an intercept and its temperature. The definition of a simple rival only shares the same number between parts. Those rivals made four conclusions look worse than they are: cryogenics 0, 4 and 5, and tariff 3. Now every final rival is checked against the definition.
 - **Impossible starts.** In cryogenics nearly every random design breaks a rule, and those points were lost. They now get a penalty that grows with what is broken.
 - **Ends of the interval.** The program looked for a change of the answer only at the ends of the interval. It now looks inside too, as the rule says.
-- **More depth.** Two more searches with more effort are made for the subjects with fewer than 25,000 families and for every doubtful conclusion. The interval then uses these two. All rivals and designs found still count.
+- **More depth.** Two more searches with more effort are made for the subjects with fewer than 25,000 families and for every doubtful conclusion. The interval then uses these two. All rivals and designs found still count. For coating 2 of the second round these searches were stopped after 32 minutes without an answer, so that conclusion stays doubtful.
 
 ## The first test
 
