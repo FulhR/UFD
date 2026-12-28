@@ -1,0 +1,4 @@
+closed kernels vs numerical Green integrals: worst relative difference 3.8e-13
+closed kernels vs numerical Green integrals: worst relative difference 3.8e-13
+K 60.0 max 0.0057275 at r=0.99950  r=0.5000: 0.0046893  r=0.9445: 0.0049152  r=0.9803: 0.0054314  r=1.0000: 0.0057191
+K 100.0 max 0.0035422 at r=0.99975  r=0.5000: 0.0028199  r=0.9445: 0.0029035  r=0.9803: 0.0031545  r=1.0000: 0.0035375
