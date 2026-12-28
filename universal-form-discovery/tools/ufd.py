@@ -80,6 +80,10 @@ TOOLS = {
     "reality": Tool("ufd_reality.py", ("ufd.reality.v1",), "reality.example.json",
                     "Label an advantage: does it survive realistic physics, finer meshes and small changes?",
                     "label that follows from the supplied scores", _PLAIN, ("{spec}", "--verify", "{artifact}")),
+    "simulate": Tool("ufd_simulate.py", ("ufd.simulate.v1",), "simulate-motion.example.json",
+                     "Calculate what a physical case does: motion, coils and magnets, light, frames, steady fields, slow flow or quantum states. "
+                     "Four of the seven models need NumPy and SciPy",
+                     "values with an error bar for the arithmetic, and whether the model applies", word="VERIFIED:"),
 }
 
 
