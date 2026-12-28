@@ -289,7 +289,7 @@ def main(argv=None):
         with args.out.open("x", encoding="utf-8") as stream:
             json.dump(result, stream, indent=1, default=float)
             stream.write("\n")
-    print(json.dumps(total, indent=1))
+    print(json.dumps(total, indent=1, default=float))
     return 0
 
 

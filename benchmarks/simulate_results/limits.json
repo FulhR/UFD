@@ -1,0 +1,369 @@
+{
+ "test": "limits",
+ "seed": null,
+ "summary": {
+  "right": 42,
+  "of": 42
+ },
+ "sha256": {
+  "ufd_simulate.py": "99dbd937184e90e731587be070788b4265149a80bf43dc8a04d9fb666fcecc79",
+  "ufd_sim_core.py": "5939bc6cf768e9ff4fe690d470aba727e814a448088f4a8d624f092cbc7a4f34",
+  "ufd_sim_mesh.py": "b6d1a12c59e68c531f00c57fc1c071ac2372d2149726b540c83bc22ab7edd7a8",
+  "ufd_sim_motion.py": "af2850fdca89ab1079b53ce9098015edef1de78712270fc547fad50e7628e27c",
+  "ufd_sim_magnets.py": "88ad804afece5063db2c16c5760c09adc22150fbb4e49ef4de49baa951859aa0",
+  "ufd_sim_optics.py": "8ea0867f839ab7bc537580e34843ffe7e925fe97e3f2be7f6e92f1fe1083f297",
+  "ufd_sim_frames.py": "68968ddadf00681711a40c3f5ed7c6c6b40992f9f09ae9196bdbe5c354cc0736",
+  "ufd_sim_fields.py": "0d9061dc99fa4f7a324e63416a2c0b57ca3a73743d994a5b3aa58ce2a3a160de",
+  "ufd_sim_flow.py": "4b9f8f79950afb3ad6ac111c3b308e34414d56789820c39ab5ac5ccc46c5d532",
+  "ufd_sim_quantum.py": "7cb894eab0ac85b2653f54a392547a37001a66afae94f412825fb4fa412852b3",
+  "simulate.py": "7eac54e7c2bfed7e4dff9af21aab2ad427c503f2a593b282cadc054b8c1a0798",
+  "simulate_cases.py": "cb5760ef45c885fc8ed03b667b193f24e9c78e3b1537b5fc9206af511960c328"
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "magpylib": "6.3.0",
+  "tmm": "0.2.0",
+  "miepython": "3.4.1",
+  "PyNiteFEA": "3.4.0",
+  "scikit-fem": "13.0.0"
+ },
+ "rows": [
+  {
+   "model": "motion",
+   "case": "weather that cannot be predicted",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "the end depends so much on the smallest detail that x cannot be predicted at that time; the end depends so much on the smallest detail that y cannot be predicted at that time; the end depends so much on the smallest detail that z cannot be predicted at that time; units were not checked, because none were given",
+   "right": true
+  },
+  {
+   "model": "motion",
+   "case": "a solution that grows without limit",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "refused: the solution grows without limit or breaks near t = 1",
+   "right": true
+  },
+  {
+   "model": "motion",
+   "case": "a ball faster than the rule allows",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "the rules stop being valid at t = 0: slower than sound; units were not checked, because none were given",
+   "right": true
+  },
+  {
+   "model": "motion",
+   "case": "the same weather for a short time",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "units were not checked, because none were given",
+   "right": true
+  },
+  {
+   "model": "motion",
+   "case": "a solution before it grows without limit",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "units were not checked, because none were given",
+   "right": true
+  },
+  {
+   "model": "motion",
+   "case": "a slow ball",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "units were not checked, because none were given",
+   "right": true
+  },
+  {
+   "model": "magnets",
+   "case": "a point on a wire",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "refused: a point lies on a wire, where the field is infinite",
+   "right": true
+  },
+  {
+   "model": "magnets",
+   "case": "two magnets in the same place",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "a and b occupy the same space",
+   "right": true
+  },
+  {
+   "model": "magnets",
+   "case": "a coil that touches another as thin wires",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "refused: two windings touch, where the inductance of thin wires is infinite",
+   "right": true
+  },
+  {
+   "model": "magnets",
+   "case": "a point next to a wire",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "magnets",
+   "case": "two magnets apart",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "magnets",
+   "case": "two loops apart",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "optics",
+   "case": "glass far beyond the range where it was measured",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "layer 1: its index is only known between 210 and 3710 nm",
+   "right": true
+  },
+  {
+   "model": "optics",
+   "case": "a layer thinner than an atom",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "something is thinner than 2 nm, where a material no longer has the index of a large piece",
+   "right": true
+  },
+  {
+   "model": "optics",
+   "case": "a drop of a centimetre",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "refused: the sphere is too large for its series: use the rules of rays",
+   "right": true
+  },
+  {
+   "model": "optics",
+   "case": "glass in its range",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "optics",
+   "case": "a common layer",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "optics",
+   "case": "a drop of a cloud",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "frames",
+   "case": "a post that buckles",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "it buckles at 0.344 times these loads, so the still result does not describe it",
+   "right": true
+  },
+  {
+   "model": "frames",
+   "case": "a post that yields",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "members 1 pass their strength: a real one would yield or break; it moves 0.358 m, more than a tenth of its size, and the calculation is for small movements; these loads do not make it buckle",
+   "right": true
+  },
+  {
+   "model": "frames",
+   "case": "a square of bars without a diagonal",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "refused: the structure can move freely: it needs more supports or members",
+   "right": true
+  },
+  {
+   "model": "frames",
+   "case": "a post with a small weight",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "frames",
+   "case": "a post that bends a little",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "these loads do not make it buckle",
+   "right": true
+  },
+  {
+   "model": "frames",
+   "case": "a square of bars with a diagonal",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "fields",
+   "case": "heat that cannot leave",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "refused: the field has no fixed level: give a value or an exchange to some border, or absorb",
+   "right": true
+  },
+  {
+   "model": "fields",
+   "case": "two borders at different values that touch",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "energy has not settled: two borders with different values touch, and what flows there is infinite; through_outer.left has not settled: two borders with different values touch, and what flows there is infinite; through_outer.bottom has not settled: two borders with different values touch, and what flows there is infinite",
+   "right": true
+  },
+  {
+   "model": "fields",
+   "case": "a hole that leaves the region",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "refused: hole_1 is not inside the outer outline",
+   "right": true
+  },
+  {
+   "model": "fields",
+   "case": "heat that leaves",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "fields",
+   "case": "two borders at different values, apart",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "fields",
+   "case": "a hole inside",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "flow",
+   "case": "a wake that oscillates",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "a small push grows: the real flow oscillates or becomes turbulent, and these values are not what would be measured",
+   "right": true
+  },
+  {
+   "model": "flow",
+   "case": "air near the speed of sound",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "it reaches 1.1 times the speed of sound, and the fluid would compress",
+   "right": true
+  },
+  {
+   "model": "flow",
+   "case": "more fluid enters than leaves",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "refused: more fluid enters than leaves, or the reverse: open a border or balance the velocities",
+   "right": true
+  },
+  {
+   "model": "flow",
+   "case": "a wake that does not oscillate",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "flow",
+   "case": "slow air",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "flow",
+   "case": "as much enters as leaves",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "quantum",
+   "case": "a well that holds nothing so high",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "state 2 touches the ends of the region: make it wider, or say that they are walls; state 3 touches the ends of the region: make it wider, or say that they are walls; state 4 touches the ends of the region: make it wider, or say that they are walls",
+   "right": true
+  },
+  {
+   "model": "quantum",
+   "case": "a pull that has no lowest state",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "state 1 touches the ends of the region: make it wider, or say that they are walls; state 1 moves so fast that relativity changes it",
+   "right": true
+  },
+  {
+   "model": "quantum",
+   "case": "an electron that moves near the speed of light",
+   "should_be_inside": false,
+   "says_inside": false,
+   "why": "state 1 moves so fast that relativity changes it",
+   "right": true
+  },
+  {
+   "model": "quantum",
+   "case": "a deep well",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "quantum",
+   "case": "a pull that has a lowest state",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  },
+  {
+   "model": "quantum",
+   "case": "an electron in hydrogen",
+   "should_be_inside": true,
+   "says_inside": true,
+   "why": "",
+   "right": true
+  }
+ ]
+}
