@@ -2,6 +2,13 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Reviewed the whole structure again and corrected what could be reproduced:
+  - The separate checker of the decision engine accepted some false proofs. It took a product such as `y*1` for y squared when the constant equals the position of the variable. It also rejected a few correct ones. The solver did not have the fault, and the eleven stored engineering certificates pass the corrected checker.
+  - ufd_freeform verify said that everything had been computed again, but it did not look at the score of the ideal field, most of the certificate or the real units of the coils. Now it does, and it says what it does not repeat.
+  - Several agents writing at once lost claims of the evidence graph, a limit that only the documentation mentioned, and broke the chain of the ledger. Writers now wait for each other, with tools/ufd_lock.py.
+  - ufd.py now lists, runs and verifies the law and loading tools, and mentions ufd_begin.
+  - Absurd numbers in a specification give a message instead of a trace in six tools.
+  - The tests that need SciPy never ran in the automatic checks. Now they do, also on Windows, and one version of Python stays without packages.
 - Added four exact models to tools/ufd_certify.py: the least worst error with and without a sensor, one action per ambiguous reading, the slowest control that satisfies every rule, and force and torque balance of beams in 3D. They agree with HiGHS in 599 decided problems of 600.
 - A decimal number in the results of a certificate file is now rejected, because it could pass for a text label.
 - UFD can now receive the signed errors that a design must cancel, as in coils, filters or lamps. On 18 reserved cases of six new fields it is right in 18, and the version before in 6. With only the score it is right in 8.

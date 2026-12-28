@@ -52,7 +52,7 @@ The migration preserves historical status and rationale but does not claim the o
 
 ## Integrity and concurrency
 
-Each write validates the full graph and uses a temporary file followed by atomic replacement. Each workspace must be treated as single-writer; concurrent writers can still overwrite each other's updates. The event ledger is tamper-evident, not immutable, digitally signed or a trusted timestamp service.
+Each write validates the full graph and uses a temporary file followed by atomic replacement. Several processes of one machine can write at once: each waits for its turn with a lock file beside the graph. Do not rely on that lock on a network folder, or when writing through the Python functions without `ufd_lock.exclusive`. The event ledger is tamper-evident, not immutable, digitally signed or a trusted timestamp service.
 
 ## Limits
 

@@ -74,7 +74,7 @@
       ]
     },
     "expression": {
-      "type": "object"
+      "type": ["object", "null"]
     },
     "mode": {
       "enum": [

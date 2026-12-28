@@ -8,7 +8,7 @@
   "properties": {
     "objective": {"enum": ["sphere", "rastrigin", "rosenbrock", "ackley", "custom"]},
     "objective_name": {"type": "string"},
-    "expression": {"type": "object"},
+    "expression": {"type": ["object", "null"]},
     "dimension": {"type": "integer", "minimum": 1, "maximum": 50},
     "bounds": {
       "oneOf": [

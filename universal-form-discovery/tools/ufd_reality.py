@@ -129,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{result['label']}: wins in {sum(r['verdict'] == 'wins' for r in result['cases'])} of {len(result['cases'])} cases"
               + (". Not in: " + ", ".join(result["failed"]) if result["failed"] else ""))
         return 0
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, ArithmeticError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
 

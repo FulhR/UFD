@@ -76,6 +76,7 @@ and [raw results](benchmarks/results/) for evaluation costs and limitations.
 python -m unittest discover -s tests -v
 python tools/ufd_check.py
 python tools/ufd_engine.py validate templates/research-plan.example.json
+python tools/ufd_engine.py init templates/research-plan.example.json ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 python tools/ufd_search.py compare templates/optimization.example.json --out ./research/scalar-comparison.json
 python tools/ufd_search.py verify ./research/scalar-comparison.json

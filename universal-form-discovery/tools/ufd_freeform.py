@@ -464,6 +464,14 @@ def coil_goal(blocks: list, build: dict[str, Any], wall: float, mirrored: bool, 
     return Goal(join(winding.field(wall, angles)), limits, centre)
 
 
+def _pair(a: float, b: float, t: float, u: float, build: dict[str, Any], wall: float, top: int, fine: int) -> float:
+    """Score of two equal coils with opposite currents, between radii a and b and between angles t and u."""
+    goal = coil_goal([(a, b, t, u)], build | {"layers": 2, "rows": 14, "current_limit": None}, wall, True, top, fine)
+    weakest = math.sqrt(min(goal.squares(*goal.strong, [1.0])[1]))
+    largest = math.sqrt(max(goal.squares(*goal.limits[0], [1.0])[1]))
+    return weakest / max(largest, 1 / build["current_limit"] if build["current_limit"] else 0.0)
+
+
 def two_coils(build: dict[str, Any], wall: float, rng: random.Random) -> tuple[float, dict[str, list[float]]]:
     """The classical trap: two equal coils with opposite currents. Its four dimensions are free, not tied to the grid."""
     low = math.radians(build["opening_degrees"])
@@ -473,11 +481,7 @@ def two_coils(build: dict[str, Any], wall: float, rng: random.Random) -> tuple[f
         t, u = sorted(low + (math.pi / 2 - low) * v for v in x[2:])
         if b - a < 0.02 * wall or u - t < 0.02:
             return 0.0, {}
-        goal = coil_goal([(a, b, t, u)], build | {"layers": 2, "rows": 14, "current_limit": None}, wall, True, top, fine)
-        weakest = math.sqrt(min(goal.squares(*goal.strong, [1.0])[1]))
-        largest = math.sqrt(max(goal.squares(*goal.limits[0], [1.0])[1]))
-        limit = 1 / build["current_limit"] if build["current_limit"] else 0.0
-        return weakest / max(largest, limit), {"radius": [a, b], "angle_degrees": [math.degrees(t), math.degrees(u)]}
+        return _pair(a, b, t, u, build, wall, top, fine), {"radius": [a, b], "angle_degrees": [math.degrees(t), math.degrees(u)]}
 
     # Differential evolution on a light model, then the best members are measured like any other coil.
     crowd = [[rng.random() for _ in range(4)] for _ in range(24)]
@@ -798,12 +802,20 @@ def run(raw: Any) -> dict[str, Any]:
 
 
 def verify(artifact: Any) -> list[str]:
-    """Compute again every recorded shape, the certificate and the coils. The search is not repeated."""
+    """Compute again every recorded shape, the certificate, the coils and their units.
+
+    The search is not repeated, so the scores of the trials with wrong currents and of the shape without each part
+    are only checked against the other places where the artifact states them.
+    """
     issues = []
 
     def same(a, b, what, tolerance=1e-6):
         if not math.isclose(a, b, rel_tol=tolerance, abs_tol=1e-9):
             issues.append(f"{what}: {b:.6g} is recorded but {a:.6g} was computed")
+
+    def losses(design):
+        for part in design["anatomy"]:
+            same(design["score"] - part["score"], part["loss"], "loss without " + part["without"])
 
     try:
         if artifact["schema"] != SCHEMA or _digest({k: v for k, v in artifact.items() if k != "sha256"}) != artifact["sha256"]:
@@ -814,6 +826,7 @@ def verify(artifact: Any) -> list[str]:
         if spec["law"] == "table":
             goal = table_goal(spec).only([spec["sources"].index(name) for name in design["sources"]])
             same(goal.score(design["coefficients"]), design["score"], "score")
+            losses(design)
             return issues
         wall, source = spec["wall"], spec["source"]
         for i, step in enumerate(artifact["steps"]):
@@ -824,13 +837,35 @@ def verify(artifact: Any) -> list[str]:
                 same(vacuum_goal(modes, wall, source, count).score(step["coefficients"]), step["score"], f"step {i + 1}")
         modes = [tuple(m) for m in design["modes"]]
         found = certify(modes, design["coefficients"], wall, source)
-        same(found["at_least"], design["certificate"]["at_least"], "certificate")
+        if set(found) != set(design["certificate"]):
+            issues.append("certificate: unexpected fields")
+        for name, value in found.items():
+            same(value, design["certificate"][name], "certificate" if name == "at_least" else f"certificate, {name}")
+        flat = all(m[1] == 0 for m in modes)
+        same(vacuum_goal(modes, wall, source, 361 if flat else 1500).score(design["coefficients"]), design["score"], "score")
+        losses(design)
         same(wall / source, design["ceiling"], "ceiling")
         coils = design.get("coils")
         if coils:
             blocks = [(*e["radius"], *map(math.radians, e["angle_degrees"])) for e in coils["blocks"]]
             goal = coil_goal(blocks, spec["build"], wall, False, FINE_SERIES + 40, 3)
             same(goal.score([e["current"] for e in coils["blocks"]]), coils["score"], "coils", 2e-3)
+            table = [dict(e) for e in coils["blocks"]]
+            units = real_units(spec, table, coils["score"])
+            if (units is None) != (coils["real_units"] is None) or units and set(units) != set(coils["real_units"]):
+                issues.append("real units: unexpected fields")
+            for name, value in (units or {}).items():
+                same(value, coils["real_units"][name], f"real units, {name}")
+            for i, (e, made) in enumerate(zip(coils["blocks"], table), 1):
+                if units:
+                    same(made["ampere_turns"], e["ampere_turns"], f"ampere-turns of winding {i}")
+            notes = {s["step"]: s["score"] for s in artifact["steps"]}
+            for step, name in (("rival", "classical"), ("tolerance", "worst_with_current_errors"), ("recheck", "score")):
+                same(notes[step], coils[name], f"coils, {name}")
+            shape = next(s["coil"] for s in artifact["steps"] if s["step"] == "rival")
+            if shape:
+                same(_pair(*shape["radius"], *map(math.radians, shape["angle_degrees"]), spec["build"], wall,
+                           FINE_SERIES + 40, 3), coils["classical"], "rival")
     except (KeyError, TypeError, ValueError, IndexError, ArithmeticError) as error:
         issues.append(f"malformed artifact: {error!r}")
     return issues
@@ -898,9 +933,11 @@ def main(argv: list[str] | None = None) -> int:
             print(story(value))
             return 0
         issues = verify(value)
-        print("\n".join(["NOT VERIFIED"] + issues) if issues else "VERIFIED: every recorded shape was computed again")
+        print("\n".join(["NOT VERIFIED"] + issues) if issues else
+                  "VERIFIED: the shapes, the certificate and the coils were computed again. Not repeated: the search, "
+                  "the trials with wrong currents and the loss without each part")
         return 1 if issues else 0
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
 

@@ -78,7 +78,10 @@ class Reader:
     def term(self, depth):
         left = self.signed(depth)
         while mark := self.take("*", "/"):
-            left = (mark, left, self.signed(depth))
+            right = self.signed(depth)
+            # x*x is never negative. Compare the text: the constant 1 equals the variable number 1.
+            square = mark == "*" and mentions(left) and repr(left) == repr(right)
+            left = ("**", left, 2) if square else (mark, left, right)
         return left
 
     def signed(self, depth):
@@ -186,8 +189,7 @@ def spread(node, box):
             b, db = (-b[1], -b[0]), [(-d[1], -d[0]) for d in db]
         return add(a, b), [add(p, q) for p, q in zip(da, db)]
     if node[0] == "*":
-        size = raised(a, 2) if node[1] == node[2] else mul(a, b)
-        return size, [add(mul(b, p), mul(a, q)) for p, q in zip(da, db)]
+        return mul(a, b), [add(mul(b, p), mul(a, q)) for p, q in zip(da, db)]
     if b[0] <= 0 <= b[1]:
         return None
     inverse = (1 / b[1], 1 / b[0])
