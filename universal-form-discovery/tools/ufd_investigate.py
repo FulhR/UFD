@@ -356,7 +356,7 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
     # 6 duel
     calm, largest = 0, space.most * max(map(len, space.names.values()))
     pool = rivals.Space(_judged(question["problem"]), seed + 3) if space.terms else None  # it remembers every family between rounds
-    duel = budget * SHARES["duel"] * (1 - FOLD - SYMMETRIC if pool else 1)
+    duel = budget * SHARES["duel"] * (1 - FOLD - (0 if pool.errors else SYMMETRIC) if pool else 1)
     if pool and top and not pool.errors:
         for k in range(2):  # two short searches with other random points reach more than a long one
             again = rivals.symmetric(pool, int(budget * SHARES["duel"] * SYMMETRIC / 2))

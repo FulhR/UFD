@@ -2,6 +2,8 @@
 
 **Answer.** The goal was **not met**. With the rules as constraints UFD is right in **17 of 18** new cases, above the 15 required, but without them it is right in **18 of 18**. The new problems were too easy to show a difference in the conclusions.
 
+**Correction, 2026-12-28.** A [later version](TWO_KINDS.md) found a stronger rival in `antenna 0`: the gain is 2.4%, not 4.2%. With it these figures would be 16 and 17 of 18. The later version is right in the 18, which it had already seen ([rows](conflicting_results/again.json)).
+
 [Protocol](CONFLICTING_RULES_PROTOCOL.md), fixed before the problems were written · [Program](conflicting.py) · [All rows](conflicting_results/first.json)
 
 ## Results

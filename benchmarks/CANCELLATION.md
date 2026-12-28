@@ -36,7 +36,7 @@ In 6 of the 18 cases, one of each field, a design has two parts at most. In five
 
 **Coils, already seen.** With `errors`, the six catalogues of the [earlier test](AUTONOMY.md) give six right verdicts, five of them also with the right size. Before, the six verdicts were "no advantage" and all were wrong.
 
-**Other subjects.** With only the score, 16 other subjects of the earlier test keep their conclusion, one catalogue each. The simple warning of point 4 appeared only with coils.
+**Other subjects.** With only the score, 16 other subjects of the earlier test keep their conclusion, one catalogue each. The simple warning of point 4 appeared only with coils. Later it also appeared, wrongly, in four problems with `terms` where nothing is to be won. The search from nothing was then [made stronger for them](TWO_KINDS.md).
 
 ## Corrections to earlier figures
 

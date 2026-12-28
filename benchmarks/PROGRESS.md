@@ -489,11 +489,11 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Question.** Does UFD find the strong simple rivals that it missed?
 
-**Result.** [Protocol](TWO_KINDS_PROTOCOL.md) · [Results](TWO_KINDS.md). Goal not met: 19 of 24 reserved cases right, against 9 before. The goal was 21. The levitation gain with 1 g falls from 2.8% to 1.5%.
+**Result.** [Protocol](TWO_KINDS_PROTOCOL.md) · [Results](TWO_KINDS.md). Goal not met: 19 of 24 reserved cases right, against 9 before, and 18 against 7 in a second round. The goal was 21. The levitation gain with 1 g falls from 2.8% to 1.5%.
 
-**What went wrong.** Two rivals are still missed by far. In three cases of the crane a value is 1% to 2% too low, two of them because the design now gets less effort.
+**What went wrong.** Some rivals are still missed, one of them by far in the second round. With small gains, a design 1% too low is enough to be wrong. The first engine, joined with the change for coils, left four cases without a decision, and it had been published for some hours.
 
-**Next priority.** Decide how much effort goes to the design and how much to the rival from what each search still gains, and measure it on new cases.
+**Next priority.** Better designs when the gain is small, measured on subjects written by other people.
 
 ## 2026-12-28 · Begin from a simulator, rounds 4 and 5
 

@@ -2,7 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
-- The rival search now shares numbers between different kinds of part, such as a coil and another with the opposite current, and follows many chains of simplifications. On 24 reserved cases of six new fields UFD is right in 19 and the version before in 9. The target of 21 was not met.
+- The rival search now shares numbers between different kinds of part, such as a coil and another with the opposite current, and follows many chains of simplifications. It also tries every symmetric family of rivals and searches whole designs from nothing. In two rounds of 24 reserved cases of six new fields UFD is right in 19 and 18, and the version before in 9 and 7. The target of 21 was not met.
 - Corrected the levitation gain with 1 g from 2.8% to 1.5%, because the new search found a stronger simple rival.
 - UFD can now receive the signed errors that a design must cancel, as in coils, filters or lamps. On 18 reserved cases of six new fields it is right in 18, and the version before in 6. With only the score it is right in 8.
 - Corrected the figures of the whole investigations: 30, 27 and 33 of 36, because the referee was weak with coils.
