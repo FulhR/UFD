@@ -165,6 +165,78 @@ class BeginTests(unittest.TestCase):
         self.assertTrue(begin.adopt_shape(sim, begin.Probe(sim, 0), {}))
         self.assertEqual({k: sorted(v) for k, v in sim.kinds.items()}, {"pipe": ["length"], "bend": ["angle", "radius"]})
 
+    def test_objects_named_two_calls_away(self):
+        path = self.simulator("""
+            from dataclasses import dataclass
+
+            @dataclass
+            class Hole:
+                width: float
+
+            @dataclass
+            class Sill:
+                length: float
+
+            def _flow(openings):
+                out = 0.0
+                for o in openings:
+                    out += o.width ** 2 if isinstance(o, Hole) else 3 * o.length
+                return out
+
+            def _route(openings):
+                return _flow(openings) / 2
+
+            def basin(openings):
+                return {"flow": _route(openings)}
+            """)
+        sim = begin.Simulator(path)
+        self.assertTrue(begin.adopt_shape(sim, begin.Probe(sim, 0), {}))
+        self.assertEqual(sim.kinds, {"hole": ["width"], "sill": ["length"]})
+
+    def test_an_exact_result_is_reached_by_scaling(self):
+        path = self.simulator("""
+            def train(ratios, sizes):
+                \"\"\"ratios: of each stage; sizes: of each stage [mm]\"\"\"
+                total, mass = 1.0, 0.0
+                for u, d in zip(ratios, sizes):
+                    if u < 1 or d <= 0:
+                        raise ValueError("bad stage")
+                    total *= u
+                    mass += d * (1 + u ** 2)
+                return {"mass": mass, "ratio": total}
+            """)
+        claims = [{"of": "goal", "name": "mass", "way": "min", "quote": "as light as possible"},
+                  {"of": "result", "name": "ratio", "low": "25", "high": "25", "quote": "reduction of exactly 25"},
+                  {"of": "count", "name": "count", "high": "3", "quote": "at most 3 stages"},
+                  {"of": "property", "name": "sizes", "low": "10", "high": "50", "quote": "sizes between 10 and 50"}]
+        result = begin.begin(path, "It must be as light as possible, with a reduction of exactly 25, at most 3 stages and sizes between 10 and 50.", budget=6000, claims=claims)
+        self.assertTrue(result["ready"], result["missing"])
+        self.assertEqual(result["plan"]["reach"]["power"], {"1": 1.0, "2": 2.0, "3": 3.0})
+        with tempfile.TemporaryDirectory() as folder:
+            begin.write(result, Path(folder) / "out")
+            kind = next(iter(result["plan"]["parts"]))
+            design = begin.real_design(Path(folder) / "out" / "plan.json", [(kind, [2.0, 10.0]), (kind, [2.0, 10.0])])
+        self.assertAlmostEqual(design[0][1][0] * design[1][1][0], 25)
+
+    def test_the_rest_of_the_design_can_move_the_lower_end(self):
+        path = self.simulator("""
+            def bed(layers):
+                \"\"\"layers: list of (depth, pellet)\"\"\"
+                drop = 0.0
+                for depth, pellet in layers:
+                    if depth <= 0 or pellet <= 0:
+                        raise ValueError("must be positive")
+                    drop += depth / pellet
+                if drop > 5:
+                    raise ValueError("no pressure left")
+                return {"drop": drop}
+            """)
+        sim = begin.Simulator(path)
+        probe = begin.Probe(sim, 0)
+        self.assertTrue(begin.adopt_shape(sim, probe, {}))
+        (low, _), zero, joint = begin.edges(sim, probe, (next(iter(sim.kinds)), "pellet"), probe.some(8))
+        self.assertEqual((low, zero, joint), (0.0, False, True))
+
     def test_a_changed_simulator_is_refused(self):
         path = self.simulator(self.SHAFT)
         result = begin.begin(path, "Maximize the stiffness for the same mass. The total length is 1.", budget=4000)

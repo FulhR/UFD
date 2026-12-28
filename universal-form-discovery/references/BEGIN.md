@@ -60,7 +60,13 @@ Without `--claims` the tool reads only sentences in a plain form, such as "Minim
 
 Without a simulator it lists the parts, limits and goal that the text gives and writes an empty `simulator.py` to fill in.
 
+## Exact results
+
+When the text fixes a total or a result exactly, such as a ratio of 25, the tool scales each design to give it. A search on the plan therefore shows numbers before scaling. `ufd_begin.real_design("begun/plan.json", design)` returns the sizes to build.
+
 ## Limits
+
+- In the last test with new problems it recovered 79% of the facts and gave a good start in 3 of 8. We corrected most of those failures, but nobody has measured it again on new problems. Review the plan.
 
 - It does not know whether the simulator is right. Add `published` results to the question, as [AUTONOMY.md](AUTONOMY.md) explains.
 - It cannot see a wrong reading that the words allow, such as taking the limit of one result for another with the same unit.

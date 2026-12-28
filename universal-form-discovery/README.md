@@ -131,6 +131,10 @@ Use tools/ufd_redteam.py before reporting an advantage. It strengthens the rival
 
 Use tools/ufd_rivals.py to find the kinds of rival that nobody proposed, and tools/ufd_investigate.py to go from a list of questions to an audited conclusion. See references/AUTONOMY.md.
 
+## Begin from a simulator
+
+Use tools/ufd_begin.py to write the problem from an ordinary simulator and a description. It lists what it cannot know. It missed three of its four targets in the last test, so review the plan. See references/BEGIN.md.
+
 ## Evidence appraisal
 
 Evidence graph v2 requires every source to begin as recorded. Run review-evidence with a substantive note before linking it to a claim as support, contradiction or qualification. Previous v1 claim conclusions are kept as legacy metadata and must be reassessed.
