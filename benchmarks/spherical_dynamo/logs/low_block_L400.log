@@ -1,0 +1,13 @@
+=== Unbroken 320-bit GMP Interval & Exact-Integer Audit: Lambda=400, cert=cert_L400.bin ===
+  SHA-256(cert_L400.bin) = b601a8e71fbac46ac9a47a16985ec1b75ef7734460686d4096c9259a8755ca51
+[AUDIT 1 PASS] Exact rational K_new < 2998277/8000000 (0.3747846250) < 937/2500 (0.37480); reduced analytical Rm_E >= 4.8142; K_1097 < 39137/100000
+[AUDIT 2 PASS] Prüfer exact-Q Maxwell scan: 87 shells (1115 modes, L_max_B=17, l_check<=19, 68 blocks, 45-digit brackets, ZERO missed modes) in 1.26s
+  [320-bit GMP zero-form auditor] AUDIT_ZERO_INTERVAL_OK Lambda=400 S=87 blocks=68 tuples=992797 w6j_cached=4779615 max_asym=0.000e+00 max_RT_res_hi=5.430193e-16 eps_zero_rig_hi=1.272691e-15 eps_zero_rat=1272690741/1000000000000000000000000 time=30.41s
+[AUDIT 3 PASS] 320-bit GMP interval 6j zero-form verified across ALL 992797 4-tuples: max_asym=0.000e+00, max ||R_T s_T||_inf <= 5.430e-16, eps_zero_rig <= 1.273e-15
+  [320-bit GMP Gram/Bernstein auditor] AUDIT_GRAM_INTERVAL_OK Lambda=400 S=87 blocks=68 Nu_cert=32 Nu_hi=40 D_poly=80 A_max_hi=1.246914 Delta_pw_hi=1.731e-23 direct_F_tail_op2=3.741e-29 S_inf_bern_hi=2.022160979 S_inf_cap_1e6=2022161/1000000 S_inf_cap_1e9=2022160979/1000000000 max_F_width=5.641e-24 max_G_width=1.813e-25 max_gersh_shift=3.132e-07 mu_cert_rat=38513/1000000 time_bern=0.25s time_F=51.28s time_tot=120.69s
+[AUDIT 4 PASS] 320-bit GMP Bernstein S_inf <= 2.022160979 (cap_1e6=2022161/1000000); Chebyshev plane-wave Stokes tail (Nu=40, D=80): A_max <= 1.246914, Delta_pw <= 1.731e-23; direct ||F_{Nu_cert+1:Nu_hi}||_op^2 = 3.741e-29; max interval width G=1.81e-25, exact Gershgorin shift=3.132e-07
+  [Exact GMP-preflight __int128 DD-SOS auditor] AUDIT_INT128_DD_OK blocks=68 min_dd_margin=0.999867 max_Aq=2566264 max_Rq=80323279 max_row_bits=103 time=15.115s
+[AUDIT 5 PASS] 100% Unbroken Continuum -> 320-bit GMP -> Exact Integer DD-SOS (68/68 blocks, min_DD=0.9999, max_Aq=2566264, max_Rq=80323279, max_row_bits=103/126) PASSED in 169.1s:
+  Certified rational caps: mu_LL <= 38513/1000000 (0.038513), S_inf <= 2022161/1000000 (2.022161), delta = 1/1000000
+  >>> CERTIFIED Rm_E (with K_1097, delta=1e-6) >= 7.91635 (158327/20000, Schur det=3.1159e-07) <<<
+  >>> CERTIFIED Rm_E (with K_new , delta=1e-6) >= 8.07920 (10099/1250, Schur det=4.4062e-07) <<<

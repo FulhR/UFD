@@ -1,0 +1,12 @@
+blocks 68 shells 87 HS-type bound mu(no S) 0.111820
+certificate Lambda 400.0 Nu 32 blocks 68 mu stated 0.038489137
+own G + S: sqrt(lambda_max) 0.038489137 block (2, 1)  <= 0.037921: False asym 0.0 norm S 7.931 mu^2
+real field: Parseval-1 0.0e+00  v*Sv/mu^2 4.24e-17  v*Gv/mu^2 0.0031
+real field: Parseval-1 -4.4e-16  v*Sv/mu^2 2.95e-17  v*Gv/mu^2 0.0041
+real field: Parseval-1 4.4e-16  v*Sv/mu^2 3.19e-17  v*Gv/mu^2 0.0032
+real field: Parseval-1 2.2e-16  v*Sv/mu^2 1.62e-16  v*Gv/mu^2 0.0013
+real field: Parseval-1 -5.6e-16  v*Sv/mu^2 1.52e-16  v*Gv/mu^2 0.0013
+real field: Parseval-1 1.3e-15  v*Sv/mu^2 2.49e-17  v*Gv/mu^2 0.0070
+control, field not real: v*Sv/mu^2 -7.89e-04
+ascent 0 119 mu >= 0.037519
+bracket: 0.037519 <= mu_LL <= certificate

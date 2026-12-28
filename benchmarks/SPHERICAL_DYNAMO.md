@@ -11,6 +11,50 @@ Unit ball, magnetic diffusivity 1, solenoidal velocity u with u=0 on the wall (i
 **If Rm <= 9.632 at all times, the magnetic energy decays, so no such flow is a dynamo** (Lambda = 200, K = 100).
 Pieces: mu_LL <= 0.037921, R_mid <= 0.00539936, R_tail <= 0.0039394; mu_LL^2 + R_mid + R_tail <= 0.01077677.
 Previous published value found: 8.07920 (Petkov, 21 December 2026).
+The section below raises 9.632 to 12.240.
+
+## Sharper version (28 December 2026): Rm >= 12.240
+**If Rm <= 12.240 at all times, the magnetic energy decays** (Lambda = 400, K = 160, D = 430, t = 0.4).
+Same setting and same low block method, with a better treatment of the pairs of modes above it. Notation of the argument below; "low" means k <= K0 = sqrt(Lambda).
+
+1. Two forms in u are kept apart: P_LH = V sum of e_ab^2 over a low, b high, and P_HH = V sum of e_ab^2 over ordered pairs with both high.
+   The largest eigenvalue of the energy form is at most l whenever P_LH <= (l-m)(l-c), with m = mu_LL and c = sqrt(P_HH). As c <= s/2 + P_HH/(2s),
+   it is enough that, for one s = (l-m)/(2t), **P_LH + t P_HH <= (l-m)(l - (l-m)/(4t))** for every u. The left side is one quadratic form, so it splits by degree and type.
+   The value t = 1/2 gives back the earlier Frobenius bound.
+2. Pairs with one mode above K, a below K. By Bessel's inequality and because e_ab = <E_b/|E_b|, D E_a>/k_b,
+   sum_{k_b>K} e_ab^2 <= (1/K^2) ( |D E_a|^2 - sum_{k_b<=K} k_b^2 e_ab^2 ). The subtracted part is known: it comes from the same couplings as the finite part.
+3. Pairs with both modes above K. e_ab = d_ab/(k_a k_b) with d symmetric, and 1/(k_a k_b)^2 <= (1/k_a^4 + 1/k_b^4)/2, so their ordered sum is at most
+   sum_{k_a>K} |D E_a|^2/k_a^2, without the factor 2 used before.
+4. So P_LH + t P_HH <= S(u) + C(t). S is a finite form with the signed weights [b high] - k_b^2/K^2 (a low) and t([b high] - 2 k_b^2/K^2) (a high), k_a, k_b <= K (`joint.py`).
+   C(t) = (V/2) sup_x max_e tr(e^2 H)/|e|^2 with H = sum_low E E^T/K^2 + t (2 sum_{high, k<=K} E E^T/K^2 + sum_{k>K} E E^T/k^2) (`jtail.py`).
+
+| Piece | Certified value |
+|---|---|
+| mu_LL, Lambda = 400 | 0.038513 |
+| S(u), all 620 cases (degrees 1 to 310, two types) | 0.001603912, reached by degree 1 toroidal |
+| C(t), 2708 cells and the centre | 0.000758387, reached at the wall |
+| (l-m)(l-(l-m)/(4t)) at l = 1/12.240 | larger than the sum of the last two |
+
+Rounding is controlled as in the first version. The part of u beyond polynomial degree D changes S by at most the printed `ex`, because S only sees products of modes with k <= K;
+C(t) is a constant times |curl u|^2 and needs no basis. `joint_combine.py` joins the pieces with exact rationals and checks that no degree, type or cell is missing.
+In `modes.py`, the remainder of the Taylor balls now also uses |j_l(y)| <= y^l/(2l+1)!! up to y = l+1, which only makes them tighter.
+
+Second program (plain double precision, shares no code with the proof, same AI model): `joint_mid.py` repeats S for 16 of the 620 cases, always 2e-9 to 2e-8 below the certified
+value, as the added margins imply. `joint_tail.py` gives C(0.4) = 0.000685 at the worst of 13 radii, so the certified value has some slack. `low.py` finds 0.038489137 for the
+low block, below 0.038513, and a field with 0.037519. Not repeated: the other 604 cases, whose largest certified values are smaller than those of degree 1.
+Consistency: with t = 1/2, S + C is 0.003204 for K = 60 and 0.002661 for K = 160, and both stay above 0.001921, the part of the exact sum with k <= 100.
+The long part ran on two machines (Linux and Windows); 48 cases were computed twice there and agree in every digit.
+
+Not reviewed by a person. The low block for Lambda = 400 is Petkov's published certificate (release v1.0, SHA-256 b601a8e7...55ca51), checked here with his own auditor (`logs/low_block_L400.log`).
+
+```sh
+python joint.py 160 430 prep 1 400                    # 8 minutes, stores the modes
+python joint.py 160 430 PART 16 400                   # PART = 0..15, about 10 core-hours in total, can be interrupted and repeated
+python jtail.py 160 400 PART 4 .0002                  # PART = 0..3, about 1.5 core-hours in total
+python joint_combine.py 310 0.038513 'logs/joint_160_400.log' 'logs/jtail_160_400.log'
+```
+
+The rest of this page is the first version, with the result 9.632.
 
 ## Argument
 1. d/dt |B|^2/2 = -|curl B|^2 + T(u,B), T = int u.(B x curl B) = int B.D(u)B, D = symmetric gradient. Let V = 4 pi/3 and

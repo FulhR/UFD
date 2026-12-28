@@ -13,7 +13,7 @@ def taylor(l,m,h):
     """balls containing S,S' on [m-h,m+h]; uses S''=(L/y^2-1)S and |j_l|<=1/sqrt(2l+1)"""
     L=l*(l+1);Y=arb(m,h); a,b=SS(l,m); w=L/(Y*Y)-1; h=arb(h);I=arb(0,1)
     Yu=Y.abs_upper(); Bs=Yu/arb(2*l+1).sqrt()
-    if float(Yu)<1:                                    # |j_l(y)|<=y^l/(2l+1)!! (DLMF 10.14.4)
+    if float(Yu)<l+1:                                  # |j_l(y)|<=y^l/(2l+1)!! (DLMF 10.14.4)
         z=Yu
         for i in range(1,l+1): z=z*Yu/(2*i+1)
         Bs=min(Bs,z,key=lambda t:float(t.upper()))
