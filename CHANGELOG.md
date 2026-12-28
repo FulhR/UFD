@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- The red team can now ask for as many new samples as it needs to tell whether a design is adjusted to its own data. It flags 67 of 67 in ten fields, four of them new, with no false alarm of that check in 57 clean cases. With a fixed list of 24 scenarios it flags 57 of 67.
 - The rival search and the autonomous investigation can now receive the rules of a problem as constraints. On 18 new problems the target was not met: 17 correct with them and 18 without. On levitation, a case already seen, they are what lets UFD find the best arrangement alone.
 - Protected the search against a crash of SciPy 1.16 to 1.18.
 - Studied passive levitation with permanent magnets and graphite, a subject chosen by another person. Free arrangements leave 2.8% to 3.8% more free space than the strongest simple rival, so the 20% target was not met. The nine investigations without help did not reach a correct conclusion.

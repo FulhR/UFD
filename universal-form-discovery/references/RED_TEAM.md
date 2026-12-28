@@ -48,4 +48,4 @@ The command returns 0 only for `stands`. Read `not checked` as a gap in the evid
 
 `tools/ufd_reality.py` complements it: it labels an advantage from scores under several physical models.
 
-[Results](https://github.com/FulhR/UFD/blob/main/benchmarks/REDTEAM.md) before `families` was added: all 152 planted mistakes of seven kinds were flagged by the right check in the third round, and 150 of 152 in the second, with no false alarm in 48 clean cases each. The `samples` check is weaker: it flags 27 of 36 and says that it cannot decide in 8. It cannot notice an effect that nobody wrote down, and passing it is not a proof.
+[Results](https://github.com/FulhR/UFD/blob/main/benchmarks/REDTEAM.md) before `families` was added: all 152 planted mistakes of seven kinds were flagged by the right check in the third round, and 150 of 152 in the second, with no false alarm in 48 clean cases each. The `samples` check flagged all 67 designs adjusted to their own data and none of 57 clean ones when it could ask for new data. With a fixed list of 24 scenarios it flagged 57 and could not decide in 10. It cannot notice an effect that nobody wrote down, and passing it is not a proof.
