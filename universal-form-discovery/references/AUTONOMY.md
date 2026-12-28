@@ -63,5 +63,5 @@ def errors(coils, mesh):
 
 **New data.** If the score depends on random data, `samples` can be a function: `samples(k)` returns `{"name", "score"}` with data number k. The audit asks for as many as it needs, up to `samples_budget`.
 
-It does not replace a review: in our last general test 33 of 36 conclusions were correct, after two rounds below the target. It misses advantages when only a score is given and many errors must cancel. That test allowed 3,000,000 evaluations, so use `--budget 3000000` for the same effort. [Results](https://github.com/FulhR/UFD/blob/main/benchmarks/AUTONOMY.md).
+It does not replace a review: in our three general tests 27, 26 and 32 of 36 conclusions were correct, always below the target of 90%. Most mistakes are advantages announced larger than they are. It misses advantages when only a score is given and many errors must cancel. That test allowed 3,000,000 evaluations, so use `--budget 3000000` for the same effort. [Results](https://github.com/FulhR/UFD/blob/main/benchmarks/AUTONOMY.md).
 
