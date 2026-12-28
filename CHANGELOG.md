@@ -2,6 +2,13 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Reviewed the whole structure again and corrected what could be reproduced:
+  - The separate checker of the decision engine accepted some false proofs. It took a product such as `y*1` for y squared when the constant equals the position of the variable. It also rejected a few correct ones. The solver did not have the fault, and the eleven stored engineering certificates pass the corrected checker.
+  - ufd_freeform verify said that everything had been computed again, but it did not look at the score of the ideal field, most of the certificate or the real units of the coils. Now it does, and it says what it does not repeat.
+  - Several agents writing at once lost claims of the evidence graph, a limit that only the documentation mentioned, and broke the chain of the ledger. Writers now wait for each other, with tools/ufd_lock.py.
+  - ufd.py now lists, runs and verifies the law and loading tools, and mentions ufd_begin.
+  - Absurd numbers in a specification give a message instead of a trace in six tools.
+  - The tests that need SciPy never ran in the automatic checks. Now they do, also on Windows, and one version of Python stays without packages.
 - UFD can now receive the signed errors that a design must cancel, as in coils, filters or lamps. On 18 reserved cases of six new fields it is right in 18, and the version before in 6. With only the score it is right in 8.
 - Corrected the figures of the whole investigations: 30, 27 and 33 of 36, because the referee was weak with coils.
 - The autonomous investigation leaves a mesh that a design has fooled, repeats groups of parts with their own ties, accepts a function that generates new samples, and says "undecided" when its searches from nothing do not reach the best simple rival.

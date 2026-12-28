@@ -94,6 +94,8 @@ class Load:
         whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and v > 0
         if len(vehicle) != 3 or not all(map(whole, vehicle)) or max(vehicle) > 100_000 or not boxes or len(boxes) > 500:
             raise ValueError("the vehicle needs three whole positive sides and at least one box type")
+        if payload is not None and (isinstance(payload, bool) or not isinstance(payload, (int, float)) or not payload >= 0):
+            raise ValueError("payload must be a number that is not negative")
         self.vehicle, self.support, self.payload, self.name = tuple(vehicle), support, payload, name
         self.boxes = []
         for box in boxes:
@@ -452,6 +454,8 @@ def load_of(spec: dict[str, Any]) -> Load:
 
 
 def run_loading(spec: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(spec, dict) or not isinstance(spec.get("boxes"), list) or not all(isinstance(b, dict) for b in spec["boxes"]):
+        raise ValueError("the specification needs a vehicle and a list of boxes")
     unknown = set(spec) - {"name", "vehicle", "boxes", "support", "payload", "rules", "budget", "seed"}
     if unknown:
         raise ValueError("unknown fields: " + ", ".join(sorted(unknown)))
@@ -528,9 +532,9 @@ def main(argv: list[str] | None = None) -> int:
             print(story(value))
             return 0
         issues = verify_loading(value)
-        print("\n".join(issues) if issues else "verified: plan checked box by box and search repeated")
+        print("\n".join(issues) if issues else "VERIFIED: plan checked box by box and search repeated")
         return 1 if issues else 0
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, ArithmeticError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
 

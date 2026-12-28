@@ -481,6 +481,7 @@ For short tasks, answer directly and keep only the necessary controls. Never inf
 Generate a consolidated Markdown snapshot with the plan, rival hypotheses, success and failure criteria, the full claim/evidence graph, decisions and the ledger's integrity state:
 
 ```bash
+python tools/ufd_engine.py init templates/research-plan.example.json ./research/demo
 python tools/ufd_engine.py dossier ./research/demo --out ./research/dossier.md
 ```
 

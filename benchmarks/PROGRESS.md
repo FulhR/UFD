@@ -494,3 +494,15 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** Every round brings ways of writing a simulator that the tool did not know. The general cause of round 4 was refusing right readings that are not word for word. They are now accepted as `proposed`, for the person to confirm.
 
 **Next priority.** Simulators and descriptions written by people, instead of more rounds written by the same model.
+
+## 2026-12-28 · The whole structure, reviewed from nothing
+
+**Question.** Which faults does UFD have that its own tests do not see?
+
+**Method.** Random problems for the decision engine against exact evaluation on a grid, one changed field at a time in the artifact of every tool, malformed specifications, several writers at once, every command of the documentation, and the stored data behind the main figures.
+
+**Result.** The solver gave no wrong answer in 6,784 small random problems. Its separate checker did have a fault: it accepted false proofs in which a constant equals the position of a variable. `ufd_freeform verify` claimed more than it checked, and simultaneous writers lost claims and broke the ledger. All are corrected and have tests. The figures that were recomputed agree with the stored data. The summary of the red team left out four false alarms and is corrected.
+
+**What went wrong.** The checker had been tested with mistakes placed in the solver, and never with mistakes of its own. The tests that need SciPy were always skipped in the automatic checks.
+
+**Next priority.** One model wrote the tools and this review, so an outside reviewer is still missing.
