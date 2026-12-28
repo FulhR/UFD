@@ -1,0 +1,10 @@
+step 1: smallest margin 8.32e-10, tightest ratio 1.000000
+steps 2-4: smallest relative margin 5.52e-02, tightest ratio 0.9477
+C(0.4) K=60: 0.0017492
+1 T  max S+C 0.002742  max exact(k<=115) 0.001796  smallest eigenvalue of S+C-exact 0.000871  of S-exact (control, without C) -0.000879
+1 P  max S+C 0.002706  max exact(k<=115) 0.001743  smallest eigenvalue of S+C-exact 0.000888  of S-exact (control, without C) -0.000861
+2 T  max S+C 0.002723  max exact(k<=115) 0.001771  smallest eigenvalue of S+C-exact 0.000883  of S-exact (control, without C) -0.000866
+3 P  max S+C 0.002621  max exact(k<=115) 0.001639  smallest eigenvalue of S+C-exact 0.000908  of S-exact (control, without C) -0.000841
+6 T  max S+C 0.002640  max exact(k<=115) 0.001654  smallest eigenvalue of S+C-exact 0.000928  of S-exact (control, without C) -0.000821
+12 P  max S+C 0.002508  max exact(k<=115) 0.001488  smallest eigenvalue of S+C-exact 0.000989  of S-exact (control, without C) -0.000760
+25 T  max S+C 0.002134  max exact(k<=115) 0.001037  smallest eigenvalue of S+C-exact 0.001096  of S-exact (control, without C) -0.000653

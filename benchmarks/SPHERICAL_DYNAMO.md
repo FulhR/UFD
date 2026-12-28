@@ -41,9 +41,19 @@ In `modes.py`, the remainder of the Taylor balls now also uses |j_l(y)| <= y^l/(
 
 Second program (plain double precision, shares no code with the proof, same AI model): `joint_mid.py` repeats S for 16 of the 620 cases, always 2e-9 to 2e-8 below the certified
 value, as the added margins imply. `joint_tail.py` gives C(0.4) = 0.000685 at the worst of 13 radii, so the certified value has some slack. `low.py` finds 0.038489137 for the
-low block, below 0.038513, and a field with 0.037519. Not repeated: the other 604 cases, whose largest certified values are smaller than those of degree 1.
+low block, below 0.038513, and a field with 0.037519. 
 Consistency: with t = 1/2, S + C is 0.003204 for K = 60 and 0.002661 for K = 160, and both stay above 0.001921, the part of the exact sum with k <= 100.
 The long part ran on two machines (Linux and Windows); 48 cases were computed twice there and agree in every digit.
+
+Separate review (28 December 2026, same AI model, programs written from points 1 to 4 and not from the code): no gap was found.
+* `joint_kernel.py` obtains S from products of radial kernels, without forming any e_ab. All 620 cases agree: the certified values lie 2e-9 to 1.5e-8 above, at t = 0.4 and 0.5.
+* `joint_tail_wall.py` uses the known field density next to a conducting wall for the modes above its cutoff. C(0.4) = 0.000681 at the worst of 18 radii. The certified cells are above
+  it at every radius, by 0.1% to 1.7% up to r = 0.998 and by 11% at the wall. With these values the same argument would give 12.41, so 12.240 has some slack.
+* `joint_split.py` tests the split itself. Points 1 to 4 hold for about 3800 sets of random matrices, and point 1 is reached with equality. For K = 60 and every u of the basis in seven families,
+  S(u) + C is larger than the exact sum over all modes with k <= 115; without C the inequality fails, as it should.
+* `low.py` was run again on the certificate of Petkov's release: 0.038489137.
+* The rise from 9.632 is explained step by step. The first split gives about 10.6 with Lambda = 400 and about 11.3 with K = 160 as well. Points 2 and 3 give 12.12, and t = 0.4 gives 12.24.
+* The same low block limits any energy proof to 1/0.037519 = 26.65 or less, and the best known working flow is at 62.04, so nothing known contradicts 12.240.
 
 Not reviewed by a person. The low block for Lambda = 400 is Petkov's published certificate (release v1.0, SHA-256 b601a8e7...55ca51), checked here with his own auditor (`logs/low_block_L400.log`).
 
@@ -52,6 +62,9 @@ python joint.py 160 430 prep 1 400                    # 8 minutes, stores the mo
 python joint.py 160 430 PART 16 400                   # PART = 0..15, about 10 core-hours in total, can be interrupted and repeated
 python jtail.py 160 400 PART 4 .0002                  # PART = 0..3, about 1.5 core-hours in total
 python joint_combine.py 310 0.038513 'logs/joint_160_400.log' 'logs/jtail_160_400.log'
+# review, from second_program, numpy only
+python joint_kernel.py 160 400 4 all                  # about 35 minutes with four cores and 3 GB
+python joint_tail_wall.py 160 400 330 && python joint_split.py
 ```
 
 The rest of this page is the first version, with the result 9.632.
@@ -121,7 +134,7 @@ The low block needs Petkov's repository: `so3_sos_solver --lambda 200 --Nu 28 --
 `audit_certificate.py 200 cert200.bin`. Our auditor output is `logs/low_block_L200.log`; the 9 MB certificate is not stored.
 
 ## Literature
-Searched twice on 28 December 2026. Nothing above 8.07920 was found for this norm and these walls.
+Searched three times on 28 December 2026, the last at 18:00 UTC. Nothing above 8.07920 was found for this norm and these walls.
 * Petkov's submission (physics-commons issue 5120, accepted on 23 December as checked by AI) was read, with its comments: no larger value. His repository had no newer commit.
 * `radiatus-generis/physics-commons-problem-38` is a working flow at 62.0399, not an exclusion.
 * The related problem PC-1301 (vacuum outside, a different magnetic wall) has 3^(7/4) pi/4 = 5.37 for the sphere.

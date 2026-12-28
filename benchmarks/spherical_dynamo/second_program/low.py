@@ -76,7 +76,7 @@ def main(path,Lam):
     for _ in range(nb):
         J,p,n=struct.unpack('<3i',f.read(12));S[J,p]=np.frombuffer(f.read(8*n*n)).reshape(n,n);assert n==len(blocks[J,p]),(J,p,n,len(blocks[J,p]))
     assert set(S)==set(blocks) and not f.read(1)
-    top=max((np.linalg.eigvalsh(G[k]+S[k])[-1],k) for k in S);print('own G + S: sqrt(lambda_max) %.9f'%sqrt(top[0]),'block',top[1],' <= 0.037921:',top[0]<=.037921**2, 'asym',max(abs(s-s.T).max() for s in S.values()),'norm S %.3f mu^2'%(max(abs(np.linalg.eigvalsh(s)).max() for s in S.values())/top[0]))
+    top=max((np.linalg.eigvalsh(G[k]+S[k])[-1],k) for k in S);print('own G + S: sqrt(lambda_max) %.9f'%sqrt(top[0]),'block',top[1],' below the proved cap:',top[0]<={200:.037921,400:.038513}.get(Lam,mu)**2, 'asym',max(abs(s-s.T).max() for s in S.values()),'norm S %.3f mu^2'%(max(abs(np.linalg.eigvalsh(s)).max() for s in S.values())/top[0]))
     CG={(a,b,J):np.array([[cg(a,m,b,M-m,J) if abs(M-m)<=b else 0. for m in range(-a,a+1)] for M in range(-J,J+1)]) for a in set(ls) for b in set(ls) for J in range(abs(a-b),a+b+1)}
     def vec(c):
         out={}
