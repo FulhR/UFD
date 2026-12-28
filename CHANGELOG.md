@@ -2,6 +2,8 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- The rival search now shares numbers between different kinds of part, such as a coil and another with the opposite current, and follows many chains of simplifications. On 24 reserved cases of six new fields UFD is right in 19 and the version before in 9. The target of 21 was not met.
+- Corrected the levitation gain with 1 g from 2.8% to 1.5%, because the new search found a stronger simple rival.
 - UFD can now receive the signed errors that a design must cancel, as in coils, filters or lamps. On 18 reserved cases of six new fields it is right in 18, and the version before in 6. With only the score it is right in 8.
 - Corrected the figures of the whole investigations: 30, 27 and 33 of 36, because the referee was weak with coils.
 - The autonomous investigation leaves a mesh that a design has fooled, repeats groups of parts with their own ties, accepts a function that generates new samples, and says "undecided" when its searches from nothing do not reach the best simple rival.
@@ -10,7 +12,7 @@
 - The red team can now ask for as many new samples as it needs to tell whether a design is adjusted to its own data. It flags 67 of 67 in ten fields, four of them new, with no false alarm of that check in 57 clean cases. With a fixed list of 24 scenarios it flags 57 of 67.
 - The rival search and the autonomous investigation can now receive the rules of a problem as constraints. On 18 new problems the target was not met: 17 correct with them and 18 without. On levitation, a case already seen, they are what lets UFD find the best arrangement alone.
 - Protected the search against a crash of SciPy 1.16 to 1.18.
-- Studied passive levitation with permanent magnets and graphite, a subject chosen by another person. Free arrangements leave 2.8% to 3.8% more free space than the strongest simple rival, so the 20% target was not met. The nine investigations without help did not reach a correct conclusion.
+- Studied passive levitation with permanent magnets and graphite, a subject chosen by another person. Free arrangements leave 1.5% to 3.8% more free space than the strongest simple rival, so the 20% target was not met. The nine investigations without help did not reach a correct conclusion.
 - Tested the spreading light sail with heat and a mechanism. The advantage survives in 2 of 8 cases, only with extremely pure silica or nitride, so the target was not met.
 - Added a light sail whose ribbons move apart during the flight to follow the colour of the laser. In calculations it needs 25% to 88% less distance than the strongest fixed sail found, in eight cases.
 - Added tools/ufd_rivals.py, which looks for a kind of rival that nobody proposed. It finds 153 of 157 known better kinds in three rounds, with no false alarm in 81 controls. The red team includes it as a tenth check.

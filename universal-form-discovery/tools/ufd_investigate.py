@@ -61,6 +61,7 @@ DUELS = 5     # rounds in which the design and the rivals answer each other, eac
 HUNT = 100_000  # evaluations of each search of rivals in a duel
 STILL = 1e-3  # relative improvement that counts in a duel
 FOLD = 0.35  # with rules as constraints, part of the duel that is kept to fold the final design into a simple rival
+CHANGE = 0.5  # share of the whole designs that change one part of an earlier one
 ROUNDS = 3    # audits, each with the rivals that the earlier ones found
 
 
@@ -95,6 +96,44 @@ def grow(space: rivals.Space, budget: int, start: tuple | None) -> tuple[float, 
             out.append((k, u[at:at + len(values)]))
             at += len(values)
         return -value, out
+
+    def scatter(improve, effort):
+        """Whole designs drawn at random, and changes of one part in the best of them. The best lists of kinds then get more effort."""
+        kinds, pool, stop = list(space.names), {}, space.used + effort
+        trip = 30 * (space.most * max(map(len, space.names.values())) + 2)
+
+        def rows(parts):
+            return [(k, [pool[parts][1][i] for _, i in row]) for k, row in free(parts)]
+
+        def go(parts, effort, u=None):
+            layout = free(parts)
+            value, u = space.patrol(layout, None, effort, 1.0) if u is None else space.ridge(layout, u, effort)
+            if u is not None and value > pool.get(parts, (-math.inf, None))[0]:
+                pool[parts] = (value, u)
+
+        def changed(design):
+            at, turn = space.rng.randrange(len(design)), space.rng.randrange(3)
+            kind = space.rng.choice(kinds)
+            if turn == 0 and len(design) > 1:
+                return design[:at] + design[at + 1:]
+            values = design[at][1] if turn == 1 and len(design[at][1]) == len(space.names[kind]) else [space.rng.random() for _ in space.names[kind]]
+            return design[:at] + [(kind, values)] + design[at + (turn == 1 or len(design) == space.most):]
+        while space.used < stop - effort // 3:
+            if pool and space.rng.random() < CHANGE:
+                ranked = sorted(pool, key=lambda k: -pool[k][0])
+                design = changed(rows(ranked[min(len(ranked) - 1, int(space.rng.expovariate(0.5)))]))
+                go(tuple(k for k, _ in design), trip, [v for _, values in design for v in values])
+            else:
+                go(tuple(space.rng.choice(kinds) for _ in range(space.rng.randint(1, space.most))), trip)
+        kept = sorted(pool, key=lambda k: -pool[k][0])[:8]
+        while kept and space.used < stop:
+            share = max(trip, (stop - space.used) // (len(kept) * (1 + len(kept).bit_length() // 2)))
+            for parts in kept:
+                go(parts, share)
+            kept = sorted(kept, key=lambda k: -pool[k][0])[:max(1, len(kept) // 2)]
+        if not pool:
+            return -math.inf, []
+        return improve(rows(max(pool, key=lambda k: pool[k][0])), 0)
     if start:
         layout, u = start
         design = [(k, [rivals.Space._unit(b, v) for b, v in zip(space.bounds[k], values)]) for k, values in space.place(layout, u)]
@@ -107,6 +146,8 @@ def grow(space: rivals.Space, budget: int, start: tuple | None) -> tuple[float, 
             if best is None or trial[0] > best[0]:
                 best = trial
         best = improve(best[1], budget // 10)
+        if space.terms and not space.errors:  # parts added one by one seldom keep the rules, so whole designs are tried too
+            best = max(best, scatter(improve, budget // 2), key=lambda t: t[0])
     current = best
     while len(current[1]) < space.most and space.used < end - budget // 3:
         trials = []
@@ -349,14 +390,22 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         if calm == 2 and k >= 3 and not space.errors:  # with the errors known, the last and longest round often finds more
             break
     if pool and top:
-        again = rivals.shortest(pool, top[1], int(budget * SHARES["duel"] * FOLD * 0.75))
+        left, alone = int(budget * SHARES["duel"] * FOLD), None
+        if not redteam.gain(top[0], best["score"]) > space.margin and not space.errors:  # nothing to fold yet, so most of it looks for a design from nothing
+            for k in range(2):
+                one = grow(rivals.Space(_judged(question["problem"]), seed + 9101 + k), int(left * 0.3), None)
+                alone = max((v for v in (alone, one and one[0]) if v is not None), default=None)
+                if one and one[0] > top[0]:
+                    top = (one[0], pool.place(one[1], one[2]))
+            left = int(left * 0.4)
+        again = rivals.shortest(pool, top[1], int(left * 0.75))
         if again and again["score"] > best["score"]:
             best = again
         own = rivals.Space(_judged(question["problem"]), seed + 9001)  # what folding found can also improve the design
-        one = grow(own, int(budget * SHARES["duel"] * FOLD * 0.25), _flat(own, best))
+        one = grow(own, int(left * 0.25), _flat(own, best))
         if one and one[0] > top[0]:
             top = (one[0], own.place(one[1], one[2]))
-        log.append({"step": "fold", "design": top[0], "rival": best["score"]})
+        log.append({"step": "fold", "design": top[0], "rival": best["score"], "alone": alone})
 
     # 7 audit
     fine, audits, exact = space.meshes[-1], [], False
@@ -365,7 +414,7 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         claim = redteam.gain(top[0], best["score"]) if top else 0.0
         if not claim > space.margin:
             text = "a simple rival does as well as the best free design found"
-            alone = max((e["alone"] for e in log if e["step"] == "duel" and e["alone"] is not None), default=-math.inf)
+            alone = max((e["alone"] for e in log if e["step"] in ("duel", "fold") and e["alone"] is not None), default=-math.inf)
             if top and alone > -math.inf and redteam.gain(best["score"], alone) > space.margin:  # a free design can copy the rival, so this search is not good enough
                 text = "the searches of a free design from nothing did not even reach the best simple rival, so they can also miss better designs"
                 return result | {"conclusion": "undecided", "gain": 0.0, "why": text, "design": top[1], "rival": best, "audits": audits}

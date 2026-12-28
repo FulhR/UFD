@@ -484,3 +484,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The referee of the earlier test was weak with coils. Two conclusions that counted as right were not, and the figures were corrected.
 
 **Next priority.** Let the tool that writes problems from a simulator find the errors by itself, and judge the other subjects again with a stronger referee.
+
+## 2026-12-28 · Rivals made of opposite parts
+
+**Question.** Does UFD find the strong simple rivals that it missed?
+
+**Result.** [Protocol](TWO_KINDS_PROTOCOL.md) · [Results](TWO_KINDS.md). Goal not met: 19 of 24 reserved cases right, against 9 before. The goal was 21. The levitation gain with 1 g falls from 2.8% to 1.5%.
+
+**What went wrong.** Two rivals are still missed by far. In three cases of the crane a value is 1% to 2% too low, two of them because the design now gets less effort.
+
+**Next priority.** Decide how much effort goes to the design and how much to the rival from what each search still gains, and measure it on new cases.
