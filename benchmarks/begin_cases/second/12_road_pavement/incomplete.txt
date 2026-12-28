@@ -1,0 +1,9 @@
+Access road to the quarry, new pavement. What we need:
+- the cheapest build-up per square metre, from asphalt, crushed stone and gravel in whatever order works;
+- design wheel: 50 kN;
+- it must survive at least 20 million wheel passes before the ground ruts;
+- no layer may be stressed beyond what it can carry;
+- for frost, at least 55 cm of construction in total;
+- the paver and roller cannot lay anything thinner than 4 cm;
+- not more than 4 layers.
+The road is 1.2 km long and 7 m wide, which only matters for the final bill.
