@@ -15,7 +15,7 @@ def cg(a,al,b,be,c):
         s+=Fraction((-1)**k,FC[k]*FC[a+b-c-k]*FC[a-al-k]*FC[b+be-k]*FC[c-b+al+k]*FC[c-a-be+k])
     p=Fraction((2*c+1)*FC[c+a-b]*FC[c-a+b]*FC[a+b-c]*FC[c+ga]*FC[c-ga]*FC[a-al]*FC[a+al]*FC[b-be]*FC[b+be],FC[a+b+c+1])
     return (1 if s>0 else -1)*sqrt(p*s*s) if s else 0.
-LM=11;x,w=np.polynomial.legendre.leggauss(60);st=np.sqrt(1-x*x)
+LM=17;x,w=np.polynomial.legendre.leggauss(60);st=np.sqrt(1-x*x)
 def alp(l,m): # normalised P_lm with Condon-Shortley, m>=0, value and theta derivative
     def P(l,m):
         if l<m: return 0*x
