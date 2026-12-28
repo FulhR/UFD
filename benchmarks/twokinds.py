@@ -156,6 +156,7 @@ def oven(rng):
 
 
 FIELDS = {f.__name__: f for f in (gradient, crane, sound, mirror, trap, oven)}
+RESERVED = {"gradient": 5, "crane": 5, "sound": 5, "trap": 5, "mirror": 2, "oven": 2}  # fewer where no advantage was found in the trials
 
 
 def case(name, k):
@@ -350,9 +351,9 @@ def main():
     parser.add_argument("files", nargs="*")
     parser.add_argument("--engine")
     parser.add_argument("--label")
-    parser.add_argument("--cases", type=int, nargs="+", default=[0, 1, 2])
+    parser.add_argument("--cases", type=int, nargs="+", help="the reserved ones by default")
     parser.add_argument("--fields", nargs="+", default=list(FIELDS))
-    parser.add_argument("--seconds", type=float, default=240)
+    parser.add_argument("--seconds", type=float, default=300)
     parser.add_argument("--out")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
@@ -361,7 +362,7 @@ def main():
     if args.command == "report":
         first, *rest = [json.loads(Path(f).read_text()) for f in args.files]
         return print(report(first, rest))
-    work = [(n, k) for k in args.cases for n in args.fields]
+    work = [(n, k) for k in args.cases or range(5) for n in args.fields if args.cases or k < RESERVED[n]]
     job, jobs = (one, [(args.engine, *w) for w in work]) if args.command == "run" else (referee, [(*w, args.seconds) for w in work])
     rows = []
     with Pool(args.jobs, maxtasksperchild=1) as pool:
