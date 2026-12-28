@@ -546,3 +546,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first referee used the search code of the tool, so it missed the rivals that the tool missed. The new one also had an error at first, which made four conclusions look worse, and that pass was discarded.
 
 **Next priority.** Referees that share no code with what they judge, from the start. UFD announces advantages that are too large, so its search of rivals is still the weak part.
+
+## 2026-12-28 · More slow positrons from the same beam
+
+**Question.** Is there a structure that gives twice the slow positrons of the best rival with the electron beam of GBAR?
+
+**Result.** [Protocol](SLOW_POSITRONS_PROTOCOL.md) · [Results](SLOW_POSITRONS.md). In part. Foils cut in strips, displaced by half a strip, give about 2.6 times as many with the published properties of tungsten. With walls that reflect 80%, or with 0.1 V between foils, a rival tuned to it leaves less than 2.
+
+**What went wrong.** The main program emitted positrons at slightly wrong places, which the second program showed. Its grid also moved the edges of the strips, and a search profited from it by up to 20%: most of the best pitches were multiples of the grid. The protocol had forgotten unwanted voltages, which decide the result.
+
+**Next priority.** Two displaced foils and a 22Na source, to measure whether the escape survives real contact voltages.

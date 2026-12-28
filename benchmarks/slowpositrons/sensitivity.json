@@ -1,0 +1,574 @@
+{
+ "nominal": {
+  "staircase, 21 um": {
+   "per_million": 6.92,
+   "error": 0.036,
+   "over_rival": 2.56,
+   "ratio_error": 0.021
+  },
+  "staircase, 30 um": {
+   "per_million": 6.247,
+   "error": 0.048,
+   "over_rival": 2.311,
+   "ratio_error": 0.023
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.106,
+   "error": 0.036,
+   "over_rival": 1.519,
+   "ratio_error": 0.016
+  },
+  "best rival": {
+   "per_million": 2.703,
+   "error": 0.017,
+   "over_rival": 1.0,
+   "ratio_error": 0.009
+  }
+ },
+ "gap -5 %": {
+  "staircase, 21 um": {
+   "per_million": 6.155,
+   "error": 0.061,
+   "over_rival": 2.587,
+   "ratio_error": 0.028
+  },
+  "staircase, 30 um": {
+   "per_million": 5.583,
+   "error": 0.092,
+   "over_rival": 2.346,
+   "ratio_error": 0.04
+  },
+  "magnetic, 42 um": {
+   "per_million": 3.867,
+   "error": 0.019,
+   "over_rival": 1.625,
+   "ratio_error": 0.01
+  },
+  "best rival": {
+   "per_million": 2.379,
+   "error": 0.01,
+   "over_rival": 1.0,
+   "ratio_error": 0.006
+  }
+ },
+ "gap +5 %": {
+  "staircase, 21 um": {
+   "per_million": 7.026,
+   "error": 0.04,
+   "over_rival": 2.676,
+   "ratio_error": 0.016
+  },
+  "staircase, 30 um": {
+   "per_million": 6.331,
+   "error": 0.098,
+   "over_rival": 2.412,
+   "ratio_error": 0.038
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.315,
+   "error": 0.019,
+   "over_rival": 1.644,
+   "ratio_error": 0.008
+  },
+  "best rival": {
+   "per_million": 2.625,
+   "error": 0.006,
+   "over_rival": 1.0,
+   "ratio_error": 0.003
+  }
+ },
+ "voltage -2 %": {
+  "staircase, 21 um": {
+   "per_million": 6.872,
+   "error": 0.041,
+   "over_rival": 2.551,
+   "ratio_error": 0.024
+  },
+  "staircase, 30 um": {
+   "per_million": 6.129,
+   "error": 0.04,
+   "over_rival": 2.275,
+   "ratio_error": 0.023
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.074,
+   "error": 0.029,
+   "over_rival": 1.513,
+   "ratio_error": 0.016
+  },
+  "best rival": {
+   "per_million": 2.693,
+   "error": 0.02,
+   "over_rival": 1.0,
+   "ratio_error": 0.01
+  }
+ },
+ "voltage +2 %": {
+  "staircase, 21 um": {
+   "per_million": 6.955,
+   "error": 0.049,
+   "over_rival": 2.556,
+   "ratio_error": 0.023
+  },
+  "staircase, 30 um": {
+   "per_million": 6.253,
+   "error": 0.081,
+   "over_rival": 2.298,
+   "ratio_error": 0.032
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.16,
+   "error": 0.029,
+   "over_rival": 1.529,
+   "ratio_error": 0.013
+  },
+  "best rival": {
+   "per_million": 2.721,
+   "error": 0.015,
+   "over_rival": 1.0,
+   "ratio_error": 0.008
+  }
+ },
+ "magnetic field -2 %": {
+  "staircase, 21 um": {
+   "per_million": 6.92,
+   "error": 0.036,
+   "over_rival": 2.56,
+   "ratio_error": 0.021
+  },
+  "staircase, 30 um": {
+   "per_million": 6.247,
+   "error": 0.048,
+   "over_rival": 2.311,
+   "ratio_error": 0.023
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.122,
+   "error": 0.019,
+   "over_rival": 1.525,
+   "ratio_error": 0.012
+  },
+  "best rival": {
+   "per_million": 2.703,
+   "error": 0.017,
+   "over_rival": 1.0,
+   "ratio_error": 0.009
+  }
+ },
+ "magnetic field +2 %": {
+  "staircase, 21 um": {
+   "per_million": 6.92,
+   "error": 0.036,
+   "over_rival": 2.56,
+   "ratio_error": 0.021
+  },
+  "staircase, 30 um": {
+   "per_million": 6.247,
+   "error": 0.048,
+   "over_rival": 2.311,
+   "ratio_error": 0.023
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.135,
+   "error": 0.019,
+   "over_rival": 1.529,
+   "ratio_error": 0.012
+  },
+  "best rival": {
+   "per_million": 2.703,
+   "error": 0.017,
+   "over_rival": 1.0,
+   "ratio_error": 0.009
+  }
+ },
+ "reflection 0": {
+  "staircase, 21 um": {
+   "per_million": 5.298,
+   "error": 0.031,
+   "over_rival": 4.204,
+   "ratio_error": 0.051
+  },
+  "staircase, 30 um": {
+   "per_million": 4.799,
+   "error": 0.061,
+   "over_rival": 3.808,
+   "ratio_error": 0.063
+  },
+  "magnetic, 42 um": {
+   "per_million": 0.504,
+   "error": 0.005,
+   "over_rival": 0.4,
+   "ratio_error": 0.006
+  },
+  "best rival": {
+   "per_million": 1.26,
+   "error": 0.013,
+   "over_rival": 1.0,
+   "ratio_error": 0.015
+  }
+ },
+ "reflection 0.3": {
+  "staircase, 21 um": {
+   "per_million": 5.845,
+   "error": 0.029,
+   "over_rival": 3.331,
+   "ratio_error": 0.031
+  },
+  "staircase, 30 um": {
+   "per_million": 5.39,
+   "error": 0.046,
+   "over_rival": 3.072,
+   "ratio_error": 0.036
+  },
+  "magnetic, 42 um": {
+   "per_million": 1.86,
+   "error": 0.004,
+   "over_rival": 1.06,
+   "ratio_error": 0.009
+  },
+  "best rival": {
+   "per_million": 1.755,
+   "error": 0.014,
+   "over_rival": 1.0,
+   "ratio_error": 0.011
+  }
+ },
+ "reflection 0.8": {
+  "staircase, 21 um": {
+   "per_million": 10.362,
+   "error": 0.061,
+   "over_rival": 2.061,
+   "ratio_error": 0.013
+  },
+  "staircase, 30 um": {
+   "per_million": 9.13,
+   "error": 0.056,
+   "over_rival": 1.816,
+   "ratio_error": 0.012
+  },
+  "magnetic, 42 um": {
+   "per_million": 7.513,
+   "error": 0.01,
+   "over_rival": 1.495,
+   "ratio_error": 0.004
+  },
+  "best rival": {
+   "per_million": 5.027,
+   "error": 0.013,
+   "over_rival": 1.0,
+   "ratio_error": 0.004
+  }
+ },
+ "diffusion length 135 nm": {
+  "staircase, 21 um": {
+   "per_million": 16.985,
+   "error": 0.089,
+   "over_rival": 2.56,
+   "ratio_error": 0.021
+  },
+  "staircase, 30 um": {
+   "per_million": 15.333,
+   "error": 0.117,
+   "over_rival": 2.311,
+   "ratio_error": 0.023
+  },
+  "magnetic, 42 um": {
+   "per_million": 10.079,
+   "error": 0.088,
+   "over_rival": 1.519,
+   "ratio_error": 0.016
+  },
+  "best rival": {
+   "per_million": 6.635,
+   "error": 0.043,
+   "over_rival": 1.0,
+   "ratio_error": 0.009
+  }
+ },
+ "emission 2.5 to 2.9 eV": {
+  "staircase, 21 um": {
+   "per_million": 6.404,
+   "error": 0.078,
+   "over_rival": 2.302,
+   "ratio_error": 0.032
+  },
+  "staircase, 30 um": {
+   "per_million": 5.98,
+   "error": 0.062,
+   "over_rival": 2.149,
+   "ratio_error": 0.027
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.245,
+   "error": 0.033,
+   "over_rival": 1.526,
+   "ratio_error": 0.016
+  },
+  "best rival": {
+   "per_million": 2.783,
+   "error": 0.019,
+   "over_rival": 1.0,
+   "ratio_error": 0.01
+  }
+ },
+ "emission 3.1 to 3.5 eV": {
+  "staircase, 21 um": {
+   "per_million": 6.752,
+   "error": 0.067,
+   "over_rival": 2.669,
+   "ratio_error": 0.029
+  },
+  "staircase, 30 um": {
+   "per_million": 5.885,
+   "error": 0.082,
+   "over_rival": 2.327,
+   "ratio_error": 0.034
+  },
+  "magnetic, 42 um": {
+   "per_million": 3.959,
+   "error": 0.014,
+   "over_rival": 1.565,
+   "ratio_error": 0.008
+  },
+  "best rival": {
+   "per_million": 2.529,
+   "error": 0.01,
+   "over_rival": 1.0,
+   "ratio_error": 0.006
+  }
+ },
+ "metal at 300 K": {
+  "staircase, 21 um": {
+   "per_million": 8.306,
+   "error": 0.062,
+   "over_rival": 2.813,
+   "ratio_error": 0.023
+  },
+  "staircase, 30 um": {
+   "per_million": 7.58,
+   "error": 0.108,
+   "over_rival": 2.567,
+   "ratio_error": 0.037
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.262,
+   "error": 0.022,
+   "over_rival": 1.444,
+   "ratio_error": 0.009
+  },
+  "best rival": {
+   "per_million": 2.953,
+   "error": 0.01,
+   "over_rival": 1.0,
+   "ratio_error": 0.005
+  }
+ },
+ "metal at 1500 K": {
+  "staircase, 21 um": {
+   "per_million": 6.36,
+   "error": 0.055,
+   "over_rival": 2.461,
+   "ratio_error": 0.028
+  },
+  "staircase, 30 um": {
+   "per_million": 5.676,
+   "error": 0.084,
+   "over_rival": 2.196,
+   "ratio_error": 0.036
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.028,
+   "error": 0.018,
+   "over_rival": 1.559,
+   "ratio_error": 0.013
+  },
+  "best rival": {
+   "per_million": 2.584,
+   "error": 0.018,
+   "over_rival": 1.0,
+   "ratio_error": 0.01
+  }
+ },
+ "strips off by 0.1 V rms": {
+  "staircase, 21 um": {
+   "per_million": 6.043,
+   "error": 0.121,
+   "over_rival": 2.229,
+   "ratio_error": 0.046
+  },
+  "staircase, 30 um": {
+   "per_million": 5.403,
+   "error": 0.076,
+   "over_rival": 1.994,
+   "ratio_error": 0.03
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.14,
+   "error": 0.029,
+   "over_rival": 1.528,
+   "ratio_error": 0.013
+  },
+  "best rival": {
+   "per_million": 2.71,
+   "error": 0.013,
+   "over_rival": 1.0,
+   "ratio_error": 0.007
+  }
+ },
+ "strips off by 0.2 V rms": {
+  "staircase, 21 um": {
+   "per_million": 4.631,
+   "error": 0.187,
+   "over_rival": 1.737,
+   "ratio_error": 0.072
+  },
+  "staircase, 30 um": {
+   "per_million": 4.131,
+   "error": 0.108,
+   "over_rival": 1.549,
+   "ratio_error": 0.044
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.12,
+   "error": 0.037,
+   "over_rival": 1.545,
+   "ratio_error": 0.021
+  },
+  "best rival": {
+   "per_million": 2.667,
+   "error": 0.028,
+   "over_rival": 1.0,
+   "ratio_error": 0.015
+  }
+ },
+ "0.05 V between foils": {
+  "staircase, 21 um": {
+   "per_million": 5.107,
+   "error": 0.069,
+   "over_rival": 1.883,
+   "ratio_error": 0.028
+  },
+  "staircase, 30 um": {
+   "per_million": 4.675,
+   "error": 0.047,
+   "over_rival": 1.724,
+   "ratio_error": 0.021
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.113,
+   "error": 0.028,
+   "over_rival": 1.517,
+   "ratio_error": 0.014
+  },
+  "best rival": {
+   "per_million": 2.712,
+   "error": 0.018,
+   "over_rival": 1.0,
+   "ratio_error": 0.009
+  }
+ },
+ "0.1 V between foils": {
+  "staircase, 21 um": {
+   "per_million": 4.036,
+   "error": 0.03,
+   "over_rival": 1.484,
+   "ratio_error": 0.013
+  },
+  "staircase, 30 um": {
+   "per_million": 3.537,
+   "error": 0.048,
+   "over_rival": 1.3,
+   "ratio_error": 0.019
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.117,
+   "error": 0.03,
+   "over_rival": 1.514,
+   "ratio_error": 0.013
+  },
+  "best rival": {
+   "per_million": 2.72,
+   "error": 0.013,
+   "over_rival": 1.0,
+   "ratio_error": 0.007
+  }
+ },
+ "0.3 V between foils": {
+  "staircase, 21 um": {
+   "per_million": 2.247,
+   "error": 0.059,
+   "over_rival": 0.807,
+   "ratio_error": 0.022
+  },
+  "staircase, 30 um": {
+   "per_million": 1.911,
+   "error": 0.042,
+   "over_rival": 0.687,
+   "ratio_error": 0.015
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.114,
+   "error": 0.023,
+   "over_rival": 1.478,
+   "ratio_error": 0.01
+  },
+  "best rival": {
+   "per_million": 2.784,
+   "error": 0.011,
+   "over_rival": 1.0,
+   "ratio_error": 0.006
+  }
+ },
+ "stray field 0.2 mT": {
+  "staircase, 21 um": {
+   "per_million": 5.881,
+   "error": 0.094,
+   "over_rival": 2.163,
+   "ratio_error": 0.037
+  },
+  "staircase, 30 um": {
+   "per_million": 4.95,
+   "error": 0.027,
+   "over_rival": 1.82,
+   "ratio_error": 0.014
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.11,
+   "error": 0.031,
+   "over_rival": 1.511,
+   "ratio_error": 0.014
+  },
+  "best rival": {
+   "per_million": 2.719,
+   "error": 0.015,
+   "over_rival": 1.0,
+   "ratio_error": 0.008
+  }
+ },
+ "stray field 1 mT": {
+  "staircase, 21 um": {
+   "per_million": 4.083,
+   "error": 0.086,
+   "over_rival": 1.481,
+   "ratio_error": 0.032
+  },
+  "staircase, 30 um": {
+   "per_million": 3.052,
+   "error": 0.014,
+   "over_rival": 1.107,
+   "ratio_error": 0.008
+  },
+  "magnetic, 42 um": {
+   "per_million": 4.134,
+   "error": 0.01,
+   "over_rival": 1.499,
+   "ratio_error": 0.008
+  },
+  "best rival": {
+   "per_million": 2.757,
+   "error": 0.014,
+   "over_rival": 1.0,
+   "ratio_error": 0.007
+  }
+ }
+}
