@@ -1,0 +1,9 @@
+{"goal": {"result": "energy", "way": "max"},
+ "limits": [{"of": "condition", "name": "rpm", "low": 9000, "high": 9000},
+            {"of": "total", "name": "width", "low": null, "high": 0.35},
+            {"of": "result", "name": "peak_stress", "low": null, "high": 2.5e8},
+            {"of": "property", "name": "thickness", "low": 0.01, "high": 0.15},
+            {"of": "count", "name": "count", "low": null, "high": 5}],
+ "same": ["mass"],
+ "ordered": true,
+ "removed": {"topic": "condition", "name": "rpm"}}

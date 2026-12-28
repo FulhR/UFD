@@ -1,0 +1,9 @@
+{"goal": {"result": "yearly_cost", "way": "min"},
+ "limits": [{"of": "result", "name": "outlet_temp", "low": null, "high": 20},
+            {"of": "result", "name": "return_temp", "low": null, "high": 45},
+            {"of": "count", "name": "count", "low": null, "high": 4},
+            {"of": "condition", "name": "oil_flow", "low": 6, "high": 6},
+            {"of": "condition", "name": "oil_inlet", "low": 95, "high": 95}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "condition", "name": "oil_flow"}}

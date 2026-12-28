@@ -1,0 +1,1 @@
+Tank for the hotel boiler room. Has to hold 3000 litres at least, kept at 75 degrees in a cellar that sits at 12. Lose as little heat as possible. Inside height not over 1.4 m because of the beam. The neighbour's tank, same make, loses 12 kWh a day.

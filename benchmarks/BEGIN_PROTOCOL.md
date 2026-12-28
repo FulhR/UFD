@@ -85,3 +85,5 @@ Written on 2026-12-28, after the third result was published and before the new p
 **What is measured now.** The same procedure, measures, targets, effort and seed as in the third round, with 12 new problems instead of 8, by two new agents (6 each) that do not see each other's work, and two new agents for the claims. The second claims count. The fields stopped by the safety filter in the first round stay out, so the result says nothing about them.
 
 The 24 earlier problems were used to correct the tool and do not count.
+
+**Noted before measuring.** Problem 33, a train of compressor stages and coolers, is too close to problem 15 of the second round, because the agent that wrote it was not told about that subject. It stays, and the result is also given without it.

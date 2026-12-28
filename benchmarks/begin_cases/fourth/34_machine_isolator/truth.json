@@ -1,0 +1,12 @@
+{"goal": {"result": "transmissibility", "way": "min"},
+ "limits": [{"of": "condition", "name": "machine_mass", "low": 900, "high": 900},
+            {"of": "condition", "name": "frequency", "low": 49, "high": 49},
+            {"of": "result", "name": "height", "low": null, "high": 0.2},
+            {"of": "result", "name": "sag", "low": null, "high": 0.015},
+            {"of": "result", "name": "plate_mass", "low": null, "high": 300},
+            {"of": "property", "name": "thickness", "low": 0.01, "high": 0.05, "kind": "rubber"},
+            {"of": "property", "name": "thickness", "low": 0.005, "high": 0.04, "kind": "steel"},
+            {"of": "count", "name": "count", "low": null, "high": 6}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "condition", "name": "frequency"}}

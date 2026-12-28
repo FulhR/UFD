@@ -1,0 +1,10 @@
+{"goal": {"result": "shaft_power", "way": "min"},
+ "limits": [{"of": "count", "name": "count", "low": null, "high": 7},
+            {"of": "condition", "name": "flow", "low": 2.5, "high": 2.5},
+            {"of": "result", "name": "delivery_pressure", "low": 25, "high": null},
+            {"of": "result", "name": "hottest", "low": null, "high": 433.15},
+            {"of": "condition", "name": "water_temp", "low": 295.15, "high": 295.15},
+            {"of": "condition", "name": "inlet_temp", "low": 303.15, "high": 303.15}],
+ "same": [],
+ "ordered": true,
+ "removed": {"topic": "goal", "name": "shaft_power"}}
