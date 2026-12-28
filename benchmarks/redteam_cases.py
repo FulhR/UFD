@@ -7,6 +7,8 @@ import cmath
 import math
 import random
 
+from benchmarks import redteam_fields
+
 KINDS = ("rival", "mesh", "simulator", "gaps", "build", "rules", "runs")
 SAMPLED = {"samples": 2, "clean-samples": 16}  # scenarios seen by the search, in the third round
 
@@ -244,7 +246,7 @@ def make(name, kind, number):
     """Returns (case, truth), or None when this kind of mistake does no harm in this field after 40 attempts."""
     for attempt in range(40):
         rng = random.Random(f"{name} {kind} {number} {attempt}")
-        found = _sampled(name, kind, rng) if kind in SAMPLED else _attempt(name, kind, rng)
+        found = _sampled(name, kind, rng, f"{name} {kind} {number} {attempt} new" if number >= 500 else None) if kind in SAMPLED else _attempt(name, kind, rng)
         if found:
             return found
     return None
@@ -324,11 +326,17 @@ def _attempt(name, kind, rng):
     return case, {"claim": claim, "true_gain": true, "width": width, "at_edge": place in (0.0, 1.0)}
 
 
-def _sampled(name, kind, rng):
-    """A design for uncertain conditions. The search only sees a few scenarios, and a design with many numbers can adjust to them."""
+def _sampled(name, kind, rng, endless=None):
+    """A design for uncertain conditions. The search only sees a few scenarios, and a design with many numbers can adjust to them.
+    `endless`, from the fifth round, is the seed of a function that gives as many new samples as the tool asks for."""
+    make_one = (FIELDS | redteam_fields.FIELDS)[name]
+
     def scenarios(count):
-        return [FIELDS[name](rng) for _ in range(count)]
-    seen, new, many = scenarios(SAMPLED[kind]), scenarios(24), scenarios(200)
+        return [make_one(rng) for _ in range(count)]
+    count = SAMPLED[kind]
+    if name in redteam_fields.FIELDS and kind == "samples":  # harder: a design that saw more scenarios is less adjusted to them
+        count = rng.choice((2, 4, 8))
+    seen, new, many = scenarios(count), scenarios(24), scenarios(3000 if endless else 200)
     n = max(seen[0].coarse, seen[0].fine // 4)
     box, bounds = [seen[0].box] * seen[0].size, seen[0].bounds
 
@@ -343,12 +351,19 @@ def _sampled(name, kind, rng):
     claim = score(design, seen) / rival(best, seen) - 1
     if claim < 0.03:
         return None
-    # The truth, with 200 scenarios that neither the search nor the tool has seen.
+    # The truth, with 200 scenarios, 3000 from the fifth round, that neither the search nor the tool has seen.
     true = score(design, many) / rival(best, many) - 1
     if true > 0.8 * claim if kind == "samples" else true < 0.97 * claim:
         return None
+    def sample(title, group):
+        return {"name": title, "design_score": lambda d: score(d, group), "rival_score": lambda r: rival(r, group)}
+
+    def fresh(k):
+        own = random.Random(f"{endless} {k}")
+        return sample(f"3 new scenarios, number {k + 1}", [make_one(own) for _ in range(3)])
     case = {"name": f"{name} with scenarios, blind", "claim": claim * 0.995, "design": design, "rival": best, "rival_bounds": bounds,
             "design_score": lambda d, mesh: score(d, seen, mesh), "rival_score": lambda r, mesh: rival(r, seen, mesh), "meshes": [1, 2, 4],
-            "samples": [{"name": f"3 new scenarios, group {i + 1}", "design_score": lambda d, g=new[i::8]: score(d, g),
-                         "rival_score": lambda r, g=new[i::8]: rival(r, g)} for i in range(8)]}
+            "samples": [sample(f"3 new scenarios, group {i + 1}", new[i::8]) for i in range(8)]}
+    if endless:
+        case |= {"fresh": fresh, "samples_budget": 1000}
     return case, {"claim": claim, "true_gain": true, "scenarios": len(seen)}

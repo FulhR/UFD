@@ -24,7 +24,9 @@ CASE.py is your own Python file, and it is run. It defines `case`, a dictionary.
   runs                   scores of the same search with other seeds
   samples                [{name, design_score(d), rival_score(r)}]: the same scores with data that the search never used, such as
                          other random particles, scenarios or measurements. Give at least three, so that their noise is
-                         known; five or more is better. [] says that the scores use no sample
+                         known; eight or more is better. [] says that the scores use no sample. Better still, a function: samples(k)
+                         gives the sample number k = 0, 1, 2..., each with new data, and the tool asks for more until it can decide
+  samples_budget         the most samples that the tool may ask for, the budget by default. Set it for slow programs
   second_budget          evaluations to optimize the rival with the second method, for slow programs. 0 leaves the rival as it is
   families               a problem for ufd_rivals: what a design can be made of, its score and the families already considered. The
                          score must be on the same scale as the two above
@@ -53,6 +55,7 @@ import json
 import math
 import random
 import runpy
+import statistics
 import sys
 import time
 from pathlib import Path
@@ -64,12 +67,13 @@ except ImportError:
     import ufd_hybrid as hybrid
     import ufd_rivals as rivals
 
-SCHEMA = "ufd.redteam.v3"
+SCHEMA = "ufd.redteam.v4"
 CHECKS = ("claim", "rival", "mesh", "simulator", "gaps", "build", "rules", "runs", "samples", "families")
 FIELDS = {"name", "claim", "design", "rival", "design_score", "rival_score", "meshes", "rival_bounds", "design_bounds", "published", "optimum",
           "second_design", "second_rival", "second_budget", "limits", "build", "rules", "runs", "samples", "families",
-          "families_budget"}
+          "families_budget", "samples_budget"}
 SHARE = 0.1  # part of the claimed gain that may be lost before it counts as an error
+DOUBT = 0.05  # chance of a wrong answer, in each direction and against each rival, for a design exactly at that limit
 
 
 def gain(design: float, rival: float) -> float:
@@ -340,26 +344,87 @@ def check_runs(case, budget, seed):
     return "ok", f"the usual run has a gain of {middle:.2%}, and the worst {gains[0]:.2%}", {"gains": gains}
 
 
+def student(tail: float, free: int) -> float:
+    """The value that Student's t with `free` degrees of freedom exceeds with probability `tail`."""
+    z = statistics.NormalDist().inv_cdf(1 - tail)
+    if free > 200:
+        return z + (z ** 3 + z) / (4 * free)
+    scale = math.exp(math.lgamma((free + 1) / 2) - math.lgamma(free / 2)) / math.sqrt(math.pi)
+
+    def beyond(angle):  # t = sqrt(free) tan(angle) turns the tail into an integral of a power of the cosine
+        n, width = 400, math.pi / 2 - angle
+        heights = [math.cos(angle + width * i / n) ** (free - 1) for i in range(n)] + [0.0 if free > 1 else 1.0]
+        return scale * width / n / 3 * (heights[0] + heights[-1] + 4 * sum(heights[1:-1:2]) + 2 * sum(heights[2:-1:2]))
+    low, high = 0.0, math.pi / 2
+    for _ in range(50):
+        middle = (low + high) / 2
+        low, high = (middle, high) if beyond(middle) > tail else (low, middle)
+    return math.sqrt(free) * math.tan(low)
+
+
+def _judge(scores, floor, tail):
+    """Is the gain over one rival above `floor`? `scores` has the pair of both designs with each sample.
+
+    The gain is above the floor when the mean of design - rival - floor |rival| is positive. That mean is a plain average,
+    so Student's t applies to it even if the scores change a lot between samples. Returns the answer, None if in doubt."""
+    n = len(scores)
+    d, r = (math.fsum(column) / n for column in zip(*scores))
+    size = math.copysign(1.0, r)
+    lead = [a - b * (1 + floor * size) for a, b in scores]
+    middle = math.fsum(lead) / n
+    row = {"gain": gain(d, r), "design": d, "rival": r, "noise": None}
+    if n < 3:  # the noise is unknown
+        return middle >= 0, row
+    error = math.sqrt(math.fsum((v - middle) ** 2 for v in lead) / (n - 1) / n)
+    reach = student(tail, n - 1) * error
+    row |= {"noise": reach / abs(r) if r else math.inf, "needed": n * (reach / middle) ** 2 if middle else math.inf}
+    return (True if middle - reach >= 0 else False if middle + reach < 0 else None), row
+
+
 def check_samples(case, budget, seed):
-    if case.get("samples") is None:
+    given = case.get("samples")
+    if given is None:
         return "not checked", "it was not said whether the scores use a sample that the search could adjust to", {}
-    if not case["samples"]:
+    endless = callable(given)
+    if not endless and not given:
         return "ok", "the author says that the scores use no sample", {}
-    rows = []
-    for sample in case["samples"]:
-        d, r = sample["design_score"](case["design"]), max(sample["rival_score"](v) for v in _rivals(case))
-        rows.append({"sample": sample["name"], "design": d, "rival": r, "sample_gain": gain(d, r)})
-    gains, n = [row["sample_gain"] for row in rows], len(rows)
-    middle = gain(sum(row["design"] for row in rows), sum(row["rival"] for row in rows))
-    # New data are noisy too. With three samples or more, a loss inside twice the standard error decides nothing.
-    noise = 2 * math.sqrt(sum((g - sum(gains) / n) ** 2 for g in gains) / (n - 1) / n) if n > 2 else 0.0
-    numbers = {"samples": rows, "gain": middle, "noise": noise}
-    if not middle + noise >= case["claim"] - _spread(case):
-        return "error", f"the design is adjusted to its own data: with data that the search did not use the gain is {middle:.2%}", numbers
-    if not middle >= case["claim"] - _spread(case):
+    if endless:  # the answer is looked at after 8, 16, 32... samples, and the allowed doubt is shared among the looks
+        most, looks = max(8, case.get("samples_budget") or budget), [8]
+        while looks[-1] < most:
+            looks.append(min(most, 2 * looks[-1]))
+    else:
+        looks = [len(given)]
+    floor, teams, rows = case["claim"] - _spread(case), _rivals(case), []
+    started = time.perf_counter()
+    for count in looks:
+        while len(rows) < count:
+            sample = given(len(rows)) if endless else given[len(rows)]
+            rows.append({"sample": sample["name"], "design": float(sample["design_score"](case["design"])),
+                         "rivals": [float(sample["rival_score"](v)) for v in teams]})
+        broken = [row["sample"] for row in rows if not all(map(math.isfinite, [row["design"], *row["rivals"]]))]
+        if broken:
+            return "error", f"the scores cannot be calculated with new data: {broken[0]}", {"samples": rows}
+        if endless and count == 8 and all(row["design"] == rows[0]["design"] and row["rivals"] == rows[0]["rivals"] for row in rows):
+            return "not checked", "samples(k) gives the same scores for every k, so its data are not new", {"samples": rows}
+        # Every rival is judged with all the samples. Taking the better one in each sample would favour the rivals.
+        judged = [_judge([(row["design"], row["rivals"][i]) for row in rows], floor, DOUBT / len(looks)) for i in range(len(teams))]
+        answers, worst = [answer for answer, _ in judged], min((row for _, row in judged), key=lambda row: row["gain"])
+        if False in answers or None not in answers:
+            break
+        each = (time.perf_counter() - started) / count
+        if endless and count == 8 and each * (most - count) > 60:
+            print(f"looking at new data: up to {most} samples of {each:.2g} s, about {each * most / 60:.0f} minutes. "
+                  "Set samples_budget in the case to change it", file=sys.stderr, flush=True)
+    numbers = {"samples": rows, "count": len(rows), "gain": worst["gain"], "noise": worst["noise"]}
+    about = f"{worst['gain']:.2%}" + (f", give or take {worst['noise']:.2%}" if worst["noise"] is not None else ", with unknown noise")
+    if False in answers:
+        return "error", f"the design is adjusted to its own data: with {len(rows)} samples that the search did not use the gain is {about}", numbers
+    if None in answers:
         numbers["undecided_gain"] = numbers.pop("gain")
-        return "not checked", f"the new data give {middle:.2%}, give or take {noise:.2%}, so they cannot decide. More data are needed", numbers
-    return "ok", f"with data that the search did not use the gain is {middle:.2%}", numbers
+        needed = max(row["needed"] for answer, row in judged if answer is None)
+        more = f"About {math.ceil(needed)} samples like these are needed" if needed < 1e6 else "The gain is too close to the limit"
+        return "not checked", f"{len(rows)} new samples give {about}, so they cannot decide. {more}", numbers
+    return "ok", f"with {len(rows)} samples that the search did not use the gain is {about}", numbers
 
 
 def check_families(case, budget, seed):
@@ -396,7 +461,7 @@ def normalize(raw: Any) -> dict[str, Any]:
     bounds = case.get("rival_bounds")
     if bounds and (len(bounds) != len(case["rival"]) or not all(a <= b for a, b in bounds)):
         raise ValueError("rival_bounds needs one [low, high] for each number of the rival")
-    for name in ("second_budget", "families_budget"):
+    for name in ("second_budget", "families_budget", "samples_budget"):
         count = case.get(name, 0)
         if isinstance(count, bool) or not isinstance(count, int) or count < 0:
             raise ValueError(f"{name} must be a whole number, 0 or more")

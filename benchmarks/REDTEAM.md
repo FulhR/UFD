@@ -3,9 +3,9 @@
 **Question.** Does `ufd_redteam` find by itself the mistakes that until now were found by hand?
 
 **Answer.** For seven kinds of mistake, yes in these tests: 150 of 152 in the second round and 152 of 152 in the third, with no false alarm in 48 clean cases each time.
-An eighth check, for designs adjusted to their own data, is weaker: it flags 27 of 36 and leaves most of the rest undecided. The mistakes were planted by the same author, so real ones may be harder.
+An eighth check, for designs adjusted to their own data, flags 67 of 67 when it can ask for more new data. With a fixed list of 24 new scenarios it flags 57 of the same 67 and leaves the other 10 undecided. The mistakes were planted by the same author, so real ones may be harder.
 
-[Protocol of the four rounds](REDTEAM_PROTOCOL.md) · [How to use it](../universal-form-discovery/references/RED_TEAM.md)
+[Protocol of the five rounds](REDTEAM_PROTOCOL.md) · [How to use it](../universal-form-discovery/references/RED_TEAM.md)
 
 ## Real mistakes of this repository
 
@@ -55,11 +55,30 @@ After its first use on a real design, a magnetic nozzle, the tool got a check fo
 | Clean designs left undecided | 0 | 5 |
 
 **The fourth round does not meet its criterion**, which was 90%. In the third round the tool ignored that the new data are noisy too, and accused four designs wrongly. One of the four really had a weak rival, a fault of the generator.
-Now it says when the new data cannot decide. It no longer accuses clean designs here, but with 24 scenarios it misses one mistake in four. More new data would reduce that. The tool was not tuned again after seeing this.
+After that round it said when the new data cannot decide. It no longer accused clean designs, but with 24 scenarios it missed one mistake in four.
 Counting everything, as its protocol asked, the third round flagged 170 of 170 mistakes with 4 false alarms in 67 clean cases, and met its criterion.
+
+### Fifth round: the tool asks for the data it needs
+
+`samples` may now be a function that generates new data. The tool looks after 8, 16, 32... samples and stops when it can decide. Four of the ten fields were written after the tool was fixed.
+
+| Same cases, three ways | Adjusted designs flagged | Undecided | Clean designs flagged by `samples` | Undecided |
+|---|---|---|---|---|
+| Rule of the fourth round, 24 scenarios | 57 of 67 (85%) | 10 | 0 of 57 | 6 |
+| New rule, the same 24 scenarios | 57 of 67 (85%) | 10 | 0 of 57 | 27 |
+| **New rule, as many as it asks for** | **67 of 67 (100%)** | 0 | 0 of 57 | 0 |
+
+**The criterion is met** in the six known fields (35 of 35) and in the four new ones (32 of 32). One clean case of 57 got an error, from another check: the mesh of a stock control case had not settled.
+Half of the cases needed 12 samples or fewer, of three scenarios each, and the longest 512.
+
+- The improvement comes from the data and not from the rule. With a fixed list the new rule finds no more mistakes. It only stops passing designs without enough evidence, so it leaves more clean ones undecided: 27 instead of 6.
+- 36 of the 160 planned cases could not be built. There is no adjusted cooling fin and no clean antenna, so the new fields have clean cases in three of four.
+- No case lies between 80% and 97% of the claimed gain. Near the limit of 90% the tool needs many more samples or does not decide.
+- While the tool was being adjusted, the cases of the fourth round gave 36 of 36 with more data, and one of 39 clean designs wrongly accused with a fixed list. Those cases were already seen and do not count.
 
 ## What it does not show
 
+- The author must be able to generate new data, independent of what the search used. The tool cannot check that. With measurements that cannot be repeated it is as limited as with a fixed list.
 - The author of a case must supply the functions: finer meshes, known results, limits. The tool reports what is missing as not checked. It cannot notice an effect that nobody wrote down, or that the whole family of rivals is too small. In the nozzle, allowing a cone in two parts raised the rival from 0.805 to 0.850, and a person or an agent had to think of it.
 - Since then the tool has a check, `families`, that [looks for other kinds of rival](AUTONOMY.md) among the parts that the author declares.
 - One Claude model wrote the tool and the planted mistakes. No person has reviewed them.
@@ -72,5 +91,6 @@ Counting everything, as its protocol asked, the third round flagged 170 of 170 m
 ~~~sh
 python -m benchmarks.redteam report benchmarks/redteam/blind-3.json   # the table
 python -m benchmarks.redteam blind --first 200 --out again.json       # needs only Python, about 3 minutes with 4 cores
+python -m benchmarks.redteam blind --first 500 --out fifth.json      # the fifth round, about 4 minutes
 python -m benchmarks.redteam history                                  # needs numpy, scipy, jax and contourpy
 ~~~

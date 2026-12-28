@@ -164,20 +164,57 @@ def _blind(job):
     if made is None:
         return {"field": field, "kind": kind, "number": number, "skipped": True}
     case, truth = made
+    fixed, fresh = case["samples"], case.pop("fresh", None)
+    if fresh:
+        case["samples"] = fresh
     report = redteam.audit(case, budget=1000, seed=number)
-    return {"field": field, "kind": kind, "number": number, "errors": report["errors"], "not_checked": report["not_checked"], "verdict": report["verdict"],
+    more = _three_ways(case, fixed, report) if fresh else {}
+    return more | {"field": field, "kind": kind, "number": number, "errors": report["errors"], "not_checked": report["not_checked"], "verdict": report["verdict"],
             "gain_left": report["gain_left"], "truth": truth,
             "found": {c["check"]: c["found"] for c in report["checks"] if c["status"] == "error"}}
 
 
+def _three_ways(case, fixed, report):
+    """The fifth round: the same case with the rule of the fourth one, with the new rule and the same data, and with all the data it wants."""
+    optimized = next(c["numbers"] for c in report["checks"] if c["check"] == "rival").get("rival", case["rival"])
+    rivals, floor = [case["rival"], optimized], case["claim"] * (1 - redteam.SHARE)
+    rows = [(s["design_score"](case["design"]), max(s["rival_score"](r) for r in rivals)) for s in fixed]
+    gains, n = [redteam.gain(d, r) for d, r in rows], len(rows)
+    middle, mean = redteam.gain(sum(d for d, _ in rows), sum(r for _, r in rows)), sum(gains) / n
+    noise = 2 * math.sqrt(sum((g - mean) ** 2 for g in gains) / (n - 1) / n)
+    old = "error" if middle + noise < floor else "not checked" if middle < floor else "ok"
+    listed = redteam.check_samples(redteam.normalize(case | {"samples": fixed}) | {"_rival": optimized}, 1000, 0)[0]
+    last = next(c for c in report["checks"] if c["check"] == "samples")
+    numbers = last["numbers"]
+    return {"ways": {"fourth round": old, "new rule": listed, "more data": last["status"]}, "count": numbers.get("count"),
+            "new_gain": numbers.get("gain", numbers.get("undecided_gain")), "noise": numbers.get("noise")}
+
+
 def blind(out, first=0, workers=4):
-    from benchmarks import redteam_cases as cases
+    from benchmarks import redteam_cases as cases, redteam_fields
     kinds = (*cases.KINDS, "clean") if first < 200 else (*cases.KINDS, *cases.SAMPLED, "clean") if first < 300 else tuple(cases.SAMPLED)
     jobs = [(f, k, first + i) for k in kinds for f in cases.FIELDS for i in range(8 if k == "clean" or first >= 300 else 4)]
+    if first >= 500:
+        jobs += [(f, k, first + i) for k in kinds for f in redteam_fields.FIELDS for i in range(8)]
     with Pool(workers) as pool:
         rows = pool.map(_blind, jobs, 1)
     Path(out).write_text("[\n" + ",\n".join(json.dumps(redteam._plain(r)) for r in rows) + "\n]\n", encoding="utf-8")
     return report(out)
+
+
+def _compare(rows):
+    from benchmarks import redteam_fields
+    for title, new in (("known fields", False), ("new fields", True)):
+        some = [r for r in rows if (r["field"] in redteam_fields.FIELDS) == new]
+        for kind in ("samples", "clean-samples"):
+            group = [r for r in some if r["kind"] == kind]
+            for way in ("fourth round", "new rule", "more data"):
+                count = [sum(r["ways"][way] == status for r in group) for status in ("error", "not checked", "ok")]
+                print(f"  {title:12} {kind:13} {way:12} flagged {count[0]}, undecided {count[1]}, passed {count[2]} of {len(group)}")
+    for r in rows:
+        if r["ways"]["more data"] != ("error" if r["kind"] == "samples" else "ok"):
+            print(f"  not as expected: {r['field']} {r['kind']} {r['number']}, {r['ways']['more data']} after {r['count']} samples, "
+                  f"claim {r['truth']['claim']:.2%}, truth {r['truth']['true_gain']:.2%}, measured {float(r['new_gain']):.2%} give or take {float(r['noise']):.2%}")
 
 
 def report(path):
@@ -192,6 +229,8 @@ def report(path):
     print(f"  hidden mistakes flagged by the right check: {hits} of {len(hidden)} ({hits / len(hidden):.1%}). Clean cases with an error: {false} of {len(clean)} ({false / len(clean):.1%})")
     unsure = [sum("samples" in r.get("not_checked", []) for r in some) for some in (hidden, clean)]
     print(f"  new data too noisy to decide: {unsure[0]} hidden, {unsure[1]} clean")
+    if any("ways" in r for r in made):
+        _compare(made)
     for field in dict.fromkeys(r["field"] for r in made):
         some = [r for r in hidden if r["field"] == field]
         print(f"  {field:9} {sum(r['kind'] in r['errors'] for r in some)} of {len(some)}, clean with an error {sum(bool(r['errors']) for r in clean if r['field'] == field)}")
@@ -204,7 +243,7 @@ def main(argv=None):
     commands.add_parser("history").add_argument("names", nargs="*", choices=[*HISTORY, []])
     go = commands.add_parser("blind")
     go.add_argument("--out", required=True)
-    go.add_argument("--first", type=int, default=0, help="number of the first case: 0 in the first round, 100 in the second, 200 in the third, 300 in the fourth")
+    go.add_argument("--first", type=int, default=0, help="number of the first case: 0 in the first round, 100 in the second, 200 in the third, 300 in the fourth, 500 in the fifth")
     commands.add_parser("report").add_argument("file")
     args = parser.parse_args(argv)
     if args.command == "history":
