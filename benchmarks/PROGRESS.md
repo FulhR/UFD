@@ -479,7 +479,7 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Question.** Why does UFD fail with coils, and does the correction work on other problems?
 
-**Result.** [Protocol](CANCELLATION_PROTOCOL.md) · [Results](CANCELLATION.md). Goal met: 18 of 18 reserved cases right in six new fields, against 6 before. It needs the signed errors of the design. With only the score, 8.
+**Result.** [Protocol](CANCELLATION_PROTOCOL.md) · [Results](CANCELLATION.md). Goal met: 17 of 18 reserved cases right in six new fields, against 6 before. They were 18 until a stronger rival was found in one of them. It needs the signed errors of the design. With only the score, 8.
 
 **What went wrong.** The referee of the earlier test was weak with coils. Two conclusions that counted as right were not, and the figures were corrected.
 
