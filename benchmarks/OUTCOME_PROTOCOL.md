@@ -25,3 +25,5 @@ Written on 2026-12-28, before the problems exist and before any measurement.
 Success needs targets 1 and 2. If only one is met, that is what we say. Every result is published, and the tokens of each side with it.
 
 **What this cannot show.** Six problems are few: even 5 of 6 can happen by chance one time in nine (7 of the 64 ways that six coins can fall). Problems, solvers and referees are the same model, so this is not an independent check. No design is built.
+
+**Changes before measuring, 2026-12-28.** The agent found only four sources that meet the conditions. Problems 5 and 6 are its own, without a source, so measure 3 has four problems. Its first problem 6 was about noise and air flow, too close to a trial, and was replaced by another before any solver saw it. Problems 1 to 4 come from announcements, and their numbers are not directly those of the sources. The hidden file has SHA-256 31af6f35d2bb8130b6e3468a31de92888c61bf3129d80887c2ed057af0c3cc72.
