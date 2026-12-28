@@ -29,6 +29,8 @@ Six new fields, written after the engine is committed. In each one a few parts m
 - **Correct:** the conclusion agrees with the best known gain, threshold 1%, and the reported gain is within one percentage point or a tenth of it. `undecided` counts as wrong.
 - **Trials:** cases 100 and 101 of each field may be used to correct mistakes in the fields and in the referee. The engine does not change after the fields are written.
 
+**Corrected in the trials, before any version of the tool ran.** All 12 trial cases had an advantage above 19%, so a tool that always announces one would have the right verdict. Now case 1 of each field, and trial 101, allow designs of two parts only. There a simple rival does as well, or nearly.
+
 **Goal,** in the 18 reserved cases 0, 1 and 2: the new version with `errors` is right in at least 15, and in at least 4 more than the published version with the score.
 
 **Limits known now.** One Claude model writes the engine, the fields and the referee. The fields were chosen because an error is cancelled, where the change should help most. The new version with `errors` receives more information than the published one with the score; the comparison with `terms` shows how much of the difference comes from that.
