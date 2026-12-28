@@ -409,7 +409,7 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Question.** Can UFD notice that a kind of rival is missing, and investigate from start to end without correction?
 
-**Result.** [Protocol](AUTONOMY_PROTOCOL.md) · [Results](AUTONOMY.md). Yes to the first in three rounds: 153 of 157 known kinds, no false alarm in 81 controls, more than a genetic algorithm. To the second, 31, 28 and 33 of 36 correct with 90% required, so only the third round passes.
+**Result.** [Protocol](AUTONOMY_PROTOCOL.md) · [Results](AUTONOMY.md). Yes to the first in three rounds: 153 of 157 known kinds, no false alarm in 81 controls, more than a genetic algorithm. To the second, 31, 28 and 33 of 36 correct with 90% required, so only the third round passes. **Corrected later:** 148 of 157, and 27, 26 and 32 of 36, so no round passes.
 
 **What went wrong.** Weakly optimized rivals gave false advantages, and a new version crashed in three cases. Pairs of coils still fail.
 
@@ -479,7 +479,7 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Question.** Why does UFD fail with coils, and does the correction work on other problems?
 
-**Result.** [Protocol](CANCELLATION_PROTOCOL.md) · [Results](CANCELLATION.md). Goal met: 18 of 18 reserved cases right in six new fields, against 6 before. It needs the signed errors of the design. With only the score, 8.
+**Result.** [Protocol](CANCELLATION_PROTOCOL.md) · [Results](CANCELLATION.md). Goal met: 17 of 18 reserved cases right in six new fields, against 6 before. They were 18 until a stronger rival was found in one of them. It needs the signed errors of the design. With only the score, 8.
 
 **What went wrong.** The referee of the earlier test was weak with coils. Two conclusions that counted as right were not, and the figures were corrected.
 
@@ -536,3 +536,23 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first version of the flow solver gave hexagonal exits a false advantage of 0.3%. Solving a round nozzle with the same grid showed it. The first final design also let the film of the wall travel twice as far as in Raptor 3, and correcting it cost about half a tonne.
 
 **Next priority.** A layout of the pumps, which decides between 37% and 57%, made by somebody who designs turbopumps.
+
+## 2026-12-28 · The published conclusions, judged again
+
+**Question.** Were the 31, 28 and 33 right conclusions of 36 really right?
+
+**Result.** [Protocol](AUTONOMY_RECHECK_PROTOCOL.md) · [Results](AUTONOMY.md). No. They are 27, 26 and 32, so the third round does not meet its 90% target either. The known kinds of rival found are 148 of 157, not 153.
+
+**What went wrong.** The first referee used the search code of the tool, so it missed the rivals that the tool missed. The new one also had an error at first, which made four conclusions look worse, and that pass was discarded.
+
+**Next priority.** Referees that share no code with what they judge, from the start. UFD announces advantages that are too large, so its search of rivals is still the weak part.
+
+## 2026-12-28 · More slow positrons from the same beam
+
+**Question.** Is there a structure that gives twice the slow positrons of the best rival with the electron beam of GBAR?
+
+**Result.** [Protocol](SLOW_POSITRONS_PROTOCOL.md) · [Results](SLOW_POSITRONS.md). In part. Foils cut in strips, displaced by half a strip, give about 2.6 times as many with the published properties of tungsten. With walls that reflect 80%, or with 0.1 V between foils, a rival tuned to it leaves less than 2.
+
+**What went wrong.** The main program emitted positrons at slightly wrong places, which the second program showed. Its grid also moved the edges of the strips, and a search profited from it by up to 20%: most of the best pitches were multiples of the grid. The protocol had forgotten unwanted voltages, which decide the result.
+
+**Next priority.** Two displaced foils and a 22Na source, to measure whether the escape survives real contact voltages.

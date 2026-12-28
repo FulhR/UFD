@@ -1,0 +1,42 @@
+{
+ "L 55 nm": {
+  "over_rival": 2.63,
+  "ratio_error": 0.15,
+  "staircase": {
+   "runs": 8,
+   "stops": 0.00782,
+   "stops_error": 5e-05,
+   "reach_over_uniform": 1.69,
+   "per_million": 10.96,
+   "error": 0.2
+  },
+  "rival": {
+   "runs": 8,
+   "stops": 0.00336,
+   "stops_error": 3e-05,
+   "reach_over_uniform": 1.81,
+   "per_million": 4.17,
+   "error": 0.23
+  }
+ },
+ "L 135 nm": {
+  "over_rival": 2.62,
+  "ratio_error": 0.09,
+  "staircase": {
+   "runs": 8,
+   "stops": 0.00782,
+   "stops_error": 5e-05,
+   "reach_over_uniform": 1.4,
+   "per_million": 22.21,
+   "error": 0.17
+  },
+  "rival": {
+   "runs": 8,
+   "stops": 0.00336,
+   "stops_error": 3e-05,
+   "reach_over_uniform": 1.5,
+   "per_million": 8.49,
+   "error": 0.3
+  }
+ }
+}

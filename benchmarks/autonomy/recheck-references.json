@@ -1,0 +1,1203 @@
+{
+ "schema": "ufd.benchmark.autonomy-recheck.v1",
+ "test": "references",
+ "rows": [
+  {
+   "round": 1,
+   "group": "coils",
+   "version": 0,
+   "stored": 5.55187744501737,
+   "again": 7.471751919838271
+  },
+  {
+   "round": 1,
+   "group": "coils",
+   "version": 1,
+   "stored": 5.552801142071547,
+   "again": 7.5807413505397045
+  },
+  {
+   "round": 1,
+   "group": "coils",
+   "version": 2,
+   "stored": 6.940442222763339,
+   "again": 8.409106283643425
+  },
+  {
+   "round": 1,
+   "group": "coating",
+   "version": 0,
+   "stored": 532.9597490107084,
+   "again": 532.9597490107303
+  },
+  {
+   "round": 1,
+   "group": "coating",
+   "version": 1,
+   "stored": 150.36789770800712,
+   "again": 150.36789770800883
+  },
+  {
+   "round": 1,
+   "group": "coating",
+   "version": 2,
+   "stored": 182.50162611317526,
+   "again": 182.5016261131804
+  },
+  {
+   "round": 1,
+   "group": "transformer",
+   "version": 0,
+   "stored": 2.5227354853341097,
+   "again": 2.522735504494657
+  },
+  {
+   "round": 1,
+   "group": "transformer",
+   "version": 1,
+   "stored": 2.6700684640966252,
+   "again": 2.6700685312456223
+  },
+  {
+   "round": 1,
+   "group": "transformer",
+   "version": 2,
+   "stored": 3.489875358731491,
+   "again": 3.4898756881649438
+  },
+  {
+   "round": 1,
+   "group": "reactor",
+   "version": 0,
+   "stored": 2.2290380799205423,
+   "again": 2.2290380799205427
+  },
+  {
+   "round": 1,
+   "group": "reactor",
+   "version": 1,
+   "stored": 25.259168326677635,
+   "again": 25.259168326677635
+  },
+  {
+   "round": 1,
+   "group": "reactor",
+   "version": 2,
+   "stored": 2.842577532084355,
+   "again": 2.842577532084356
+  },
+  {
+   "round": 1,
+   "group": "column",
+   "version": 0,
+   "stored": 2.675587522863907,
+   "again": 2.675587522863907
+  },
+  {
+   "round": 1,
+   "group": "column",
+   "version": 1,
+   "stored": 1.8789226470414633,
+   "again": 1.8789226470414633
+  },
+  {
+   "round": 1,
+   "group": "column",
+   "version": 2,
+   "stored": 2.950765521162566,
+   "again": 2.950765521162566
+  },
+  {
+   "round": 1,
+   "group": "dampers",
+   "version": 0,
+   "stored": 0.15420188730447754,
+   "again": 0.15420249832936891
+  },
+  {
+   "round": 1,
+   "group": "dampers",
+   "version": 1,
+   "stored": 0.22284481810058385,
+   "again": 0.22284495133597448
+  },
+  {
+   "round": 1,
+   "group": "dampers",
+   "version": 2,
+   "stored": 0.1806349037262628,
+   "again": 0.1806355000202049
+  },
+  {
+   "round": 1,
+   "group": "achromat",
+   "version": 0,
+   "stored": 4.011961213042688,
+   "again": 4.011961213042688,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "achromat",
+   "version": 1,
+   "stored": 5.934128151821538,
+   "again": 5.934128151821538,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "achromat",
+   "version": 2,
+   "stored": 15.738630940821709,
+   "again": 15.738630940821709,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "antennas",
+   "version": 0,
+   "stored": 9.431952820503456,
+   "again": 9.443428082627568
+  },
+  {
+   "round": 1,
+   "group": "antennas",
+   "version": 1,
+   "stored": 8.223516996838784,
+   "again": 8.223721837691647
+  },
+  {
+   "round": 1,
+   "group": "antennas",
+   "version": 2,
+   "stored": 9.936192906232854,
+   "again": 9.978207297486497
+  },
+  {
+   "round": 1,
+   "group": "tariff",
+   "version": 0,
+   "stored": 0.06290445821597299,
+   "again": 0.06290819339577862
+  },
+  {
+   "round": 1,
+   "group": "tariff",
+   "version": 1,
+   "stored": 0.07834468760750345,
+   "again": 0.07834468920943631
+  },
+  {
+   "round": 1,
+   "group": "tariff",
+   "version": 2,
+   "stored": 0.09203588659380982,
+   "again": 0.09203666485938237
+  },
+  {
+   "round": 1,
+   "group": "network",
+   "version": 0,
+   "stored": 0.3559011075624552,
+   "again": 0.3559011075624552,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "network",
+   "version": 1,
+   "stored": 0.32619762960222454,
+   "again": 0.32619762960222454,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "network",
+   "version": 2,
+   "stored": 0.36313811691824643,
+   "again": 0.36313811691824643,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "orbits",
+   "version": 0,
+   "stored": 2.064139885850308,
+   "again": 2.064139885850308,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "orbits",
+   "version": 1,
+   "stored": 2.1205124096443413,
+   "again": 2.1205124096443413,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "orbits",
+   "version": 2,
+   "stored": 2.0976035368674273,
+   "again": 2.0976035368674273,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "mirror",
+   "version": 0,
+   "stored": 999.99999999999,
+   "again": 999.99999999999,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "mirror",
+   "version": 1,
+   "stored": 999.9999999999943,
+   "again": 999.9999999999943,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "mirror",
+   "version": 2,
+   "stored": 999.9999999999965,
+   "again": 999.9999999999965,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "quadrature",
+   "version": 0,
+   "stored": 83.57957730109764,
+   "again": 83.57957730109764,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "quadrature",
+   "version": 1,
+   "stored": 110.71396380822898,
+   "again": 110.71396380822898,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "quadrature",
+   "version": 2,
+   "stored": 54.66375296932285,
+   "again": 54.66375296932285,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "cryogenics",
+   "version": 0,
+   "stored": 3.334020776367417,
+   "again": 3.3340207763674203
+  },
+  {
+   "round": 1,
+   "group": "cryogenics",
+   "version": 1,
+   "stored": 3.123007294688576,
+   "again": 3.1230072946885805
+  },
+  {
+   "round": 1,
+   "group": "cryogenics",
+   "version": 2,
+   "stored": 1.628092488056643,
+   "again": 1.6280924880566472
+  },
+  {
+   "round": 1,
+   "group": "slide",
+   "version": 0,
+   "stored": 0.3641646048547649,
+   "again": 0.36416460485477437
+  },
+  {
+   "round": 1,
+   "group": "slide",
+   "version": 1,
+   "stored": 0.4027311104805711,
+   "again": 0.40273111048073773
+  },
+  {
+   "round": 1,
+   "group": "slide",
+   "version": 2,
+   "stored": 0.48892770525232626,
+   "again": 0.48892770525297213
+  },
+  {
+   "round": 1,
+   "group": "insulation",
+   "version": 0,
+   "stored": 2.3963419314786334,
+   "again": 2.3963419314786334,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "insulation",
+   "version": 1,
+   "stored": 2.6540422649931954,
+   "again": 2.6540422649931954,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "insulation",
+   "version": 2,
+   "stored": 2.2037740106387624,
+   "again": 2.2037740106387624,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "warehouses",
+   "version": 0,
+   "stored": 2.4067204367979738,
+   "again": 2.406720436798039
+  },
+  {
+   "round": 1,
+   "group": "warehouses",
+   "version": 1,
+   "stored": 1.9782762257624997,
+   "again": 1.9782762257625102
+  },
+  {
+   "round": 1,
+   "group": "warehouses",
+   "version": 2,
+   "stored": 2.552505929863547,
+   "again": 2.5525059298635804
+  },
+  {
+   "round": 1,
+   "group": "sampling",
+   "version": 0,
+   "stored": 0.012101939257177787,
+   "again": 0.012101939257177787,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "sampling",
+   "version": 1,
+   "stored": 0.018098135040588697,
+   "again": 0.018098135040588697,
+   "exact": true
+  },
+  {
+   "round": 1,
+   "group": "sampling",
+   "version": 2,
+   "stored": 0.009693287233081896,
+   "again": 0.009693287233081896,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "coils",
+   "version": 3,
+   "stored": 5.318235808988462,
+   "again": 7.109118818798241
+  },
+  {
+   "round": 2,
+   "group": "coils",
+   "version": 4,
+   "stored": 6.486898789410327,
+   "again": 8.60850666536251
+  },
+  {
+   "round": 2,
+   "group": "coils",
+   "version": 5,
+   "stored": 5.26466182669561,
+   "again": 6.823427013223934
+  },
+  {
+   "round": 2,
+   "group": "coating",
+   "version": 3,
+   "stored": 616.4826074993192,
+   "again": 616.4826074993359
+  },
+  {
+   "round": 2,
+   "group": "coating",
+   "version": 4,
+   "stored": 575.6506916737912,
+   "again": 575.6506916738466
+  },
+  {
+   "round": 2,
+   "group": "coating",
+   "version": 5,
+   "stored": 150.4552200045467,
+   "again": 150.45522000455193
+  },
+  {
+   "round": 2,
+   "group": "transformer",
+   "version": 3,
+   "stored": 2.805525048643948,
+   "again": 2.805525055824242
+  },
+  {
+   "round": 2,
+   "group": "transformer",
+   "version": 4,
+   "stored": 2.661834769961362,
+   "again": 2.6618348720166805
+  },
+  {
+   "round": 2,
+   "group": "transformer",
+   "version": 5,
+   "stored": 2.7899610338108176,
+   "again": 2.789961072479477
+  },
+  {
+   "round": 2,
+   "group": "reactor",
+   "version": 3,
+   "stored": 14.294158072353982,
+   "again": 14.294158072353982
+  },
+  {
+   "round": 2,
+   "group": "reactor",
+   "version": 4,
+   "stored": 18.711080802481405,
+   "again": 18.711080802481405
+  },
+  {
+   "round": 2,
+   "group": "reactor",
+   "version": 5,
+   "stored": 9.74320036168815,
+   "again": 9.74320036168815
+  },
+  {
+   "round": 2,
+   "group": "column",
+   "version": 3,
+   "stored": 2.9909724725166598,
+   "again": 2.9909724725166598
+  },
+  {
+   "round": 2,
+   "group": "column",
+   "version": 4,
+   "stored": 2.216951269396077,
+   "again": 2.216951269396077
+  },
+  {
+   "round": 2,
+   "group": "column",
+   "version": 5,
+   "stored": 1.737072501325656,
+   "again": 1.737072501325656
+  },
+  {
+   "round": 2,
+   "group": "dampers",
+   "version": 3,
+   "stored": 0.23040426254210322,
+   "again": 0.23040442435978695
+  },
+  {
+   "round": 2,
+   "group": "dampers",
+   "version": 4,
+   "stored": 0.22530010995686373,
+   "again": 0.22530034858385925
+  },
+  {
+   "round": 2,
+   "group": "dampers",
+   "version": 5,
+   "stored": 0.20377314392474638,
+   "again": 0.20377354199638956
+  },
+  {
+   "round": 2,
+   "group": "achromat",
+   "version": 3,
+   "stored": 2.2307548802829316,
+   "again": 2.2307548802829316,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "achromat",
+   "version": 4,
+   "stored": 4.646412688163523,
+   "again": 4.646412688163523,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "achromat",
+   "version": 5,
+   "stored": 4.384591566794101,
+   "again": 4.384591566794101,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "antennas",
+   "version": 3,
+   "stored": 9.305681800439604,
+   "again": 9.308266900955818
+  },
+  {
+   "round": 2,
+   "group": "antennas",
+   "version": 4,
+   "stored": 10.394528513348423,
+   "again": 10.476983417710233
+  },
+  {
+   "round": 2,
+   "group": "antennas",
+   "version": 5,
+   "stored": 10.039628475449911,
+   "again": 10.054499263173748
+  },
+  {
+   "round": 2,
+   "group": "tariff",
+   "version": 3,
+   "stored": 0.0696947378630596,
+   "again": 0.06969477086248749
+  },
+  {
+   "round": 2,
+   "group": "tariff",
+   "version": 4,
+   "stored": 0.07511053600686676,
+   "again": 0.07512402316239211
+  },
+  {
+   "round": 2,
+   "group": "tariff",
+   "version": 5,
+   "stored": 0.12490029507763632,
+   "again": 0.12490033915806013
+  },
+  {
+   "round": 2,
+   "group": "network",
+   "version": 3,
+   "stored": 0.3578620288696442,
+   "again": 0.3578620288696442,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "network",
+   "version": 4,
+   "stored": 0.28691473880772395,
+   "again": 0.28691473880772395,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "network",
+   "version": 5,
+   "stored": 0.28464803138873673,
+   "again": 0.28464803138873673,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "orbits",
+   "version": 3,
+   "stored": 2.0565802788964835,
+   "again": 2.0565802788964835,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "orbits",
+   "version": 4,
+   "stored": 2.010670574602251,
+   "again": 2.010670574602251,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "orbits",
+   "version": 5,
+   "stored": 1.9952173402262758,
+   "again": 1.9952173402262758,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "mirror",
+   "version": 3,
+   "stored": 1000.0,
+   "again": 1000.0,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "mirror",
+   "version": 4,
+   "stored": 999.9999999999926,
+   "again": 999.9999999999926,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "mirror",
+   "version": 5,
+   "stored": 999.9999999999965,
+   "again": 999.9999999999965,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "quadrature",
+   "version": 3,
+   "stored": 223.58975539119513,
+   "again": 223.58975539119513,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "quadrature",
+   "version": 4,
+   "stored": 96.99473276970801,
+   "again": 96.99473276970801,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "quadrature",
+   "version": 5,
+   "stored": 262.45099403264044,
+   "again": 262.45099403264044,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "cryogenics",
+   "version": 3,
+   "stored": 3.080357055637009,
+   "again": 3.0803570556370117
+  },
+  {
+   "round": 2,
+   "group": "cryogenics",
+   "version": 4,
+   "stored": 3.3906320880671452,
+   "again": 3.3906320880671466
+  },
+  {
+   "round": 2,
+   "group": "cryogenics",
+   "version": 5,
+   "stored": 3.2509124051192977,
+   "again": 3.250912405119303
+  },
+  {
+   "round": 2,
+   "group": "slide",
+   "version": 3,
+   "stored": 0.5115534571377157,
+   "again": 0.5115534571377424
+  },
+  {
+   "round": 2,
+   "group": "slide",
+   "version": 4,
+   "stored": 0.36293784385079836,
+   "again": 0.36293784385130845
+  },
+  {
+   "round": 2,
+   "group": "slide",
+   "version": 5,
+   "stored": 0.35968662591134554,
+   "again": 0.3596866259117141
+  },
+  {
+   "round": 2,
+   "group": "insulation",
+   "version": 3,
+   "stored": 1.7088611230072643,
+   "again": 1.7088611230072643,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "insulation",
+   "version": 4,
+   "stored": 2.8880115229272594,
+   "again": 2.8880115229272594,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "insulation",
+   "version": 5,
+   "stored": 2.300156659329571,
+   "again": 2.300156659329571,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "warehouses",
+   "version": 3,
+   "stored": 2.807826482220739,
+   "again": 2.8078264822207912
+  },
+  {
+   "round": 2,
+   "group": "warehouses",
+   "version": 4,
+   "stored": 2.586769179826961,
+   "again": 2.586769179826975
+  },
+  {
+   "round": 2,
+   "group": "warehouses",
+   "version": 5,
+   "stored": 2.2687424015337663,
+   "again": 2.2687424015338236
+  },
+  {
+   "round": 2,
+   "group": "sampling",
+   "version": 3,
+   "stored": 0.009497804194025775,
+   "again": 0.009497804194025775,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "sampling",
+   "version": 4,
+   "stored": 0.016812611787694123,
+   "again": 0.016812611787694123,
+   "exact": true
+  },
+  {
+   "round": 2,
+   "group": "sampling",
+   "version": 5,
+   "stored": 0.011015186894226078,
+   "again": 0.011015186894226078,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "coils",
+   "version": 6,
+   "stored": 6.7009569554262995,
+   "again": 8.768709567949417
+  },
+  {
+   "round": 3,
+   "group": "coils",
+   "version": 7,
+   "stored": 5.670901532589202,
+   "again": 6.300242048410725
+  },
+  {
+   "round": 3,
+   "group": "coils",
+   "version": 8,
+   "stored": 6.7229043239985184,
+   "again": 8.45367140589037
+  },
+  {
+   "round": 3,
+   "group": "coating",
+   "version": 6,
+   "stored": 244.04576557590303,
+   "again": 244.04576557590556
+  },
+  {
+   "round": 3,
+   "group": "coating",
+   "version": 7,
+   "stored": 394.72211468173015,
+   "again": 394.72211468174106
+  },
+  {
+   "round": 3,
+   "group": "coating",
+   "version": 8,
+   "stored": 750.6918769346913,
+   "again": 750.691876935067
+  },
+  {
+   "round": 3,
+   "group": "transformer",
+   "version": 6,
+   "stored": 3.095974645874671,
+   "again": 3.095974672507205
+  },
+  {
+   "round": 3,
+   "group": "transformer",
+   "version": 7,
+   "stored": 8.213610143338377,
+   "again": 8.21361049318397
+  },
+  {
+   "round": 3,
+   "group": "transformer",
+   "version": 8,
+   "stored": 9.280332435860252,
+   "again": 9.28033318702564
+  },
+  {
+   "round": 3,
+   "group": "reactor",
+   "version": 6,
+   "stored": 19.552374126133934,
+   "again": 19.552374126133934
+  },
+  {
+   "round": 3,
+   "group": "reactor",
+   "version": 7,
+   "stored": 7.6373709053898065,
+   "again": 7.637370905389813
+  },
+  {
+   "round": 3,
+   "group": "reactor",
+   "version": 8,
+   "stored": 4.013611628588211,
+   "again": 4.013611628588213
+  },
+  {
+   "round": 3,
+   "group": "column",
+   "version": 6,
+   "stored": 1.7260789384863529,
+   "again": 1.7260789384863529
+  },
+  {
+   "round": 3,
+   "group": "column",
+   "version": 7,
+   "stored": 2.4499273334049576,
+   "again": 2.4499273334049576
+  },
+  {
+   "round": 3,
+   "group": "column",
+   "version": 8,
+   "stored": 2.3682031582461605,
+   "again": 2.3682031582461605
+  },
+  {
+   "round": 3,
+   "group": "dampers",
+   "version": 6,
+   "stored": 0.1792277903646821,
+   "again": 0.17922824269473878
+  },
+  {
+   "round": 3,
+   "group": "dampers",
+   "version": 7,
+   "stored": 0.16000408155620552,
+   "again": 0.16000486668647904
+  },
+  {
+   "round": 3,
+   "group": "dampers",
+   "version": 8,
+   "stored": 0.12661399070098509,
+   "again": 0.12661432577770607
+  },
+  {
+   "round": 3,
+   "group": "achromat",
+   "version": 6,
+   "stored": 10.85041854423308,
+   "again": 10.85041854423308,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "achromat",
+   "version": 7,
+   "stored": 3.831578571500616,
+   "again": 3.831578571500616,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "achromat",
+   "version": 8,
+   "stored": 4.279293279927336,
+   "again": 4.279293279927336,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "antennas",
+   "version": 6,
+   "stored": 9.253347174581851,
+   "again": 9.320870039838551
+  },
+  {
+   "round": 3,
+   "group": "antennas",
+   "version": 7,
+   "stored": 8.979095501041007,
+   "again": 8.980115515503865
+  },
+  {
+   "round": 3,
+   "group": "antennas",
+   "version": 8,
+   "stored": 8.978790570199248,
+   "again": 8.980142198493253
+  },
+  {
+   "round": 3,
+   "group": "tariff",
+   "version": 6,
+   "stored": 0.10238919582750071,
+   "again": 0.10238926142583196
+  },
+  {
+   "round": 3,
+   "group": "tariff",
+   "version": 7,
+   "stored": 0.11613740834070081,
+   "again": 0.1161381785448121
+  },
+  {
+   "round": 3,
+   "group": "tariff",
+   "version": 8,
+   "stored": 0.11163826273110421,
+   "again": 0.1116386653115608
+  },
+  {
+   "round": 3,
+   "group": "network",
+   "version": 6,
+   "stored": 0.310670463389798,
+   "again": 0.310670463389798,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "network",
+   "version": 7,
+   "stored": 0.28759576149246835,
+   "again": 0.28759576149246835,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "network",
+   "version": 8,
+   "stored": 0.33691564070847946,
+   "again": 0.33691564070847946,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "orbits",
+   "version": 6,
+   "stored": 2.1294396032426355,
+   "again": 2.1294396032426355,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "orbits",
+   "version": 7,
+   "stored": 2.0360352945800817,
+   "again": 2.0360352945800817,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "orbits",
+   "version": 8,
+   "stored": 2.1175201842981344,
+   "again": 2.1175201842981344,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "mirror",
+   "version": 6,
+   "stored": 1000.0,
+   "again": 1000.0,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "mirror",
+   "version": 7,
+   "stored": 999.999999999995,
+   "again": 999.999999999995,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "mirror",
+   "version": 8,
+   "stored": 1000.0,
+   "again": 1000.0,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "quadrature",
+   "version": 6,
+   "stored": 71.51256458066763,
+   "again": 71.51256458066763,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "quadrature",
+   "version": 7,
+   "stored": 214.32546021646453,
+   "again": 214.32546021646453,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "quadrature",
+   "version": 8,
+   "stored": 94.02168883294989,
+   "again": 94.02168883294989,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "cryogenics",
+   "version": 6,
+   "stored": 1.4968238814542136,
+   "again": 1.496823881454224
+  },
+  {
+   "round": 3,
+   "group": "cryogenics",
+   "version": 7,
+   "stored": 4.159786072018091,
+   "again": 4.1597860720180995
+  },
+  {
+   "round": 3,
+   "group": "cryogenics",
+   "version": 8,
+   "stored": 1.7406623615981853,
+   "again": 1.7406623615981875
+  },
+  {
+   "round": 3,
+   "group": "slide",
+   "version": 6,
+   "stored": 0.3175436565094409,
+   "again": 0.31754365650947025
+  },
+  {
+   "round": 3,
+   "group": "slide",
+   "version": 7,
+   "stored": 0.37883937697729564,
+   "again": 0.3788393769778048
+  },
+  {
+   "round": 3,
+   "group": "slide",
+   "version": 8,
+   "stored": 0.3526074181389501,
+   "again": 0.3526074181391492
+  },
+  {
+   "round": 3,
+   "group": "insulation",
+   "version": 6,
+   "stored": 0.9462765252421598,
+   "again": 0.9462765252421598,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "insulation",
+   "version": 7,
+   "stored": 1.5069851987575007,
+   "again": 1.5069851987575007,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "insulation",
+   "version": 8,
+   "stored": 1.3341181546549596,
+   "again": 1.3341181546549596,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "warehouses",
+   "version": 6,
+   "stored": 2.5015560004791326,
+   "again": 2.5015560004791424
+  },
+  {
+   "round": 3,
+   "group": "warehouses",
+   "version": 7,
+   "stored": 2.745392763926226,
+   "again": 2.7453927639262496
+  },
+  {
+   "round": 3,
+   "group": "warehouses",
+   "version": 8,
+   "stored": 2.04515987664553,
+   "again": 2.0451598766455605
+  },
+  {
+   "round": 3,
+   "group": "sampling",
+   "version": 6,
+   "stored": 0.02340866823209255,
+   "again": 0.02340866823209255,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "sampling",
+   "version": 7,
+   "stored": 0.01804257891277712,
+   "again": 0.01804257891277712,
+   "exact": true
+  },
+  {
+   "round": 3,
+   "group": "sampling",
+   "version": 8,
+   "stored": 0.012939099067060695,
+   "again": 0.012939099067060695,
+   "exact": true
+  }
+ ]
+}

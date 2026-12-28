@@ -46,3 +46,16 @@ def exclusive(target: str | Path, seconds: float = 60.0):
                 msvcrt.locking(handle, msvcrt.LK_UNLCK, 1)
     finally:
         os.close(handle)
+
+
+def replace(source: str | Path, target: str | Path, seconds: float = 5.0) -> None:
+    """os.replace, trying again on Windows while a reader or an antivirus holds the target open."""
+    deadline = time.monotonic() + seconds
+    while True:
+        try:
+            os.replace(source, target)
+            return
+        except PermissionError:
+            if fcntl or time.monotonic() > deadline:
+                raise
+            time.sleep(0.02)

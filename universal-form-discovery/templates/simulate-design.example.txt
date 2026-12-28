@@ -1,0 +1,6 @@
+Maximize the field.
+The design has at most 4 rings.
+Each ring has a place between -0.1 m and 0.1 m.
+Each ring has a radius between 0.03 m and 0.1 m.
+Each ring has a current between 0 and 100.
+The amperes are at most 200.

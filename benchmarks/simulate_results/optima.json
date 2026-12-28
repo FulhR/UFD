@@ -1,0 +1,93 @@
+{
+ "test": "optima",
+ "seed": null,
+ "summary": {
+  "right": 5,
+  "of": 5
+ },
+ "sha256": {
+  "ufd_simulate.py": "99dbd937184e90e731587be070788b4265149a80bf43dc8a04d9fb666fcecc79",
+  "ufd_sim_core.py": "5939bc6cf768e9ff4fe690d470aba727e814a448088f4a8d624f092cbc7a4f34",
+  "ufd_sim_mesh.py": "b6d1a12c59e68c531f00c57fc1c071ac2372d2149726b540c83bc22ab7edd7a8",
+  "ufd_sim_motion.py": "af2850fdca89ab1079b53ce9098015edef1de78712270fc547fad50e7628e27c",
+  "ufd_sim_magnets.py": "88ad804afece5063db2c16c5760c09adc22150fbb4e49ef4de49baa951859aa0",
+  "ufd_sim_optics.py": "8ea0867f839ab7bc537580e34843ffe7e925fe97e3f2be7f6e92f1fe1083f297",
+  "ufd_sim_frames.py": "68968ddadf00681711a40c3f5ed7c6c6b40992f9f09ae9196bdbe5c354cc0736",
+  "ufd_sim_fields.py": "0d9061dc99fa4f7a324e63416a2c0b57ca3a73743d994a5b3aa58ce2a3a160de",
+  "ufd_sim_flow.py": "4b9f8f79950afb3ad6ac111c3b308e34414d56789820c39ab5ac5ccc46c5d532",
+  "ufd_sim_quantum.py": "7cb894eab0ac85b2653f54a392547a37001a66afae94f412825fb4fa412852b3",
+  "simulate.py": "7eac54e7c2bfed7e4dff9af21aab2ad427c503f2a593b282cadc054b8c1a0798",
+  "simulate_cases.py": "cb5760ef45c885fc8ed03b667b193f24e9c78e3b1537b5fc9206af511960c328"
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "magpylib": "6.3.0",
+  "tmm": "0.2.0",
+  "miepython": "3.4.1",
+  "PyNiteFEA": "3.4.0",
+  "scikit-fem": "13.0.0"
+ },
+ "rows": [
+  {
+   "case": "Coil with the most field for its power: outer radius 3.09 and half length 1.86 times the inner radius",
+   "model": "magnets",
+   "found": 0.1792266065323648,
+   "known": 0.17922661683596477,
+   "source": "Highest value of the formula of Fabry, G = sqrt(2 pi b/(a^2 - 1)) ln((a + sqrt(a^2 + b^2))/(1 + sqrt(1 + b^2)))/5, near outer radius 3 and half length 2: https://nbviewer.org/github/tiggerntatie/emagnet-py/blob/master/solenoids/solenoid.html",
+   "start": 0.09022599720219429,
+   "off": 5.7489228710849716e-08,
+   "right": true,
+   "calls": 151,
+   "seconds": 0.0
+  },
+  {
+   "case": "Lightest truss of ten bars, in pounds. Its worst limit is passed by 7.4e-12 of its value",
+   "model": "frames",
+   "found": 5060.853660308445,
+   "known": 5060.85,
+   "source": "Sedaghati, as listed in https://arxiv.org/pdf/1306.1454, table 1. That paper gives 5058.66, whose design passes a limit slightly here",
+   "start": 8392.935059634514,
+   "off": 7.232596193063046e-07,
+   "right": true,
+   "calls": 1960,
+   "seconds": 5.9
+  },
+  {
+   "case": "Light lost by the best mirror of eight layers",
+   "model": "optics",
+   "found": 0.04323953839472405,
+   "known": 0.04323953839472128,
+   "source": "Exact formula of a stack of quarter waves, Macleod, Thin-Film Optical Filters",
+   "start": 0.6342089472710335,
+   "off": 6.417089082333405e-14,
+   "right": true,
+   "calls": 2001,
+   "seconds": 0.3
+  },
+  {
+   "case": "How high the rocket of Goddard climbs above the ground, in radii",
+   "model": "motion",
+   "found": 0.012836186425336571,
+   "known": 0.01283,
+   "source": "COPS: 1.01283 from the centre, https://www.mcs.anl.gov/~more/cops/bcops/rocket.html",
+   "start": 0.012522910426518319,
+   "off": 0.0004821843598263875,
+   "right": true,
+   "calls": 1400,
+   "seconds": 9.4
+  },
+  {
+   "case": "Stiffness against turning of a bar, for its area squared",
+   "model": "fields",
+   "found": 0.1588142219118277,
+   "known": 0.15915494309189535,
+   "source": "The circle is the best section (Polya, 1948), https://en.wikipedia.org/wiki/Saint-Venant%27s_theorem",
+   "start": 0.13028022563911737,
+   "off": 0.002140814312445949,
+   "right": true,
+   "calls": 170,
+   "seconds": 168.1
+  }
+ ]
+}

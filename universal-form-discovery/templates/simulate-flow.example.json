@@ -1,0 +1,36 @@
+{
+  "question": "How hard does a slow stream of water push a rod across a channel?",
+  "model": "flow",
+  "input": {
+    "outer": {
+      "rect": [
+        0,
+        0,
+        "40 mm",
+        "10 mm"
+      ]
+    },
+    "holes": [
+      {
+        "circle": [
+          "11 mm",
+          "5 mm"
+        ],
+        "radius": "1.5 mm",
+        "name": "rod"
+      }
+    ],
+    "density": 998,
+    "viscosity": 0.001,
+    "borders": {
+      "outer.left": {
+        "velocity": [
+          "0.006*4*y*(0.01-y)/0.01**2",
+          0
+        ]
+      },
+      "outer.right": "open"
+    },
+    "sound": "1480 m/s"
+  }
+}

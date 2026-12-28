@@ -1,0 +1,226 @@
+{
+ "nominal": {
+  "over_rival": 2.638,
+  "ratio_error": 0.043,
+  "staircase": {
+   "per_million": 7.097,
+   "error": 0.109,
+   "design": {
+    "height": 6.8578,
+    "fill": 0.1897,
+    "gap": 20.9464,
+    "pitch": 50.9641,
+    "cover": 0.9576,
+    "stagger": 0.5
+   }
+  },
+  "rival": {
+   "per_million": 2.69,
+   "error": 0.014,
+   "design": {
+    "height": 3.3912,
+    "fill": 0.1965,
+    "gap": 49.2159,
+    "pitch": 78.3603,
+    "cover": 0.9618,
+    "stagger": 0.0
+   }
+  }
+ },
+ "reflection 0": {
+  "over_rival": 3.653,
+  "ratio_error": 0.047,
+  "staircase": {
+   "per_million": 5.469,
+   "error": 0.061,
+   "design": {
+    "height": 6.3037,
+    "fill": 0.198,
+    "gap": 20.2787,
+    "pitch": 47.7288,
+    "cover": 0.9529,
+    "stagger": 0.5
+   }
+  },
+  "rival": {
+   "per_million": 1.497,
+   "error": 0.01,
+   "design": {
+    "height": 3.3069,
+    "fill": 0.208,
+    "gap": 60.1967,
+    "pitch": 99.8682,
+    "cover": 0.9654,
+    "stagger": 0.0
+   }
+  }
+ },
+ "reflection 0.3": {
+  "over_rival": 3.332,
+  "ratio_error": 0.041,
+  "staircase": {
+   "per_million": 6.214,
+   "error": 0.048,
+   "design": {
+    "height": 6.8576,
+    "fill": 0.1874,
+    "gap": 20.1549,
+    "pitch": 48.9375,
+    "cover": 0.9575,
+    "stagger": 0.5
+   }
+  },
+  "rival": {
+   "per_million": 1.865,
+   "error": 0.018,
+   "design": {
+    "height": 3.0811,
+    "fill": 0.199,
+    "gap": 52.6995,
+    "pitch": 84.8027,
+    "cover": 0.9506,
+    "stagger": 0.0
+   }
+  }
+ },
+ "reflection 0.8": {
+  "over_rival": 1.925,
+  "ratio_error": 0.027,
+  "staircase": {
+   "per_million": 10.501,
+   "error": 0.129,
+   "design": {
+    "height": 6.7328,
+    "fill": 0.187,
+    "gap": 20.2773,
+    "pitch": 49.3576,
+    "cover": 0.9126,
+    "stagger": 0.5
+   }
+  },
+  "rival": {
+   "per_million": 5.456,
+   "error": 0.034,
+   "design": {
+    "height": 3.3267,
+    "fill": 0.2143,
+    "gap": 26.4016,
+    "pitch": 30.8664,
+    "cover": 0.9582,
+    "stagger": 0.0
+   }
+  }
+ },
+ "0.05 V between foils": {
+  "over_rival": 1.936,
+  "ratio_error": 0.03,
+  "staircase": {
+   "per_million": 5.264,
+   "error": 0.072,
+   "design": {
+    "height": 6.8684,
+    "fill": 0.1591,
+    "gap": 21.386,
+    "pitch": 52.2158,
+    "cover": 0.9205,
+    "stagger": 0.5
+   }
+  },
+  "rival": {
+   "per_million": 2.719,
+   "error": 0.019,
+   "design": {
+    "height": 3.0257,
+    "fill": 0.2031,
+    "gap": 43.7719,
+    "pitch": 70.1305,
+    "cover": 0.9667,
+    "stagger": 0.0
+   }
+  }
+ },
+ "0.1 V between foils": {
+  "over_rival": 1.513,
+  "ratio_error": 0.021,
+  "staircase": {
+   "per_million": 4.073,
+   "error": 0.05,
+   "design": {
+    "height": 6.9123,
+    "fill": 0.1971,
+    "gap": 20.9548,
+    "pitch": 51.4907,
+    "cover": 0.9323,
+    "stagger": 0.5
+   }
+  },
+  "rival": {
+   "per_million": 2.693,
+   "error": 0.017,
+   "design": {
+    "height": 3.3254,
+    "fill": 0.2016,
+    "gap": 47.8842,
+    "pitch": 76.9914,
+    "cover": 0.9614,
+    "stagger": 0.0
+   }
+  }
+ },
+ "strips off by 0.1 V rms": {
+  "over_rival": 2.155,
+  "ratio_error": 0.057,
+  "staircase": {
+   "per_million": 5.826,
+   "error": 0.139,
+   "design": {
+    "height": 6.7075,
+    "fill": 0.1939,
+    "gap": 20.1383,
+    "pitch": 49.16,
+    "cover": 0.9072,
+    "stagger": 0.5
+   }
+  },
+  "rival": {
+   "per_million": 2.704,
+   "error": 0.031,
+   "design": {
+    "height": 3.2122,
+    "fill": 0.1989,
+    "gap": 46.4185,
+    "pitch": 74.4712,
+    "cover": 0.9654,
+    "stagger": 0.0
+   }
+  }
+ },
+ "stray field 0.2 mT": {
+  "over_rival": 2.34,
+  "ratio_error": 0.03,
+  "staircase": {
+   "per_million": 6.295,
+   "error": 0.052,
+   "design": {
+    "height": 6.7401,
+    "fill": 0.1598,
+    "gap": 20.31,
+    "pitch": 48.713,
+    "cover": 0.9694,
+    "stagger": 0.5
+   }
+  },
+  "rival": {
+   "per_million": 2.691,
+   "error": 0.026,
+   "design": {
+    "height": 3.1173,
+    "fill": 0.199,
+    "gap": 45.4871,
+    "pitch": 72.2862,
+    "cover": 0.9564,
+    "stagger": 0.0
+   }
+  }
+ }
+}

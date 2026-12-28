@@ -1,0 +1,36 @@
+{
+  "model": "magnets",
+  "input": {
+    "parts": {
+      "coil": {
+        "kind": "coil",
+        "inner": "20 mm",
+        "outer": "30 mm",
+        "length": "15 mm",
+        "turns": 200,
+        "current": "2 A"
+      },
+      "magnet": {
+        "kind": "magnet",
+        "radius": "8 mm",
+        "length": "10 mm",
+        "remanence": "1.2 T",
+        "at": [
+          0,
+          0,
+          "15 mm"
+        ]
+      }
+    },
+    "field_at": {
+      "centre": [
+        0,
+        0,
+        0
+      ]
+    },
+    "force_on": [
+      "magnet"
+    ]
+  }
+}

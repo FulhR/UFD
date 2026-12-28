@@ -1,0 +1,224 @@
+{
+ "schema": "ufd.redteam.v4",
+ "name": "staggered staircase of foils",
+ "claim": 1.0,
+ "verdict": "overstated",
+ "gain_left": 0.6146263928499168,
+ "errors": [
+  "rules"
+ ],
+ "not_checked": [
+  "gaps",
+  "runs",
+  "families"
+ ],
+ "checks": [
+  {
+   "check": "claim",
+   "status": "ok",
+   "found": "the program gives the claimed gain, 167.25%",
+   "numbers": {
+    "design": 7.2315432287886265,
+    "rival": 2.7059105342824235,
+    "gain": 1.6724990117629108
+   }
+  },
+  {
+   "check": "rival",
+   "status": "ok",
+   "found": "optimizing the rival leaves a gain of 151.51%",
+   "numbers": {
+    "before": 2.7059105342824235,
+    "after": 2.8752550699863613,
+    "rival": [
+     3.1673032407407407,
+     0.2,
+     14.273333333333333,
+     1.592841163310962,
+     0.9670624999999999
+    ],
+    "gain": 1.5150962445995892,
+    "at_edge": []
+   }
+  },
+  {
+   "check": "mesh",
+   "status": "ok",
+   "found": "the gain is 170.33% with the finest mesh",
+   "numbers": {
+    "meshes": [
+     {
+      "mesh": 1,
+      "design": 7.2315432287886265,
+      "rival": 2.8752550699863613,
+      "gain": 1.5150962445995892
+     },
+     {
+      "mesh": 2,
+      "design": 7.524671997553733,
+      "rival": 2.783500587876781,
+      "gain": 1.7033125232042636
+     }
+    ]
+   }
+  },
+  {
+   "check": "simulator",
+   "status": "ok",
+   "found": "2 known results or methods agree",
+   "numbers": {
+    "comparisons": [
+     {
+      "known": "escape of the staircase, second program",
+      "expected": 0.1624,
+      "computed": 0.15993493520613855
+     },
+     {
+      "known": "escape of the rival, second program",
+      "expected": 0.2612,
+      "computed": 0.24999093315570092
+     }
+    ]
+   }
+  },
+  {
+   "check": "gaps",
+   "status": "not checked",
+   "found": "no limits were given that must hold at every point",
+   "numbers": {}
+  },
+  {
+   "check": "build",
+   "status": "ok",
+   "found": "the design meets the rules about what can be made",
+   "numbers": {
+    "rules": [
+     {
+      "rule": "gap of 20 um",
+      "margin": 1.1999999999999993
+     },
+     {
+      "rule": "foil of 1 um",
+      "margin": 4.3
+     }
+    ]
+   }
+  },
+  {
+   "check": "rules",
+   "status": "error",
+   "found": "without the rule '0.1 V between foils' the gain is 61.46%",
+   "numbers": {
+    "rules": [
+     {
+      "without": "no reflection at the walls",
+      "design": 5.8959785231205615,
+      "rival": 1.534397971316555,
+      "gain": 2.842535400422651
+     },
+     {
+      "without": "walls that reflect 80 %",
+      "design": 11.181106264147411,
+      "rival": 5.283448318759524,
+      "gain": 1.1162516579271795
+     },
+     {
+      "without": "0.1 V between foils",
+      "design": 4.621599284238312,
+      "rival": 2.86233354335358,
+      "gain": 0.6146263928499168
+     }
+    ]
+   }
+  },
+  {
+   "check": "runs",
+   "status": "not checked",
+   "found": "the search was not repeated with other seeds",
+   "numbers": {}
+  },
+  {
+   "check": "samples",
+   "status": "ok",
+   "found": "with 8 samples that the search did not use the gain is 164.39%, give or take 8.31%",
+   "numbers": {
+    "samples": [
+     {
+      "sample": "seed 0",
+      "design": 7.194667756882391,
+      "rivals": [
+       2.608005579923537,
+       2.5872721211688976
+      ]
+     },
+     {
+      "sample": "seed 1",
+      "design": 7.026295378239347,
+      "rivals": [
+       2.7206266017724294,
+       2.702663252119297
+      ]
+     },
+     {
+      "sample": "seed 2",
+      "design": 6.946414748239167,
+      "rivals": [
+       2.702836436617084,
+       2.6527255112750208
+      ]
+     },
+     {
+      "sample": "seed 3",
+      "design": 6.663437228192263,
+      "rivals": [
+       2.604043464585738,
+       2.589988736957033
+      ]
+     },
+     {
+      "sample": "seed 4",
+      "design": 6.898907151678545,
+      "rivals": [
+       2.653956545543626,
+       2.6875471957339574
+      ]
+     },
+     {
+      "sample": "seed 5",
+      "design": 7.1011567285496495,
+      "rivals": [
+       2.7089453854036685,
+       2.603219830670942
+      ]
+     },
+     {
+      "sample": "seed 6",
+      "design": 6.962092363372304,
+      "rivals": [
+       2.638957522849584,
+       2.623314910265341
+      ]
+     },
+     {
+      "sample": "seed 7",
+      "design": 7.127321504870635,
+      "rivals": [
+       2.5130697900143923,
+       2.5933762107184375
+      ]
+     }
+    ],
+    "count": 8,
+    "gain": 1.6439303084141685,
+    "noise": 0.08313541691621651
+   }
+  },
+  {
+   "check": "families",
+   "status": "not checked",
+   "found": "it was not said what a rival can be made of, so other kinds of rival were not tried",
+   "numbers": {}
+  }
+ ],
+ "limits": "It only finds what these checks look for. 'stands' means that they failed to break the claim, not that it is proved."
+}

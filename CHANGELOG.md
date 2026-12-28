@@ -2,6 +2,8 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Added tools/ufd_simulate.py, seven simulators that give an error bar with every value: motion and reactions, coils and magnets, light on layers and spheres, frames, steady fields, slow flow and quantum states. In 280 new cases the answer of an independent program or an exact formula is inside the bar in 278. They agree with 77 published results, mark 21 cases outside their limits and reach five known optima. The skill no longer says that it is not a scientific model or a simulator. It still says that it does not guarantee discoveries.
+- Raised the proved lower limit for spherical dynamos with a no-slip wall from 8.079 (Petkov, December 2026) to 9.632, with a new bound for the high magnetic frequencies. A second program written from the argument reproduces the three pieces and found no gap.
 - The rival search now shares numbers between different kinds of part, such as a coil and another with the opposite current, and follows many chains of simplifications. It also tries every symmetric family of rivals and searches whole designs from nothing. In two rounds of 24 reserved cases of six new fields UFD is right in 19 and 18, and the version before in 9 and 7. The target of 21 was not met.
 - Corrected the levitation gain with 1 g from 2.8% to 1.5%, because the new search found a stronger simple rival.
 - Reviewed the whole structure again and corrected what could be reproduced:
@@ -11,11 +13,12 @@
   - ufd.py now lists, runs and verifies the law and loading tools, and mentions ufd_begin.
   - Absurd numbers in a specification give a message instead of a trace in six tools.
   - The tests that need SciPy never ran in the automatic checks. Now they do, also on Windows, and one version of Python stays without packages.
+- Studied how to get more slow positrons from the electron beam of GBAR at CERN. A stack of thin foils cut in strips, displaced by half a strip from foil to foil, gives about 2.6 times as many as the best rival found, in simulation. It falls below twice with 0.1 V between foils or with very reflecting walls, so the target was met only in part.
 - Studied a compact engine for Starship. A disc of 19 small nozzles is 37% shorter than Raptor 3 with the same thrust, but it costs 1 to 3 tonnes of payload, so the goal was not met. The 2,908 designs tested are stored.
 - Added four exact models to tools/ufd_certify.py: the least worst error with and without a sensor, one action per ambiguous reading, the slowest control that satisfies every rule, and force and torque balance of beams in 3D. They agree with HiGHS in 599 decided problems of 600.
 - A decimal number in the results of a certificate file is now rejected, because it could pass for a text label.
 - UFD can now receive the signed errors that a design must cancel, as in coils, filters or lamps. On 18 reserved cases of six new fields it is right in 18, and the version before in 6. A stronger rival found later leaves 17. With only the score it is right in 8.
-- Corrected the figures of the whole investigations: 30, 27 and 33 of 36, because the referee was weak with coils.
+- Corrected the published figures of the autonomy test with a second referee that shares no code with the tool. Whole investigations are right in 27, 26 and 32 of 36, not 31, 28 and 33, so the 90% target was not met in any round. Known better kinds of rival are 148 of 157, not 153. Added benchmarks/autonomy_recheck.py.
 - The autonomous investigation leaves a mesh that a design has fooled, repeats groups of parts with their own ties, accepts a function that generates new samples, and says "undecided" when its searches from nothing do not reach the best simple rival.
 - Added tools/ufd_begin.py, which writes the problem from an ordinary simulator and a description, and lists what it cannot know. In five rounds with new problems it never met its targets for recovering facts, naming what is missing and giving a good start. In the last one it recovered 90 of 105 facts, named 8 of 12 missing facts, gave 6 of 12 good starts and stated 4 false facts of 174.
 - The rival search no longer stops when a family has no number to change.
@@ -25,8 +28,8 @@
 - Studied passive levitation with permanent magnets and graphite, a subject chosen by another person. Free arrangements leave 1.5% to 3.8% more free space than the strongest simple rival, so the 20% target was not met. The nine investigations without help did not reach a correct conclusion.
 - Tested the spreading light sail with heat and a mechanism. The advantage survives in 2 of 8 cases, only with extremely pure silica or nitride, so the target was not met.
 - Added a light sail whose ribbons move apart during the flight to follow the colour of the laser. In calculations it needs 25% to 88% less distance than the strongest fixed sail found, in eight cases.
-- Added tools/ufd_rivals.py, which looks for a kind of rival that nobody proposed. It finds 153 of 157 known better kinds in three rounds, with no false alarm in 81 controls. The red team includes it as a tenth check.
-- Added tools/ufd_investigate.py, which goes from a list of questions to an audited conclusion without help. It is correct in 33 of 36 cases at the third attempt, after failing its 90% target with 31 and 28.
+- Added tools/ufd_rivals.py, which looks for a kind of rival that nobody proposed. It finds 148 of 157 known better kinds in three rounds (corrected), with no false alarm in 81 controls. The red team includes it as a tenth check.
+- Added tools/ufd_investigate.py, which goes from a list of questions to an audited conclusion without help. It is correct in 27, 26 and 32 of 36 cases in three rounds (corrected), below its 90% target.
 - Added a plan for a copper model of the cage without a hole, with printable parts and a table of points to measure. One wire of 34 turns keeps the depth within 1.4%. Calculated, not built.
 - Added magnetic nozzles for an antimatter engine. Free coil shapes beat the best classical nozzle by only 1.5% to 2.9% in thrust, so the target was not met.
 - Added tools/ufd_redteam.py, which attacks a claimed advantage before it is reported. It strengthens the rival by itself and flagged 302 of 304 planted mistakes of seven kinds, with no false alarm in 96 clean cases. Its check for designs adjusted to their own data flags 27 of 36, below the target.
