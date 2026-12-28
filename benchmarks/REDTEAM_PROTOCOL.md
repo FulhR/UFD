@@ -50,3 +50,29 @@ In one case the program that builds the cases had not optimized its rival well, 
 **Cases.** Numbers from 300 on: only the kinds with scenarios, eight cases of each per field.
 
 **Criterion.** At least 90 % of the adjusted designs flagged by `samples`, and at most 10 % of the clean ones with any error. The share of cases left undecided is reported.
+
+## Fifth round, only for new data, fixed before running it
+
+The fourth round missed its criterion. Of the nine adjusted designs that escaped, eight were left undecided because 24 new scenarios are too few, and one was passed although its data could not tell.
+
+**Changes to the tool.**
+
+- `samples` may be a function that gives as many samples as the tool asks for. The tool looks after 8, 16, 32... samples and stops as soon as it can decide. The allowed doubt, 5 % in each direction, is shared among the looks.
+- The decision uses Student's t on the mean of design - rival - limit, and not on ratios of single samples.
+- Every rival is judged with all the samples. Before, the better rival of each sample was taken, which favoured the rivals.
+- A pass needs evidence too. Before, a noisy result above the limit was a pass. With a fixed list, more designs are now left undecided.
+
+These changes were adjusted with the cases of the fourth round, which are therefore seen. The tool is committed with this text and does not change afterwards.
+
+**Cases.** Eight adjusted designs and eight clean ones per field, when they are possible:
+
+- *Known fields*: the same six, with numbers from 500 on.
+- *New fields*: four fields written after this commit, with random conditions of another nature: random failures, noisy measurements, random weather and random durations.
+
+The truth is now calculated with 3000 scenarios, not 200, that neither the search nor the tool sees. As before, an adjusted design keeps at most 80 % of its claimed gain and a clean one at least 97 %. The tool may ask for 1000 samples of three scenarios.
+
+**Comparison.** On the same cases, three ways: the rule of the fourth round with 24 scenarios, the new rule with the same 24, and the new rule with as many as it asks for.
+
+**Criterion.** For the last way, in the known fields and in the new ones separately: at least 90 % of the adjusted designs flagged by `samples`, at most 10 % of the clean ones with any error, and at most 10 % of the clean ones left undecided by `samples`. Adjusted designs that pass are reported one by one.
+
+**Not tested.** The author must be able to produce new data. If the data are measurements that cannot be repeated, the tool can only say that it cannot decide. The same Claude model writes the tool, the fields and the mistakes.
