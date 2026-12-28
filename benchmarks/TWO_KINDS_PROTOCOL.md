@@ -32,3 +32,16 @@ Six new fields ([program](twokinds.py)). In each one there are two opposite kind
 **Also measured, without a goal:** the 18 cases of the [previous test](CONFLICTING_RULES.md) and the reserved problems of the [first one](AUTONOMY.md) again with the new version, to see whether anything got worse. All of them are already seen.
 
 **Limits known now.** One Claude model writes the engine, the problems and the referee. The fields were chosen because they have opposite parts, where the change should help most, so the result does not describe problems without them. If the referee and both versions miss the same rival, nobody notices.
+
+## Second round, fixed after the first and before its cases ran
+
+The first round gave 19 of 24. Then the engine was corrected on those 24 cases, which no longer prove anything:
+
+- **Symmetric families.** With `terms`, a quarter of the effort of the duel tries every rival made of one or two groups of equal parts, each alone or facing a mirrored or opposite group.
+- **Whole designs from nothing.** With `terms`, half of each search from nothing draws complete designs, instead of adding parts one by one. Once the engine was joined with the [change for coils](CANCELLATION.md), these searches were too weak and four cases without an advantage ended as `undecided`.
+
+**Referee.** It gains a search of its own among random symmetric families, a third more time, and it now stores its rivals.
+
+**Reserved cases:** 5 to 9 of gradient, crane, sound and trap, and 2 and 3 of mirror and oven. 24 in total. No version and no referee has run on them.
+
+**Compared:** cf575a7, as before, and the new version. Same budget, seeds, rule for a correct case and **goal: at least 21 of 24, and at least 6 more than the old version**. There will be no third round with these fields.

@@ -60,8 +60,9 @@ RUNS = 3      # independent searches of the design
 DUELS = 5     # rounds in which the design and the rivals answer each other, each with twice the effort. They stop when neither improves
 HUNT = 100_000  # evaluations of each search of rivals in a duel
 STILL = 1e-3  # relative improvement that counts in a duel
-FOLD = 0.35  # with rules as constraints, part of the duel that is kept to fold the final design into a simple rival
+FOLD = 0.3  # with rules as constraints, part of the duel that is kept to fold the final design into a simple rival
 CHANGE = 0.5  # share of the whole designs that change one part of an earlier one
+SYMMETRIC = 0.25  # with rules as constraints, part of the duel that tries every symmetric family of rivals
 ROUNDS = 3    # audits, each with the rivals that the earlier ones found
 
 
@@ -332,14 +333,16 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
     log.append({"step": "rivals", "families": found["families"], "missing": found["missing"], "given": found["given"], "strongest": best, "front": found["front"]})
 
     # 5 design
-    designs = []
+    designs, bare = [], None
     for k in range(RUNS):
         own = rivals.Space(_judged(question["problem"]), seed + 101 * (k + 1))
         one = grow(own, int(budget * SHARES["design"] / RUNS), _flat(own, best) if k % 2 == 0 else None)
         if one:
             designs.append((one[0], own.place(one[1], one[2])))
-    log.append({"step": "design", "scores": [d[0] for d in designs]})
+            if k % 2:
+                bare = one[0]
     finer = _finer(question, [d for _, d in designs])
+    log.append({"step": "design", "scores": [d[0] for d in designs], "alone": None if finer else bare})
     if finer:
         question = finer
         log.append({"step": "coarse", "question": finer["name"], "mesh": finer["problem"]["meshes"][0]})
@@ -353,7 +356,13 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
     # 6 duel
     calm, largest = 0, space.most * max(map(len, space.names.values()))
     pool = rivals.Space(_judged(question["problem"]), seed + 3) if space.terms else None  # it remembers every family between rounds
-    duel = budget * SHARES["duel"] * (1 - FOLD if pool else 1)
+    duel = budget * SHARES["duel"] * (1 - FOLD - SYMMETRIC if pool else 1)
+    if pool and top and not pool.errors:
+        for k in range(2):  # two short searches with other random points reach more than a long one
+            again = rivals.symmetric(pool, int(budget * SHARES["duel"] * SYMMETRIC / 2))
+            if again and again["score"] > best["score"]:
+                best = again
+        log.append({"step": "symmetric", "rival": best["score"], "family": best["family"]})
     for k in range(DUELS if top else 0):
         each, before = int(duel * 2 ** k / (2 ** DUELS - 1) / 2), (top[0], best["score"])
         own = rivals.Space(_judged(question["problem"]), seed + 5003 * (k + 1))
@@ -414,7 +423,7 @@ def investigate(field: Any, budget: int = 2_000_000, seed: int = 0, save: Callab
         claim = redteam.gain(top[0], best["score"]) if top else 0.0
         if not claim > space.margin:
             text = "a simple rival does as well as the best free design found"
-            alone = max((e["alone"] for e in log if e["step"] in ("duel", "fold") and e["alone"] is not None), default=-math.inf)
+            alone = max((e["alone"] for e in log if e["step"] in ("design", "duel", "fold") and e["alone"] is not None), default=-math.inf)
             if top and alone > -math.inf and redteam.gain(best["score"], alone) > space.margin:  # a free design can copy the rival, so this search is not good enough
                 text = "the searches of a free design from nothing did not even reach the best simple rival, so they can also miss better designs"
                 return result | {"conclusion": "undecided", "gain": 0.0, "why": text, "design": top[1], "rival": best, "audits": audits}

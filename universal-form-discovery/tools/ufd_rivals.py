@@ -45,6 +45,7 @@ family exists: some need two changes at once, and a search can miss an optimum. 
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import math
 import os
@@ -74,6 +75,8 @@ NEAR = 16  # changes that are settled at each step when a design with rules as c
 FRESH = 0.7  # trips from random points when the errors are known: they have many separate minima
 PRICE = 3.0  # of breaking a rule by one, in units of the score, while coming back from it
 TRIP = 60  # evaluations for each free number when a new family is settled
+OPEN = 0.7  # in the search of symmetric families, share of the trips that start from anywhere
+FINAL = 5  # the best 2 ** FINAL symmetric families get more than one trip
 CHAINS = 0.5  # part of that effort for whole chains of ties drawn at random
 BEAM = 5  # families kept at each of those steps
 LEAPS = 40  # random combinations of changes tried after each family
@@ -436,11 +439,11 @@ class Space:
             hybrid.HybridState(n, self.rng.randrange(2 ** 31), cost).advance(end - row["spent"])
         return row
 
-    def trail(self, layout: Layout, budget: int) -> None:
+    def trail(self, layout: Layout, budget: int, fresh: float = 0.1) -> None:
         """Follow the valley of the best known point of a family."""
         row = self.known[layout]
         if self.terms:
-            value, u = self.patrol(layout, row["u"], budget, 0.1)
+            value, u = self.patrol(layout, row["u"], budget, fresh)
             if value > row["score"]:
                 row["score"], row["u"] = value, u
             return
@@ -1029,6 +1032,61 @@ def shortest(space: Space, design: list, budget: int) -> dict | None:
     for f in rows:
         space.trail(f, max(1, (budget - space.used) // len(rows)))
     return max((_row(space, f) for f in rows), key=lambda r: r["score"])
+
+
+def orbits(space: Space, limit: int) -> list[Layout]:
+    """Every symmetric family of one or two groups. A group is one part, or a pair of parts that mirror one number or are of opposite kinds, repeated
+    any number of times. The second group can share numbers with the first."""
+    kinds, out = list(space.names), set()
+    forms = [(kind, None, None) for kind in kinds]
+    for a, kind in enumerate(kinds):
+        for other in kinds if space.ordered else kinds[a:]:
+            width = len(space.names[kind])
+            if len(space.names[other]) == width and space.twins[kind, other] == list(range(width)):
+                forms += [(kind, other, j) for j in range(width)] + ([(kind, other, None)] if other != kind else [])
+
+    def parts(form, copies, slots):
+        kind, other, turned = form
+        return [(kind, tuple(slots))] * copies, [(other, tuple(reflect(s) if i == turned else s for i, s in enumerate(slots)))] * copies if other else []
+
+    def add(*groups):
+        layout = canonical(tuple([p for near, _ in groups for p in near] + [p for _, far in reversed(groups) for p in far]), space.ordered)
+        if len(layout) <= space.most and size(layout) <= limit:
+            out.add(layout)
+    for form in forms:
+        one = [("free", i) for i in range(len(space.names[form[0]]))]
+        each = 2 if form[1] else 1
+        for copies in range(1, space.most // each + 1):
+            add(parts(form, copies, one))
+            for second in forms:
+                back = space.twins[second[0], form[0]]
+                for more in range(1, (space.most - each * copies) // (2 if second[1] else 1) + 1):
+                    for shared in itertools.product((False, True), repeat=len(back)):
+                        if not all(shared) and all(twin is not None for twin, same in zip(back, shared) if same) and len(one) + len(back) - sum(shared) <= limit:
+                            add(parts(form, copies, one), parts(second, more, [one[twin] if same else ("free", len(one) + i) for i, (twin, same) in enumerate(zip(back, shared))]))
+    return sorted(out)
+
+
+def symmetric(space: Space, budget: int) -> dict | None:
+    """The best simple rival among the symmetric families. Each one gets a short trip, and the best ones go on, half of them each time.
+    One changed number seldom leads from one of these families to another, so the search by single changes can miss them."""
+    space.used, layouts = 0, orbits(space, space.numbers)
+    space.rng.shuffle(layouts)
+    if not layouts:
+        return None
+    each, tried = max(60, budget * 2 // 5 // len(layouts)), []
+    for layout in layouts:
+        if space.used > budget // 2:
+            break
+        space.fit(layout, [], each)
+        tried.append(layout)
+    rows = sorted(tried, key=lambda f: -space.known[f]["score"])[:2 ** FINAL]
+    for left in range(FINAL + 1, 0, -1):
+        effort = max(1, (budget - space.used) // (left * len(rows)))
+        for layout in rows:
+            space.trail(layout, effort, OPEN)
+        rows = sorted(rows, key=lambda f: -space.known[f]["score"])[:max(1, len(rows) // 2)]
+    return _row(space, rows[0]) if space.known[rows[0]]["u"] else None
 
 
 def _row(space: Space, layout: Layout) -> dict:
