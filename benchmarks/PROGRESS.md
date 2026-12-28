@@ -586,3 +586,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What it showed.** One datum decides, the leak of a cooler that is off.
 
 **Next priority.** Measure it in a real cooler. More calculation will not settle it.
+
+## 2026-12-28 · A compact 1,200 hp electric motor
+
+**Question.** Starting from the wanted push, how light can a complete 895 kW motor be?
+
+**Result.** [Protocol](ELECTRIC_MOTOR_PROTOCOL.md) · [Results](ELECTRIC_MOTOR.md). 11.5 kg nominal, against about 15.2 kg for the best published motor scaled to that power. The goal of 12.1 kg is met with nominal data and in only 30% of 400 uncertain cases.
+
+**What went wrong.** The first model treated the winding as a perfect sheet and promised more than twice what real wire gives. Drawing the real path of the wire corrected it.
+
+**Next priority.** Build one petal sheet and measure its heat, because the hot spot decides the power.
