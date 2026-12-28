@@ -69,6 +69,7 @@ SCATTER = 0.1  # part of the budget for families drawn at random
 NEAR = 16  # changes that are settled at each step when a design with rules as constraints is simplified
 PRICE = 3.0  # of breaking a rule by one, in units of the score, while coming back from it
 TRIP = 60  # evaluations for each free number when a new family is settled
+CHAINS = 0.5  # part of that effort for whole chains of ties drawn at random
 BEAM = 5  # families kept at each of those steps
 LEAPS = 40  # random combinations of changes tried after each family
 
@@ -242,7 +243,7 @@ class Space:
 
     # ---------------------------------------------------------- rules as constraints
 
-    def ridge(self, layout: Layout, u: list[float], budget: int, mesh: Any = None) -> tuple[float, list[float]]:
+    def ridge(self, layout: Layout, u: list[float], budget: int, mesh: Any = None, rescue: bool = True) -> tuple[float, list[float]]:
         """Improve a point along the edge of the rules. The score is one more variable, and every rule a constraint."""
         n, mesh, end = len(u), self.meshes[0] if mesh is None else mesh, self.used + budget
         best = (self.score(self.place(layout, u), mesh), list(u))
@@ -254,7 +255,7 @@ class Space:
         if min(first[1], default=0.0) >= 0 and abs(min(first[0]) - best[0]) > 1e-6 * max(1.0, abs(best[0])):
             raise TermsError(f"terms give {min(first[0]):.9g} for an allowed design, and the score gives {best[0]:.9g}")
         unit = max(1e-12, abs(min(first[0])), *(abs(v) for v in first[0]))
-        if min(first[1], default=0.0) < -1e-6:  # SLSQP is seldom able to come back from a broken rule
+        if rescue and min(first[1], default=0.0) < -1e-6:  # SLSQP is seldom able to come back from a broken rule
             u = self.rescue(layout, u, first, unit, budget // 2, mesh)
             value = self.score(self.place(layout, u), mesh)
             best, first = max(best, (value, u), key=lambda b: b[0]), self._terms(layout, u, mesh)
@@ -362,7 +363,7 @@ class Space:
                 start = max(trials, key=lambda v: self.score(self.place(layout, v)))
             else:
                 start = self.shake(best[1])
-            found = self.ridge(layout, start, min(end - self.used, 60 * (n + 2)))
+            found = self.ridge(layout, start, min(end - self.used, 60 * (n + 2)), rescue=False)  # many cheap trips do better here
             if found[0] > best[0]:
                 best = found
         return best
@@ -804,6 +805,71 @@ def fold(space: Space, design: list, limit: int, deadline: int) -> list[tuple[in
     return path
 
 
+def _chain(space: Space, design: list, limit: int) -> tuple[Layout, list[float]]:
+    """One random chain of ties, from a design in units of the bounds to a family with `limit` numbers and values for them."""
+    rows, u = [], []
+    for kind, values in design:
+        rows.append((kind, [("free", len(u) + j) for j in range(len(values))]))
+        u += values
+    left = set(range(len(u)))
+    while len(left) > limit:
+        best = None
+        for i, (kind, slots) in enumerate(rows):
+            for j, s in enumerate(slots):
+                if s[0] == "fixed":
+                    continue
+                value = u[s[1]] if s[0] == "free" else 1 - u[s[1]]
+                usual = space.usual[kind][j]
+                options = [] if usual is None else [(abs(value - usual), s, ("fixed", usual))]
+                for other, row in rows[:i]:
+                    at = space.twins[kind, other][j]
+                    t = row[at] if at is not None else s
+                    if t[0] != "fixed" and t[1] != s[1]:
+                        there = u[t[1]] if t[0] == "free" else 1 - u[t[1]]
+                        options += [(abs(value - there), s, t), (abs(1 - value - there), s, reflect(t))]
+                for cost, old, new in options:
+                    cost += space.rng.expovariate(8)
+                    if best is None or cost < best[0]:
+                        best = cost, old, new
+        if best is None:
+            break
+        _, old, new = best
+        if old[0] == "mirror":  # what the number itself becomes
+            new = reflect(new)
+        if new[0] != "fixed":
+            u[new[1]] = (u[new[1]] + (u[old[1]] if new[0] == "free" else 1 - u[old[1]])) / 2
+        for _, slots in rows:
+            for j, s in enumerate(slots):
+                if s[0] != "fixed" and s[1] == old[1]:
+                    slots[j] = new if s[0] == "free" else reflect(new)
+        left.discard(old[1])
+    layout, origin = space.tidy(tuple((k, tuple(slots)) for k, slots in rows))
+    return layout, [u[origin[i][1]] if origin[i][0] == "free" else 1 - u[origin[i][1]] for i in range(size(layout))]
+
+
+def plunge(space: Space, designs: list, limit: int, deadline: int) -> None:
+    """Whole chains of ties down to a simple family, drawn at random with preference for numbers that are already close, and settled only at
+    the end. Cheap when many ties are needed, where fold follows few of the possible orders."""
+    starts = [[(kind, [Space._unit(b, v) for b, v in zip(space.bounds[kind], values)]) for kind, values in design] for design in designs]
+    begun, reached, idle = space.used, [], 0
+    while space.used < begun + (deadline - begun) * 2 // 3 and idle < 500:
+        design = list(starts[min(len(starts) - 1, int(space.rng.expovariate(0.7)))])
+        if len(design) < space.most and space.rng.random() < 0.5:  # equal copies of a part cost no numbers
+            for _ in range(space.rng.randint(1, space.most - len(design))):
+                at = space.rng.randrange(len(design))
+                design.insert(space.rng.randint(0, len(design)) if space.ordered else at, design[at])
+        layout, u = _chain(space, design, limit)
+        idle += 1
+        if size(layout) <= limit and layout not in space.known:
+            space.fit(layout, [u], TRIP * (size(layout) + 2), wide=False)
+            space.known[layout].update(change="simplify the design: many ties at once")
+            reached.append(layout)
+            idle = 0
+    ranked = _best(space, reached, 2 * BEAM)
+    for layout in ranked:
+        space.trail(layout, max(1, (deadline - space.used) // len(ranked)))
+
+
 def _moved(here: list, there: list, space: Space) -> float:
     if [k for k, _ in here] != [k for k, _ in there]:
         return 0.0
@@ -834,7 +900,7 @@ def _best(space: Space, layouts: Any, count: int) -> list:
     return out
 
 
-def smaller(space: Space, design: list, limit: int, budget: int) -> list[tuple[int, float, Layout]]:
+def smaller(space: Space, design: list, limit: int, budget: int, chains: float = 0.0) -> list[tuple[int, float, Layout]]:
     """Simplify the design, and also the best designs with fewer parts. With conflicting rules, the best simple family often comes from one
     of these and not from the full design, whose parts work together."""
     ladder = [design]
@@ -850,20 +916,42 @@ def smaller(space: Space, design: list, limit: int, budget: int) -> list[tuple[i
             for place, (kind, slots) in enumerate(layout):
                 for s, v, b in zip(slots, rest[order[place]][1], space.bounds[kind]):
                     u[s[1]] = Space._unit(b, min(b[1], max(b[0], v)))
-            value, u = space.patrol(layout, u, budget // (4 * len(design) * len(ladder[-1])), 0.2)
+            value, u = space.patrol(layout, u, budget // (6 * len(design) * len(ladder[-1])), 0.2)
             tried.append((value, -i, layout, u))
         value, _, layout, u = max(tried, key=lambda t: t[:2])
         if value == -math.inf:
             break
-        value, u = space.patrol(layout, u, budget // (4 * len(design)), 0.3)
+        value, u = space.patrol(layout, u, budget // (6 * len(design)), 0.3)
         ladder.append(space.place(layout, u))
-    path, end = [], space.used + budget // 2
+    path, end = [], space.used + budget * 2 // 3
     ladder.reverse()  # the smallest first: they are the quickest. One that is no better than a smaller one adds nothing
     values = [space.score(one) for one in ladder]
     useful = [one for k, one in enumerate(ladder) if values[k] > max(values[:k], default=-math.inf) + SAME * abs(values[k])]
+    if chains and useful:
+        plunge(space, useful[::-1], limit, space.used + int((end - space.used) * chains))
     for k, one in enumerate(useful):
         path += fold(space, one, limit, space.used + max(1, (end - space.used) // (len(useful) - k)))
     return path
+
+
+def shortest(space: Space, design: list, budget: int) -> dict | None:
+    """The best simple rival that comes from folding a design, without looking for other families."""
+    space.used, space.effort = 0, budget // 400
+    space.settling = 2 * min(FIT, max(SMALL[1], budget // 600))
+    smaller(space, [(kind, list(v)) for kind, v in design], space.numbers, budget * 4 // 5, CHAINS)
+    rows = sorted((f for f, r in space.known.items() if size(f) <= space.numbers and r["score"] > -math.inf), key=lambda f: -space.known[f]["score"])[:3]
+    if not rows:
+        return None
+    for f in rows:
+        space.trail(f, max(1, (budget - space.used) // len(rows)))
+    return max((_row(space, f) for f in rows), key=lambda r: r["score"])
+
+
+def _row(space: Space, layout: Layout) -> dict:
+    row = space.known[layout]
+    value, u = space.polish(layout, row["u"])
+    return {"family": space.tell(layout), "numbers": size(layout), "score": value, "search_score": row["score"], "design": space.place(layout, u),
+            "from": row.get("change", "given"), "layout": layout}
 
 
 def hunt(raw: Any, budget: int = 200_000, seed: int = 0) -> dict[str, Any]:
@@ -880,7 +968,7 @@ def hunt(raw: Any, budget: int = 200_000, seed: int = 0) -> dict[str, Any]:
         given.append(space.settle(layout)["score"])
     if max(given) == -math.inf:
         raise ValueError("no allowed point was found for the given rivals")
-    path = [] if not space.design else smaller(space, space.design, limit, budget // 2) if space.terms else simplify(space, space.design, limit, budget // 3)
+    path = [] if not space.design else smaller(space, space.design, limit, budget // 3) if space.terms else simplify(space, space.design, limit, budget // 3)
     reserve, done = budget * 7 // 10, 0  # along the edge of the rules, a family needs many trips
     _scatter(space, limit, int(budget * SCATTER))
     for width in range(1, WIDTH + 1):  # the best family of each size first, so that a small budget also reaches the larger ones

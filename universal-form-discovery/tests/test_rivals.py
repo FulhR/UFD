@@ -73,6 +73,12 @@ class TermsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rivals.hunt(self.problem(terms=broken), 5000)
 
+    def test_a_broken_rule_is_repaired(self):
+        space = rivals.Space(self.problem(), 1)
+        layout = space.read([["point", {}]])
+        value, _ = space.ridge(layout, [0.99, 0.99], 400)
+        self.assertGreater(value, 1.19)
+
     @unittest.skipUnless(hasattr(os, "fork"), "a copy of the process needs fork")
     def test_a_crash_of_the_library_loses_only_one_trip(self):
         space = rivals.Space(self.problem(), 1)
@@ -95,6 +101,35 @@ class TermsTests(unittest.TestCase):
 
     def test_the_versions_that_can_crash(self):
         self.assertEqual([rivals.guarded(v) for v in ("1.15.3", "1.16.0", "1.18.1", "1.19.0")], [False, hasattr(os, "fork"), hasattr(os, "fork"), False])
+
+
+class OppositePartsTests(unittest.TestCase):
+    """The best simple design has a number shared by two kinds of part."""
+    PARTS = {"up": {"size": [0, 1], "place": [-1, 1]}, "down": {"size": [0, 1], "place": [-1, 1]}}
+
+    @staticmethod
+    def score(d, mesh):
+        up, down = [v for k, v in d if k == "up"], [v for k, v in d if k == "down"]
+        if len(up) != 1 or len(down) != 1:
+            return 0.0
+        return 1 - (up[0][0] - 0.37) ** 2 - (down[0][0] - 0.37) ** 2 - (up[0][1] - 0.61) ** 2 - (down[0][1] + 0.61) ** 2
+
+    def test_two_kinds_share_and_mirror_their_numbers(self):
+        found = rivals.hunt({"name": "opposite", "parts": self.PARTS, "score": self.score, "numbers": 2, "rivals": [[["up", {}]]],
+                              "design": [("up", [0.4, 0.6]), ("down", [0.3, -0.7])]}, 20_000)
+        self.assertAlmostEqual(found["strongest"]["score"], 1, places=6)
+
+    def test_different_bounds_are_not_shared(self):
+        parts = {"up": self.PARTS["up"], "down": {"size": [0, 2], "place": [-1, 1]}}
+        space = rivals.Space({"name": "opposite", "parts": parts, "score": self.score, "rivals": [[["up", {}]]]})
+        self.assertEqual(space.twins["up", "down"], [None, 1])
+
+    def test_a_chain_of_ties_gives_the_family_that_it_says(self):
+        space = rivals.Space({"name": "opposite", "parts": self.PARTS, "score": self.score, "rivals": [[["up", {}]]]}, 1)
+        for _ in range(50):
+            layout, u = rivals._chain(space, [("up", [0.37, 0.805]), ("down", [0.37, 0.195])], 2)
+            self.assertEqual((rivals.size(layout), len(u)), (2, 2))
+            self.assertTrue(all(0 <= v <= 1 for v in u))
 
 
 class RivalTests(unittest.TestCase):
