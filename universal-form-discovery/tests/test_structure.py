@@ -105,6 +105,7 @@ class SharedFileTests(unittest.TestCase):
             pass
 
     def test_a_file_held_open_for_a_moment_is_replaced(self):
+        self.root.mkdir()
         (self.root / "new").write_text("x", encoding="utf-8")
         real, calls = ufd_lock.os.replace, []
 
