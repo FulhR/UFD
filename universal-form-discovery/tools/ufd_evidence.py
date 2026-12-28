@@ -15,9 +15,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from .ufd_lock import exclusive
+    from .ufd_lock import exclusive, replace
 except ImportError:
-    from ufd_lock import exclusive
+    from ufd_lock import exclusive, replace
 
 SCHEMA_VERSION = "ufd.evidence-graph.v2"
 LEGACY_SCHEMA_VERSION = "ufd.evidence-graph.v1"
@@ -102,7 +102,7 @@ def save_graph(path: Path, graph: dict[str, Any], require_reviewed_evidence: boo
             stream.write(payload)
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temp_name, path)
+        replace(temp_name, path)
     except Exception:
         try:
             os.unlink(temp_name)

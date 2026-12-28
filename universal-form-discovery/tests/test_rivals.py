@@ -367,6 +367,28 @@ class InvestigationTests(unittest.TestCase):
             self.assertIn("Conclusion", (out / "report.md").read_text(encoding="utf-8"))
             self.assertEqual(investigate.main([path, "--out", str(out)]), 2)
 
+class SymmetricFamiliesTests(unittest.TestCase):
+    def problem(self, score):
+        numbers = {"place": [-1, 1], "size": [0, 1]}
+        return {"name": "pairs", "parts": {"plus": numbers, "minus": numbers}, "rivals": [[["plus", {}]]], "numbers": 2, "most": 4, "score": score}
+
+    def test_the_list_has_repeated_and_opposite_pairs_and_respects_the_limits(self):
+        space = rivals.Space(self.problem(lambda design, mesh: 0.0))
+        found = rivals.orbits(space, 2)
+        self.assertEqual(len(found), len(set(found)))
+        self.assertTrue(all(rivals.size(f) <= 2 and len(f) <= 4 for f in found))
+        slots, turned = (("free", 0), ("free", 1)), (("mirror", 0), ("free", 1))
+        self.assertIn(rivals.canonical((("plus", slots),) * 2 + (("minus", turned),) * 2, False), found)
+
+    def test_it_finds_two_copies_facing_two_opposite_ones(self):
+        def score(design, mesh):
+            wanted = {"plus": 0.4, "minus": -0.4}
+            count = {k: sum(kind == k for kind, _ in design) for k in wanted}
+            return -sum(abs(count[k] - 2) for k in wanted) - sum((v[0] - wanted[k]) ** 2 + (v[1] - 0.3) ** 2 for k, v in design)
+        row = rivals.symmetric(rivals.Space(self.problem(score), 1), 20_000)
+        self.assertGreater(row["score"], -1e-3)
+        self.assertEqual(row["numbers"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

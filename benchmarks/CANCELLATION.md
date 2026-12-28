@@ -2,7 +2,9 @@
 
 **Question.** Why did UFD fail with coils when it investigated alone, and does the correction work on other problems?
 
-**Answer.** Goal met. In 18 reserved cases of six new fields the new version is right in **18** and the published one in **6**. The new version needs the signed error of each point. Without it, it is right in 8.
+**Answer.** Goal met. In 18 reserved cases of six new fields the new version is right in **17** and the published one in **6**. The new version needs the signed error of each point. Without it, it is right in 8.
+
+**Correction, 2026-12-28.** The [final engine](TWO_KINDS.md) found a stronger rival in `springs 2`: the gain is 53.7%, not 84.0%. With it the count of the new version falls from 18 to 17. The table below keeps the figures as first judged. The final engine is also right in 17, with `springs 0` wrong ([rows](cancellation_results/again.json)).
 
 [Protocol](CANCELLATION_PROTOCOL.md) · [Program](cancellation.py) · [How to use it](../universal-form-discovery/references/AUTONOMY.md)
 
@@ -36,12 +38,12 @@ In 6 of the 18 cases, one of each field, a design has two parts at most. In five
 
 **Coils, already seen.** With `errors`, the six catalogues of the [earlier test](AUTONOMY.md) give six right verdicts, five of them also with the right size. Before, the six verdicts were "no advantage" and all were wrong.
 
-**Other subjects.** With only the score, 16 other subjects of the earlier test keep their conclusion, one catalogue each. The simple warning of point 4 appeared only with coils.
+**Other subjects.** With only the score, 16 other subjects of the earlier test keep their conclusion, one catalogue each. The simple warning of point 4 appeared only with coils. Later it also appeared, wrongly, in four problems with `terms` where nothing is to be won. The search from nothing was then [made stronger for them](TWO_KINDS.md).
 
 ## Corrections to earlier figures
 
 The referee of the [earlier test](AUTONOMY.md) was weak with coils too. In the first question the best design known had 6.19 digits of uniformity. SciPy with the signed errors reaches 8.80, against 6.29 for the best simple rival.
-Two coil conclusions that counted as right were wrong. The rounds are 30, 27 and 33 of 36, and not 31, 28 and 33. The other subjects were not judged again.
+Two coil conclusions that counted as right were wrong. The rounds are 30, 27 and 33 of 36, and not 31, 28 and 33. Later all the other subjects were [judged again too](AUTONOMY.md) with a stricter referee, and the rounds are 27, 26 and 32.
 
 ## What it does not show
 

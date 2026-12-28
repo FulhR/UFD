@@ -409,7 +409,7 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Question.** Can UFD notice that a kind of rival is missing, and investigate from start to end without correction?
 
-**Result.** [Protocol](AUTONOMY_PROTOCOL.md) · [Results](AUTONOMY.md). Yes to the first in three rounds: 153 of 157 known kinds, no false alarm in 81 controls, more than a genetic algorithm. To the second, 31, 28 and 33 of 36 correct with 90% required, so only the third round passes.
+**Result.** [Protocol](AUTONOMY_PROTOCOL.md) · [Results](AUTONOMY.md). Yes to the first in three rounds: 153 of 157 known kinds, no false alarm in 81 controls, more than a genetic algorithm. To the second, 31, 28 and 33 of 36 correct with 90% required, so only the third round passes. **Corrected later:** 148 of 157, and 27, 26 and 32 of 36, so no round passes.
 
 **What went wrong.** Weakly optimized rivals gave false advantages, and a new version crashed in three cases. Pairs of coils still fail.
 
@@ -479,11 +479,21 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Question.** Why does UFD fail with coils, and does the correction work on other problems?
 
-**Result.** [Protocol](CANCELLATION_PROTOCOL.md) · [Results](CANCELLATION.md). Goal met: 18 of 18 reserved cases right in six new fields, against 6 before. It needs the signed errors of the design. With only the score, 8.
+**Result.** [Protocol](CANCELLATION_PROTOCOL.md) · [Results](CANCELLATION.md). Goal met: 17 of 18 reserved cases right in six new fields, against 6 before. They were 18 until a stronger rival was found in one of them. It needs the signed errors of the design. With only the score, 8.
 
 **What went wrong.** The referee of the earlier test was weak with coils. Two conclusions that counted as right were not, and the figures were corrected.
 
 **Next priority.** Let the tool that writes problems from a simulator find the errors by itself, and judge the other subjects again with a stronger referee.
+
+## 2026-12-28 · Rivals made of opposite parts
+
+**Question.** Does UFD find the strong simple rivals that it missed?
+
+**Result.** [Protocol](TWO_KINDS_PROTOCOL.md) · [Results](TWO_KINDS.md). Goal not met: 19 of 24 reserved cases right, against 9 before, and 18 against 7 in a second round. The goal was 21. The levitation gain with 1 g falls from 2.8% to 1.5%.
+
+**What went wrong.** Some rivals are still missed, one of them by far in the second round. With small gains, a design 1% too low is enough to be wrong. The first engine, joined with the change for coils, left four cases without a decision, and it had been published for some hours.
+
+**Next priority.** Better designs when the gain is small, measured on subjects written by other people.
 
 ## 2026-12-28 · Begin from a simulator, rounds 4 and 5
 
@@ -516,3 +526,23 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What it does not show.** The problems are generated and small, and the ideas are known. No scientific result follows from them.
 
 **Next priority.** Use the worth of a sensor in a real design, where the scenarios come from measurements.
+
+## 2026-12-28 · A smaller engine for Starship
+
+**Question.** Is there an engine smaller than Raptor 3 with the same thrust that does not lose payload?
+
+**Result.** [Protocol](COMPACT_ENGINE_PROTOCOL.md) · [Results](COMPACT_ENGINE.md). Smaller, yes: a disc of 19 cells is 37% shorter with upright pumps. Better at carrying, no: it costs 1 to 3 tonnes. The goal needed both and was not met.
+
+**What went wrong.** The first version of the flow solver gave hexagonal exits a false advantage of 0.3%. Solving a round nozzle with the same grid showed it. The first final design also let the film of the wall travel twice as far as in Raptor 3, and correcting it cost about half a tonne.
+
+**Next priority.** A layout of the pumps, which decides between 37% and 57%, made by somebody who designs turbopumps.
+
+## 2026-12-28 · The published conclusions, judged again
+
+**Question.** Were the 31, 28 and 33 right conclusions of 36 really right?
+
+**Result.** [Protocol](AUTONOMY_RECHECK_PROTOCOL.md) · [Results](AUTONOMY.md). No. They are 27, 26 and 32, so the third round does not meet its 90% target either. The known kinds of rival found are 148 of 157, not 153.
+
+**What went wrong.** The first referee used the search code of the tool, so it missed the rivals that the tool missed. The new one also had an error at first, which made four conclusions look worse, and that pass was discarded.
+
+**Next priority.** Referees that share no code with what they judge, from the start. UFD announces advantages that are too large, so its search of rivals is still the weak part.

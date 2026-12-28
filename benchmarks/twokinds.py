@@ -156,6 +156,7 @@ def oven(rng):
 
 
 FIELDS = {f.__name__: f for f in (gradient, crane, sound, mirror, trap, oven)}
+RESERVED = {"gradient": 5, "crane": 5, "sound": 5, "trap": 5, "mirror": 2, "oven": 2}  # fewer where no advantage was found in the trials
 
 
 def case(name, k):
@@ -291,6 +292,27 @@ class Referee:
         return tuple((k, tuple((ids[i], m) for i, m in row)) for k, row in rows), [values[i] for i in ids]
 
 
+def paired(rng, kinds, width, most, limit, ordered):
+    """A random symmetric family: one to three groups of equal parts, each with a mirrored group of the same or of the other kind, or alone."""
+    while True:
+        near, far, count, groups = [], [], 0, []
+        for _ in range(rng.randint(1, 3)):
+            row = [(count + j, False) for j in range(width)]
+            if groups:
+                row = [rng.choice(groups)[j] if rng.random() < 0.6 else new for j, new in enumerate(row)]
+            groups.append(row)
+            count += width
+            kind, copies, turned = rng.choice(kinds), rng.randint(1, 3), rng.randrange(-1, width)
+            near += [(kind, tuple(row))] * copies
+            if rng.random() < 0.75:
+                far = [(rng.choice(kinds), tuple((i, m != (j == turned)) for j, (i, m) in enumerate(row)))] * copies + far
+        if len(near + far) <= most:
+            ids = {i: n for n, i in enumerate(sorted({i for _, row in near + far for i, _ in row}))}
+            if len(ids) <= limit:
+                family = [(k, tuple((ids[i], m) for i, m in row)) for k, row in near + far]
+                return tuple(family if ordered else sorted(family))
+
+
 def free(kinds, width):
     return tuple((k, tuple((width * at + j, False) for j in range(width))) for at, k in enumerate(kinds))
 
@@ -315,9 +337,17 @@ def referee(job):
         new = r.tied(free(c, width), found[c][1], p["numbers"])
         if new and new[0] not in pool:
             pool[new[0]] = r.many(new[0], 0.0, new[1])
-    for f in sorted(pool, key=lambda f: -pool[f][0])[:10]:
-        simple = max(simple, pool[f][0], r.many(f, seconds * 0.015, pool[f][1])[0])
-    return {"field": name, "case": k, "design": max(design, simple), "rival": simple, "families": len(pool)}
+    pairs, end = {}, time.perf_counter() + seconds * 0.35  # added for the second round
+    while time.perf_counter() < end:
+        f = paired(r.rng, kinds, width, p["most"], p["numbers"], p["ordered"])
+        pairs[f] = max(pairs.get(f, (-math.inf, None)), r.many(f, 0.0), key=lambda b: b[0])
+    ends = []
+    for group in (pool, pairs):
+        for f in sorted(group, key=lambda f: -group[f][0])[:10]:
+            ends.append((*max(group[f], r.many(f, seconds * 0.015, group[f][1]), key=lambda b: b[0]), f))
+    value, u, f = max(ends, key=lambda b: b[0])
+    simple = max(simple, value)
+    return {"field": name, "case": k, "design": max(design, simple), "rival": simple, "families": len(pool) + len(pairs), "rival_parts": r.place(f, u) if u else None}
 
 
 # -------------------------------------------------------------- the report
@@ -350,9 +380,10 @@ def main():
     parser.add_argument("files", nargs="*")
     parser.add_argument("--engine")
     parser.add_argument("--label")
-    parser.add_argument("--cases", type=int, nargs="+", default=[0, 1, 2])
+    parser.add_argument("--cases", type=int, nargs="+", help="the reserved ones by default")
+    parser.add_argument("--second", action="store_true", help="the reserved cases of the second round")
     parser.add_argument("--fields", nargs="+", default=list(FIELDS))
-    parser.add_argument("--seconds", type=float, default=240)
+    parser.add_argument("--seconds", type=float, default=400)
     parser.add_argument("--out")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
@@ -361,7 +392,9 @@ def main():
     if args.command == "report":
         first, *rest = [json.loads(Path(f).read_text()) for f in args.files]
         return print(report(first, rest))
-    work = [(n, k) for k in args.cases for n in args.fields]
+    work = [(n, k) for k in args.cases or range(5) for n in args.fields if args.cases or k < RESERVED[n]]
+    if args.second:
+        work = [(n, RESERVED[n] + k) for n, k in work]
     job, jobs = (one, [(args.engine, *w) for w in work]) if args.command == "run" else (referee, [(*w, args.seconds) for w in work])
     rows = []
     with Pool(args.jobs, maxtasksperchild=1) as pool:
