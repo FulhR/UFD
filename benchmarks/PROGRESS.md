@@ -494,3 +494,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** Every round brings ways of writing a simulator that the tool did not know. The general cause of round 4 was refusing right readings that are not word for word. They are now accepted as `proposed`, for the person to confirm.
 
 **Next priority.** Simulators and descriptions written by people, instead of more rounds written by the same model.
+
+## 2026-12-28 · Exact balance, sensors and gentle control
+
+**Question.** Do exact models for sensors, rate of change and torque add answers that UFD did not give?
+
+**Result.** [Results](EXACT_CONTROL.md). Yes, on small problems. They agree with HiGHS in 599 decided problems of 600. Ignoring torque fails in 75 of 199, looking at the middle of each reading range in 28 of 200 and comparing scenarios in pairs in 60 of 200.
+
+**What it does not show.** The problems are generated and small, and the ideas are known. No scientific result follows from them.
+
+**Next priority.** Use the worth of a sensor in a real design, where the scenarios come from measurements.
