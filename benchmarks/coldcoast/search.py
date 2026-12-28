@@ -13,15 +13,17 @@ from . import model
 KINDS = [("visit", "GTLT"), ("visit", "GT"), ("coast", "GTLT"), ("coast", "GT"), ("cycle", "GTLT"), ("cycle", "GT"), ("cycle", "MT"),
          ("steady", "MT"), ("steady", "GT"), ("steady", "GTLT"), ("leads", "GT"), ("leads", "GTLT")]
 
+LINKS = {"visit": "leaves", "parked": "parked", "fluids": "fluids"}
+
 
 def calculate(x, field, hole, data, kind, cooler):
-    if kind == "visit":
-        return model.visit(x, field, hole, data, cooler)
+    if kind in LINKS:
+        return model.visit(x, field, hole, data, cooler, LINKS[kind])
     return model.evaluate(x, field, hole, data, kind, cooler)
 
 
 def optimize(hole, field, kind, cooler, data, seeds=3):
-    bounds = model.VISIT_BOUNDS if kind == "visit" else model.BOUNDS
+    bounds = model.VISIT_BOUNDS if kind in LINKS else model.BOUNDS
     best = None
     for seed in range(seeds):
         found = differential_evolution(lambda x: calculate(x, field, hole, data, kind, cooler)[0],
@@ -51,7 +53,7 @@ def main(out, name, hole, field):
         print(f"{r['hole']*1e3:3.0f} mm {r['field']:3} T {r['kind']:6} {r['cooler']:4}", "-" if d is None else
               f"{r['power']:7.2f} W  leak {d['leak']*1e3:5.0f} mW  T {d['t1']:.0f}-{d['t2']:.0f}  ice {d['ice']:.1f}"
               f"  coil {d['mass']:.1f} kg  tape {d['tape_m']:.0f} m  a2 {d['a2']*1e3:.0f} b {d['b']*1e3:.0f} "
-              + (f"  shield {d['ts1']:.0f}-{d['ts2']:.0f} K {d['shield_leak']*1e3:.0f} mW" if r["kind"] == "visit" else ""))
+              + (f"  shield {d['ts1']:.0f}-{d['ts2']:.0f} K {d['shield_leak']*1e3:.0f} mW" if r["kind"] in LINKS else ""))
 
 
 if __name__ == "__main__":
