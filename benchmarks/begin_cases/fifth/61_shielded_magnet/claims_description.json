@@ -1,0 +1,109 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "power",
+   "way": "min",
+   "quote": "burns the least electrical power"
+  },
+  {
+   "of": "result",
+   "name": "centre_field",
+   "low": "0.3 T",
+   "quote": "At the centre we want at least 0.3 T"
+  },
+  {
+   "of": "result",
+   "name": "fringe_field",
+   "high": "0.05 mT",
+   "quote": "the fringe field must not exceed 0.05 mT"
+  },
+  {
+   "of": "condition",
+   "name": "fence_distance",
+   "low": "2.5 m",
+   "high": "2.5 m",
+   "quote": "On the fence, 2.5 m from the centre"
+  },
+  {
+   "of": "property",
+   "name": "radius",
+   "low": "0.25 m",
+   "high": "0.8 m",
+   "quote": "radius can be anywhere from 0.25 m to 0.8 m"
+  },
+  {
+   "of": "property",
+   "name": "position",
+   "low": "-0.5 m",
+   "high": "0.5 m",
+   "why": "0.5 m on either side of the mid-plane, where position is 0, gives -0.5 m to 0.5 m",
+   "quote": "nothing may sit further than 0.5 m from the mid-plane on either side"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "5",
+   "quote": "Use five coils at the most"
+  },
+  {
+   "of": "condition",
+   "name": "current_density",
+   "low": "3 A/mm2",
+   "high": "3 A/mm2",
+   "quote": "Run the copper at 3 A/mm2"
+  },
+  {
+   "of": "none",
+   "quote": "the chiller in room 114 is only 12 years old"
+  },
+  {
+   "of": "property",
+   "name": "ampere_turns",
+   "why": "wound in reverse means negative ampere_turns, so both signs are allowed; the text gives no limit of the size",
+   "quote": "some can of course be wound in reverse"
+  }
+ ],
+ "units": [
+  {
+   "name": "radius",
+   "unit": "m",
+   "quote": "# m, mean radius"
+  },
+  {
+   "name": "position",
+   "unit": "m",
+   "quote": "# m, along the axis, 0 is the centre of the magnet"
+  },
+  {
+   "name": "ampere_turns",
+   "unit": "A",
+   "quote": "# A, negative = wound the other way"
+  },
+  {
+   "name": "fence_distance",
+   "unit": "m",
+   "quote": "m, radius of the sphere around the magnet"
+  },
+  {
+   "name": "current_density",
+   "unit": "A/mm2",
+   "quote": "A/mm2 in the copper"
+  },
+  {
+   "name": "centre_field",
+   "unit": "T",
+   "quote": "T, along the axis, at the centre"
+  },
+  {
+   "name": "fringe_field",
+   "unit": "T",
+   "quote": "T, largest magnitude found on the sphere"
+  },
+  {
+   "name": "power",
+   "unit": "W",
+   "quote": "W, dissipated in the copper"
+  }
+ ]
+}

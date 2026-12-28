@@ -1,0 +1,114 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "specific_energy",
+   "way": "min",
+   "quote": "uses the least energy per cubic metre produced"
+  },
+  {
+   "of": "condition",
+   "name": "feed_flow",
+   "low": "100 m3/h",
+   "high": "100 m3/h",
+   "quote": "Well water at the island plant: 100 m3/h"
+  },
+  {
+   "of": "condition",
+   "name": "feed_salinity",
+   "low": "10 g/L",
+   "high": "10 g/L",
+   "why": "10 g of salt per litre is 10 g/L",
+   "quote": "10 g of salt per litre"
+  },
+  {
+   "of": "condition",
+   "name": "temperature",
+   "low": "20 degrees C",
+   "high": "20 degrees C",
+   "quote": "20 degrees C"
+  },
+  {
+   "of": "result",
+   "name": "product_flow",
+   "low": "75 m3/h",
+   "quote": "a minimum of 75 m3/h of drinking water"
+  },
+  {
+   "of": "result",
+   "name": "product_salinity",
+   "high": "0.4 g/L",
+   "quote": "the salt in it must stay at or below 0.4 g/L"
+  },
+  {
+   "of": "total",
+   "name": "area",
+   "high": "3000 m2",
+   "quote": "racks for 3000 m2 of membrane altogether"
+  },
+  {
+   "of": "count",
+   "name": "count",
+   "high": "3",
+   "quote": "no more than three stages"
+  },
+  {
+   "of": "result",
+   "name": "peak_pressure",
+   "high": "60 bar",
+   "quote": "The pipework is rated for 60 bar"
+  },
+  {
+   "of": "none",
+   "quote": "The present plant, built in 1998, needs 3.1 kWh"
+  }
+ ],
+ "units": [
+  {
+   "name": "area",
+   "unit": "m2",
+   "quote": "membrane area, m2"
+  },
+  {
+   "name": "boost",
+   "unit": "bar",
+   "quote": "pressure added by the pump in front of the stage, bar"
+  },
+  {
+   "name": "feed_flow",
+   "unit": "m3/h",
+   "quote": ":param feed_flow: m3/h"
+  },
+  {
+   "name": "feed_salinity",
+   "unit": "g/L",
+   "quote": ":param feed_salinity: g/L"
+  },
+  {
+   "name": "temperature",
+   "unit": "deg C",
+   "quote": "feed temperature in deg C"
+  },
+  {
+   "name": "specific_energy",
+   "unit": "kWh/m3",
+   "quote": "``specific_energy`` (kWh per m3 of product)",
+   "why": "kWh per m3 is kWh/m3"
+  },
+  {
+   "name": "product_flow",
+   "unit": "m3/h",
+   "quote": "``product_flow`` (m3/h)"
+  },
+  {
+   "name": "product_salinity",
+   "unit": "g/L",
+   "quote": "``product_salinity`` (g/L)"
+  },
+  {
+   "name": "peak_pressure",
+   "unit": "bar",
+   "quote": "``peak_pressure`` (bar)"
+  }
+ ]
+}

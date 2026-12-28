@@ -1,0 +1,114 @@
+{
+ "claims": [
+  {
+   "of": "goal",
+   "name": "cut_size",
+   "way": "min",
+   "quote": "I judge designs by the particle size that is half caught, the smaller the better"
+  },
+  {
+   "of": "none",
+   "quote": "Dust collector for the flour mill, line 3"
+  },
+  {
+   "of": "condition",
+   "name": "gas_flow",
+   "low": "0.8 m3/s",
+   "high": "0.8 m3/s",
+   "quote": "The fan moves 0.8 m3/s of air"
+  },
+  {
+   "of": "result",
+   "name": "pressure_drop",
+   "high": "1100 Pa",
+   "quote": "1100 Pa to spare for the cyclone, that is the most it may lose"
+  },
+  {
+   "of": "condition",
+   "name": "particle_density",
+   "low": "1450 kg/m3",
+   "high": "1450 kg/m3",
+   "quote": "The flour has a particle density of 1450 kg/m3"
+  },
+  {
+   "of": "property",
+   "name": "total_height",
+   "high": "2.4 m",
+   "quote": "there are 2.4 m, so that is the greatest overall height, cone included"
+  },
+  {
+   "of": "property",
+   "name": "body_diameter",
+   "low": "0.4 m",
+   "high": "1 m",
+   "quote": "The barrel has to be between 0.4 and 1 m across"
+  },
+  {
+   "of": "result",
+   "name": "inlet_velocity",
+   "high": "22 m/s",
+   "quote": "Keep the speed in the inlet at or under 22 m/s"
+  },
+  {
+   "of": "none",
+   "quote": "Our old unit managed 7 micrometres"
+  }
+ ],
+ "units": [
+  {
+   "name": "body_diameter",
+   "unit": "m",
+   "quote": "Inside diameter of the barrel [m]."
+  },
+  {
+   "name": "inlet_height",
+   "unit": "m",
+   "quote": "Sides of the rectangular inlet [m]."
+  },
+  {
+   "name": "inlet_width",
+   "unit": "m",
+   "quote": "Sides of the rectangular inlet [m]."
+  },
+  {
+   "name": "outlet_diameter",
+   "unit": "m",
+   "quote": "Diameter of the gas outlet pipe (vortex finder) [m]."
+  },
+  {
+   "name": "cylinder_height",
+   "unit": "m",
+   "quote": "Height of the straight part of the body [m]."
+  },
+  {
+   "name": "total_height",
+   "unit": "m",
+   "quote": "Straight part plus cone [m]."
+  },
+  {
+   "name": "gas_flow",
+   "unit": "m3/s",
+   "quote": "Volume flow at working conditions [m3/s]."
+  },
+  {
+   "name": "particle_density",
+   "unit": "kg/m3",
+   "quote": "[kg/m3]"
+  },
+  {
+   "name": "cut_size",
+   "unit": "micrometre",
+   "quote": "particle diameter caught with 50 % efficiency [micrometre]"
+  },
+  {
+   "name": "pressure_drop",
+   "unit": "Pa",
+   "quote": "pressure_drop : [Pa], Shepherd and Lapple"
+  },
+  {
+   "name": "inlet_velocity",
+   "unit": "m/s",
+   "quote": "inlet_velocity : [m/s]"
+  }
+ ]
+}
