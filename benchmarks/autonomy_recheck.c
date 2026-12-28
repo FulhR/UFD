@@ -20,7 +20,7 @@ static int by_first(const void *a, const void *b) {
     return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : x[1] < y[1] ? -1 : x[1] > y[1];
 }
 
-/* The score of a design, or -inf if it is not allowed */
+/* The score of a design. If it is not allowed, -inf, or in cryogenics a negative number that grows with what is wrong, so that a search can come back */
 double score(int problem, int m, const int *kind, Part *v, const double *P, int mesh) {
     double r = -INFINITY;
     if (problem == COATING) {
@@ -128,18 +128,21 @@ double score(int problem, int m, const int *kind, Part *v, const double *P, int 
         }
         r = 1 / (total + fabs(sqrt(1 / at) - speed));
     } else if (problem == CRYOGENICS) {
-        double cold = P[0], loss = P[1], growth = 1 + P[2], rows[MOST + 1][2], place = 0, warm = cold, before = 0, work = 0;
+        double cold = P[0], loss = P[1], growth = 1 + P[2], rows[MOST + 1][2], place = 0, warm = cold, before = 0, work = 0, wrong = 0;
         double span = pow(300, growth) - pow(cold, growth);
         for (int k = 0; k < m; k++) rows[k][0] = v[k][0], rows[k][1] = cold * pow(300 / cold, v[k][1]);
         qsort(rows, m, sizeof rows[0], by_first);
         rows[m][0] = 1, rows[m][1] = 300;
         for (int k = 0; k <= m; k++) {
-            if (rows[k][0] - place < 1e-3 || rows[k][1] < warm) return -INFINITY;
-            double heat = (pow(rows[k][1], growth) - pow(warm, growth)) / span / (rows[k][0] - place);
-            if (heat < before - 1e-12) return -INFINITY;
+            double gap = rows[k][0] - place;
+            if (gap < 1e-3) wrong += 1e-3 - gap, gap = 1e-3;
+            if (rows[k][1] < warm) wrong += log(warm / rows[k][1]);
+            double heat = (pow(rows[k][1], growth) - pow(warm, growth)) / span / gap;
+            if (heat < before - 1e-12) wrong += (before - heat) / (1 + fabs(before));
             work += (heat - before) * (300 / warm - 1);
             before = heat, place = rows[k][0], warm = rows[k][1];
         }
+        if (wrong > 0) return -1 - wrong;
         r = 1 / (work / (300 / cold - 1) + loss * m);
     } else if (problem == SLIDE) {
         double rows[MOST + 1][2], x = 0, y = 0, time = 0, speed = 0;

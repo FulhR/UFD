@@ -2,6 +2,7 @@
 
   python -m benchmarks.autonomy_recheck check                                     the C scores against the original ones, and known answers
   python -m benchmarks.autonomy_recheck judge --out FILE [--rounds 1 2 3]         two separate searches for each conclusion
+  python -m benchmarks.autonomy_recheck deeper FILE --out FILE                    two more, where the first two may not be enough
   python -m benchmarks.autonomy_recheck references --out FILE                     the better kinds of the first test, optimized again
   python -m benchmarks.autonomy_recheck report FILE                               confirmed, corrected or doubtful
 
@@ -228,6 +229,18 @@ def families(field: Field, rng: random.Random):
             yield total, sorted(found)
 
 
+def legal(field: Field, family) -> bool:
+    """A number may be shared only by the same number of several parts, as in the tool. A place equal to a temperature would be an accident."""
+    uses = {}
+    for k, slots in family:
+        for j, (s, x) in enumerate(slots):
+            if s:
+                uses.setdefault(x, set()).add((j, field.bounds[k][j][:2]))
+            elif x not in field.fixed[k][j]:
+                return False
+    return all(len(u) == 1 for u in uses.values()) and len(uses) <= field.numbers and len(family) <= field.most
+
+
 def neighbours(field: Field, family, u):
     """Families at one step: a number of a part changes its role, or a part is added, copied or dropped."""
     out, n = {}, size(family)
@@ -248,8 +261,9 @@ def neighbours(field: Field, family, u):
             for j, (s, x) in enumerate(slots):
                 for slot in ([(-s, x)] if s else []) + [(1, n)]:
                     keep(rest[:i + 1] + [(k, slots[:j] + (slot,) + slots[j + 1:])] + rest[i + 1:])
-    for a, b in itertools.product(range(n), repeat=2) if n else ():  # two numbers become one
-        if a < b:
+    uses = [{(j, field.bounds[k][j][:2]) for k, slots in family for j, (s, x) in enumerate(slots) if s and x == a} for a in range(n)]
+    for a, b in itertools.combinations(range(n), 2):  # two numbers become one, if they are the same number of two parts
+        if uses[a] == uses[b]:
             for sign in (1, -1):
                 keep([(k, tuple((s * sign, a) if s and x == b else (s, x) for s, x in slots)) for k, slots in family])
     return out
@@ -257,7 +271,7 @@ def neighbours(field: Field, family, u):
 
 # -------------------------------------------------------------- the searches
 
-def simple_search(field: Field, seed: int) -> dict:
+def simple_search(field: Field, seed: int, deep: bool = False) -> dict:
     """The best family with few numbers. First all of them, then steps from the best ones."""
     rng, pool, tried, total = random.Random(seed), [], 0, 0
     coarse, middle, fine = field.meshes[0], field.meshes[len(field.meshes) // 2], field.meshes[-1]
@@ -265,7 +279,7 @@ def simple_search(field: Field, seed: int) -> dict:
         coarse = 1
     for count, group in families(field, rng):
         total, tried = total + count, tried + len(group)
-        found = field.fit(group, coarse, 12, 2, 25, seed=seed)
+        found = field.fit(group, middle, 60, 6, 150, seed=seed) if deep else field.fit(group, coarse, 12, 2, 25, seed=seed)
         pool += sorted(zip(found, group), key=lambda r: -r[0][0])[:4 * KEEP]
     best = {}
 
@@ -296,6 +310,7 @@ def simple_search(field: Field, seed: int) -> dict:
     scored = max(((field.true(field.place(f, u)), field.place(f, u), f, u) for (_, u), f in last), key=lambda r: r[0])
     if field.problem["rivals"] == [[]]:
         scored = max(scored, (field.true([]), [], (), []), key=lambda r: r[0])
+    assert legal(field, scored[2]), scored
     return {"score": scored[0], "design": scored[1], "family": scored[2], "u": scored[3], "families": tried, "of": total}
 
 
@@ -468,6 +483,22 @@ def free_search_from(field, design, effort):
     return {"score": max(field.true(field.place(family, w)), field.true(design)), "design": field.place(family, w)}
 
 
+def deeper(job) -> dict:
+    """Two more searches with more effort in every family, for the conclusions where the first two did not agree and for small lists of families."""
+    row, stored, effort = job
+    started, k = time.perf_counter(), row["catalogue"]
+    case = next(q for q in autonomy.catalogue(False, row["group"], False, k)["questions"] if q["name"] == row["question"])
+    field, runs = Field(row["group"], case["problem"], row["numbers"]), []
+    seen = max(row["runs"], key=lambda r: r["design"])
+    for run in range(2):
+        seed = 9000 + 1000 * run + k
+        simple = simple_search(field, seed, True)
+        free = free_search(field, seed, effort, [d for d in (simple["design"], seen["best"]) if d])
+        runs.append({"rival": simple["score"], "design": max(free["score"], simple["score"]), "simple": simple["design"], "best": free["design"],
+                     "families": simple["families"], "of": simple["of"], "by_parts": free["by_parts"]})
+    return row | {"deeper": runs, "seconds": row["seconds"] + time.perf_counter() - started}
+
+
 # -------------------------------------------------------------- the first test: were the better kinds of the literature well optimized?
 
 def reference(job) -> dict:
@@ -507,25 +538,48 @@ def verdict(row: dict, new: dict | None) -> dict:
         return {"now": False, "true": None, "low": None, "high": None, "state": "confirmed", "before": False}
     old_rival, old_design = max(row["referee"]["rival"], row["rival"]), max(row["referee"]["design"], new.get("tool_design") or -math.inf)
     each = []
-    for runs in [new["runs"]] + ([[r] for r in new["runs"]] if len(new["runs"]) > 1 else []):
+    last = new.get("deeper") or new["runs"]
+    for runs in [new["runs"] + new.get("deeper", [])] + ([[r] for r in last] if len(last) > 1 else []):
         rival = max([old_rival] + [r["rival"] for r in runs if r["rival"] is not None])
         design = max([rival, old_design] + [r["design"] for r in runs if r["design"] is not None])
         each.append(gain(design, rival))
     true, spread = each[0], max(abs(e - each[0]) for e in each)
     if new.get("top"):  # nothing can be better than this
-        low, high = true, max(true, gain(new["top"], max([old_rival] + [r["rival"] for r in new["runs"]])))
+        low, high = true, max(true, gain(new["top"], max([old_rival] + [r["rival"] for r in new["runs"] + new.get("deeper", [])])))
         if new["proof"] != "no error at all":
             low = high = true = high
     elif new.get("proof") == ALL_SIMPLE:
         true = low = high = 0.0
     else:
         low, high = max(0.0, true - 2 * spread), true + 2 * spread
-    answers = {right(row["conclusion"], row["gain"], g) for g in (low, true, high)}
+    answers = {right(row["conclusion"], row["gain"], g) for g in [low, true, high] + [min(high, max(low, x)) for x in (0.01, 0.010001, row["gain"], row["gain"] - 0.0099, row["gain"] + 0.0099)]}
     now, before = right(row["conclusion"], row["gain"], true), autonomy.correct(row)
     return {"now": now, "true": true, "low": low, "high": high, "state": "doubtful" if len(answers) > 1 else "confirmed" if now == before else "corrected", "before": before}
 
 
+def report_references(data: dict) -> str:
+    news, lines, table = {(r["round"], r["group"], r["version"]): r for r in data["rows"]}, [], []
+    for n, file in FILES.items():
+        rows = [r for r in json.loads((HERE / "autonomy" / file.replace("alone", "rivals")).read_text(encoding="utf-8"))["rows"] if not r["control"]]
+        text = f"round {n}:"
+        for method in ("ufd", "genetic", "practice", "bayes"):
+            old = [r for r in rows if autonomy.positive(r)]
+            now = [r | {"reference": max(r["reference"], news[n, r["group"], r["version"]]["again"])} for r in rows]
+            now = [r for r in now if autonomy.positive(r)]
+            text += f" {method} {sum(autonomy.recovered(r, method) >= 0.9 for r in now)} of {len(now)} (before {sum(autonomy.recovered(r, method) >= 0.9 for r in old)} of {len(old)})"
+        table.append(text)
+        for r in rows:
+            again = news[n, r["group"], r["version"]]["again"]
+            if abs(gain(again, r["reference"])) > 1e-4:
+                new = r | {"reference": max(again, r["reference"])}
+                lines.append(f"  round {n} {r['group']} {r['version']}: reference {gain(again, r['reference']):+.2%}, recovered {autonomy.recovered(r, 'ufd') if autonomy.positive(r) else math.nan:.1%}"
+                             f" and now {autonomy.recovered(new, 'ufd') if autonomy.positive(new) else math.nan:.1%}")
+    return "\n".join(table + lines)
+
+
 def report(data: dict) -> str:
+    if data["test"] == "references":
+        return report_references(data)
     news, lines, table = {(r["round"], r["group"], r["catalogue"]): r for r in data["rows"]}, [], []
     for n, file in FILES.items():
         rows = json.loads((HERE / "autonomy" / file).read_text(encoding="utf-8"))["rows"]
@@ -546,7 +600,8 @@ def report(data: dict) -> str:
                 lines.append(f"  round {n} {row['group']:12}{row['catalogue']} wrong    confirmed {row['conclusion'][:60]}")
                 continue
             new = news[key]
-            own_rival, own_design = max(r["rival"] or 0 for r in new["runs"]), max(r["design"] or 0 for r in new["runs"])
+            both = new["runs"] + new.get("deeper", [])
+            own_rival, own_design = max(r["rival"] or 0 for r in both), max(r["design"] or 0 for r in both)
             lines.append(f"  round {n} {row['group']:12}{row['catalogue']} {'right' if v['now'] else 'wrong':8} {v['state']:9} {row['conclusion']:12} {row['gain']:8.3%} | before {autonomy.true_gain(row):8.3%}"
                          f" now {v['true']:8.3%} ({v['low']:.3%} to {v['high']:.3%}) | new against old: rival {gain(own_rival, max(row['referee']['rival'], row['rival'])) if own_rival else 0:+.3%}"
                          f" design {gain(own_design, row['referee']['design']) if own_design else 0:+.3%}" + (f" | {new['proof']}" if new.get("proof") else ""))
@@ -569,6 +624,7 @@ def check() -> None:
                 design = field.place(family, [rng.random() for _ in range(size(family))])
                 mesh = rng.choice(field.meshes)
                 a, b = field.true(design, mesh), field.score(design, mesh)
+                b = -math.inf if name == "cryogenics" and b < 0 else b
                 if a == -math.inf or b == -math.inf:
                     assert a == b, (name, design, a, b)
                 else:
@@ -608,7 +664,7 @@ def check() -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("check", "judge", "references", "report"))
+    parser.add_argument("command", choices=("check", "judge", "deeper", "references", "report"))
     parser.add_argument("file", nargs="?")
     parser.add_argument("--rounds", type=int, nargs="+", default=[1, 2, 3])
     parser.add_argument("--only", nargs="+")
@@ -621,6 +677,19 @@ def main() -> int:
         return 0
     if args.command == "report":
         print(report(json.loads(Path(args.file).read_text(encoding="utf-8"))))
+        return 0
+    if args.command == "deeper":
+        data = json.loads(Path(args.file).read_text(encoding="utf-8"))
+        stored = {(n, r["group"], r["catalogue"]): r for n, f in FILES.items() for r in json.loads((HERE / "autonomy" / f).read_text(encoding="utf-8"))["rows"]}
+        key = lambda r: (r["round"], r["group"], r["catalogue"])  # noqa: E731
+        todo = [r for r in data["rows"] if "of" in r["runs"][0] and "deeper" not in r and (not args.only or r["group"] in args.only)
+                and (r["runs"][0]["of"] < 25_000 or verdict(stored[key(r)], r)["state"] == "doubtful")]
+        with Pool(args.jobs, maxtasksperchild=1) as pool:
+            for row in pool.imap_unordered(deeper, [(r, stored[key(r)], 4 * args.effort) for r in todo], chunksize=1):
+                data["rows"] = [row if key(r) == key(row) else r for r in data["rows"]]
+                print(row["group"], row["catalogue"], file=sys.stderr, flush=True)
+                Path(args.out).write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+        print(report(data))
         return 0
     jobs = []
     for n in args.rounds:
@@ -643,8 +712,7 @@ def main() -> int:
             print(len(done), "+", len(rows) - len(done), "of", len(jobs), row["group"], f"{row.get('seconds', 0):.0f} s", file=sys.stderr, flush=True)
             rows.sort(key=lambda r: (r["round"], autonomy.NAMES.index(r["group"]), r.get("catalogue", r.get("version"))))
             out.write_text(json.dumps({"schema": "ufd.benchmark.autonomy-recheck.v1", "test": args.command, "rows": rows}, indent=1) + "\n", encoding="utf-8")
-    if args.command == "judge":
-        print(report({"rows": rows}))
+    print(report({"test": args.command, "rows": rows}) if args.rounds == [1, 2, 3] and not args.only else "a part only")
     return 0
 
 

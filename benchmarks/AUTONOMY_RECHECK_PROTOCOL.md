@@ -26,6 +26,15 @@ The three crashes of the second round stay wrong. The six coil conclusions stay 
 
 The published figure will be the count of right conclusions, with the doubtful ones reported apart and not counted as right. It is published whether it goes up or down.
 
+## Corrected after a first pass over 14 of the 17 subjects
+
+That pass was discarded and everything was judged again, because the new referee had errors too:
+
+- **Rivals that were not allowed.** One of its steps could make two different numbers equal, such as the place of an intercept and its temperature. The definition of a simple rival only shares the same number between parts. Those rivals made four conclusions look worse than they are: cryogenics 0, 4 and 5, and tariff 3. Now every final rival is checked against the definition.
+- **Impossible starts.** In cryogenics nearly every random design breaks a rule, and those points were lost. They now get a penalty that grows with what is broken.
+- **Ends of the interval.** The program looked for a change of the answer only at the ends of the interval. It now looks inside too, as the rule says.
+- **More depth.** Two more searches with more effort are made for the subjects with fewer than 25,000 families and for every doubtful conclusion. The interval then uses these two. All rivals and designs found still count.
+
 ## The first test
 
 The first test says that UFD found 153 of 157 better kinds of rival. A kind counts if the tool recovers 90% of the improvement of the known solution. If that known solution was badly optimized, the figure is too high. So each known family is optimized again, with the same rule. Coils are included.
