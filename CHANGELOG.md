@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Looked for a way to get 245 fusions from each muon by freeing those stuck to helium. Not reached: the best design gives 143 in calculation against 126 for a solid block. Beads of 0.3 mm could pass 245 only if about 94% of the ions that come out are recovered.
 - Searched for a stable element 115 with a deformed model that needs no correction. Mc-299 lasts about 8 hours, and nothing is stable in ordinary conditions. Under the pressure of the crust of a neutron star Mc-373 may be, but the 50% fixed in advance was not reached (31% to 42%).
 - Calculated the energy balance of 12 ways to make antimatter and use it at once. None gives a gain, and muons for fusion come closest.
 - Designed a battery for the two-seat car from its needs, with a simulated fire inside the search. A honeycomb with water in its walls weighs 225 kg in calculation, and one burning cell does not light the next while it keeps its water. It is 7% smaller than the best ordinary battery found, so the goal of 25% was not met. Crush was not simulated. Not built.

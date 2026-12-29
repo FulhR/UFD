@@ -1,0 +1,101 @@
+{
+ "needed": 245.0980392156863,
+ "design": {
+  "shape": "wire",
+  "size": 271.5158,
+  "fill": 0.0005,
+  "field": 8.9948,
+  "tesla": 9.0818,
+  "detune": 0.0408
+ },
+ "best": {
+  "theory": {
+   "fusions": 143.32886445935932,
+   "leak": 0.0007500937617202151,
+   "unfinished": 0.0,
+   "returned": 0.5485,
+   "stopped": 0.399,
+   "left": 0.0195,
+   "decayed": 0.033,
+   "stopped_at_birth": 0.11325,
+   "MeV": 6.466688745273341,
+   "microseconds": 0.08060484628638008
+  },
+  "measured": {
+   "fusions": 162.14084727071508,
+   "leak": 0.0007654718778093263,
+   "unfinished": 0.0,
+   "returned": 0.64475,
+   "stopped": 0.31275,
+   "left": 0.01325,
+   "decayed": 0.02925,
+   "stopped_at_birth": 0.09325,
+   "MeV": 5.314046622574371,
+   "microseconds": 0.06085022963617134
+  }
+ },
+ "rivals": {
+  "theory": {
+   "plain solid fuel": 126.14296638584062,
+   "infinitely fast cycles": 179.5332136298586,
+   "density 2, cycle rate 312 (published model)": 142.2812425895186,
+   "foils of Be, forgiving other losses": 142.5126152761214,
+   "foils of C, forgiving other losses": 160.3578249656194
+  },
+  "measured": {
+   "plain solid fuel": 145.82546278806197,
+   "infinitely fast cycles": 222.2222221997531,
+   "density 2, cycle rate 312 (published model)": 167.83216783216784,
+   "foils of Be, forgiving other losses": 165.68996678305703,
+   "foils of C, forgiving other losses": 187.62635688561
+  },
+  "electrons at 1000 eV, published sticking 0.347%": {
+   "at_solid_rate": 171.59979016813222,
+   "infinitely_fast": 288.18443800255795
+  },
+  "X-rays, published optimistic case": 156.5,
+  "sticking allowed with infinitely fast cycles": 0.004079999999999999,
+  "sticking allowed at the solid rate": 0.0017224870466321235
+ },
+ "limits": {
+  "sheet, theory": {
+   "size_um": 100,
+   "fusions": 222.58013338323235,
+   "ions_out_that_must_be_recovered": 1.0680905094553326
+  },
+  "wire, theory": {
+   "size_um": 200,
+   "fusions": 258.6740889046077,
+   "ions_out_that_must_be_recovered": 0.9686103289739064
+  },
+  "bead, theory": {
+   "size_um": 300,
+   "fusions": 275.5975368888535,
+   "ions_out_that_must_be_recovered": 0.9362885565792726
+  },
+  "sheet, measured": {
+   "size_um": 100,
+   "fusions": 233.72601115694385,
+   "ions_out_that_must_be_recovered": 1.034603856981221
+  },
+  "wire, measured": {
+   "size_um": 200,
+   "fusions": 262.75142841597733,
+   "ions_out_that_must_be_recovered": 0.9566847069716697
+  },
+  "bead, measured": {
+   "size_um": 300,
+   "fusions": 278.82441855062746,
+   "ions_out_that_must_be_recovered": 0.9247485421277092
+  }
+ },
+ "uncertain": {
+  "draws": 60,
+  "middle": 147.21451383088942,
+  "low": 125.38593682665515,
+  "high": 165.57176600157814,
+  "reach_target": 0.0,
+  "better_than_plain": 0.9166666666666666,
+  "gain_middle": 1.1021016846067595
+ }
+}

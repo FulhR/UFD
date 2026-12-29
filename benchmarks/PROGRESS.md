@@ -646,3 +646,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The method for excited states failed its test with polonium-212 and needed a fitted term.
 
 **Next priority.** Fission of Mc-299 and Mc-373 through lopsided shapes, which the model does not allow.
+
+## 2026-12-29 · More fusions for each muon
+
+**Question.** Can each muon make 245 fusions instead of 150, so that they give back the energy of the beam?
+
+**Result.** [Protocol](MUON_RECYCLING_PROTOCOL.md) · [Results](MUON_RECYCLING.md). Not reached. The best design gives 143 in calculation against 126 for a solid block, and none of 60 draws reaches 245. With a perfect field sheets stop at about 223 to 234, wires at 259 and beads at 276. The cheapest muon on which two nuclear models agree costs 5.3 GeV.
+
+**What went wrong.** The coat of tritium, our own addition, did not help. The model fails its check with hot electrons, so the published values are used there.
+
+**Next priority.** A way to recover 94% of the ions that come out of beads of 0.3 mm, perhaps with a separate accelerator beside the fuel.

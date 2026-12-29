@@ -46,7 +46,7 @@ Electric force: equal charges repel, opposite ones attract. Between a proton and
 
 ## What is worth pursuing
 
-Not antimatter as a fuel, but as a **match**: something short-lived that sets off a larger reaction. Muons are the best case. The two numbers to beat are the 0.5% of muons that stay stuck to the helium and the 5 GeV that each one costs.
+Not antimatter as a fuel, but as a **match**: something short-lived that sets off a larger reaction. Muons are the best case. The two numbers to beat are the 0.5% of muons that stay stuck to the helium and the 5 GeV that each one costs. A [later study](MUON_RECYCLING.md) tried both and did not reach break-even.
 
 ## Limits
 
