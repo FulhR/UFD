@@ -1,0 +1,84 @@
+{
+ "schema": "ufd.uses.v1",
+ "about": "One use that loses: the push of ice against a solar panel. A useful tool has to say no.",
+ "factor": 2,
+ "share": 0.9,
+ "draws": 2000,
+ "seed": 0,
+ "uses": [
+  {
+   "name": "Desalinate with the push of ice",
+   "phenomenon": "water grows 9% when it freezes",
+   "unit": "kg of fresh water per m2 and night",
+   "better": "max",
+   "gives": "cooling*night/latent*push*efficiency/osmosis",
+   "rivals": {
+    "solar panel of the same area and reverse osmosis": "sun*cell/osmosis_electric"
+   },
+   "values": {
+    "cooling": [
+     60,
+     30,
+     100,
+     "the sky takes 60 W/m2 in a clear night, assumed"
+    ],
+    "night": [
+     36000,
+     28800,
+     43200,
+     "s"
+    ],
+    "latent": [
+     334,
+     330,
+     340,
+     "kJ/kg"
+    ],
+    "push": [
+     5,
+     2,
+     9,
+     "J per g of ice at some tens of MPa"
+    ],
+    "efficiency": [
+     0.5,
+     0.2,
+     0.8,
+     "assumed"
+    ],
+    "osmosis": [
+     2000,
+     1000,
+     10000,
+     "J/kg, brackish water to sea water"
+    ],
+    "sun": [
+     18000000.0,
+     7000000.0,
+     25000000.0,
+     "J/m2 and day"
+    ],
+    "cell": [
+     0.18,
+     0.1,
+     0.22,
+     "efficiency"
+    ],
+    "osmosis_electric": [
+     3000,
+     1800,
+     14000,
+     "J/kg"
+    ]
+   },
+   "searched": [
+    "ice expansion that drives reverse osmosis",
+    "closest: engines that use the expansion of ice, and a fluid heated and cooled that drives reverse osmosis"
+   ],
+   "refute": {
+    "measure": "Fresh water per kg of ice frozen",
+    "fails_if": "it gives less than 160 kg per kg of ice"
+   }
+  }
+ ]
+}

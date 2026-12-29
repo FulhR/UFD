@@ -73,6 +73,21 @@ The tool ranks the ideas, drops those whose ideal limit misses the number asked,
 - Which numbers are limits, which are estimates on paper and which come from a simulator.
 - "Nothing reaches this" is a valid answer. Say what would have to change.
 
+## The other direction: from a phenomenon to its uses
+
+~~~sh
+python tools/ufd_uses.py chains radiative_cooling              # what the effect leads to, one or two steps away
+python tools/ufd_uses.py run templates/uses.example.json --out uses.json
+python tools/ufd_uses.py verify uses.json
+~~~
+
+1. Write what makes the phenomenon different from everything else: what it crosses, what it does not need, what it keeps equal by law. A use that ignores that will lose to an ordinary device.
+2. Look for a need in which every ordinary device lacks exactly that. The chains only suggest: most of them are known or useless.
+3. For each use write the formula, the best rival with its own formula, every number as `[value, lowest, highest, where it comes from]`, what you searched, and the measurement that would refute it.
+4. The tool draws the uncertain numbers and says `worth_testing` only if the use beats every rival by the factor asked (2) in enough draws (90%). `decided_by` names the numbers to measure first.
+
+In the [first five uses](https://github.com/FulhR/UFD/blob/main/benchmarks/USES.md) none passed and three lost by a factor above 100. Nobody checks your formulas or your list of rivals, so look for the rival that would embarrass you.
+
 ## Limits
 
 - **It is not proved that this helps.** With six new problems, the same model with this guide gave a better design in 4 and proposed 7 valid principles that it did not propose without it, against 5 in the other direction. Both targets were missed. See [the results](https://github.com/FulhR/UFD/blob/main/benchmarks/OUTCOME.md).
