@@ -1,0 +1,30 @@
+{
+ "iron": {
+  "simulated_cm2_per_g": 0.08134764120888346,
+  "tabulated_cm2_per_g": 0.08325937754287616
+ },
+ "one centimetre crystals": {
+  "pairs_per_annihilation": 0.000507,
+  "counted": 6084,
+  "without_scattering": 0.5389546351084813,
+  "delay_ps": 102.8219647354538,
+  "spread_ps": 17.6754571118101,
+  "light_in_keV": 286.87025118180316
+ },
+ "two centimetre crystals": {
+  "pairs_per_annihilation": 0.0044028,
+  "counted": 33021,
+  "without_scattering": 0.47787771418188424,
+  "delay_ps": 103.32802092522323,
+  "spread_ps": 27.993666303276477,
+  "light_in_keV": 281.8021782036965
+ },
+ "one wall": {
+  "pairs_per_annihilation": 0.002789166666666667,
+  "counted": 33470,
+  "without_scattering": 0.762682999701225,
+  "delay_ps": 32.73129126050298,
+  "spread_ps": 13.55498591001365,
+  "light_in_keV": 299.1097111259921
+ }
+}
