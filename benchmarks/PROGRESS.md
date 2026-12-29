@@ -637,6 +637,16 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Next priority.** The crush of the pack, which the fire model does not cover, and a real test of three cells with one wall of water.
 
+## 2026-12-29 · A wider search for a stable element 115, and antimatter at birth
+
+**Question.** Does any shape, state or surrounding make element 115 last? Can antimatter be used at once with a gain?
+
+**Result.** [Protocol](ELEMENT_115_SEARCH_PROTOCOL.md) · [Search](ELEMENT_115_SEARCH.md) · [Antimatter](ANTIMATTER_AT_BIRTH.md). Mc-299 lasts about 8 hours with the better model. Under about 2e28 Pa Mc-373 has every checked decay closed in four models, but it holds in only 31% to 42% of the draws at a fixed pressure. No route with antimatter gives a gain.
+
+**What went wrong.** The method for excited states failed its test with polonium-212 and needed a fitted term.
+
+**Next priority.** Fission of Mc-299 and Mc-373 through lopsided shapes, which the model does not allow.
+
 ## 2026-12-29 · A third body, side by side, around the crash rules
 
 **Question.** What does the car give, and what does it cost, with the two people side by side and with the safety rules of today as the start?

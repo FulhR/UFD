@@ -6,6 +6,8 @@
 
 This is a calculation, not evidence about what a person saw. It says that the account does not fit known nuclear physics.
 
+**Later:** [a wider search](ELEMENT_115_SEARCH.md) with a better model puts Mc-299 at about 8 hours, still not stable.
+
 [Protocol](ELEMENT_115_PROTOCOL.md) · [Programs and results](element115)
 
 ## What was calculated
