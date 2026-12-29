@@ -2,7 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
-- Looked for a way to get 245 fusions from each muon by freeing those stuck to helium. Not reached: the best design gives 143 in calculation against 126 for a solid block. Beads of 0.3 mm could pass 245 only if about 94% of the ions that come out are recovered.
+- Looked for a way to get 245 fusions from each muon by freeing those stuck to helium. Not reached: the best design gives 143 in calculation against 126 for a solid block. Beads with an accelerator beside them could pass 245 only with nearly perfect machines, and keeping the fuel frozen costs at least twice what each fusion gives, so the idea is closed.
 - Searched for a stable element 115 with a deformed model that needs no correction. Mc-299 lasts about 8 hours, and nothing is stable in ordinary conditions. Under the pressure of the crust of a neutron star Mc-373 may be, but the 50% fixed in advance was not reached (31% to 42%).
 - Calculated the energy balance of 12 ways to make antimatter and use it at once. None gives a gain, and muons for fusion come closest.
 - Drew a third body for the two-seat car: one wide hull with the people side by side, the battery in the middle and crush zones on every side, after reading the crash rules of the UN and the United States. A table goes rule by rule and says what is drawn, what is only calculated and what is missing. It uses 14.4 kWh per 100 km at 110 km/h, so the goal of 11 was not met, and all the power reaches the ground from 244 km/h with only the driver, not from 200. In calculation, heat engines and superconductors do not pay in this car. Not built, not approved.

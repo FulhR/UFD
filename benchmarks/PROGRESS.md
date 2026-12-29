@@ -665,4 +665,6 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **What went wrong.** The coat of tritium, our own addition, did not help. The model fails its check with hot electrons, so the published values are used there.
 
-**Next priority.** A way to recover 94% of the ions that come out of beads of 0.3 mm, perhaps with a separate accelerator beside the fuel.
+**Last round.** An accelerator beside beads of 0.3 mm. Pumping the heat of each fusion out of frozen fuel needs at least 40 MeV, twice what the fusion gives, so the idea is closed.
+
+**Next priority.** None with frozen fuel. Hot, dense fuel depends on measurements of sticking that others are making now.

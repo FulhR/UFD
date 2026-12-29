@@ -41,3 +41,12 @@ Geant4 must first reproduce the published 0.77 negative pions for each deuteron 
 The first round of 234 sheet designs failed: the best gave about 160, with a field beyond the limit, and the tritium coat did not help. An upper limit with a perfect field then showed why: ions that leave a sheet at a grazing angle stop in it, so no sheet passes 223. The same limit gives 259 for **wires** and 277 for **beads**, because they have no long way out. The second round therefore tests beads and wires. The target, the branch, the limits of the fields and the 80% of draws do not change. This round is exploratory: its idea came from the first one.
 
 Uncertain inputs, drawn at random: cycle rate 193 ± 10%; initial sticking 0.857% ± 7%; part recovered in plain fuel between the two branches; scattering lengths of the muonic atoms from half to double; energy of the warm atoms 5 to 20 eV; stopping power ± 10%.
+
+## Third and last round, written before its calculation (2026-12-29)
+
+A separate accelerator beside the beads. Two questions, each able to close the idea:
+
+1. **Energy.** The part of the 3.5 MeV of each helium nucleus that stays in frozen fuel must be pumped out from a low temperature. The least work is heat x (300 K / T - 1); real plants reach about 30% of that. If this work, plus the energy given to the ions, is more than the 20.4 MeV of a fusion, the design cannot give energy, whatever the number of fusions. No loss in the walls of the cavity is counted, which favours the idea.
+2. **Muons.** The chain is: leave the zone of the beads, be captured and accelerated, lose the muon in a thin foil, get the muon out of the foil, and come back to stop in a bead. It must recover 94% with realistic data. Each step is first given its ideal value.
+
+If either fails with realistic data, the idea is **closed** and no other variant of frozen fuel in vacuum is opened.

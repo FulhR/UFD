@@ -1,0 +1,684 @@
+{
+ "cold": {
+  "sheet 100 um": {
+   "kept": 0.7971301215267995,
+   "heat_MeV": 2.8058980277743344,
+   "rows": {
+    "8 K": {
+     "least_work_MeV": 102.4152780137632,
+     "real_plant_MeV": 341.38426004587734,
+     "least_over_fusion": 5.02035676538055,
+     "real_over_fusion": 16.734522551268498
+    },
+    "14 K": {
+     "least_work_MeV": 57.320488281675686,
+     "real_plant_MeV": 191.0682942722523,
+     "least_over_fusion": 2.809827856944887,
+     "real_over_fusion": 9.366092856482958
+    },
+    "19.8 K": {
+     "least_work_MeV": 39.70770845365497,
+     "real_plant_MeV": 132.3590281788499,
+     "least_over_fusion": 1.946456296747793,
+     "real_over_fusion": 6.488187655825977
+    },
+    "40 K": {
+     "least_work_MeV": 18.238337180533172,
+     "real_plant_MeV": 60.79445726844391,
+     "least_over_fusion": 0.8940361363006457,
+     "real_over_fusion": 2.980120454335486
+    }
+   },
+   "break_even_K_ideal": 36.27394239709301,
+   "break_even_K_real": 94.30641104267634
+  },
+  "wire 200 um": {
+   "kept": 0.7959205915713801,
+   "heat_MeV": 2.801640482331258,
+   "rows": {
+    "8 K": {
+     "least_work_MeV": 102.25987760509092,
+     "real_plant_MeV": 340.86625868363643,
+     "least_over_fusion": 5.012739098288771,
+     "real_over_fusion": 16.70913032762924
+    },
+    "14 K": {
+     "least_work_MeV": 57.233512710481406,
+     "real_plant_MeV": 190.7783757016047,
+     "least_over_fusion": 2.8055643485530104,
+     "real_over_fusion": 9.351881161843368
+    },
+    "19.8 K": {
+     "least_work_MeV": 39.64745773480901,
+     "real_plant_MeV": 132.15819244936338,
+     "least_over_fusion": 1.9435028301376966,
+     "real_over_fusion": 6.478342767125657
+    },
+    "40 K": {
+     "least_work_MeV": 18.210663135153176,
+     "real_plant_MeV": 60.70221045051059,
+     "least_over_fusion": 0.8926795654486852,
+     "real_over_fusion": 2.9755985514956174
+    }
+   },
+   "break_even_K_ideal": 36.22554816067584,
+   "break_even_K_real": 94.20825086640946
+  },
+  "wire 271.5 um": {
+   "kept": 0.8519120156464922,
+   "heat_MeV": 2.9987302950756525,
+   "rows": {
+    "8 K": {
+     "least_work_MeV": 109.45365577026132,
+     "real_plant_MeV": 364.8455192342044,
+     "least_over_fusion": 5.365375282855948,
+     "real_over_fusion": 17.88458427618649
+    },
+    "14 K": {
+     "least_work_MeV": 61.25977602797404,
+     "real_plant_MeV": 204.19925342658016,
+     "least_over_fusion": 3.0029301974497082,
+     "real_over_fusion": 10.009767324832362
+    },
+    "19.8 K": {
+     "least_work_MeV": 42.436577206070595,
+     "real_plant_MeV": 141.45525735356867,
+     "least_over_fusion": 2.080224372846598,
+     "real_over_fusion": 6.9340812428219945
+    },
+    "40 K": {
+     "least_work_MeV": 19.49174691799174,
+     "real_plant_MeV": 64.97248972663914,
+     "least_over_fusion": 0.9554777900976344,
+     "real_over_fusion": 3.184925966992115
+    }
+   },
+   "break_even_K_ideal": 38.44734638067194,
+   "break_even_K_real": 98.65617903059521
+  },
+  "bead 300 um": {
+   "kept": 0.8005840560118977,
+   "heat_MeV": 2.81805587716188,
+   "rows": {
+    "8 K": {
+     "least_work_MeV": 102.85903951640863,
+     "real_plant_MeV": 342.86346505469544,
+     "least_over_fusion": 5.0421097802161094,
+     "real_over_fusion": 16.807032600720365
+    },
+    "14 K": {
+     "least_work_MeV": 57.568855776306975,
+     "real_plant_MeV": 191.89618592102326,
+     "least_over_fusion": 2.822002734132695,
+     "real_over_fusion": 9.406675780442317
+    },
+    "19.8 K": {
+     "least_work_MeV": 39.87976044347266,
+     "real_plant_MeV": 132.93253481157555,
+     "least_over_fusion": 1.9548902178172876,
+     "real_over_fusion": 6.516300726057626
+    },
+    "40 K": {
+     "least_work_MeV": 18.317363201552222,
+     "real_plant_MeV": 61.05787733850741,
+     "least_over_fusion": 0.8979099608604031,
+     "real_over_fusion": 2.9930332028680104
+    }
+   },
+   "break_even_K_ideal": 36.412039303434824,
+   "break_even_K_real": 94.58620249944231
+  },
+  "bead 400 um": {
+   "kept": 0.8486622566173214,
+   "heat_MeV": 2.9872911432929716,
+   "rows": {
+    "8 K": {
+     "least_work_MeV": 109.03612673019346,
+     "real_plant_MeV": 363.4537557673115,
+     "least_over_fusion": 5.344908173048699,
+     "real_over_fusion": 17.816360576829
+    },
+    "14 K": {
+     "least_work_MeV": 61.026090498699276,
+     "real_plant_MeV": 203.42030166233093,
+     "least_over_fusion": 2.9914750244460433,
+     "real_over_fusion": 9.971583414820143
+    },
+    "19.8 K": {
+     "least_work_MeV": 42.27469587629751,
+     "real_plant_MeV": 140.9156529209917,
+     "least_over_fusion": 2.0722890135439958,
+     "real_over_fusion": 6.907630045146653
+    },
+    "40 K": {
+     "least_work_MeV": 19.417392431404316,
+     "real_plant_MeV": 64.72464143801439,
+     "least_over_fusion": 0.951832962323741,
+     "real_over_fusion": 3.172776541079137
+    }
+   },
+   "break_even_K_ideal": 38.31941619476101,
+   "break_even_K_real": 98.40328247855403
+  }
+ },
+ "foil": {
+  "Be 3.5 MeV": {
+   "free": 0.027882664935714563,
+   "thickness_um": 1.4131741819006567,
+   "muon_MeV": 0.09647955669651243,
+   "muon_range_um": 1.4020546277765444
+  },
+  "Be 10 MeV": {
+   "free": 0.06675272195016513,
+   "thickness_um": 7.6345684458352245,
+   "muon_MeV": 0.2756558762757498,
+   "muon_range_um": 7.64167801042098
+  },
+  "Be 20 MeV": {
+   "free": 0.11752999838674472,
+   "thickness_um": 25.47195074495438,
+   "muon_MeV": 0.5513117525514996,
+   "muon_range_um": 25.188214427218433
+  },
+  "Be 40 MeV": {
+   "free": 0.204430174197769,
+   "thickness_um": 86.86684730325511,
+   "muon_MeV": 1.1026235051029991,
+   "muon_range_um": 86.20762078792198
+  },
+  "Be 80 MeV": {
+   "free": 0.3454030637356187,
+   "thickness_um": 302.80291626323054,
+   "muon_MeV": 2.2052470102059982,
+   "muon_range_um": 302.5685383823376
+  },
+  "Be 150 MeV": {
+   "free": 0.522916344256786,
+   "thickness_um": 966.9621756654033,
+   "muon_MeV": 4.134838144136247,
+   "muon_range_um": 959.2304840222433
+  },
+  "C 3.5 MeV": {
+   "free": 0.04372529298672734,
+   "thickness_um": 1.2391128278492323,
+   "muon_MeV": 0.09647955669651243,
+   "muon_range_um": 1.2141356735569093
+  },
+  "C 10 MeV": {
+   "free": 0.1040099788372777,
+   "thickness_um": 6.694214922327549,
+   "muon_MeV": 0.2756558762757498,
+   "muon_range_um": 6.648172733741209
+  },
+  "C 20 MeV": {
+   "free": 0.17933475194209003,
+   "thickness_um": 21.85059284190082,
+   "muon_MeV": 0.5513117525514996,
+   "muon_range_um": 21.77593432972604
+  },
+  "C 40 MeV": {
+   "free": 0.3012976376010187,
+   "thickness_um": 74.51695124916893,
+   "muon_MeV": 1.1026235051029991,
+   "muon_range_um": 74.03380977814838
+  },
+  "C 80 MeV": {
+   "free": 0.4822742936110954,
+   "thickness_um": 259.7532988681152,
+   "muon_MeV": 2.2052470102059982,
+   "muon_range_um": 258.4206230597661
+  },
+  "C 150 MeV": {
+   "free": 0.6846838551857352,
+   "thickness_um": 811.5146498720467,
+   "muon_MeV": 4.134838144136247,
+   "muon_range_um": 816.0756764553067
+  }
+ },
+ "zone": [
+  {
+   "size": 250.0,
+   "fill": 0.0001,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.12685,
+   "stopped": 0.0066,
+   "out": 0.86655,
+   "muon_back": 0.9546808849680865,
+   "out_MeV_low": 1.687218597225029,
+   "out_MeV_high": 3.3546798577355306
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0001,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.13475,
+   "stopped": 0.02005,
+   "out": 0.8452,
+   "muon_back": 0.9546808849680865,
+   "out_MeV_low": 1.6766171512162338,
+   "out_MeV_high": 3.3485860987635454
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0001,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.14855,
+   "stopped": 0.04795,
+   "out": 0.8035,
+   "muon_back": 0.9546808849680865,
+   "out_MeV_low": 1.5909271169598014,
+   "out_MeV_high": 3.340868313763122
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0002,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.1328,
+   "stopped": 0.01335,
+   "out": 0.85385,
+   "muon_back": 0.9768150825127379,
+   "out_MeV_low": 1.6682157429984188,
+   "out_MeV_high": 3.3461884761244383
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0002,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.14345,
+   "stopped": 0.0304,
+   "out": 0.82615,
+   "muon_back": 0.9768150825127379,
+   "out_MeV_low": 1.6353220005993057,
+   "out_MeV_high": 3.343048203744696
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0002,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.1624,
+   "stopped": 0.083,
+   "out": 0.7546,
+   "muon_back": 0.9768150825127379,
+   "out_MeV_low": 1.5350565900686053,
+   "out_MeV_high": 3.3391311157411416
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0004,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.1397,
+   "stopped": 0.0222,
+   "out": 0.8381,
+   "muon_back": 0.9882715800317592,
+   "out_MeV_low": 1.661870246596407,
+   "out_MeV_high": 3.343659808893074
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0004,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.1502,
+   "stopped": 0.05235,
+   "out": 0.79745,
+   "muon_back": 0.9882715800317592,
+   "out_MeV_low": 1.5775748044770737,
+   "out_MeV_high": 3.342963646724367
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0004,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.1824,
+   "stopped": 0.132,
+   "out": 0.6856,
+   "muon_back": 0.9882715800317592,
+   "out_MeV_low": 1.4315968841438829,
+   "out_MeV_high": 3.342026702291433
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0008,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.1472,
+   "stopped": 0.0408,
+   "out": 0.812,
+   "muon_back": 0.9941011982034902,
+   "out_MeV_low": 1.639811658122712,
+   "out_MeV_high": 3.3450615220184927
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0008,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.1687,
+   "stopped": 0.09095,
+   "out": 0.74035,
+   "muon_back": 0.9941011982034902,
+   "out_MeV_low": 1.4938092651742838,
+   "out_MeV_high": 3.3409001550375015
+  },
+  {
+   "size": 250.0,
+   "fill": 0.0008,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.2093,
+   "stopped": 0.21365,
+   "out": 0.57705,
+   "muon_back": 0.9941011982034902,
+   "out_MeV_low": 1.281881388804279,
+   "out_MeV_high": 3.3245173345590544
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0001,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.155,
+   "stopped": 0.0292,
+   "out": 0.8158,
+   "muon_back": 0.9461055517021025,
+   "out_MeV_low": 1.3400686863312026,
+   "out_MeV_high": 3.331468336611272
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0001,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.1544,
+   "stopped": 0.0411,
+   "out": 0.8045,
+   "muon_back": 0.9461055517021025,
+   "out_MeV_low": 1.3477575329291658,
+   "out_MeV_high": 3.3317275677023495
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0001,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.17095,
+   "stopped": 0.0677,
+   "out": 0.76135,
+   "muon_back": 0.9461055517021025,
+   "out_MeV_low": 1.327254153886805,
+   "out_MeV_high": 3.329582136496911
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0002,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.1555,
+   "stopped": 0.03595,
+   "out": 0.80855,
+   "muon_back": 0.9723065132563029,
+   "out_MeV_low": 1.3343941927910947,
+   "out_MeV_high": 3.337096243647785
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0002,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.16585,
+   "stopped": 0.0541,
+   "out": 0.78005,
+   "muon_back": 0.9723065132563029,
+   "out_MeV_low": 1.3254348418158528,
+   "out_MeV_high": 3.3303251981593425
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0002,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.18075,
+   "stopped": 0.1011,
+   "out": 0.71815,
+   "muon_back": 0.9723065132563029,
+   "out_MeV_low": 1.2617404413913484,
+   "out_MeV_high": 3.332108042837468
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0004,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.1635,
+   "stopped": 0.0452,
+   "out": 0.7913,
+   "muon_back": 0.9859588321807168,
+   "out_MeV_low": 1.3234355873659556,
+   "out_MeV_high": 3.32193478083978
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0004,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.17405,
+   "stopped": 0.0768,
+   "out": 0.74915,
+   "muon_back": 0.9859588321807168,
+   "out_MeV_low": 1.3074888789031787,
+   "out_MeV_high": 3.3303737240997378
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0004,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.1961,
+   "stopped": 0.1539,
+   "out": 0.65,
+   "muon_back": 0.9859588321807168,
+   "out_MeV_low": 1.2351194814934547,
+   "out_MeV_high": 3.32602603147237
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0008,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.17305,
+   "stopped": 0.05885,
+   "out": 0.7681,
+   "muon_back": 0.992929779010643,
+   "out_MeV_low": 1.2981145398567142,
+   "out_MeV_high": 3.32957452509778
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0008,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.18745,
+   "stopped": 0.1117,
+   "out": 0.70085,
+   "muon_back": 0.992929779010643,
+   "out_MeV_low": 1.2705117946989581,
+   "out_MeV_high": 3.3321987754703097
+  },
+  {
+   "size": 300.0,
+   "fill": 0.0008,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.22565,
+   "stopped": 0.229,
+   "out": 0.54535,
+   "muon_back": 0.992929779010643,
+   "out_MeV_low": 1.1690740637555868,
+   "out_MeV_high": 3.316798369863566
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0001,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.1778,
+   "stopped": 0.07235,
+   "out": 0.74985,
+   "muon_back": 0.9376829012617898,
+   "out_MeV_low": 1.1856520527976404,
+   "out_MeV_high": 3.3269370250529287
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0001,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.1758,
+   "stopped": 0.082,
+   "out": 0.7422,
+   "muon_back": 0.9376829012617898,
+   "out_MeV_low": 1.174348386020265,
+   "out_MeV_high": 3.329705511967406
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0001,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.18825,
+   "stopped": 0.11135,
+   "out": 0.7004,
+   "muon_back": 0.9376829012617898,
+   "out_MeV_low": 1.1675988571458946,
+   "out_MeV_high": 3.3302356721643616
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0002,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.1807,
+   "stopped": 0.07675,
+   "out": 0.74255,
+   "muon_back": 0.9678393721193338,
+   "out_MeV_low": 1.1570657033551914,
+   "out_MeV_high": 3.3179886489547736
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0002,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.1814,
+   "stopped": 0.09515,
+   "out": 0.72345,
+   "muon_back": 0.9678393721193338,
+   "out_MeV_low": 1.1747449635255944,
+   "out_MeV_high": 3.3277054788078675
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0002,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.1972,
+   "stopped": 0.1441,
+   "out": 0.6587,
+   "muon_back": 0.9678393721193338,
+   "out_MeV_low": 1.1393580751686194,
+   "out_MeV_high": 3.3244006440626848
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0004,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.17805,
+   "stopped": 0.08625,
+   "out": 0.7357,
+   "muon_back": 0.9836568836174725,
+   "out_MeV_low": 1.1892107076222003,
+   "out_MeV_high": 3.321266682273216
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0004,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.1912,
+   "stopped": 0.11915,
+   "out": 0.68965,
+   "muon_back": 0.9836568836174725,
+   "out_MeV_low": 1.109881918285872,
+   "out_MeV_high": 3.3243396624735717
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0004,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.20865,
+   "stopped": 0.1835,
+   "out": 0.60785,
+   "muon_back": 0.9836568836174725,
+   "out_MeV_low": 1.1170566426458024,
+   "out_MeV_high": 3.3218978827114216
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0008,
+   "length_cm": 1.0,
+   "freed_in_fuel": 0.19165,
+   "stopped": 0.10305,
+   "out": 0.7053,
+   "muon_back": 0.9917611172993165,
+   "out_MeV_low": 1.1434909038905685,
+   "out_MeV_high": 3.322456438337981
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0008,
+   "length_cm": 3.0,
+   "freed_in_fuel": 0.19925,
+   "stopped": 0.15065,
+   "out": 0.6501,
+   "muon_back": 0.9917611172993165,
+   "out_MeV_low": 1.114683401663744,
+   "out_MeV_high": 3.321521286450857
+  },
+  {
+   "size": 350.0,
+   "fill": 0.0008,
+   "length_cm": 10.0,
+   "freed_in_fuel": 0.2347,
+   "stopped": 0.2512,
+   "out": 0.5141,
+   "muon_back": 0.9917611172993165,
+   "out_MeV_low": 1.0490442893644327,
+   "out_MeV_high": 3.3076415753433452
+  }
+ ],
+ "chain": {
+  "everything ideal: ring, capture and return": {
+   "fusions": 255.7481765468899,
+   "of_the_ions_out": 0.9859588321807168,
+   "zone": {
+    "size": 300.0,
+    "fill": 0.0004,
+    "length_cm": 1.0,
+    "freed_in_fuel": 0.1635,
+    "stopped": 0.0452,
+    "out": 0.7913,
+    "muon_back": 0.9859588321807168,
+    "out_MeV_low": 1.3234355873659556,
+    "out_MeV_high": 3.32193478083978
+   }
+  },
+  "ideal capture, one real foil": {
+   "fusions": 166.15794812695518,
+   "of_the_ions_out": 0.6750700942719184,
+   "zone": {
+    "size": 300.0,
+    "fill": 0.0004,
+    "length_cm": 1.0,
+    "freed_in_fuel": 0.1635,
+    "stopped": 0.0452,
+    "out": 0.7913,
+    "muon_back": 0.9859588321807168,
+    "out_MeV_low": 1.3234355873659556,
+    "out_MeV_high": 3.32193478083978
+   }
+  },
+  "ring, published capture of 30%": {
+   "fusions": 118.99338082777336,
+   "of_the_ions_out": 0.29752833518979493,
+   "zone": {
+    "size": 350.0,
+    "fill": 0.0008,
+    "length_cm": 1.0,
+    "freed_in_fuel": 0.19165,
+    "stopped": 0.10305,
+    "out": 0.7053,
+    "muon_back": 0.9917611172993165,
+    "out_MeV_low": 1.1434909038905685,
+    "out_MeV_high": 3.322456438337981
+   }
+  }
+ },
+ "capture_needed": 0.974588982475108
+}
