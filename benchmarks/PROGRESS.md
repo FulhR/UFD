@@ -616,3 +616,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first try had three times the drag of the first body. Raising the wing more did not help, because the flow left it. Drawing the car again also showed that the feet of the driver overlapped the front motors in the first one.
 
 **Next priority.** Find which of the open wheels, the creases and the fins costs most, and check the air with another program or a scale model.
+
+## 2026-12-29 · Would element 115 be stable?
+
+**Question.** Does any isotope of element 115 last long enough to be the fuel that Bob Lazar described?
+
+**Result.** [Protocol](ELEMENT_115_PROTOCOL.md) · [Results](ELEMENT_115.md). No. The longest-lived isotope, Mc-299, has a middle half-life of about 23 seconds. The chance of 20 years is about 1 in 10,000, and 3.4% without any correction by measurements.
+
+**What went wrong.** One correction taken from slightly deformed nuclei would have made the element look less stable than it is near 184 neutrons, so a second one from round nuclei near lead was added after seeing it. The known isotopes come out up to 135 times too long-lived, so that test was not met.
+
+**Next priority.** A model with deformed nuclei, which would remove the largest correction.
