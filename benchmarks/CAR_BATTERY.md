@@ -96,11 +96,11 @@ The figure is the hottest point of the cells that do not burn, with usual and wi
 
 **Question.** What do a stone, a kerb or something lying on the road do to the battery?
 
-**The goal.** The [Chinese rule of 2025](https://www.avl.com/sites/default/files/2025-10/gl_pte_en_whitepaper_regulation_gb38031-2025_web_10.25.pdf) hits the pack from below three times with a ball of 30 mm and 150 J. The floor of the box may not press into the cells by more than 1 mm. As a margin, the same with 300 J.
+**The goal.** The [Chinese rule of 2025](https://www.avl.com/sites/default/files/2025-10/gl_pte_en_whitepaper_regulation_gb38031-2025_web_10.25.pdf) hits the pack from below three times with a ball of 30 mm and 150 J. The rule allows no leak, fire or explosion. Here the guard has to stay whole and the floor of the box has to stay off the cells. The case of 300 J was added as a margin. These limits were [not written down before the runs](CAR_BATTERY_PROTOCOL.md#hits-from-below).
 
 **The floor drawn first would not do.** Its skins are of carbon, and the ball pierces them. The bare floor of the box would then be pushed 9 mm into the cells.
 
-**What works in calculation.** A guard under the car: 1.2 mm of dual-phase steel (DP980) on 8.8 mm of aluminium honeycomb that crushes at 5 MPa. It takes 10 mm of the clearance and weighs about 7 kg with a short slope in front.
+**What works in calculation.** A guard under the car: 1.2 mm of dual-phase steel (DP980) on 8.8 mm of aluminium honeycomb that crushes at 5 MPa. It takes 10 mm of the clearance and weighs about 7 kg without the glue and the bolts: 10.1 kg/m² over 1.12 m across the car and 0.475 m along it, plus a slope of 15 cm in front. With a slope of 50 cm it weighs 11 kg.
 
 | Ball of 30 mm | Guard | Floor of the box |
 |---|---|---|
@@ -117,7 +117,7 @@ Among 108 guards of four metals, the stronger ones cracked first: hard steel, ti
 | 25 mm | 75 kN | 30 mm | 26 mm |
 | 50 mm | more than 160 kN | 48 mm | 41 mm |
 
-The overlap is how much taller the object is than the lowest point of the guard. That point is 80 mm above the road in normal driving, and about 35 mm with the car lowered and the suspension at its end. **So the lowered car is the weak point.** It should be lowered only on a closed track, or rise as soon as a sensor sees an object. A kerb must not be driven over.
+The overlap is how much taller the object is than the lowest point of the guard. That point is 80 mm above the road in normal driving, and about 15 mm with the car lowered and the suspension at its end. **So the lowered car is the weak point.** It should be lowered only on a closed track, or rise as soon as a sensor sees an object. A kerb must not be driven over.
 
 **What still pierces it.** In 2013 a piece of metal went through a plate of a quarter of an inch under a Tesla, with a force of [about 25 tons according to its maker](https://www.geekwire.com/2013/full-memo-teslas-elon-musk-responds-great-detail-fiery-model-accident-seattle-area-roadway/). This guard would not stop that either. Then a zone of about 20 cells may burn, as in the table above.
 

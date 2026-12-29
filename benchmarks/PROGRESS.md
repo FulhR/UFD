@@ -685,6 +685,6 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 
 **Result.** [Results](CAR_BATTERY.md#hits-from-below). The floor of the car does not stand the 150 J of the Chinese rule. A guard of 1.2 mm of steel on honeycomb, about 7 kg, does in 160 of 160 draws of doubtful data, and in 84% with twice the energy. A sharp object fixed to the road cracks it when it is about 2 cm taller than the clearance.
 
-**What went wrong.** At first the carbon skins were allowed to stretch without cracking, which made the old floor look good.
+**What went wrong.** At first the carbon skins were allowed to stretch without cracking, which made the old floor look good. The first version of this entry said that the limits were set before the search, and they had not been written down.
 
-**Next priority.** The lowered position of the car, which leaves about 35 mm.
+**Next priority.** The lowered position of the car, which leaves about 15 mm at worst.
