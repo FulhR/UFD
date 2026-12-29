@@ -656,3 +656,15 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The drag is about twice that of the second body. Three of the runs that tried to lower it had the flap of the wing raised by mistake, so they had to be left out, and the one repeated only tied.
 
 **Next priority.** Lower the drag of the nose, the front wheels and the tail one change at a time. Then calculate the crash with a real simulation, with the battery and its mounts inside.
+
+## 2026-12-29 · More fusions for each muon
+
+**Question.** Can each muon make 245 fusions instead of 150, so that they give back the energy of the beam?
+
+**Result.** [Protocol](MUON_RECYCLING_PROTOCOL.md) · [Results](MUON_RECYCLING.md). Not reached. The best design gives 143 in calculation against 126 for a solid block, and none of 60 draws reaches 245. With a perfect field sheets stop at about 223 to 234, wires at 259 and beads at 276. The cheapest muon on which two nuclear models agree costs 5.3 GeV.
+
+**What went wrong.** The coat of tritium, our own addition, did not help. The model fails its check with hot electrons, so the published values are used there.
+
+**Last round.** An accelerator beside beads of 0.3 mm. Pumping the heat of each fusion out of frozen fuel needs at least 40 MeV, twice what the fusion gives, so the idea is closed.
+
+**Next priority.** None with frozen fuel. Hot, dense fuel depends on measurements of sticking that others are making now.
