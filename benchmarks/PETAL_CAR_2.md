@@ -6,6 +6,8 @@
 
 [Protocol](PETAL_CAR_2_PROTOCOL.md) · [Programs and results](petalcar2) · [First body](PETAL_CAR.md) · [The motor](ELECTRIC_MOTOR.md)
 
+**Later:** a [third body](PETAL_CAR_3.md) puts the two people side by side and starts from the crash rules.
+
 ## Was the doubt right?
 
 Yes. The covers of the first body closed around the front wheels, and its document already said that the mechanism to open them was not drawn. As drawn, it could follow only gentle bends. Drawing the second body also showed that the feet of the driver overlapped the front motors. The people now sit 130 mm further back.
