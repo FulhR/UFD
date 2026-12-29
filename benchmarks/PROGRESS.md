@@ -678,3 +678,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first model had no floors, and the pole split the pack. The first floors were 1.5 times too strong. CalculiX showed it, and every load was calculated again.
 
 **Next priority.** A test of boiling water in a gap of 1 mm beside a very hot wall. The crash from below is not calculated.
+
+## 2026-12-29 · The battery hit from below
+
+**Question.** What do a stone, a kerb or something on the road do to the battery of the two-seat car?
+
+**Result.** [Results](CAR_BATTERY.md#hits-from-below). The floor of the car does not stand the 150 J of the Chinese rule. A guard of 1.2 mm of steel on honeycomb, about 7 kg, does in 160 of 160 draws of doubtful data, and in 84% with twice the energy. A sharp object fixed to the road cracks it when it is about 2 cm taller than the clearance.
+
+**What went wrong.** At first the carbon skins were allowed to stretch without cracking, which made the old floor look good.
+
+**Next priority.** The lowered position of the car, which leaves about 35 mm.

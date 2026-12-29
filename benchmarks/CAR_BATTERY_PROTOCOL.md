@@ -25,3 +25,7 @@ Fixed on 2026-12-29 and told to the person before the pack was calculated, after
 The goals did not say what "damaged" means. The program counted the cells squeezed by more than 10%, 15% and 30% from the first run, and 15%, less than half of what published cells stand, was chosen as the line while the runs were being read.
 
 **Changed on the way.** The box was made stronger after the first runs. A second program showed that the floors were too strong in the model, so the floors were corrected, made 2 mm thicker in all, and every load was run again. The earlier draws were thrown away.
+
+## Hits from below
+
+Studied after the crash, on 2026-12-29. The goal is taken from the Chinese rule: a ball of 30 mm with 150 J. The limits of 1 mm at the floor of the box, 10 mm of clearance and about 10 kg were set by the author before the search of guards, and so was the margin of 300 J. They were not told to the person before the calculation.

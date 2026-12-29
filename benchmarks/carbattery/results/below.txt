@@ -1,0 +1,13 @@
+object of radius 15.0 mm: the guard cracks at 18.2 mm and 41 kN; floor of the box then mm 0.09
+   front slope 0.15 m; tallest overlap that it rides over, mm {10: 45, 30: 20, 50: 18, 80: 18, 120: 18}
+   front slope 0.5 m; tallest overlap that it rides over, mm {10: 60, 30: 50, 50: 30, 80: 21, 120: 19}
+object of radius 50.0 mm: the guard cracks at 40.0 mm and 164 kN; floor of the box then mm 0.29
+   front slope 0.15 m; tallest overlap that it rides over, mm {10: 60, 30: 48, 50: 42, 80: 41, 120: 40}
+   front slope 0.5 m; tallest overlap that it rides over, mm {10: 60, 30: 60, 50: 60, 80: 54, 120: 45}
+object of radius 25.0 mm: the guard cracks at 26.5 mm and 75 kN; floor of the box then mm 0.09
+   front slope 0.15 m; tallest overlap that it rides over, mm {10: 60, 30: 30, 50: 27, 80: 26, 120: 26}
+   front slope 0.5 m; tallest overlap that it rides over, mm {10: 60, 30: 60, 50: 48, 80: 33, 120: 29}
+doubtful data 150.0 J: guard whole 1.0 worst margin 1.09 floor of the box mm 50 95 100 % [0.1  0.29 0.38]
+doubtful data 150.0 J: guard whole 1.0 worst margin 1.16 floor of the box mm 50 95 100 % [0.09 0.2  0.38]
+doubtful data 300.0 J: guard whole 0.8875 worst margin 0.79 floor of the box mm 50 95 100 % [0.12 0.3  0.38]
+doubtful data 300.0 J: guard whole 0.8 worst margin 0.85 floor of the box mm 50 95 100 % [0.11 0.2  0.38]

@@ -90,7 +90,40 @@ The figure is the hottest point of the cells that do not burn, with usual and wi
 **Checks of the crash.**
 - The model is a cut seen from above, with each winding as crushable foam and the published [law for the filling of cells](https://scholarshare.temple.edu/server/api/core/bitstreams/d3a90915-f8d0-4908-b574-9e1366198039/content). Without any fitting it gives 24 to 26 kN where the test of an 18650 cell measured 30, 50 to 58 where another measured 45, and 110 to 130 where a 21700 cell gave 90 to 110.
 - CalculiX, an open program written by others, bent the frame and the floors without the windings. It found a mistake: our floors were 1.5 times too strong when pushed along the pack. After correcting it, and with inner webs as heavy as the frame assumes, the two agree within 5% at 6 mm of push: 208 and 210 kN against 213 and 218. Everything above was calculated again with the correction.
-- Not in the model: tearing, crushing that tilts or comes from below, stones under the car, the welds, and cells aged or swollen.
+- Not in the model: tearing, crushing that tilts, the welds, and cells aged or swollen.
+
+## Hits from below
+
+**Question.** What do a stone, a kerb or something lying on the road do to the battery?
+
+**The goal.** The [Chinese rule of 2025](https://www.avl.com/sites/default/files/2025-10/gl_pte_en_whitepaper_regulation_gb38031-2025_web_10.25.pdf) hits the pack from below three times with a ball of 30 mm and 150 J. The floor of the box may not press into the cells by more than 1 mm. As a margin, the same with 300 J.
+
+**The floor drawn first would not do.** Its skins are of carbon, and the ball pierces them. The bare floor of the box would then be pushed 9 mm into the cells.
+
+**What works in calculation.** A guard under the car: 1.2 mm of dual-phase steel (DP980) on 8.8 mm of aluminium honeycomb that crushes at 5 MPa. It takes 10 mm of the clearance and weighs about 7 kg with a short slope in front.
+
+| Ball of 30 mm | Guard | Floor of the box |
+|---|---|---|
+| 150 J | whole in all of 160 random sets of doubtful data | 0.1 mm, 0.4 at worst |
+| 300 J | whole in 84% of 160 | 0.1 mm, 0.4 at worst |
+
+Among 108 guards of four metals, the stronger ones cracked first: hard steel, titanium and aluminium stretch less before they break. That order depends on assumed breaking strains. Only the one of DP980 comes from a test.
+
+**Something fixed to the road is worse than a stone.** At speed the car has no time to rise over it, so the object enters the guard:
+
+| Shape of the top | The guard cracks at | Tallest overlap at 30 km/h | at 80 km/h |
+|---|---|---|---|
+| Point of 15 mm radius | 41 kN | 20 mm | 18 mm |
+| 25 mm | 75 kN | 30 mm | 26 mm |
+| 50 mm | more than 160 kN | 48 mm | 41 mm |
+
+The overlap is how much taller the object is than the lowest point of the guard. That point is 80 mm above the road in normal driving, and about 35 mm with the car lowered and the suspension at its end. **So the lowered car is the weak point.** It should be lowered only on a closed track, or rise as soon as a sensor sees an object. A kerb must not be driven over.
+
+**What still pierces it.** In 2013 a piece of metal went through a plate of a quarter of an inch under a Tesla, with a force of [about 25 tons according to its maker](https://www.geekwire.com/2013/full-memo-teslas-elon-musk-responds-great-detail-fiery-model-accident-seattle-area-roadway/). This guard would not stop that either. Then a zone of about 20 cells may burn, as in the table above.
+
+**Checks.** The model has plates that stretch and bend, and layers that crush. Nothing was fitted, but the strengths of the metals are assumed. A [published test](https://mdpi.com/2227-9717/13/6/1639) with 400 J left dents of 10.96 and about 7.1 mm in two plates that were not glued, and the model gives 11.5 and 6.9. Glued, the test gave 8.4 and 4.1, so the model errs on the bad side. In three slow tests of the same steels the crack came at 7.9, 9.0 and 12.3 mm, where the model has strains of 0.22, 0.25 and 0.29. The guard is judged with 0.24, and with 0.22 to 0.29 in the random sets.
+
+**Not in the model:** three hits on the same place, hits at a slant, edges and bolts, rust, a car that lands after a jump, and the springs, which are assumed.
 
 ## Other sources of energy
 
@@ -139,4 +172,4 @@ A machine-learned model of the forces between atoms, [CHGNet](https://github.com
 
 ## To repeat it
 
-It needs numpy, scipy, numba and, for the electrodes, pybamm. `python -m benchmarks.carbattery.final` checks the chosen battery. `HARD=1 python -m benchmarks.carbattery.search hex_leaf silicon 1 14` repeats one search of 14 seconds. `cell`, `fire`, `lattice`, `crush` and `sources` print their own checks. `python -m benchmarks.carbattery.crash_draws limit +y .01 .02 .03` pushes a pole into the end of the pack, `multi` burns several cells and `crash_check` needs CalculiX (`ccx`). `surf` makes the table of power and `atoms.py` the screen of materials, which also needs chgnet.
+It needs numpy, scipy, numba and, for the electrodes, pybamm. `python -m benchmarks.carbattery.final` checks the chosen battery. `HARD=1 python -m benchmarks.carbattery.search hex_leaf silicon 1 14` repeats one search of 14 seconds. `cell`, `fire`, `lattice`, `crush` and `sources` print their own checks. `python -m benchmarks.carbattery.crash_draws limit +y .01 .02 .03` pushes a pole into the end of the pack, `multi` burns several cells `below` hits it from below (`final`, `ride .015`, `draws 150 1`) and `crash_check` needs CalculiX (`ccx`). `surf` makes the table of power and `atoms.py` the screen of materials, which also needs chgnet.
