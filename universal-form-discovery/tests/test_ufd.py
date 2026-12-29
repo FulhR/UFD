@@ -27,7 +27,7 @@ class EntryPointTests(unittest.TestCase):
         listed = self.cli("list")[1]["tools"]
         self.assertEqual(set(listed), set(ufd.TOOLS))
         for name in listed:
-            if name == "maxmin" and importlib.util.find_spec("numpy") is None:
+            if (name == "maxmin" and importlib.util.find_spec("numpy") is None) or (name == "deviation" and importlib.util.find_spec("scipy") is None):
                 continue  # the only tool of the list that needs NumPy
             with self.subTest(tool=name):
                 spec, saved = TEMPLATES / ufd.TOOLS[name].example, self.root / (name + ".json")
