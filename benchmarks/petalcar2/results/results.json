@@ -1,0 +1,178 @@
+{
+ "air": {
+  "n2c": {
+   "steps": 173,
+   "drag_area_m2": 0.6184,
+   "down_front_m2": -0.0797,
+   "down_rear_m2": 0.4882
+  },
+  "f3c": {
+   "steps": 130,
+   "drag_area_m2": 0.4826,
+   "down_front_m2": -0.1946,
+   "down_rear_m2": 0.664
+  },
+  "f4c": {
+   "steps": 130,
+   "drag_area_m2": 0.3995,
+   "down_front_m2": 0.0028,
+   "down_rear_m2": 0.1871
+  },
+  "f5c": {
+   "steps": 130,
+   "drag_area_m2": 0.3555,
+   "down_front_m2": -0.0231,
+   "down_rear_m2": 0.384
+  },
+  "n5c": {
+   "steps": 176,
+   "drag_area_m2": 0.3627,
+   "down_front_m2": -0.1074,
+   "down_rear_m2": 0.1421
+  },
+  "f6c": {
+   "steps": 130,
+   "drag_area_m2": 0.3575,
+   "down_front_m2": 0.0271,
+   "down_rear_m2": 0.148
+  },
+  "f7c": {
+   "steps": 130,
+   "drag_area_m2": 0.3385,
+   "down_front_m2": 0.0016,
+   "down_rear_m2": 0.1976
+  },
+  "f8c": {
+   "steps": 130,
+   "drag_area_m2": 0.3319,
+   "down_front_m2": -0.014,
+   "down_rear_m2": 0.1439
+  },
+  "n8c": {
+   "steps": 186,
+   "drag_area_m2": 0.3233,
+   "down_front_m2": -0.0519,
+   "down_rear_m2": 0.0857
+  },
+  "n9c": {
+   "steps": 260,
+   "drag_area_m2": 0.3163,
+   "down_front_m2": -0.0911,
+   "down_rear_m2": 0.0872
+  },
+  "n9o": {
+   "steps": 219,
+   "drag_area_m2": 0.5886,
+   "down_front_m2": 0.6781,
+   "down_rear_m2": 0.5567
+  },
+  "n10o": {
+   "steps": 260,
+   "drag_area_m2": 0.5551,
+   "down_front_m2": 0.6824,
+   "down_rear_m2": 0.8248
+  },
+  "n11o": {
+   "steps": 104,
+   "drag_area_m2": 0.6043,
+   "down_front_m2": 0.818,
+   "down_rear_m2": 0.8542
+  },
+  "n10c": {
+   "steps": 260,
+   "drag_area_m2": 0.3193,
+   "down_front_m2": -0.1003,
+   "down_rear_m2": 0.1343
+  },
+  "n12o": {
+   "steps": 260,
+   "drag_area_m2": 0.7274,
+   "down_front_m2": 0.5559,
+   "down_rear_m2": 1.7455
+  }
+ },
+ "final_closed": "n10c",
+ "final_open": "n12o",
+ "mass_kg": [
+  941.5,
+  1021.5,
+  1101.5
+ ],
+ "launch_driver": {
+  "0-100": 2.43,
+  "0-200": 4.57,
+  "0-250": 5.81,
+  "all the power from km/h": 188.0
+ },
+ "launch_two": {
+  "0-100": 2.44,
+  "0-200": 4.62,
+  "0-250": 5.96,
+  "all the power from km/h": 185.0
+ },
+ "launch_wet": {
+  "0-100": 4.34,
+  "0-200": 8.88,
+  "400 m": 11.3,
+  "0-250": 11.31,
+  "all the power from km/h": null
+ },
+ "kWh_per_100km": {
+  "50": 4.99,
+  "90": 7.3,
+  "110": 9.09,
+  "130": 11.28
+ },
+ "wltc_kWh_per_100km": 7.52,
+ "range_km_110": 584,
+ "side_g": {
+  "60": 1.25,
+  "100": 1.33,
+  "200": 1.71
+ },
+ "wing_brake_250": {
+  "force_N": 1043,
+  "moment_Nm": 112
+ },
+ "turning": {
+  "inner_deg": 40,
+  "outer_deg": 30.6,
+  "circle_tyre_m": 11.28,
+  "circle_body_m": 11.91
+ },
+ "uncertain_400": {
+  "mass_kg": {
+   "p5_p50_p95": [
+    1121.79,
+    1150.95,
+    1184.71
+   ],
+   "share_meeting_goal": 0.9975
+  },
+  "kWh_at_110": {
+   "p5_p50_p95": [
+    8.84,
+    10.27,
+    11.66
+   ],
+   "share_meeting_goal": 0.0
+  },
+  "s_0_100": {
+   "p5_p50_p95": [
+    2.29,
+    2.53,
+    2.91
+   ],
+   "share_meeting_goal": 1.0
+  },
+  "full_power_from_kmh": {
+   "p5_p50_p95": [
+    183.0,
+    195.0,
+    219.0
+   ],
+   "share_meeting_goal": 0.64
+  }
+ },
+ "all_goals_share": 0.0
+}

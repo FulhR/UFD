@@ -606,3 +606,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first bridges looked good in the air, but they were too thin to hold the arms of the suspension. Drawing the real parts showed it, and the final shape has about 9% more drag. The air simulation failed one of its three checks, a blunt slope of 35 degrees.
 
 **Next priority.** A check of the air by another program or a scale model, because the drag decides the energy goal.
+
+## 2026-12-29 · A second body that turns
+
+**Question.** Can the car turn like an ordinary one, look aggressive and have a wing that reacts, without losing what the first body gave?
+
+**Result.** [Protocol](PETAL_CAR_2_PROTOCOL.md) · [Results](PETAL_CAR_2.md). It turns in a circle of 11.3 m, and all the power reaches the ground from 188 km/h with only the driver. It weighs 1,102 kg with two people. It uses 9.1 kWh per 100 km at 110 km/h, against 8 asked and 7.1 for the first body, so the energy goal was not met.
+
+**What went wrong.** The first try had three times the drag of the first body. Raising the wing more did not help, because the flow left it. Drawing the car again also showed that the feet of the driver overlapped the front motors in the first one.
+
+**Next priority.** Find which of the open wheels, the creases and the fins costs most, and check the air with another program or a scale model.
