@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Hit the battery of the two-seat car from below. The floor of the car did not stand the 150 J of the Chinese rule in calculation. A guard of steel on honeycomb of about 7 kg does, in 160 of 160 draws, but not a sharp object fixed to the road and taller than the clearance by about 2 cm.
 - Put the battery of the two-seat car through a crash, with a new program checked against three published tests of crushed cells and against CalculiX. It needed a frame and floors glued to the cells: 244 kg. No cell is squeezed by more than 15% with 50 g, 100 kN or a pole of 250 kN. Above about 330 kN the floors may tear, and if the water of a zone is lost, that zone may burn.
 - Looked for a way to get 245 fusions from each muon by freeing those stuck to helium. Not reached: the best design gives 143 in calculation against 126 for a solid block. Beads with an accelerator beside them could pass 245 only with nearly perfect machines, and keeping the fuel frozen costs at least twice what each fusion gives, so the idea is closed.
 - Searched for a stable element 115 with a deformed model that needs no correction. Mc-299 lasts about 8 hours, and nothing is stable in ordinary conditions. Under the pressure of the crust of a neutron star Mc-373 may be, but the 50% fixed in advance was not reached (31% to 42%).
