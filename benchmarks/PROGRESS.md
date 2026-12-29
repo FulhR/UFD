@@ -636,3 +636,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first winner was dry and held in only 54% of the doubtful cases, so the search was repeated with harder data. The first check with a second program was wrong because of its mesh and was rewritten. One family of crystals was built with a wrong geometry and was removed.
 
 **Next priority.** The crush of the pack, which the fire model does not cover, and a real test of three cells with one wall of water.
+
+## 2026-12-29 · The battery in a crash
+
+**Question.** Does the battery of the two-seat car survive a crash without crushing a cell, and what happens if several burn?
+
+**Result.** [Protocol](CAR_BATTERY_PROTOCOL.md) · [Results](CAR_BATTERY.md#the-crash). With a frame and floors glued to the cells it weighs 244 kg. At 50 g, 100 kN and a pole of 250 kN no cell is squeezed by more than 15% in 136 draws of doubtful data. With water, seven cells burning at once do not light the others. Without it, three may, so that goal is met only in part.
+
+**What went wrong.** The first model had no floors, and the pole split the pack. The first floors were 1.5 times too strong. CalculiX showed it, and every load was calculated again.
+
+**Next priority.** A test of boiling water in a gap of 1 mm beside a very hot wall. The crash from below is not calculated.
