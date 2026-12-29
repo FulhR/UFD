@@ -4,7 +4,7 @@
 
 **Answer.** A honeycomb of 460 wound cells with water inside its walls: 59.8 kWh, 975 kW for ten seconds, 225 kg, 440 × 895 × 307 mm. In calculation, the neighbours of a burning cell stay at 122 °C or less in all of 2,000 random combinations of doubtful data. **The volume goal is not met:** in the same calculator it is 7% smaller than the best ordinary battery found, against the 25% asked. It is 15% lighter than that one. A second study then put it through a crash, and it needed a stronger box: **244 kg and 462 × 930 × 309 mm**. In calculation no crash of the rules damages a cell, and neither does a pole that pushes with 250 kN. Nothing has been built, burned or crushed for real.
 
-[Protocol](CAR_BATTERY_PROTOCOL.md) · [Programs and results](carbattery) · [The crash](#the-crash) · [The car](PETAL_CAR_2.md)
+[Protocol](CAR_BATTERY_PROTOCOL.md) · [Programs and results](carbattery) · [The crash](#the-crash) · [The car](PETAL_CAR_3.md)
 
 | Goal | Result |
 |---|---|
