@@ -668,3 +668,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **Last round.** An accelerator beside beads of 0.3 mm. Pumping the heat of each fusion out of frozen fuel needs at least 40 MeV, twice what the fusion gives, so the idea is closed.
 
 **Next priority.** None with frozen fuel. Hot, dense fuel depends on measurements of sticking that others are making now.
+
+## 2026-12-29 · The battery in a crash
+
+**Question.** Does the battery of the two-seat car survive a crash without crushing a cell, and what happens if several burn?
+
+**Result.** [Protocol](CAR_BATTERY_PROTOCOL.md) · [Results](CAR_BATTERY.md#the-crash). With a frame and floors glued to the cells it weighs 244 kg. At 50 g, 100 kN and a pole of 250 kN no cell is squeezed by more than 15% in 136 draws of doubtful data. With water, seven cells burning at once do not light the others. Without it, three may, so that goal is met only in part.
+
+**What went wrong.** The first model had no floors, and the pole split the pack. The first floors were 1.5 times too strong. CalculiX showed it, and every load was calculated again.
+
+**Next priority.** A test of boiling water in a gap of 1 mm beside a very hot wall. The crash from below is not calculated.

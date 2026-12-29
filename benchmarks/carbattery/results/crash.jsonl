@@ -1,0 +1,22 @@
+{"case": "+x plate", "push_mm": 1.4, "kN": 151, "kJ": 0.14, "worst": 0.006, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 0.0, "ok": true}
+{"case": "+x pole", "push_mm": 4.1, "kN": 256, "kJ": 0.58, "worst": 0.03, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.015, "slip_mm": 0.0, "ok": true}
+{"case": "+x", "push_mm": 9.9, "kN": 364, "kJ": 2.56, "worst": 0.088, "over10": 0, "over15": 0, "over30": 0, "closed": 11, "wall": 0.0, "plate": 0.104, "slip_mm": 1.84, "ok": true}
+{"case": "+x", "push_mm": 14.4, "kN": 424, "kJ": 4.38, "worst": 0.118, "over10": 2, "over15": 0, "over30": 0, "closed": 28, "wall": 0.0003, "plate": 0.17, "slip_mm": 4.03, "ok": true}
+{"case": "+x", "push_mm": 19.8, "kN": 509, "kJ": 6.96, "worst": 0.129, "over10": 3, "over15": 0, "over30": 0, "closed": 43, "wall": 0.0003, "plate": 0.226, "slip_mm": 5.85, "ok": true}
+{"case": "+x", "push_mm": 29.7, "kN": 646, "kJ": 12.77, "worst": 0.27, "over10": 7, "over15": 6, "over30": 0, "closed": 106, "wall": 0.0005, "plate": 0.325, "slip_mm": 10.07, "ok": true}
+{"case": "+x", "push_mm": 44.1, "kN": 464, "kJ": 21.65, "worst": 0.933, "over10": 62, "over15": 34, "over30": 13, "closed": 462, "wall": 18.2094, "plate": 0.543, "slip_mm": 124.05, "ok": true}
+{"case": "+y plate", "push_mm": 1.4, "kN": 124, "kJ": 0.12, "worst": 0.006, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 0.0, "ok": true}
+{"case": "+y pole", "push_mm": 4.5, "kN": 250, "kJ": 0.68, "worst": 0.044, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.021, "slip_mm": 0.14, "ok": true}
+{"case": "+y", "push_mm": 9.9, "kN": 338, "kJ": 2.45, "worst": 0.096, "over10": 0, "over15": 0, "over30": 0, "closed": 8, "wall": 0.0, "plate": 0.085, "slip_mm": 1.29, "ok": true}
+{"case": "+y", "push_mm": 14.4, "kN": 410, "kJ": 4.19, "worst": 0.244, "over10": 4, "over15": 1, "over30": 0, "closed": 32, "wall": 0.0001, "plate": 0.154, "slip_mm": 2.97, "ok": true}
+{"case": "+y", "push_mm": 19.8, "kN": 444, "kJ": 6.48, "worst": 0.266, "over10": 4, "over15": 1, "over30": 0, "closed": 55, "wall": 0.0001, "plate": 0.198, "slip_mm": 4.4, "ok": true}
+{"case": "+y", "push_mm": 29.7, "kN": 551, "kJ": 11.6, "worst": 0.427, "over10": 13, "over15": 5, "over30": 2, "closed": 117, "wall": 0.3739, "plate": 0.294, "slip_mm": 7.26, "ok": true}
+{"case": "+y", "push_mm": 44.1, "kN": 514, "kJ": 19.65, "worst": 0.674, "over10": 27, "over15": 18, "over30": 7, "closed": 266, "wall": 3.1558, "plate": 0.386, "slip_mm": 18.11, "ok": true}
+{"case": "50 g axis 0 whole face nominal", "push_mm": 0.0, "kN": 0, "kJ": 0.0, "worst": 0.002, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 0.0, "ok": true}
+{"case": "50 g axis 0 whole face no glue", "push_mm": 0.0, "kN": 0, "kJ": 0.0, "worst": 0.015, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 0.55, "ok": true}
+{"case": "50 g axis 0 ends only nominal", "push_mm": 0.0, "kN": 0, "kJ": 0.0, "worst": 0.001, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 0.0, "ok": true}
+{"case": "50 g axis 0 ends only no glue", "push_mm": 0.0, "kN": 0, "kJ": 0.0, "worst": 0.018, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 0.64, "ok": true}
+{"case": "50 g axis 1 whole face nominal", "push_mm": 0.0, "kN": 0, "kJ": 0.0, "worst": 0.003, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 0.0, "ok": true}
+{"case": "50 g axis 1 whole face no glue", "push_mm": 0.0, "kN": 0, "kJ": 0.0, "worst": 0.05, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 5.62, "ok": true}
+{"case": "50 g axis 1 ends only nominal", "push_mm": 0.0, "kN": 0, "kJ": 0.0, "worst": 0.001, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 0.0, "ok": true}
+{"case": "50 g axis 1 ends only no glue", "push_mm": 0.0, "kN": 0, "kJ": 0.0, "worst": 0.05, "over10": 0, "over15": 0, "over30": 0, "closed": 0, "wall": 0.0, "plate": 0.0, "slip_mm": 5.7, "ok": true}

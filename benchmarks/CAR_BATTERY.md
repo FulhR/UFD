@@ -2,14 +2,14 @@
 
 **Question.** The [two-seat car](PETAL_CAR_2.md) carries 388 kg of battery. Starting from what the car needs and not from an existing battery, which source of energy is more compact, and what happens to the people if a crash sets one cell on fire?
 
-**Answer.** A honeycomb of 460 wound cells with water inside its walls: 59.8 kWh, 975 kW for ten seconds, 225 kg, 440 × 895 × 307 mm. In calculation, the neighbours of a burning cell stay at 122 °C or less in all of 2,000 random combinations of doubtful data. **The volume goal is not met:** in the same calculator it is 7% smaller than the best ordinary battery found, against the 25% asked. It is 15% lighter than that one. Nothing has been built, burned or crushed.
+**Answer.** A honeycomb of 460 wound cells with water inside its walls: 59.8 kWh, 975 kW for ten seconds, 225 kg, 440 × 895 × 307 mm. In calculation, the neighbours of a burning cell stay at 122 °C or less in all of 2,000 random combinations of doubtful data. **The volume goal is not met:** in the same calculator it is 7% smaller than the best ordinary battery found, against the 25% asked. It is 15% lighter than that one. A second study then put it through a crash, and it needed a stronger box: **244 kg and 462 × 930 × 309 mm**. In calculation no crash of the rules damages a cell, and neither does a pole that pushes with 250 kN. Nothing has been built, burned or crushed for real.
 
-[Protocol](CAR_BATTERY_PROTOCOL.md) · [Programs and results](carbattery) · [The car](PETAL_CAR_2.md)
+[Protocol](CAR_BATTERY_PROTOCOL.md) · [Programs and results](carbattery) · [The crash](#the-crash) · [The car](PETAL_CAR_3.md)
 
 | Goal | Result |
 |---|---|
 | About 59 kWh, and 960 kW for 10 s from 30% of charge | met with new cells at 25 °C: 59.8 kWh, 975 kW. Aged cells give much less, very roughly 600 kW |
-| At most 290 kg | met: 225 kg with casing, water and electronics, 42% less than before |
+| At most 290 kg | met: 225 kg with casing, water and electronics, and 244 kg with the box that stands the crash, 37% less than before |
 | At least 25% less volume than the best ordinary battery | **not met: 7% less** (107.5 against 115.8 litres) |
 | One burning cell does not light the next, with pessimistic data | met in calculation, with water: at most 122 °C. If all the water is lost: below 180 °C in 98% to 99% of the cases and below 130 °C in 75% |
 
@@ -46,6 +46,51 @@ Twelve families in a first round and nine in a second, with two kinds of cell an
 - The first winner, a dry honeycomb found with usual data, stayed below 130 °C in only 54% of the doubtful cases. That is why there was a second round.
 
 **What stops it from being smaller.** The electrodes alone take 66 litres. They have to be thin to give 1,200 hp: at the same power, thick ones would save about 16 litres of the 107.5. The electronics take 7.5.
+
+## The crash
+
+**Question.** Does the battery survive a crash without a cell being crushed until it shorts?
+
+**The goals**, fixed before the calculation: 50 g in any direction, 100 kN on each face with half cylinders of 75 mm radius, 30 mm apart, as in the UN test (the shape is from memory), and 250 kN from a pole of 254 mm, without a cell squeezed by more than 15%. If several cells burn, the rest must not. At most 290 kg. The first two and the mass are met in calculation. The third is met only while the water stays.
+
+**What the car delivers.** In the lumped model of the car, the crashes of the rules give the battery at most 29 g, and nothing reaches the box. The pole with 250 kN stands for a crash beyond the rules.
+
+| Load | Windings, most squeezed | Floors, most strained |
+|---|---|---|
+| 50 g forwards or sideways | 0.3%, or 5% if all the glue fails | 0% |
+| 100 kN of half cylinders | 0.6% | 0% |
+| Pole with 250 kN on the long face | 3.0% | 1.5% |
+| Pole with 250 kN on the end | 4.4% | 2.1% |
+| The same poles, 136 random sets of doubtful data and places | 15% at worst, below 10% in 90% | 12% at worst, below 8% in 93% |
+
+Published cells short when they lose about [33% to 38% of their diameter](https://scholarshare.temple.edu/server/api/core/bitstreams/d3a90915-f8d0-4908-b574-9e1366198039/content), although some [21700 cells](https://www.mdpi.com/1996-1073/16/1/211) had brief drops of voltage from 14% to 19%. Nobody has published this for the hexagonal silicon cells used here.
+
+**The first box was not enough.** It was a thin sandwich without a frame. With a bare frame of 18 mm and the floors not joined to the cells, the pole on the end pushed the columns apart like a wedge, bent the long sides outwards and squeezed one cell by 15% at only 148 kN. Deeper end beams did not help. What helped was to glue every winding to the floors, so that they tie the pack like a belt:
+
+- floors and lids with 7 mm of aluminium in all, net of holes, glued to the windings;
+- a frame of rectangular aluminium tube around the pack, 18 mm deep with faces of 3 mm and inner webs;
+- the water split in zones of about 20 cells, joined only by small holes, so that one leak does not empty the rest;
+- six M12 bolts. At 50 g the pull is 120 kN. If only four carry it, that is 30 kN each, against about 50 kN that one can take.
+
+It costs 19 kg and about 12 litres. Up and down, 50 g was only checked by hand: the glue between cells and floors carries 0.3 MPa and the floors about 50 MPa.
+
+**Where it breaks.** The floors reach 8% of strain, where this kind of aluminium may tear, at about 330 kN. The first cell passes 15% between 340 and 410 kN on the end, and between 510 and 650 kN on the long face, if nothing tears before. By then the box has absorbed only 2 to 13 kJ, and the car at 32 km/h carries about 40 kJ. **So the battery must never be the part that stops the crash: the car has to do it.**
+
+**If several cells burn at once:**
+
+| Burning together | With water | Without any water |
+|---|---|---|
+| 1 | 95 to 107 °C | 88 to 124 °C |
+| 3 | 105 to 107 °C | 156 to 231 °C |
+| 7 | 106 to 108 °C | 196 to 281 °C |
+| a whole zone of 19, empty, with its neighbours wet | 119 to 164 °C | |
+
+The figure is the hottest point of the cells that do not burn, with usual and with hard data. Keeping it below about 150 °C is the aim. The water stops seven cells at once. **If a crash empties a zone and lights two or three of its cells, that zone probably burns whole**, and the wet walls around it should stop the fire. This rests on how fast water boils in a gap of 1 mm. If it is a quarter of what the formula gives, three cells already reach 139 to 223 °C, and the fire may pass. That is the first thing to test.
+
+**Checks of the crash.**
+- The model is a cut seen from above, with each winding as crushable foam and the published [law for the filling of cells](https://scholarshare.temple.edu/server/api/core/bitstreams/d3a90915-f8d0-4908-b574-9e1366198039/content). Without any fitting it gives 24 to 26 kN where the test of an 18650 cell measured 30, 50 to 58 where another measured 45, and 110 to 130 where a 21700 cell gave 90 to 110.
+- CalculiX, an open program written by others, bent the frame and the floors without the windings. It found a mistake: our floors were 1.5 times too strong when pushed along the pack. After correcting it, and with inner webs as heavy as the frame assumes, the two agree within 5% at 6 mm of push: 208 and 210 kN against 213 and 218. Everything above was calculated again with the correction.
+- Not in the model: tearing, crushing that tilts or comes from below, stones under the car, the welds, and cells aged or swollen.
 
 ## Other sources of energy
 
@@ -84,7 +129,7 @@ A machine-learned model of the forces between atoms, [CHGNet](https://github.com
 
 ## What is not solved
 
-- **Crush.** The car thread asks for 100 kN on any face and 50 g. Neither was simulated. The usual formula for honeycombs, with aluminium of 150 MPa, says that the walls alone fold at about 9 kN from the side, so the windings or an outer frame would have to carry the rest. If a crash crushes several cells at once, this design does not promise that they do not burn.
+- **Crush, beyond the limit.** See [the crash](#the-crash): above roughly 330 kN on a pole the floors may tear, and several cells may burn at once.
 - **Gas.** One cell gives about 74 litres, of which some 19 may be carbon monoxide. A sealed way out under the tail is needed and is not drawn. Flames that pierce a wall, and hot gas that heats other cells in the duct, are not in the model.
 - **Water beside 800 V.** A leak could cause a short circuit. The seals, corrosion and the car lying on its roof are not calculated. The limit for water boiling in such thin gaps is a formula for other shapes, varied between a quarter and all of its value.
 - **Silicon cells** of this kind are sold, but the maker gives 200 to 900 cycles depending on the model ([catalog](https://amprius.com/documents/Amprius_Product_Catalog.pdf)), and they swell. Nobody sells this winding in a hexagon: it would have to be developed.
@@ -94,4 +139,4 @@ A machine-learned model of the forces between atoms, [CHGNet](https://github.com
 
 ## To repeat it
 
-It needs numpy, scipy, numba and, for the electrodes, pybamm. `python -m benchmarks.carbattery.final` checks the chosen battery. `HARD=1 python -m benchmarks.carbattery.search hex_leaf silicon 1 14` repeats one search of 14 seconds. `cell`, `fire`, `lattice` and `sources` print their own checks. `surf` makes the table of power and `atoms.py` the screen of materials, which also needs chgnet.
+It needs numpy, scipy, numba and, for the electrodes, pybamm. `python -m benchmarks.carbattery.final` checks the chosen battery. `HARD=1 python -m benchmarks.carbattery.search hex_leaf silicon 1 14` repeats one search of 14 seconds. `cell`, `fire`, `lattice`, `crush` and `sources` print their own checks. `python -m benchmarks.carbattery.crash_draws limit +y .01 .02 .03` pushes a pole into the end of the pack, `multi` burns several cells and `crash_check` needs CalculiX (`ccx`). `surf` makes the table of power and `atoms.py` the screen of materials, which also needs chgnet.
