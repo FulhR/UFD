@@ -70,6 +70,10 @@ TOOLS = {
     "law": Tool("ufd_evolve.py", ("ufd.evolve.law.v1",), "evolve-law.example.json",
                 "Recover a short law from a table of numbers and see how each part was reached",
                 "law of the supplied rows, with its genealogy", word="VERIFIED:"),
+    "deviation": Tool("ufd_deviation.py", ("ufd.deviation.v1",), "deviation.example.json",
+                      "Compare measurements with the accepted theory: is there behaviour that it does not explain, or is it an instrument, a drift or chance? "
+                      "Needs NumPy and SciPy",
+                      "candidate deviation with its chance level, never a confirmed discovery", word="VERIFIED:"),
     "loading": Tool("ufd_loading.py", ("ufd.loading.v1",), "vehicle-loading.example.json",
                     "Fill a vehicle with boxes", "checked loading plan, optimal only if it says so", word="VERIFIED:"),
     "representations": Tool("ufd_representations.py", ("ufd.representation-tournament.v1",),

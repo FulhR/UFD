@@ -1,0 +1,1087 @@
+{
+ "method": "PySR",
+ "seed": 20261229,
+ "rows": [
+  {
+   "index": 0,
+   "case": "anomalous Hall signal",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 170.04058559391177,
+   "verdict": "candidate",
+   "seconds": 62.01867957100001,
+   "closeness": [
+    0.6348104268754339,
+    1.2684459222041662
+   ]
+  },
+  {
+   "index": 1,
+   "case": "bent scaling",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 173.2505315196042,
+   "verdict": "candidate",
+   "seconds": 89.04791676600007,
+   "closeness": [
+    0.07973983013614916,
+    0.22575362570101543
+   ]
+  },
+  {
+   "index": 2,
+   "case": "cold radiation",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 151.15963628501248,
+   "verdict": "candidate",
+   "seconds": 63.663357141000006,
+   "closeness": [
+    0.23087069037131072,
+    0.02419311667227546
+   ]
+  },
+  {
+   "index": 3,
+   "case": "cold solid",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 186.0514679938857,
+   "verdict": "candidate",
+   "seconds": 73.508252062,
+   "closeness": [
+    0.4596512071268455,
+    0.8470072747141991
+   ]
+  },
+  {
+   "index": 4,
+   "case": "dense gas",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 63.596453173439144,
+   "verdict": "no",
+   "seconds": 51.31886749199998,
+   "closeness": null
+  },
+  {
+   "index": 5,
+   "case": "electrons in a cold metal",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 48.580683810813774,
+   "verdict": "candidate",
+   "seconds": 71.02706541399994,
+   "closeness": [
+    0.5639465309706622,
+    0.18306028419534934
+   ]
+  },
+  {
+   "index": 6,
+   "case": "fall with drag",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 75.34921591843671,
+   "verdict": "no",
+   "seconds": 41.82593349299998,
+   "closeness": null
+  },
+  {
+   "index": 7,
+   "case": "fast Doppler shift",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 89.06074204043631,
+   "verdict": "candidate",
+   "seconds": 87.53757508399997,
+   "closeness": [
+    0.3047164503453747,
+    0.3335157922631588
+   ]
+  },
+  {
+   "index": 8,
+   "case": "fast particle",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 120.01333198234501,
+   "verdict": "candidate",
+   "seconds": 65.95454371300002,
+   "closeness": [
+    0.10047275392769416,
+    0.247495141634975
+   ]
+  },
+  {
+   "index": 9,
+   "case": "faster sphere in oil",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 94.3776797812962,
+   "verdict": "candidate",
+   "seconds": 87.30147704599995,
+   "closeness": [
+    0.1383273064382674,
+    0.13776586426018628
+   ]
+  },
+  {
+   "index": 10,
+   "case": "fifth force",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 43.84196029409805,
+   "verdict": "no",
+   "seconds": 36.83442977300001,
+   "closeness": null
+  },
+  {
+   "index": 11,
+   "case": "flat rotation",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 43.40903081719803,
+   "verdict": "no",
+   "seconds": 39.341143441999975,
+   "closeness": null
+  },
+  {
+   "index": 12,
+   "case": "flattened planet",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 146.63536745306754,
+   "verdict": "candidate",
+   "seconds": 88.15810040400004,
+   "closeness": [
+    0.5175813858211038,
+    1.3287131840262674
+   ]
+  },
+  {
+   "index": 13,
+   "case": "heavy atom",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 97.7282319773718,
+   "verdict": "no",
+   "seconds": 39.595543596000084,
+   "closeness": null
+  },
+  {
+   "index": 14,
+   "case": "inhibited enzyme",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 147.77425872151832,
+   "verdict": "no",
+   "seconds": 26.52050014200006,
+   "closeness": null
+  },
+  {
+   "index": 15,
+   "case": "interacting magnets",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 56.714443247800574,
+   "verdict": "candidate",
+   "seconds": 90.48158367799988,
+   "closeness": [
+    0.42378866731508863,
+    0.9975259948964943
+   ]
+  },
+  {
+   "index": 16,
+   "case": "leaky polarizer",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 46.15558761267536,
+   "verdict": "candidate",
+   "seconds": 75.29213940200009,
+   "closeness": [
+    0.6394780259496905,
+    0.9717974778409745
+   ]
+  },
+  {
+   "index": 17,
+   "case": "oxide growth",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 68.62559427559167,
+   "verdict": "candidate",
+   "seconds": 69.80006098299987,
+   "closeness": [
+    0.3004986962765177,
+    0.5594762053319879
+   ]
+  },
+  {
+   "index": 18,
+   "case": "pendulum with large swings",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 158.40206526158326,
+   "verdict": "candidate",
+   "seconds": 84.83595003300002,
+   "closeness": [
+    0.23147862982083509,
+    0.05366633827727308
+   ]
+  },
+  {
+   "index": 19,
+   "case": "phonon scattering",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 87.57341563887384,
+   "verdict": "candidate",
+   "seconds": 58.649049888000036,
+   "closeness": [
+    0.34678304483266204,
+    0.0940490635538658
+   ]
+  },
+  {
+   "index": 20,
+   "case": "quantum defect",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 48.86245430064148,
+   "verdict": "candidate",
+   "seconds": 57.332702963999964,
+   "closeness": [
+    0.310801499286844,
+    0.41184042013164784
+   ]
+  },
+  {
+   "index": 21,
+   "case": "quantum oscillation",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 159.04120860240772,
+   "verdict": "candidate",
+   "seconds": 63.83265248199996,
+   "closeness": [
+    0.11595825860825354,
+    0.28838630416815986
+   ]
+  },
+  {
+   "index": 22,
+   "case": "radiation and contact",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 83.19064469871356,
+   "verdict": "candidate",
+   "seconds": 66.35233875799997,
+   "closeness": [
+    0.8925752948159859,
+    0.78560441143154
+   ]
+  },
+  {
+   "index": 23,
+   "case": "relaxing gas",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 44.57202103631608,
+   "verdict": "no",
+   "seconds": 37.06650661699996,
+   "closeness": null
+  },
+  {
+   "index": 24,
+   "case": "resonance on a background",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 41.50270719826579,
+   "verdict": "candidate",
+   "seconds": 69.4166766840001,
+   "closeness": [
+    0.4045091654176169,
+    0.42472606326658974
+   ]
+  },
+  {
+   "index": 25,
+   "case": "salt activity",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 138.0974856966818,
+   "verdict": "candidate",
+   "seconds": 88.54657946600014,
+   "closeness": [
+    0.25579130311177534,
+    1.6040691680207115
+   ]
+  },
+  {
+   "index": 26,
+   "case": "saturating magnet",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 193.60841668270083,
+   "verdict": "candidate",
+   "seconds": 70.61840887900007,
+   "closeness": [
+    0.159961213988242,
+    0.25062792015069146
+   ]
+  },
+  {
+   "index": 27,
+   "case": "screened charge",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 82.10325415429213,
+   "verdict": "candidate",
+   "seconds": 73.17583278200004,
+   "closeness": [
+    0.3304948963919391,
+    1.1702162187054752
+   ]
+  },
+  {
+   "index": 28,
+   "case": "slipping wall",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 72.00275649205184,
+   "verdict": "candidate",
+   "seconds": 101.35391010900003,
+   "closeness": [
+    0.5672831445201919,
+    0.3797522019457834
+   ]
+  },
+  {
+   "index": 29,
+   "case": "slow clocks",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 61.037113927686356,
+   "verdict": "candidate",
+   "seconds": 87.44877652900004,
+   "closeness": [
+    0.41828112204154994,
+    0.7995995393029574
+   ]
+  },
+  {
+   "index": 30,
+   "case": "spread central mass",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 84.56495026732,
+   "verdict": "no",
+   "seconds": 27.11231659100008,
+   "closeness": null
+  },
+  {
+   "index": 31,
+   "case": "start of superconductivity",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 113.04324538326763,
+   "verdict": "no",
+   "seconds": 50.65592027699995,
+   "closeness": null
+  },
+  {
+   "index": 32,
+   "case": "stiffening spring",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 172.04597413580336,
+   "verdict": "candidate",
+   "seconds": 62.725873345999844,
+   "closeness": [
+    0.17193033851379283,
+    0.23553550560498707
+   ]
+  },
+  {
+   "index": 33,
+   "case": "stray light",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 160.32109210445924,
+   "verdict": "candidate",
+   "seconds": 60.81786233399998,
+   "closeness": [
+    0.20537988888958297,
+    0.1014866915452493
+   ]
+  },
+  {
+   "index": 34,
+   "case": "surface tension",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 92.44205356451029,
+   "verdict": "candidate",
+   "seconds": 105.42543373199987,
+   "closeness": [
+    0.5243975857147825,
+    1.0275845232547054
+   ]
+  },
+  {
+   "index": 35,
+   "case": "tunnelling reaction",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 113.4578593569949,
+   "verdict": "no",
+   "seconds": 44.907567466000046,
+   "closeness": null
+  },
+  {
+   "index": 36,
+   "case": "two decays",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 50.563656459543935,
+   "verdict": "no",
+   "seconds": 34.39179543399996,
+   "closeness": null
+  },
+  {
+   "index": 37,
+   "case": "vanishing neutrinos",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 64.3243062421717,
+   "verdict": "no",
+   "seconds": 49.598250721999875,
+   "closeness": null
+  },
+  {
+   "index": 38,
+   "case": "wide capillary",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 53.074125334777996,
+   "verdict": "no",
+   "seconds": 46.45080976100007,
+   "closeness": null
+  },
+  {
+   "index": 39,
+   "case": "wire that heats up",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 53.691144999514805,
+   "verdict": "candidate",
+   "seconds": 79.66061604900005,
+   "closeness": [
+    0.7960503388082872,
+    0.7075242668264392
+   ]
+  },
+  {
+   "index": 40,
+   "case": "plain: flattened planet",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 69.22503444692148,
+   "verdict": "no",
+   "seconds": 48.21422332399993,
+   "closeness": null
+  },
+  {
+   "index": 41,
+   "case": "plain: flattened planet",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 53.78765280874397,
+   "verdict": "no",
+   "seconds": 54.19762120099995,
+   "closeness": null
+  },
+  {
+   "index": 42,
+   "case": "plain: pendulum with large swings",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 43.81291573287593,
+   "verdict": "no",
+   "seconds": 24.660404581000194,
+   "closeness": null
+  },
+  {
+   "index": 43,
+   "case": "plain: quantum oscillation",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 123.67221893956514,
+   "verdict": "no",
+   "seconds": 29.49019601299983,
+   "closeness": null
+  },
+  {
+   "index": 44,
+   "case": "plain: pendulum with large swings",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 74.25383274679936,
+   "verdict": "no",
+   "seconds": 49.156375831000105,
+   "closeness": null
+  },
+  {
+   "index": 45,
+   "case": "plain: fall with drag",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 194.03163158381514,
+   "verdict": "no",
+   "seconds": 40.24287210500006,
+   "closeness": null
+  },
+  {
+   "index": 46,
+   "case": "plain: wire that heats up",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 52.84741477475186,
+   "verdict": "no",
+   "seconds": 34.477002489999904,
+   "closeness": null
+  },
+  {
+   "index": 47,
+   "case": "plain: anomalous Hall signal",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 106.10957690501463,
+   "verdict": "no",
+   "seconds": 53.04177509600004,
+   "closeness": null
+  },
+  {
+   "index": 48,
+   "case": "plain: cold solid",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 144.85351056480462,
+   "verdict": "no",
+   "seconds": 44.497668546000114,
+   "closeness": null
+  },
+  {
+   "index": 49,
+   "case": "plain: fast particle",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 163.93575542576053,
+   "verdict": "no",
+   "seconds": 30.703058404999865,
+   "closeness": null
+  },
+  {
+   "index": 50,
+   "case": "plain: salt activity",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 51.78934452230034,
+   "verdict": "no",
+   "seconds": 28.271868354999924,
+   "closeness": null
+  },
+  {
+   "index": 51,
+   "case": "plain: wide capillary",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 71.45184061969852,
+   "verdict": "no",
+   "seconds": 48.97208717000012,
+   "closeness": null
+  },
+  {
+   "index": 52,
+   "case": "plain: flattened planet",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 43.005948366183866,
+   "verdict": "no",
+   "seconds": 49.35430755599987,
+   "closeness": null
+  },
+  {
+   "index": 53,
+   "case": "plain: flattened planet",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 41.32516277933144,
+   "verdict": "no",
+   "seconds": 51.69871250699998,
+   "closeness": null
+  },
+  {
+   "index": 54,
+   "case": "plain: heavy atom",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 156.32182209088822,
+   "verdict": "no",
+   "seconds": 47.81408694300012,
+   "closeness": null
+  },
+  {
+   "index": 55,
+   "case": "rare large errors: slipping wall",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 94.00161411287041,
+   "verdict": "no",
+   "seconds": 42.52065007700003,
+   "closeness": null
+  },
+  {
+   "index": 56,
+   "case": "rare large errors: stiffening spring",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 79.4625576815318,
+   "verdict": "no",
+   "seconds": 49.062193964000016,
+   "closeness": null
+  },
+  {
+   "index": 57,
+   "case": "rare large errors: relaxing gas",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 79.86097024510661,
+   "verdict": "no",
+   "seconds": 49.324542488999896,
+   "closeness": null
+  },
+  {
+   "index": 58,
+   "case": "rare large errors: stiffening spring",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 52.12377876119991,
+   "verdict": "no",
+   "seconds": 42.158769136000046,
+   "closeness": null
+  },
+  {
+   "index": 59,
+   "case": "rare large errors: inhibited enzyme",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 87.6782362721863,
+   "verdict": "no",
+   "seconds": 37.905352236,
+   "closeness": null
+  },
+  {
+   "index": 60,
+   "case": "rare large errors: two decays",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 85.91064362214506,
+   "verdict": "no",
+   "seconds": 31.102542034999942,
+   "closeness": null
+  },
+  {
+   "index": 61,
+   "case": "rare large errors: vanishing neutrinos",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 83.5106339996704,
+   "verdict": "no",
+   "seconds": 21.711816634000115,
+   "closeness": null
+  },
+  {
+   "index": 62,
+   "case": "errors understated: pendulum with large swings",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 132.8419628059777,
+   "verdict": "no",
+   "seconds": 46.76960899799997,
+   "closeness": null
+  },
+  {
+   "index": 63,
+   "case": "errors understated: leaky polarizer",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 192.3770354692136,
+   "verdict": "no",
+   "seconds": 56.70121365900013,
+   "closeness": null
+  },
+  {
+   "index": 64,
+   "case": "errors understated: heavy atom",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 97.92480244194151,
+   "verdict": "no",
+   "seconds": 23.818940702999953,
+   "closeness": null
+  },
+  {
+   "index": 65,
+   "case": "errors understated: vanishing neutrinos",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 63.09135390152739,
+   "verdict": "no",
+   "seconds": 25.092186949999814,
+   "closeness": null
+  },
+  {
+   "index": 66,
+   "case": "errors understated: spread central mass",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 56.79393701224379,
+   "verdict": "no",
+   "seconds": 33.96821940599989,
+   "closeness": null
+  },
+  {
+   "index": 67,
+   "case": "errors understated: quantum defect",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 150.8202622695625,
+   "verdict": "no",
+   "seconds": 33.08447779699986,
+   "closeness": null
+  },
+  {
+   "index": 68,
+   "case": "errors understated: stiffening spring",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 85.08552750051606,
+   "verdict": "no",
+   "seconds": 26.18577474299991,
+   "closeness": null
+  },
+  {
+   "index": 69,
+   "case": "errors understated: wire that heats up",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 162.94303966260597,
+   "verdict": "no",
+   "seconds": 25.24330070499991,
+   "closeness": null
+  },
+  {
+   "index": 70,
+   "case": "offset or gain of an instrument: start of superconductivity",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 120.62543749520302,
+   "verdict": "no",
+   "seconds": 50.71914864300015,
+   "closeness": null
+  },
+  {
+   "index": 71,
+   "case": "offset or gain of an instrument: oxide growth",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 55.014977903176415,
+   "verdict": "no",
+   "seconds": 24.268039648000013,
+   "closeness": null
+  },
+  {
+   "index": 72,
+   "case": "offset or gain of an instrument: stiffening spring",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 61.195371757878,
+   "verdict": "no",
+   "seconds": 23.81457215599994,
+   "closeness": null
+  },
+  {
+   "index": 73,
+   "case": "offset or gain of an instrument: leaky polarizer",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 164.49458465596547,
+   "verdict": "no",
+   "seconds": 27.258964285000047,
+   "closeness": null
+  },
+  {
+   "index": 74,
+   "case": "offset or gain of an instrument: anomalous Hall signal",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 199.2763287342454,
+   "verdict": "no",
+   "seconds": 46.40037356199991,
+   "closeness": null
+  },
+  {
+   "index": 75,
+   "case": "offset or gain of an instrument: wire that heats up",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 169.24919221354315,
+   "verdict": "no",
+   "seconds": 25.653013529999953,
+   "closeness": null
+  },
+  {
+   "index": 76,
+   "case": "offset or gain of an instrument: interacting magnets",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 151.1895614349707,
+   "verdict": "no",
+   "seconds": 23.18302889099982,
+   "closeness": null
+  },
+  {
+   "index": 77,
+   "case": "offset or gain of an instrument: fast Doppler shift",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 74.54226039166474,
+   "verdict": "no",
+   "seconds": 24.207993245999887,
+   "closeness": null
+  },
+  {
+   "index": 78,
+   "case": "offset or gain of an instrument: vanishing neutrinos",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 59.77158275790093,
+   "verdict": "no",
+   "seconds": 32.83292495699993,
+   "closeness": null
+  },
+  {
+   "index": 79,
+   "case": "offset or gain of an instrument: stiffening spring",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 112.22990027872797,
+   "verdict": "no",
+   "seconds": 24.54094712799997,
+   "closeness": null
+  },
+  {
+   "index": 80,
+   "case": "offset or gain of an instrument: cold solid",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 97.29139728282213,
+   "verdict": "no",
+   "seconds": 25.839630667999927,
+   "closeness": null
+  },
+  {
+   "index": 81,
+   "case": "offset or gain of an instrument: two decays",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 151.04183199032502,
+   "verdict": "no",
+   "seconds": 22.389274043000114,
+   "closeness": null
+  },
+  {
+   "index": 82,
+   "case": "one bent instrument: anomalous Hall signal",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 103.23121104773415,
+   "verdict": "no",
+   "seconds": 24.703519456000095,
+   "closeness": null
+  },
+  {
+   "index": 83,
+   "case": "one bent instrument: pendulum with large swings",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 52.820633056170685,
+   "verdict": "no",
+   "seconds": 24.49334555900009,
+   "closeness": null
+  },
+  {
+   "index": 84,
+   "case": "one bent instrument: stiffening spring",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 194.22737733605635,
+   "verdict": "no",
+   "seconds": 22.62490334800009,
+   "closeness": null
+  },
+  {
+   "index": 85,
+   "case": "one bent instrument: slow clocks",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 118.54365258869812,
+   "verdict": "no",
+   "seconds": 22.52256750499987,
+   "closeness": null
+  },
+  {
+   "index": 86,
+   "case": "one bent instrument: quantum oscillation",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 50.77351985450361,
+   "verdict": "no",
+   "seconds": 22.67909912999994,
+   "closeness": null
+  },
+  {
+   "index": 87,
+   "case": "one bent instrument: relaxing gas",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 61.55357949714548,
+   "verdict": "no",
+   "seconds": 27.561743860999968,
+   "closeness": null
+  },
+  {
+   "index": 88,
+   "case": "one bent instrument: vanishing neutrinos",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 68.94821673913266,
+   "verdict": "no",
+   "seconds": 23.70175509400019,
+   "closeness": null
+  },
+  {
+   "index": 89,
+   "case": "one bent instrument: quantum defect",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 137.69497744031213,
+   "verdict": "no",
+   "seconds": 21.438015240999903,
+   "closeness": null
+  },
+  {
+   "index": 90,
+   "case": "one bent instrument: two decays",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 187.56336241901718,
+   "verdict": "no",
+   "seconds": 26.552834817000075,
+   "closeness": null
+  },
+  {
+   "index": 91,
+   "case": "drift: inhibited enzyme",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 44.101966448083104,
+   "verdict": "no",
+   "seconds": 24.112854784000092,
+   "closeness": null
+  },
+  {
+   "index": 92,
+   "case": "drift: start of superconductivity",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 67.33411654129733,
+   "verdict": "no",
+   "seconds": 21.713150555000084,
+   "closeness": null
+  },
+  {
+   "index": 93,
+   "case": "drift: slipping wall",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 60.61919922388563,
+   "verdict": "no",
+   "seconds": 22.117407085999957,
+   "closeness": null
+  },
+  {
+   "index": 94,
+   "case": "drift: wide capillary",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 56.632493094076366,
+   "verdict": "no",
+   "seconds": 25.768631646999893,
+   "closeness": null
+  },
+  {
+   "index": 95,
+   "case": "drift: cold solid",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 147.17622796625278,
+   "verdict": "candidate",
+   "seconds": 48.641718654000215,
+   "closeness": null
+  },
+  {
+   "index": 96,
+   "case": "drift: pendulum with large swings",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 198.8261332781787,
+   "verdict": "no",
+   "seconds": 23.491101157000003,
+   "closeness": null
+  },
+  {
+   "index": 97,
+   "case": "drift: wide capillary",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 65.06797222987676,
+   "verdict": "no",
+   "seconds": 22.857780404000096,
+   "closeness": null
+  },
+  {
+   "index": 98,
+   "case": "drift: screened charge",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 154.20035091433448,
+   "verdict": "no",
+   "seconds": 24.81249883800001,
+   "closeness": null
+  },
+  {
+   "index": 99,
+   "case": "drift: start of superconductivity",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 55.52024181512509,
+   "verdict": "no",
+   "seconds": 19.98429476299998,
+   "closeness": null
+  }
+ ]
+}
