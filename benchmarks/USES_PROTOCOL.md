@@ -19,3 +19,10 @@ A use passes only if all three hold:
 
 For the clocks a transport simulation replaces the estimate of the coincidence rate. It must first give the attenuation of 511 keV
 photons in iron within 3% of the tabulated coefficient.
+
+## Second round, written after seeing the first
+
+No use passed. The clocks behind two walls reached the factor in 79% of the draws, and what decided it was the magnetic tone, which
+crosses stainless steel. Ordinary steel is magnetic and stops the tone unless it is below about 1 Hz. The same case is repeated once
+with walls of ordinary steel. Only the frequency of the tone changes: 0.5 Hz, from 0.05 to 3. Because it was chosen after seeing the
+first round, a pass here is a hypothesis to test and not a confirmation.
