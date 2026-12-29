@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Designed a battery for the two-seat car from its needs, with a simulated fire inside the search. A honeycomb with water in its walls weighs 225 kg in calculation, and one burning cell does not light the next while it keeps its water. It is 7% smaller than the best ordinary battery found, so the goal of 25% was not met. Crush was not simulated. Not built.
 - Calculated from protons and neutrons whether any isotope of element 115 could be stable. The longest-lived one, with 184 neutrons, has a middle half-life of about 23 seconds, and the chance of 20 years is about 1 in 10,000. One of the four tests fixed in advance was not met, and its errors favour a stable element.
 - Drew a second body for the two-seat car, because the first one could not turn its front wheels far. The new one turns in a circle of 11.3 m and has a wing that moves by itself. It puts the full power on the ground from 188 km/h with only the driver. It uses 9.1 kWh per 100 km at 110 km/h, so the goal of 8 was not met. Not built.
 - Designed a two-seat car around that motor: three slender hulls, with the people in tandem in the middle and the wheels and the battery at the sides. In calculation it weighs 1,064 kg with two people, reaches 100 km/h in 2.45 s and uses 7.1 kWh per 100 km at 110 km/h. The full power reaches the ground at 200 km/h only with two people. With uncertain data the energy goal holds in 46% of 400 cases and the power goal in 16%. Not built.

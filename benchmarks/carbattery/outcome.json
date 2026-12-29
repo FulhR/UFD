@@ -1,0 +1,158 @@
+{
+ "outcome": {
+  "want": "Hold 59 kWh and give 960 kW for ten seconds in the least space, so that one burning unit cannot light the next",
+  "gives": [
+   "temperature_control",
+   "cooling",
+   "heat_insulation"
+  ],
+  "avoid": [
+   "vacuum"
+  ],
+  "metric": {
+   "name": "litres of the whole pack",
+   "unit": "1",
+   "better": "min",
+   "need": 87,
+   "figure": "worst neighbour under the hard fire data"
+  },
+  "floor": {
+   "value": 65.9,
+   "law": "electrodes, foils, separators and electrolyte alone for the power asked"
+  }
+ },
+ "ideas": [
+  {
+   "name": "dry mats between round cells",
+   "how": "The mat slows the heat until many cells share it.",
+   "effects": [
+    "insulating_powder"
+   ],
+   "values": {
+    "v": [
+     132.8,
+     "1",
+     "benchmarks/carbattery/search.py, hard fire data"
+    ]
+   },
+   "estimate": "v",
+   "measured": {
+    "value": 132.8,
+    "by": "benchmarks/carbattery/search.py, hard fire data"
+   },
+   "without": {},
+   "assumes": [
+    "one unit burns at a time",
+    "every cell gives both the energy and the power",
+    "the heat stays inside the pack"
+   ],
+   "ordinary": true,
+   "lens": "direct"
+  },
+  {
+   "name": "round cells in a boiling dielectric liquid",
+   "how": "The liquid boils at the burning cell and is replaced by its surroundings.",
+   "effects": [
+    "boiling"
+   ],
+   "values": {
+    "v": [
+     115.8,
+     "1",
+     "benchmarks/carbattery/search.py, hard fire data"
+    ]
+   },
+   "estimate": "v",
+   "measured": {
+    "value": 115.8,
+    "by": "benchmarks/carbattery/search.py, hard fire data"
+   },
+   "without": {},
+   "assumes": [
+    "one unit burns at a time",
+    "every cell gives both the energy and the power"
+   ],
+   "ordinary": true,
+   "lens": "carrier"
+  },
+  {
+   "name": "gel with its own water in each gap",
+   "how": "Each gap holds enough water for its own fire.",
+   "effects": [
+    "latent_store"
+   ],
+   "values": {
+    "v": [
+     124.4,
+     "1",
+     "benchmarks/carbattery/search.py, hard fire data"
+    ]
+   },
+   "estimate": "v",
+   "measured": {
+    "value": 124.4,
+    "by": "benchmarks/carbattery/search.py, hard fire data"
+   },
+   "without": {},
+   "assumes": [
+    "one unit burns at a time",
+    "every cell gives both the energy and the power"
+   ],
+   "lens": "threshold"
+  },
+  {
+   "name": "one water reserve for flat cells in shared walls",
+   "how": "Thin sheets of water between flat cells, all joined.",
+   "effects": [
+    "boiling"
+   ],
+   "values": {
+    "v": [
+     112.3,
+     "1",
+     "benchmarks/carbattery/search.py, hard fire data"
+    ]
+   },
+   "estimate": "v",
+   "measured": {
+    "value": 112.3,
+    "by": "benchmarks/carbattery/search.py, hard fire data"
+   },
+   "without": {},
+   "assumes": [
+    "one unit burns at a time",
+    "every cell gives both the energy and the power"
+   ],
+   "lens": "remove"
+  },
+  {
+   "name": "one water reserve inside the walls of a honeycomb",
+   "how": "Six neighbours share the heat, the walls are common and only the burning cell uses the reserve.",
+   "effects": [
+    "boiling",
+    "insulating_powder"
+   ],
+   "values": {
+    "v": [
+     107.4,
+     "1",
+     "benchmarks/carbattery/search.py, hard fire data"
+    ]
+   },
+   "estimate": "v",
+   "measured": {
+    "value": 107.4,
+    "by": "benchmarks/carbattery/search.py, hard fire data"
+   },
+   "without": {
+    "electronics": 100.0,
+    "electrodes made thin for the full power": 91.7
+   },
+   "assumes": [
+    "one unit burns at a time",
+    "every cell gives both the energy and the power"
+   ],
+   "lens": "remove"
+  }
+ ]
+}

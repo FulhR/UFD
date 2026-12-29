@@ -626,3 +626,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** One correction taken from slightly deformed nuclei would have made the element look less stable than it is near 184 neutrons, so a second one from round nuclei near lead was added after seeing it. The known isotopes come out up to 135 times too long-lived, so that test was not met.
 
 **Next priority.** A model with deformed nuclei, which would remove the largest correction.
+
+## 2026-12-29 · A compact battery that does not spread a fire
+
+**Question.** Which source of energy for the two-seat car is the most compact, and can one burning cell be kept from lighting the next?
+
+**Result.** [Protocol](CAR_BATTERY_PROTOCOL.md) · [Results](CAR_BATTERY.md). A honeycomb of 460 cells with joined water in its walls: 59.8 kWh, 975 kW and 225 kg, against 388 kg before. The neighbours of a burning cell stay at 122 °C or less in 2,000 draws of doubtful data. It is 7% smaller than the best ordinary battery found, against 25% asked, so that goal was not met.
+
+**What went wrong.** The first winner was dry and held in only 54% of the doubtful cases, so the search was repeated with harder data. The first check with a second program was wrong because of its mesh and was rewritten. One family of crystals was built with a wrong geometry and was removed.
+
+**Next priority.** The crush of the pack, which the fire model does not cover, and a real test of three cells with one wall of water.
