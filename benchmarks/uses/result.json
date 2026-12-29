@@ -1,0 +1,493 @@
+{
+ "schema": "ufd.uses.v1",
+ "spec": {
+  "schema": "ufd.uses.v1",
+  "about": "Five uses of known phenomena. Assumed data are marked. See benchmarks/USES.md",
+  "factor": 2,
+  "share": 0.9,
+  "draws": 20000,
+  "seed": 0,
+  "uses": [
+   {
+    "name": "Set two clocks through a closed steel wall with a vacuum gap",
+    "phenomenon": "positron annihilation gives two photons at the same instant",
+    "unit": "ps of error",
+    "better": "min",
+    "assumes": [
+     "no hole, window or cable in the wall",
+     "another slow channel carries the list of arrival times",
+     "both devices of a few centimetres"
+    ],
+    "gives": "sqrt(wander*spread/sqrt(decays*positrons*share) + wander^2/(decays*positrons*share) + fixed^2)",
+    "rivals": {
+     "cosmic muons with the same crystals": "sqrt(wander*muon_spread/sqrt(muons) + wander^2/muons + fixed^2)",
+     "two-way magnetic tone": "phase/(2*pi*tone)*1e12"
+    },
+    "values": {
+     "decays": [
+      1000000.0,
+      300000.0,
+      1000000.0,
+      "decays per second of sodium-22, the most that is exempt from licence in the EU"
+     ],
+     "positrons": [
+      0.9,
+      0.89,
+      0.905,
+      "positrons per decay"
+     ],
+     "wander": [
+      10,
+      1,
+      1000,
+      "ps gained or lost by the clock in one second: from a good to a common crystal oscillator, assumed"
+     ],
+     "spread": [
+      115,
+      60,
+      250,
+      "ps for one pair: 200 ps FWHM published for crystals of this kind, with less light and the scattering simulated"
+     ],
+     "fixed": [
+      30,
+      10,
+      100,
+      "ps of delays of the electronics that change with temperature, assumed, the same for photons and muons"
+     ],
+     "share": [
+      0.000507,
+      0.0002535,
+      0.0006591,
+      "pairs seen per annihilation, benchmarks/uses/annihilation.py, two walls of 1 cm of steel, crystals of 1 cm"
+     ],
+     "muons": [
+      0.00028,
+      0.00014,
+      0.00056,
+      "per second through both crystals: 70 per m2, s and sr, 1 cm2 each, 5 cm apart"
+     ],
+     "muon_spread": [
+      50,
+      20,
+      115,
+      "ps, more light than a photon, assumed"
+     ],
+     "phase": [
+      1e-06,
+      1e-07,
+      1e-05,
+      "radians that the electronics keep between both directions, assumed"
+     ],
+     "tone": [
+      450,
+      225,
+      900,
+      "Hz at which 2 cm of stainless steel is one skin depth"
+     ]
+    },
+    "searched": [
+     "clock synchronization with 511 keV annihilation photons or sodium-22",
+     "patents: clocks set by radioactive decays seen by two devices",
+     "link-free synchronization",
+     "closest: cosmic time synchronizer with muons (Tanaka), optical photon pairs, sodium-22 to calibrate PET scanners and to test networks"
+    ],
+    "refute": {
+     "measure": "Two crystals with independent clocks at both sides of two steel plates, a sodium-22 source of 1 MBq, and a cable used only to know the truth",
+     "fails_if": "the time from the photons differs from the cable by more than 180 ps after one hour, or fewer than 150 pairs per second are seen"
+    }
+   },
+   {
+    "name": "Set two clocks through one steel wall that can be touched",
+    "phenomenon": "positron annihilation gives two photons at the same instant",
+    "unit": "ps of error",
+    "better": "min",
+    "gives": "sqrt(wander*spread/sqrt(decays*positrons*share) + wander^2/(decays*positrons*share) + fixed^2)",
+    "rivals": {
+     "two-way ultrasound": "asymmetry"
+    },
+    "values": {
+     "decays": [
+      1000000.0,
+      300000.0,
+      1000000.0,
+      "decays per second of sodium-22, the most that is exempt from licence in the EU"
+     ],
+     "positrons": [
+      0.9,
+      0.89,
+      0.905,
+      "positrons per decay"
+     ],
+     "wander": [
+      10,
+      1,
+      1000,
+      "ps gained or lost by the clock in one second: from a good to a common crystal oscillator, assumed"
+     ],
+     "spread": [
+      115,
+      60,
+      250,
+      "ps for one pair: 200 ps FWHM published for crystals of this kind, with less light and the scattering simulated"
+     ],
+     "fixed": [
+      30,
+      10,
+      100,
+      "ps of delays of the electronics that change with temperature, assumed, the same for photons and muons"
+     ],
+     "share": [
+      0.0027892,
+      0.0013946,
+      0.0036259,
+      "pairs seen per annihilation, the same program, one wall of 1 cm of steel"
+     ],
+     "asymmetry": [
+      100,
+      20,
+      1000,
+      "ps of difference between both directions, assumed"
+     ]
+    },
+    "searched": [
+     "the same"
+    ],
+    "refute": {
+     "measure": "The same test with one plate and two transducers glued to it",
+     "fails_if": "ultrasound is as good"
+    }
+   },
+   {
+    "name": "Pump clean air at night without electricity",
+    "phenomenon": "thermal transpiration, with the cold of the sky",
+    "unit": "m3 per m2 and night",
+    "better": "max",
+    "gives": "open*(2*pore/3)*speed*cooling/(conductivity*2*temperature)*night",
+    "rivals": {
+     "solar panel of the same area, fan and filter": "sun*cell/(drop/fan)"
+    },
+    "values": {
+     "open": [
+      0.5,
+      0.2,
+      0.9,
+      "porosity over tortuosity of an aerogel, assumed"
+     ],
+     "pore": [
+      4e-08,
+      1e-08,
+      1e-07,
+      "m, radius of the pores, below the free path of air"
+     ],
+     "speed": [
+      463,
+      455,
+      470,
+      "m/s, mean speed of air molecules at 290 K"
+     ],
+     "cooling": [
+      60,
+      30,
+      100,
+      "the sky takes 60 W/m2 in a clear night, assumed"
+     ],
+     "conductivity": [
+      0.02,
+      0.013,
+      0.03,
+      "W/m/K, aerogel"
+     ],
+     "temperature": [
+      285,
+      270,
+      300,
+      "K"
+     ],
+     "night": [
+      36000,
+      28800,
+      43200,
+      "s"
+     ],
+     "sun": [
+      18000000.0,
+      7000000.0,
+      25000000.0,
+      "J/m2 and day"
+     ],
+     "cell": [
+      0.18,
+      0.1,
+      0.22,
+      "efficiency with a battery"
+     ],
+     "drop": [
+      100,
+      30,
+      300,
+      "Pa of the filter"
+     ],
+     "fan": [
+      0.2,
+      0.05,
+      0.5,
+      "efficiency"
+     ]
+    },
+    "searched": [
+     "Knudsen pump driven by radiative sky cooling",
+     "closest: pumps of aerogel heated by the sun or by electricity"
+    ],
+    "refute": {
+     "measure": "Flow through 1 m2 of aerogel under a clear sky",
+     "fails_if": "it moves less than 1000 m3 in a night"
+    }
+   },
+   {
+    "name": "Desalinate with the push of ice",
+    "phenomenon": "water grows 9% when it freezes",
+    "unit": "kg of fresh water per m2 and night",
+    "better": "max",
+    "gives": "cooling*night/latent*push*efficiency/osmosis",
+    "rivals": {
+     "solar panel of the same area and reverse osmosis": "sun*cell/osmosis_electric"
+    },
+    "values": {
+     "cooling": [
+      60,
+      30,
+      100,
+      "the sky takes 60 W/m2 in a clear night, assumed"
+     ],
+     "night": [
+      36000,
+      28800,
+      43200,
+      "s"
+     ],
+     "latent": [
+      334,
+      330,
+      340,
+      "kJ/kg"
+     ],
+     "push": [
+      5,
+      2,
+      9,
+      "J per g of ice at some tens of MPa"
+     ],
+     "efficiency": [
+      0.5,
+      0.2,
+      0.8,
+      "assumed"
+     ],
+     "osmosis": [
+      2000,
+      1000,
+      10000,
+      "J/kg, brackish water to sea water"
+     ],
+     "sun": [
+      18000000.0,
+      7000000.0,
+      25000000.0,
+      "J/m2 and day"
+     ],
+     "cell": [
+      0.18,
+      0.1,
+      0.22,
+      "efficiency"
+     ],
+     "osmosis_electric": [
+      3000,
+      1800,
+      14000,
+      "J/kg"
+     ]
+    },
+    "searched": [
+     "ice expansion that drives reverse osmosis",
+     "closest: engines that use the expansion of ice, and a fluid heated and cooled that drives reverse osmosis"
+    ],
+    "refute": {
+     "measure": "Fresh water per kg of ice frozen",
+     "fails_if": "it gives less than 160 kg per kg of ice"
+    }
+   },
+   {
+    "name": "Concentrate oxygen with a magnet",
+    "phenomenon": "oxygen is paramagnetic",
+    "unit": "Pa",
+    "better": "max",
+    "gives": "0.21*1.9e-6*field^2/(2*4*pi*1e-7)",
+    "rivals": {
+     "molecular sieve": "sieve"
+    },
+    "values": {
+     "field": [
+      2,
+      1,
+      10,
+      "T"
+     ],
+     "sieve": [
+      150000,
+      50000,
+      400000,
+      "Pa, pressure of the cycle of a concentrator, typical"
+     ]
+    },
+    "searched": [
+     "not searched further: it loses by a factor of 100,000"
+    ],
+    "refute": {
+     "measure": "Difference of oxygen between the pole and the outside",
+     "fails_if": "it is below 1 part in 1000"
+    }
+   }
+  ]
+ },
+ "factor": 2.0,
+ "share": 0.9,
+ "uses": [
+  {
+   "name": "Desalinate with the push of ice",
+   "verdict": "rival_wins",
+   "meaning": "the best rival is as good or better in most draws",
+   "value": 8.083832335329342,
+   "best_rival": "solar panel of the same area and reverse osmosis",
+   "rival_value": 1080.0,
+   "gain": 0.007485029940119761,
+   "gain_in_nine_of_ten": [
+    0.001004453431582431,
+    0.058028817299764605
+   ],
+   "draws_that_reach_the_factor": 0.0,
+   "decided_by": [
+    "osmosis",
+    "osmosis_electric",
+    "push"
+   ],
+   "refute": {
+    "measure": "Fresh water per kg of ice frozen",
+    "fails_if": "it gives less than 160 kg per kg of ice"
+   },
+   "searched": [
+    "ice expansion that drives reverse osmosis",
+    "closest: engines that use the expansion of ice, and a fluid heated and cooled that drives reverse osmosis"
+   ]
+  },
+  {
+   "name": "Pump clean air at night without electricity",
+   "verdict": "rival_wins",
+   "meaning": "the best rival is as good or better in most draws",
+   "value": 1.1696842105263159,
+   "best_rival": "solar panel of the same area, fan and filter",
+   "rival_value": 6480.0,
+   "gain": 0.00018050682261208577,
+   "gain_in_nine_of_ten": [
+    2.0415840327192173e-05,
+    0.0018847534285972543
+   ],
+   "draws_that_reach_the_factor": 0.0,
+   "decided_by": [
+    "pore",
+    "drop",
+    "fan"
+   ],
+   "refute": {
+    "measure": "Flow through 1 m2 of aerogel under a clear sky",
+    "fails_if": "it moves less than 1000 m3 in a night"
+   },
+   "searched": [
+    "Knudsen pump driven by radiative sky cooling",
+    "closest: pumps of aerogel heated by the sun or by electricity"
+   ]
+  },
+  {
+   "name": "Concentrate oxygen with a magnet",
+   "verdict": "rival_wins",
+   "meaning": "the best rival is as good or better in most draws",
+   "value": 0.6350282229366624,
+   "best_rival": "molecular sieve",
+   "rival_value": 150000.0,
+   "gain": 4.233521486244416e-06,
+   "gain_in_nine_of_ten": [
+    8.322338958440036e-07,
+    9.489610015687869e-05
+   ],
+   "draws_that_reach_the_factor": 0.0,
+   "decided_by": [
+    "field",
+    "sieve"
+   ],
+   "refute": {
+    "measure": "Difference of oxygen between the pole and the outside",
+    "fails_if": "it is below 1 part in 1000"
+   },
+   "searched": [
+    "not searched further: it loses by a factor of 100,000"
+   ]
+  },
+  {
+   "name": "Set two clocks through a closed steel wall with a vacuum gap",
+   "verdict": "uncertain",
+   "meaning": "better in most draws, but not by enough or not often enough",
+   "value": 30.887782891294535,
+   "best_rival": "two-way magnetic tone",
+   "rival_value": 353.677651315323,
+   "gain": 11.45040589543266,
+   "gain_in_nine_of_ten": [
+    0.7659220876231728,
+    44.97626953337826
+   ],
+   "draws_that_reach_the_factor": 0.7855,
+   "decided_by": [
+    "phase",
+    "fixed",
+    "tone"
+   ],
+   "refute": {
+    "measure": "Two crystals with independent clocks at both sides of two steel plates, a sodium-22 source of 1 MBq, and a cable used only to know the truth",
+    "fails_if": "the time from the photons differs from the cable by more than 180 ps after one hour, or fewer than 150 pairs per second are seen"
+   },
+   "searched": [
+    "clock synchronization with 511 keV annihilation photons or sodium-22",
+    "patents: clocks set by radioactive decays seen by two devices",
+    "link-free synchronization",
+    "closest: cosmic time synchronizer with muons (Tanaka), optical photon pairs, sodium-22 to calibrate PET scanners and to test networks"
+   ]
+  },
+  {
+   "name": "Set two clocks through one steel wall that can be touched",
+   "verdict": "uncertain",
+   "meaning": "better in most draws, but not by enough or not often enough",
+   "value": 30.380794814023933,
+   "best_rival": "two-way ultrasound",
+   "rival_value": 100.0,
+   "gain": 3.2915531213765177,
+   "gain_in_nine_of_ten": [
+    0.441047130359818,
+    30.321306352818024
+   ],
+   "draws_that_reach_the_factor": 0.617,
+   "decided_by": [
+    "asymmetry",
+    "fixed",
+    "wander"
+   ],
+   "refute": {
+    "measure": "The same test with one plate and two transducers glued to it",
+    "fails_if": "ultrasound is as good"
+   },
+   "searched": [
+    "the same"
+   ]
+  }
+ ],
+ "limits": "The gains follow from the formulas and data written in the file. No use has been built, and not finding a proposal does not make it new.",
+ "sha256": "9f69703a838fe695524b3d730c1f609f646e0e5397a4772bdf094fa7908e3bd2"
+}

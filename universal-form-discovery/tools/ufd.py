@@ -74,6 +74,9 @@ TOOLS = {
                       "Compare measurements with the accepted theory: is there behaviour that it does not explain, or is it an instrument, a drift or chance? "
                       "Needs NumPy and SciPy",
                       "candidate deviation with its chance level, never a confirmed discovery", word="VERIFIED:"),
+    "uses": Tool("ufd_uses.py", ("ufd.uses.v1",), "uses.example.json",
+                 "Go from a known phenomenon to new uses: chain effects, and test each use against its best rival with uncertain data",
+                 "consequences of the agent's own formulas and searches", word="VERIFIED:"),
     "loading": Tool("ufd_loading.py", ("ufd.loading.v1",), "vehicle-loading.example.json",
                     "Fill a vehicle with boxes", "checked loading plan, optimal only if it says so", word="VERIFIED:"),
     "representations": Tool("ufd_representations.py", ("ufd.representation-tournament.v1",),

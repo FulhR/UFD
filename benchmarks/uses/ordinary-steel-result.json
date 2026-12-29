@@ -1,0 +1,136 @@
+{
+ "schema": "ufd.uses.v1",
+ "spec": {
+  "schema": "ufd.uses.v1",
+  "about": "Second round, chosen after seeing the first. See benchmarks/USES_PROTOCOL.md",
+  "factor": 2,
+  "share": 0.9,
+  "draws": 20000,
+  "seed": 0,
+  "uses": [
+   {
+    "name": "Set two clocks through a closed wall of ordinary steel with a vacuum gap",
+    "phenomenon": "positron annihilation gives two photons at the same instant",
+    "unit": "ps of error",
+    "better": "min",
+    "assumes": [
+     "no hole, window or cable in the wall",
+     "another slow channel carries the list of arrival times",
+     "both devices of a few centimetres"
+    ],
+    "gives": "sqrt(wander*spread/sqrt(decays*positrons*share) + wander^2/(decays*positrons*share) + fixed^2)",
+    "rivals": {
+     "cosmic muons with the same crystals": "sqrt(wander*muon_spread/sqrt(muons) + wander^2/muons + fixed^2)",
+     "two-way magnetic tone": "phase/(2*pi*tone)*1e12"
+    },
+    "values": {
+     "decays": [
+      1000000.0,
+      300000.0,
+      1000000.0,
+      "decays per second of sodium-22, the most that is exempt from licence in the EU"
+     ],
+     "positrons": [
+      0.9,
+      0.89,
+      0.905,
+      "positrons per decay"
+     ],
+     "wander": [
+      10,
+      1,
+      1000,
+      "ps gained or lost by the clock in one second: from a good to a common crystal oscillator, assumed"
+     ],
+     "spread": [
+      115,
+      60,
+      250,
+      "ps for one pair: 200 ps FWHM published for crystals of this kind, with less light and the scattering simulated"
+     ],
+     "fixed": [
+      30,
+      10,
+      100,
+      "ps of delays of the electronics that change with temperature, assumed, the same for photons and muons"
+     ],
+     "share": [
+      0.000507,
+      0.0002535,
+      0.0006591,
+      "pairs seen per annihilation, benchmarks/uses/annihilation.py, two walls of 1 cm of steel, crystals of 1 cm"
+     ],
+     "muons": [
+      0.00028,
+      0.00014,
+      0.00056,
+      "per second through both crystals: 70 per m2, s and sr, 1 cm2 each, 5 cm apart"
+     ],
+     "muon_spread": [
+      50,
+      20,
+      115,
+      "ps, more light than a photon, assumed"
+     ],
+     "phase": [
+      1e-06,
+      1e-07,
+      1e-05,
+      "radians that the electronics keep between both directions, assumed"
+     ],
+     "tone": [
+      0.5,
+      0.05,
+      3,
+      "Hz at which 2 cm of ordinary steel is one skin depth, relative permeability from about 30 to 2,000"
+     ]
+    },
+    "searched": [
+     "clock synchronization with 511 keV annihilation photons or sodium-22",
+     "patents: clocks set by radioactive decays seen by two devices",
+     "link-free synchronization",
+     "closest: cosmic time synchronizer with muons (Tanaka), optical photon pairs, sodium-22 to calibrate PET scanners and to test networks"
+    ],
+    "refute": {
+     "measure": "Two crystals with independent clocks at both sides of two steel plates, a sodium-22 source of 1 MBq, and a cable used only to know the truth",
+     "fails_if": "the time from the photons differs from the cable by more than 180 ps after one hour, or fewer than 150 pairs per second are seen"
+    }
+   }
+  ]
+ },
+ "factor": 2.0,
+ "share": 0.9,
+ "uses": [
+  {
+   "name": "Set two clocks through a closed wall of ordinary steel with a vacuum gap",
+   "verdict": "worth_testing",
+   "meaning": "beats every rival by the factor asked in enough draws, and the search found nobody who proposed it",
+   "value": 30.887782891294535,
+   "best_rival": "cosmic muons with the same crystals",
+   "rival_value": 622.835108496797,
+   "gain": 20.16444853581051,
+   "gain_in_nine_of_ten": [
+    2.2804285133265334,
+    440.1232634976402
+   ],
+   "draws_that_reach_the_factor": 0.96565,
+   "decided_by": [
+    "wander",
+    "fixed",
+    "muons"
+   ],
+   "refute": {
+    "measure": "Two crystals with independent clocks at both sides of two steel plates, a sodium-22 source of 1 MBq, and a cable used only to know the truth",
+    "fails_if": "the time from the photons differs from the cable by more than 180 ps after one hour, or fewer than 150 pairs per second are seen"
+   },
+   "searched": [
+    "clock synchronization with 511 keV annihilation photons or sodium-22",
+    "patents: clocks set by radioactive decays seen by two devices",
+    "link-free synchronization",
+    "closest: cosmic time synchronizer with muons (Tanaka), optical photon pairs, sodium-22 to calibrate PET scanners and to test networks"
+   ]
+  }
+ ],
+ "limits": "The gains follow from the formulas and data written in the file. No use has been built, and not finding a proposal does not make it new.",
+ "sha256": "f18d8ff0e0f3eaf6f1e0f76ce0f292c28f0c8df469a6e03b65455a5ee0b7047d"
+}
