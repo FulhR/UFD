@@ -1,0 +1,3161 @@
+{
+ "method": "UFD",
+ "seed": 20261229,
+ "rows": [
+  {
+   "index": 0,
+   "case": "anomalous Hall signal",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 170.04058559391177,
+   "verdict": "candidate",
+   "seconds": 0.9973966799999516,
+   "closeness": [
+    0.5060072204263477,
+    0.4160712740426954
+   ],
+   "search": {
+    "corrections": 784,
+    "hypotheses": 201445,
+    "hypotheses_with_shuffled_data": 80779445,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.8781929369053341
+   },
+   "form": {
+    "law": "theory +0.4739*1/(1+(B/1.233)^2)*theory",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     2.1932660458763427
+    ],
+    "leftover": 25.1248715809567
+   },
+   "forms_the_data_cannot_separate": 13,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.10772135966081774
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.5890937778469256,
+    "chance_without_each_one": {
+     "lab 0": 1.5183374902406691e-05,
+     "lab 1": 0.023136724280915517,
+     "lab 2": 2.837040937716091e-06
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 1,
+   "case": "bent scaling",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 173.2505315196042,
+   "verdict": "candidate",
+   "seconds": 1.7895811739999772,
+   "closeness": [
+    0.20658950393978867,
+    0.20478732103969405
+   ],
+   "search": {
+    "corrections": 911,
+    "hypotheses": 206031,
+    "hypotheses_with_shuffled_data": 82618431,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.6811890556375269
+   },
+   "form": {
+    "law": "theory -0.7729*exp(-M/1.184)*theory",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     1.746733810021853,
+     2.5895869203195665
+    ],
+    "leftover": 62.28983254408082
+   },
+   "forms_the_data_cannot_separate": 5,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.04906341450160771
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.9553724401971415,
+    "chance_without_each_one": {
+     "lab 0": 4.6010487027253854e-08,
+     "lab 1": 1.1365181520823459e-07
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 2,
+   "case": "cold radiation",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 151.15963628501248,
+   "verdict": "candidate",
+   "seconds": 10.627305890000002,
+   "closeness": [
+    0.2308706900236453,
+    0.024193117648610724
+   ],
+   "search": {
+    "corrections": 3803,
+    "hypotheses": 5623431,
+    "hypotheses_with_shuffled_data": 2254995831,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.7673441386785185
+   },
+   "form": {
+    "law": "theory -0.4265*f^3",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     0.9830687855879395
+    ],
+    "leftover": 78.28171818743908
+   },
+   "forms_the_data_cannot_separate": 29,
+   "causes": {
+    "drift": {
+     "chance": 0.8021085951429893
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 3,
+   "case": "cold solid",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 186.0514679938857,
+   "verdict": "candidate",
+   "seconds": 0.6172626549999904,
+   "closeness": [
+    0.15778409638304636,
+    0.23941208316448495
+   ],
+   "search": {
+    "corrections": 637,
+    "hypotheses": 67798,
+    "hypotheses_with_shuffled_data": 27186998,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "unseen_gain": 0.6419686042715401
+   },
+   "form": {
+    "law": "theory -4.962*T^(-1)",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     27.157899601617704
+    ],
+    "leftover": 111.76182176893677
+   },
+   "forms_the_data_cannot_separate": 16,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 4,
+   "case": "dense gas",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 63.596453173439144,
+   "verdict": "candidate",
+   "seconds": 11.823841472000026,
+   "closeness": [
+    0.20829210107931878,
+    0.3267655537824779
+   ],
+   "search": {
+    "corrections": 4016,
+    "hypotheses": 6360411,
+    "hypotheses_with_shuffled_data": 2550524811,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.09617053930481267
+   },
+   "form": {
+    "law": "theory -0.6251*exp(-(T*V)/0.4825)*theory",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     7.88855667157776
+    ],
+    "leftover": 100.41589098592017
+   },
+   "forms_the_data_cannot_separate": 33,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.10525478161192293
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.6265074270656379,
+    "chance_without_each_one": {
+     "lab 0": 1.4873327351785421e-09,
+     "lab 1": 3.435993892001945e-11,
+     "lab 2": 1.0336952874824201e-11,
+     "lab 3": 0.000507066911931044
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 5,
+   "case": "electrons in a cold metal",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 48.580683810813774,
+   "verdict": "candidate",
+   "seconds": 1.0099922140000217,
+   "closeness": [
+    0.39809825907460616,
+    0.295813799652346
+   ],
+   "search": {
+    "corrections": 877,
+    "hypotheses": 227005,
+    "hypotheses_with_shuffled_data": 91029005,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "unseen_gain": 0.16820656175726867
+   },
+   "form": {
+    "law": "theory +2.448*log(T)",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     0.0933105729298361
+    ],
+    "leftover": 78.27300141813363
+   },
+   "forms_the_data_cannot_separate": 40,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 6,
+   "case": "fall with drag",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 75.34921591843671,
+   "verdict": "candidate",
+   "seconds": 1.1898996250000664,
+   "closeness": [
+    0.2590635742656508,
+    0.21337728067670073
+   ],
+   "search": {
+    "corrections": 947,
+    "hypotheses": 233850,
+    "hypotheses_with_shuffled_data": 93773850,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.45587704793317385
+   },
+   "form": {
+    "law": "theory -0.0705*t*theory",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     9.896098486326519
+    ],
+    "leftover": 184.5165166235046
+   },
+   "forms_the_data_cannot_separate": 39,
+   "causes": {
+    "drift": {
+     "chance": 0.15476554518386212
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 7,
+   "case": "fast Doppler shift",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 89.06074204043631,
+   "verdict": "candidate",
+   "seconds": 1.2822930490000317,
+   "closeness": [
+    0.2954134465082147,
+    0.28184588646643327
+   ],
+   "search": {
+    "corrections": 961,
+    "hypotheses": 239356,
+    "hypotheses_with_shuffled_data": 95981756,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.5420947925068931
+   },
+   "form": {
+    "law": "theory +1.039*max(0, v-0.1077)*theory",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     0.9939684831467298
+    ],
+    "leftover": 99.45627828801749
+   },
+   "forms_the_data_cannot_separate": 36,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.09702829561955366
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.6397688018931423,
+    "chance_without_each_one": {
+     "lab 0": 1.2153147169410464e-10,
+     "lab 1": 0.0022279680037036523
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 8,
+   "case": "fast particle",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 120.01333198234501,
+   "verdict": "candidate",
+   "seconds": 0.6956387379999569,
+   "closeness": [
+    0.2527246581626555,
+    0.8335670335200842
+   ],
+   "search": {
+    "corrections": 947,
+    "hypotheses": 229773,
+    "hypotheses_with_shuffled_data": 92138973,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "unseen_gain": 0.5339246165611256
+   },
+   "form": {
+    "law": "theory +0.4615*exp(v/0.1208)*theory",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     1.0174465212304453
+    ],
+    "leftover": 107.23416486989171
+   },
+   "forms_the_data_cannot_separate": 12,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 9,
+   "case": "faster sphere in oil",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 94.3776797812962,
+   "verdict": "candidate",
+   "seconds": 13.204019877000064,
+   "closeness": [
+    0.15002131068039817,
+    0.18990985768485774
+   ],
+   "search": {
+    "corrections": 4376,
+    "hypotheses": 7359906,
+    "hypotheses_with_shuffled_data": 2951322306,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.5214435951111089
+   },
+   "form": {
+    "law": "theory -0.5102*1/(1+(v*r)/1.675)*theory",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     37.28006643345141
+    ],
+    "leftover": 104.30436621696893
+   },
+   "forms_the_data_cannot_separate": 22,
+   "causes": {
+    "drift": {
+     "chance": 0.7503501266010377
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 10,
+   "case": "fifth force",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 43.84196029409805,
+   "verdict": "candidate",
+   "seconds": 11.243922623000003,
+   "closeness": [
+    0.47174418646803434,
+    0.40041258639139593
+   ],
+   "search": {
+    "corrections": 4137,
+    "hypotheses": 6471543,
+    "hypotheses_with_shuffled_data": 2595088743,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.5036777406218814
+   },
+   "form": {
+    "law": "theory +0.02269*m^0.5*r^(-1)*theory",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     1.0143795841311845
+    ],
+    "leftover": 154.52906290813823
+   },
+   "forms_the_data_cannot_separate": 27,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.4306009284867187
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.9508531201646059,
+    "chance_without_each_one": {
+     "lab 0": 3.024742173643483e-07,
+     "lab 1": 7.388563765105992e-08,
+     "lab 2": 3.509773452616966e-07,
+     "lab 3": 6.648062803386611e-06
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 11,
+   "case": "flat rotation",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 43.40903081719803,
+   "verdict": "candidate",
+   "seconds": 1.2686016650000056,
+   "closeness": [
+    0.1477942481938798,
+    0.13120083867886903
+   ],
+   "search": {
+    "corrections": 947,
+    "hypotheses": 229773,
+    "hypotheses_with_shuffled_data": 92138973,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.3143631156459181
+   },
+   "form": {
+    "law": "theory +1.085",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     24.354717181537183
+    ],
+    "leftover": 74.09983148449199
+   },
+   "forms_the_data_cannot_separate": 40,
+   "causes": {
+    "drift": {
+     "chance": 0.09957235627956965
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 12,
+   "case": "flattened planet",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 146.63536745306754,
+   "verdict": "candidate",
+   "seconds": 1.2856628380000075,
+   "closeness": [
+    0.11659049140604563,
+    0.02858493523936406
+   ],
+   "search": {
+    "corrections": 938,
+    "hypotheses": 223716,
+    "hypotheses_with_shuffled_data": 89710116,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.4039049844033893
+   },
+   "form": {
+    "law": "theory +0.06508*r^(-2)*theory",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     4.001973452456586
+    ],
+    "leftover": 148.53134391965838
+   },
+   "forms_the_data_cannot_separate": 16,
+   "causes": {
+    "drift": {
+     "chance": 0.8694022840384024
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 13,
+   "case": "heavy atom",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 97.7282319773718,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.3407233759999144,
+   "closeness": null,
+   "search": {
+    "corrections": 860,
+    "hypotheses": 219651,
+    "hypotheses_with_shuffled_data": 88080051,
+    "chance": 0.9303482587064676,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 14,
+   "case": "inhibited enzyme",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 147.77425872151832,
+   "verdict": "candidate",
+   "seconds": 1.3956346749999966,
+   "closeness": [
+    0.14207755581786802,
+    0.2982872855852624
+   ],
+   "search": {
+    "corrections": 766,
+    "hypotheses": 175702,
+    "hypotheses_with_shuffled_data": 70456502,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.6343734308537708
+   },
+   "form": {
+    "law": "theory +13.91*1/(1+S/1.43)*theory",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     2.6338121627388147,
+     3.954360587595881
+    ],
+    "leftover": 37.55268823018916
+   },
+   "forms_the_data_cannot_separate": 7,
+   "causes": {
+    "instrument_effect": {
+     "chance": 5.96228773862949e-05
+    },
+    "drift": {
+     "chance": 0.6684547662614739
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.23857167030055862,
+    "chance_without_each_one": {
+     "lab 0": 1.7195732925875682e-07,
+     "lab 1": 3.4840583680104833e-06,
+     "lab 2": 3.4822018910068115e-10
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 15,
+   "case": "interacting magnets",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 56.714443247800574,
+   "verdict": "candidate",
+   "seconds": 1.1841938350000873,
+   "closeness": [
+    0.09296466175258694,
+    0.13386723038465637
+   ],
+   "search": {
+    "corrections": 944,
+    "hypotheses": 227745,
+    "hypotheses_with_shuffled_data": 91325745,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.22799464035540662
+   },
+   "form": {
+    "law": "theory +2.034*T^(-1)*theory",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     2.953543676959805
+    ],
+    "leftover": 106.6573198015884
+   },
+   "forms_the_data_cannot_separate": 40,
+   "causes": {
+    "drift": {
+     "chance": 0.9839579067952118
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 16,
+   "case": "leaky polarizer",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 46.15558761267536,
+   "verdict": "instrument_effect",
+   "seconds": 0.39513188600005833,
+   "closeness": null,
+   "search": {
+    "corrections": 858,
+    "hypotheses": 173436,
+    "hypotheses_with_shuffled_data": 69547836,
+    "chance": 0.07462686567164178,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 8.061948192089296e-18
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 17,
+   "case": "oxide growth",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 68.62559427559167,
+   "verdict": "candidate",
+   "seconds": 1.4354872820000537,
+   "closeness": [
+    0.21344500817663012,
+    0.265024299984212
+   ],
+   "search": {
+    "corrections": 942,
+    "hypotheses": 226398,
+    "hypotheses_with_shuffled_data": 90785598,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "errors_shared_by_neighbours": 0.26092392888985827,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.4729783552160106
+   },
+   "form": {
+    "law": "theory -1.065*peak(log(t) at 0.01108, width 0.7)",
+    "families": [
+     "peak"
+    ],
+    "constants_refitted": [
+     2.5537152568403796
+    ],
+    "leftover": 61.994698170858186
+   },
+   "forms_the_data_cannot_separate": 21,
+   "causes": {
+    "drift": {
+     "chance": 0.034929468990216365
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 18,
+   "case": "pendulum with large swings",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 158.40206526158326,
+   "verdict": "candidate",
+   "seconds": 7.163395594999997,
+   "closeness": [
+    0.1428116556715572,
+    0.2195683662962357
+   ],
+   "search": {
+    "corrections": 4305,
+    "hypotheses": 7456035,
+    "hypotheses_with_shuffled_data": 2989870035,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "unseen_gain": 0.6506770098336164
+   },
+   "form": {
+    "law": "theory +0.1508*max(0, th-0.6454)*theory",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     2.02675648937518
+    ],
+    "leftover": 61.550284069387146
+   },
+   "forms_the_data_cannot_separate": 25,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 19,
+   "case": "phonon scattering",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 87.57341563887384,
+   "verdict": "candidate",
+   "seconds": 1.1923528160000387,
+   "closeness": [
+    0.19130784903713055,
+    0.06933879478210636
+   ],
+   "search": {
+    "corrections": 876,
+    "hypotheses": 226332,
+    "hypotheses_with_shuffled_data": 90759132,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.8712127990671694
+   },
+   "form": {
+    "law": "theory -0.0722*T^0.667*theory",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     5.06665060263695
+    ],
+    "leftover": 36.55775686775065
+   },
+   "forms_the_data_cannot_separate": 24,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.827827166797082
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.9837243105021436,
+    "chance_without_each_one": {
+     "lab 0": 4.399710004064861e-08,
+     "lab 1": 3.225819091052303e-07,
+     "lab 2": 3.389850179299446e-08,
+     "lab 3": 5.910819222692896e-05
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 20,
+   "case": "quantum defect",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 48.86245430064148,
+   "verdict": "candidate",
+   "seconds": 0.9606700540000475,
+   "closeness": [
+    0.3108015002822672,
+    0.4118404211191115
+   ],
+   "search": {
+    "corrections": 921,
+    "hypotheses": 220374,
+    "hypotheses_with_shuffled_data": 88369974,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.13791775130210926
+   },
+   "form": {
+    "law": "theory +0.9355*n^(-2)*theory",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     14.128442725127451
+    ],
+    "leftover": 91.69037833058812
+   },
+   "forms_the_data_cannot_separate": 48,
+   "causes": {
+    "drift": {
+     "chance": 0.7100486419253376
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 21,
+   "case": "quantum oscillation",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 159.04120860240772,
+   "verdict": "candidate",
+   "seconds": 1.1896941619999097,
+   "closeness": [
+    0.07594858818097415,
+    0.14056303813690055
+   ],
+   "search": {
+    "corrections": 463,
+    "hypotheses": 57754,
+    "hypotheses_with_shuffled_data": 23159354,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "unseen_gain": 0.8356455371010119
+   },
+   "form": {
+    "law": "theory +0.124*sin(1/B with phase 2.13 at the lowest value, period 0.02221)",
+    "families": [
+     "wave"
+    ],
+    "constants_refitted": [
+     4.980702224316962,
+     0.40185299351021614
+    ],
+    "leftover": 90.9236117946911
+   },
+   "forms_the_data_cannot_separate": 2,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 22,
+   "case": "radiation and contact",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 83.19064469871356,
+   "verdict": "candidate",
+   "seconds": 1.3770589089999703,
+   "closeness": [
+    0.8767197374353197,
+    0.7024005474085546
+   ],
+   "search": {
+    "corrections": 640,
+    "hypotheses": 106210,
+    "hypotheses_with_shuffled_data": 42590210,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.7327871449007579
+   },
+   "form": {
+    "law": "theory +1.658*exp(-T/0.3432)*theory",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     1.5953825804448616
+    ],
+    "leftover": 61.60985685905856
+   },
+   "forms_the_data_cannot_separate": 15,
+   "causes": {
+    "instrument_effect": {
+     "chance": 6.631298229769751e-11
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.9118434987085771,
+    "chance_without_each_one": {
+     "lab 0": 0.0071433523184944074,
+     "lab 1": 0.022834431753129374,
+     "lab 2": 0.0020191589914273235
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 23,
+   "case": "relaxing gas",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 44.57202103631608,
+   "verdict": "candidate",
+   "seconds": 5.654677962000051,
+   "closeness": [
+    0.31486066109151656,
+    0.3575213397243007
+   ],
+   "search": {
+    "corrections": 3362,
+    "hypotheses": 4800615,
+    "hypotheses_with_shuffled_data": 1925046615,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "unseen_gain": 0.44394207020582377
+   },
+   "form": {
+    "law": "theory -11.89*exp(-(T*f)/1334)",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     20.72168326086666
+    ],
+    "leftover": 46.10521095614586
+   },
+   "forms_the_data_cannot_separate": 60,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 24,
+   "case": "resonance on a background",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 41.50270719826579,
+   "verdict": "candidate",
+   "seconds": 0.8359491179999168,
+   "closeness": [
+    0.28197277886643485,
+    0.19011030364943324
+   ],
+   "search": {
+    "corrections": 920,
+    "hypotheses": 211845,
+    "hypotheses_with_shuffled_data": 84949845,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "unseen_gain": 0.4015716805837318
+   },
+   "form": {
+    "law": "theory +7.775*peak(log(m) at 1.624, width 0.0832)",
+    "families": [
+     "peak"
+    ],
+    "constants_refitted": [
+     97.3951724551404,
+     3.041656753551678
+    ],
+    "leftover": 63.18706270172044
+   },
+   "forms_the_data_cannot_separate": 4,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 25,
+   "case": "salt activity",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 138.0974856966818,
+   "verdict": "candidate",
+   "seconds": 10.380250301999922,
+   "closeness": [
+    0.26069875206331444,
+    1.1001003617824188
+   ],
+   "search": {
+    "corrections": 3388,
+    "hypotheses": 4610518,
+    "hypotheses_with_shuffled_data": 1848817718,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.6657189699432249
+   },
+   "form": {
+    "law": "theory -0.006701*T^2*c",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     0.08107548985068441,
+     4.909917139631173
+    ],
+    "leftover": 40.425787117044784
+   },
+   "forms_the_data_cannot_separate": 35,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.384891403934427
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.1483560296825248,
+    "chance_without_each_one": {
+     "lab 0": 5.204667216250881e-15,
+     "lab 1": 1.6795586428064682e-12,
+     "lab 2": 1.0562668976732283e-12
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 26,
+   "case": "saturating magnet",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 193.60841668270083,
+   "verdict": "candidate",
+   "seconds": 10.016371306999986,
+   "closeness": [
+    0.15251255802727848,
+    0.10919279212141368
+   ],
+   "search": {
+    "corrections": 3982,
+    "hypotheses": 6239728,
+    "hypotheses_with_shuffled_data": 2502130928,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.5152016818057716
+   },
+   "form": {
+    "law": "theory +4.007*exp(-((B/T)/1.933)^2)*theory",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     0.19536492535342662
+    ],
+    "leftover": 331.17689038477465
+   },
+   "forms_the_data_cannot_separate": 49,
+   "causes": {
+    "drift": {
+     "chance": 0.7569325709649559
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 27,
+   "case": "screened charge",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 82.10325415429213,
+   "verdict": "candidate",
+   "seconds": 1.13479225399999,
+   "closeness": [
+    0.13512292470558313,
+    0.493544876881409
+   ],
+   "search": {
+    "corrections": 922,
+    "hypotheses": 225037,
+    "hypotheses_with_shuffled_data": 90239837,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.3254185014723012
+   },
+   "form": {
+    "law": "theory -0.03884*exp(-r/4.126)",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     0.9995329507572498
+    ],
+    "leftover": 62.78918452374814
+   },
+   "forms_the_data_cannot_separate": 44,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.24609855294758
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.34406268947714735,
+    "chance_without_each_one": {
+     "lab 0": 0.854555365100721,
+     "lab 1": 0.04741389657283954
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": false
+   }
+  },
+  {
+   "index": 28,
+   "case": "slipping wall",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 72.00275649205184,
+   "verdict": "candidate",
+   "seconds": 11.699741386000028,
+   "closeness": [
+    0.2548297239497056,
+    0.33776602833310687
+   ],
+   "search": {
+    "corrections": 3859,
+    "hypotheses": 5812795,
+    "hypotheses_with_shuffled_data": 2330930795,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.8821666195134011
+   },
+   "form": {
+    "law": "theory +0.5136*exp(-r/0.3866)*theory",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     1.0839554972159278
+    ],
+    "leftover": 53.455693567698724
+   },
+   "forms_the_data_cannot_separate": 27,
+   "causes": {
+    "drift": {
+     "chance": 0.04103969363101444
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 29,
+   "case": "slow clocks",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 61.037113927686356,
+   "verdict": "candidate",
+   "seconds": 0.9112839709999889,
+   "closeness": [
+    0.3559069082694697,
+    0.7812210250244981
+   ],
+   "search": {
+    "corrections": 644,
+    "hypotheses": 70395,
+    "hypotheses_with_shuffled_data": 28228395,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.16006864606451243
+   },
+   "form": {
+    "law": "theory +1.546*max(0, v-0.2034)",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     2.1762502323408417
+    ],
+    "leftover": 36.69125748116579
+   },
+   "forms_the_data_cannot_separate": 40,
+   "causes": {
+    "drift": {
+     "chance": 0.08187175802378908
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 30,
+   "case": "spread central mass",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 84.56495026732,
+   "verdict": "candidate",
+   "seconds": 0.9487287150000157,
+   "closeness": [
+    0.3628689924048317,
+    0.4271605495277187
+   ],
+   "search": {
+    "corrections": 754,
+    "hypotheses": 197632,
+    "hypotheses_with_shuffled_data": 79250432,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.5016969401009852
+   },
+   "form": {
+    "law": "theory -0.004307*r^3",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     0.963773370695481
+    ],
+    "leftover": 29.175676782676476
+   },
+   "forms_the_data_cannot_separate": 40,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.20089133051295197
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.9043025622375356,
+    "chance_without_each_one": {
+     "lab 0": 0.0002994626267947839,
+     "lab 1": 0.04520261536853653
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 31,
+   "case": "start of superconductivity",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 113.04324538326763,
+   "verdict": "theory_enough",
+   "seconds": 0.3472683310000093,
+   "closeness": null,
+   "search": {
+    "corrections": 785,
+    "hypotheses": 194538,
+    "hypotheses_with_shuffled_data": 78009738,
+    "chance": 0.18407960199004975,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 32,
+   "case": "stiffening spring",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 172.04597413580336,
+   "verdict": "candidate",
+   "seconds": 0.7950934250000046,
+   "closeness": [
+    0.21241331583030354,
+    0.7425520861491165
+   ],
+   "search": {
+    "corrections": 882,
+    "hypotheses": 230385,
+    "hypotheses_with_shuffled_data": 92384385,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "unseen_gain": 0.7778660674980501
+   },
+   "form": {
+    "law": "theory +0.721*exp(x/0.5893)*theory",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     4.896830718260751
+    ],
+    "leftover": 46.57053090267275
+   },
+   "forms_the_data_cannot_separate": 9,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 33,
+   "case": "stray light",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 160.32109210445924,
+   "verdict": "candidate",
+   "seconds": 0.8901838530000532,
+   "closeness": [
+    0.16331732007682806,
+    0.6113012570999169
+   ],
+   "search": {
+    "corrections": 843,
+    "hypotheses": 220296,
+    "hypotheses_with_shuffled_data": 88338696,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.753781777166364
+   },
+   "form": {
+    "law": "theory -0.2866*exp(c/0.4162)",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     0.9896272358490162
+    ],
+    "leftover": 39.28224427422216
+   },
+   "forms_the_data_cannot_separate": 12,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.647920301028402
+    },
+    "drift": {
+     "chance": 0.8297946944749652
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.8806068443522915,
+    "chance_without_each_one": {
+     "lab 0": 1.294317729844808e-07,
+     "lab 1": 1.5658316793597816e-06
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 34,
+   "case": "surface tension",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 92.44205356451029,
+   "verdict": "candidate",
+   "seconds": 1.176084936000052,
+   "closeness": [
+    0.21785221818816491,
+    0.4812711239266016
+   ],
+   "search": {
+    "corrections": 904,
+    "hypotheses": 201565,
+    "hypotheses_with_shuffled_data": 80827565,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.3795458848186628
+   },
+   "form": {
+    "law": "theory +29.67*1/(1+(T/174.1)^2)",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     61.1471508815316,
+     0.1732031486650979
+    ],
+    "leftover": 86.16903446550826
+   },
+   "forms_the_data_cannot_separate": 26,
+   "causes": {
+    "instrument_effect": {
+     "chance": 2.128732581963364e-05
+    },
+    "drift": {
+     "chance": 0.314162784251476
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.9222230764308186,
+    "chance_without_each_one": {
+     "lab 0": 2.8887084852552084e-08,
+     "lab 1": 1.3240679075648612e-10
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": true
+   }
+  },
+  {
+   "index": 35,
+   "case": "tunnelling reaction",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 113.4578593569949,
+   "verdict": "candidate",
+   "seconds": 1.8582170820000101,
+   "closeness": [
+    0.8436192678805834,
+    0.05243261155501438
+   ],
+   "search": {
+    "corrections": 621,
+    "hypotheses": 97641,
+    "hypotheses_with_shuffled_data": 39154041,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.8542051610995537
+   },
+   "form": {
+    "law": "theory +6.49*exp(-T/0.1013)*theory",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     44.51975170735303,
+     5.644445746801436
+    ],
+    "leftover": 71.15251320242028
+   },
+   "forms_the_data_cannot_separate": 6,
+   "causes": {
+    "instrument_effect": {
+     "chance": 2.795357970171859e-22
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.2514252086229939,
+    "chance_without_each_one": {
+     "lab 0": 0.13856784109442535,
+     "lab 1": 0.1084238555767365,
+     "lab 2": 0.34409693637558564
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": false
+   }
+  },
+  {
+   "index": 36,
+   "case": "two decays",
+   "deviation": true,
+   "kind": "one instrument",
+   "strength": 50.563656459543935,
+   "verdict": "candidate",
+   "seconds": 1.493507935000025,
+   "closeness": [
+    0.23356943983392506,
+    0.3181357280842208
+   ],
+   "search": {
+    "corrections": 909,
+    "hypotheses": 204750,
+    "hypotheses_with_shuffled_data": 82104750,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "unseen_gain": 0.12827996563374944
+   },
+   "form": {
+    "law": "theory +2.031*exp(-t/5.347)",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     7.556279171069233,
+     1.848508355944279
+    ],
+    "leftover": 145.08110819626364
+   },
+   "forms_the_data_cannot_separate": 36,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 37,
+   "case": "vanishing neutrinos",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 64.3243062421717,
+   "verdict": "instrument_effect",
+   "seconds": 4.647384993999935,
+   "closeness": null,
+   "search": {
+    "corrections": 3543,
+    "hypotheses": 5163621,
+    "hypotheses_with_shuffled_data": 2070612021,
+    "chance": 0.01990049751243781,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 5.509020645982444e-07
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 38,
+   "case": "wide capillary",
+   "deviation": true,
+   "kind": "several instruments",
+   "strength": 53.074125334777996,
+   "verdict": "candidate",
+   "seconds": 0.9245031080000672,
+   "closeness": [
+    0.20429985305363565,
+    0.2871816819226956
+   ],
+   "search": {
+    "corrections": 948,
+    "hypotheses": 230451,
+    "hypotheses_with_shuffled_data": 92410851,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.37175610996645814
+   },
+   "form": {
+    "law": "theory -1.123",
+    "families": [
+     "power"
+    ],
+    "constants_refitted": [
+     15.711872916639466
+    ],
+    "leftover": 77.73308408028053
+   },
+   "forms_the_data_cannot_separate": 40,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.7900678526319649
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 1.0,
+    "chance_without_each_one": {
+     "lab 0": 1.0,
+     "lab 1": 1.0
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": false
+   }
+  },
+  {
+   "index": 39,
+   "case": "wire that heats up",
+   "deviation": true,
+   "kind": "several instruments with gains",
+   "strength": 53.691144999514805,
+   "verdict": "instrument_effect",
+   "seconds": 0.40739601899997524,
+   "closeness": null,
+   "search": {
+    "corrections": 964,
+    "hypotheses": 241435,
+    "hypotheses_with_shuffled_data": 96815435,
+    "chance": 0.04975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 3.1914389421864265e-35
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 40,
+   "case": "plain: flattened planet",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 69.22503444692148,
+   "verdict": "theory_enough",
+   "seconds": 0.31274384400001054,
+   "closeness": null,
+   "search": {
+    "corrections": 780,
+    "hypotheses": 206541,
+    "hypotheses_with_shuffled_data": 82822941,
+    "chance": 0.36318407960199006,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 41,
+   "case": "plain: flattened planet",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 53.78765280874397,
+   "verdict": "theory_enough",
+   "seconds": 0.3215930619999199,
+   "closeness": null,
+   "search": {
+    "corrections": 878,
+    "hypotheses": 211803,
+    "hypotheses_with_shuffled_data": 84933003,
+    "chance": 0.5522388059701493,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.8817984771001539
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 42,
+   "case": "plain: pendulum with large swings",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 43.81291573287593,
+   "verdict": "theory_enough",
+   "seconds": 3.916217619000008,
+   "closeness": null,
+   "search": {
+    "corrections": 4041,
+    "hypotheses": 6999711,
+    "hypotheses_with_shuffled_data": 2806884111,
+    "chance": 0.11442786069651742,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 43,
+   "case": "plain: quantum oscillation",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 123.67221893956514,
+   "verdict": "theory_enough",
+   "seconds": 0.22311906199990972,
+   "closeness": null,
+   "search": {
+    "corrections": 510,
+    "hypotheses": 64413,
+    "hypotheses_with_shuffled_data": 25829613,
+    "chance": 0.3333333333333333,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.4515966872856195
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 44,
+   "case": "plain: pendulum with large swings",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 74.25383274679936,
+   "verdict": "theory_enough",
+   "seconds": 6.023228950999965,
+   "closeness": null,
+   "search": {
+    "corrections": 4347,
+    "hypotheses": 7525728,
+    "hypotheses_with_shuffled_data": 3017816928,
+    "chance": 0.5771144278606966,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.8984986409117733
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 45,
+   "case": "plain: fall with drag",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 194.03163158381514,
+   "verdict": "theory_enough",
+   "seconds": 0.30754489399998874,
+   "closeness": null,
+   "search": {
+    "corrections": 829,
+    "hypotheses": 211105,
+    "hypotheses_with_shuffled_data": 84653105,
+    "chance": 0.15422885572139303,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 46,
+   "case": "plain: wire that heats up",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 52.84741477475186,
+   "verdict": "theory_enough",
+   "seconds": 0.34205734800002574,
+   "closeness": null,
+   "search": {
+    "corrections": 958,
+    "hypotheses": 237286,
+    "hypotheses_with_shuffled_data": 95151686,
+    "chance": 0.5621890547263682,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.1226731186826739
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 47,
+   "case": "plain: anomalous Hall signal",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 106.10957690501463,
+   "verdict": "theory_enough",
+   "seconds": 0.33853138999995736,
+   "closeness": null,
+   "search": {
+    "corrections": 960,
+    "hypotheses": 238665,
+    "hypotheses_with_shuffled_data": 95704665,
+    "chance": 0.7711442786069652,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 48,
+   "case": "plain: cold solid",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 144.85351056480462,
+   "verdict": "theory_enough",
+   "seconds": 0.16095921499993437,
+   "closeness": null,
+   "search": {
+    "corrections": 526,
+    "hypotheses": 62302,
+    "hypotheses_with_shuffled_data": 24983102,
+    "chance": 0.9950248756218906,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.9413502698769631
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 49,
+   "case": "plain: fast particle",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 163.93575542576053,
+   "verdict": "theory_enough",
+   "seconds": 0.33113079700001435,
+   "closeness": null,
+   "search": {
+    "corrections": 879,
+    "hypotheses": 224325,
+    "hypotheses_with_shuffled_data": 89954325,
+    "chance": 0.8109452736318408,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 50,
+   "case": "plain: salt activity",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 51.78934452230034,
+   "verdict": "theory_enough",
+   "seconds": 3.137549562000004,
+   "closeness": null,
+   "search": {
+    "corrections": 3476,
+    "hypotheses": 4856646,
+    "hypotheses_with_shuffled_data": 1947515046,
+    "chance": 0.9253731343283582,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 51,
+   "case": "plain: wide capillary",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 71.45184061969852,
+   "verdict": "theory_enough",
+   "seconds": 0.387606323,
+   "closeness": null,
+   "search": {
+    "corrections": 951,
+    "hypotheses": 232491,
+    "hypotheses_with_shuffled_data": 93228891,
+    "chance": 0.8805970149253731,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.8337047045090603
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 52,
+   "case": "plain: flattened planet",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 43.005948366183866,
+   "verdict": "theory_enough",
+   "seconds": 0.36722140599999875,
+   "closeness": null,
+   "search": {
+    "corrections": 942,
+    "hypotheses": 226398,
+    "hypotheses_with_shuffled_data": 90785598,
+    "chance": 0.900497512437811,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.7697285147430623
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 53,
+   "case": "plain: flattened planet",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 41.32516277933144,
+   "verdict": "theory_enough",
+   "seconds": 0.356967716999975,
+   "closeness": null,
+   "search": {
+    "corrections": 892,
+    "hypotheses": 217045,
+    "hypotheses_with_shuffled_data": 87035045,
+    "chance": 0.4228855721393035,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.2536341259018665
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 54,
+   "case": "plain: heavy atom",
+   "deviation": false,
+   "kind": "plain",
+   "strength": 156.32182209088822,
+   "verdict": "theory_enough",
+   "seconds": 0.2622925470000155,
+   "closeness": null,
+   "search": {
+    "corrections": 933,
+    "hypotheses": 224379,
+    "hypotheses_with_shuffled_data": 89975979,
+    "chance": 0.30845771144278605,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.7091805958939255
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 55,
+   "case": "rare large errors: slipping wall",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 94.00161411287041,
+   "verdict": "unexplained_scatter",
+   "seconds": 5.7144776060000595,
+   "closeness": null,
+   "search": {
+    "corrections": 3906,
+    "hypotheses": 5974146,
+    "hypotheses_with_shuffled_data": 2395632546,
+    "chance": 0.05472636815920398,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 56,
+   "case": "rare large errors: stiffening spring",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 79.4625576815318,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.34574284099994657,
+   "closeness": null,
+   "search": {
+    "corrections": 830,
+    "hypotheses": 211755,
+    "hypotheses_with_shuffled_data": 84913755,
+    "chance": 0.5870646766169154,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 57,
+   "case": "rare large errors: relaxing gas",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 79.86097024510661,
+   "verdict": "unexplained_scatter",
+   "seconds": 3.3533841720000055,
+   "closeness": null,
+   "search": {
+    "corrections": 3557,
+    "hypotheses": 5112363,
+    "hypotheses_with_shuffled_data": 2050057563,
+    "chance": 1.0,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 58,
+   "case": "rare large errors: stiffening spring",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 52.12377876119991,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.24241413900006137,
+   "closeness": null,
+   "search": {
+    "corrections": 943,
+    "hypotheses": 235213,
+    "hypotheses_with_shuffled_data": 94320413,
+    "chance": 0.07960199004975124,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 59,
+   "case": "rare large errors: inhibited enzyme",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 87.6782362721863,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.3298518569999942,
+   "closeness": null,
+   "search": {
+    "corrections": 901,
+    "hypotheses": 199666,
+    "hypotheses_with_shuffled_data": 80066066,
+    "chance": 0.8208955223880597,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 60,
+   "case": "rare large errors: two decays",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 85.91064362214506,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.31789736500002164,
+   "closeness": null,
+   "search": {
+    "corrections": 909,
+    "hypotheses": 204750,
+    "hypotheses_with_shuffled_data": 82104750,
+    "chance": 0.6069651741293532,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 61,
+   "case": "rare large errors: vanishing neutrinos",
+   "deviation": false,
+   "kind": "rare large errors",
+   "strength": 83.5106339996704,
+   "verdict": "unexplained_scatter",
+   "seconds": 3.6050962059999847,
+   "closeness": null,
+   "search": {
+    "corrections": 3551,
+    "hypotheses": 5318981,
+    "hypotheses_with_shuffled_data": 2132911381,
+    "chance": 0.24875621890547264,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 62,
+   "case": "errors understated: pendulum with large swings",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 132.8419628059777,
+   "verdict": "unexplained_scatter",
+   "seconds": 1.9430165300000226,
+   "closeness": null,
+   "search": {
+    "corrections": 4342,
+    "hypotheses": 7413667,
+    "hypotheses_with_shuffled_data": 2972880467,
+    "chance": 0.46766169154228854,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 63,
+   "case": "errors understated: leaky polarizer",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 192.3770354692136,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.47464761399999134,
+   "closeness": null,
+   "search": {
+    "corrections": 886,
+    "hypotheses": 190306,
+    "hypotheses_with_shuffled_data": 76312706,
+    "chance": 0.7611940298507462,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 64,
+   "case": "errors understated: heavy atom",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 97.92480244194151,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.39098167400004513,
+   "closeness": null,
+   "search": {
+    "corrections": 923,
+    "hypotheses": 229749,
+    "hypotheses_with_shuffled_data": 92129349,
+    "chance": 0.9950248756218906,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 65,
+   "case": "errors understated: vanishing neutrinos",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 63.09135390152739,
+   "verdict": "unexplained_scatter",
+   "seconds": 3.43675415000007,
+   "closeness": null,
+   "search": {
+    "corrections": 3528,
+    "hypotheses": 5179681,
+    "hypotheses_with_shuffled_data": 2077052081,
+    "chance": 0.9203980099502488,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 66,
+   "case": "errors understated: spread central mass",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 56.79393701224379,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.24620420299993384,
+   "closeness": null,
+   "search": {
+    "corrections": 950,
+    "hypotheses": 231810,
+    "hypotheses_with_shuffled_data": 92955810,
+    "chance": 0.6318407960199005,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 67,
+   "case": "errors understated: quantum defect",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 150.8202622695625,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.266808926000067,
+   "closeness": null,
+   "search": {
+    "corrections": 883,
+    "hypotheses": 227011,
+    "hypotheses_with_shuffled_data": 91031411,
+    "chance": 0.48258706467661694,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 68,
+   "case": "errors understated: stiffening spring",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 85.08552750051606,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.3487272940000139,
+   "closeness": null,
+   "search": {
+    "corrections": 968,
+    "hypotheses": 244221,
+    "hypotheses_with_shuffled_data": 97932621,
+    "chance": 0.29850746268656714,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 69,
+   "case": "errors understated: wire that heats up",
+   "deviation": false,
+   "kind": "errors understated",
+   "strength": 162.94303966260597,
+   "verdict": "unexplained_scatter",
+   "seconds": 0.30972026200004166,
+   "closeness": null,
+   "search": {
+    "corrections": 953,
+    "hypotheses": 233856,
+    "hypotheses_with_shuffled_data": 93776256,
+    "chance": 0.13432835820895522,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": null,
+   "groups": null
+  },
+  {
+   "index": 70,
+   "case": "offset or gain of an instrument: start of superconductivity",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 120.62543749520302,
+   "verdict": "instrument_effect",
+   "seconds": 0.25027430900001946,
+   "closeness": null,
+   "search": {
+    "corrections": 831,
+    "hypotheses": 157911,
+    "hypotheses_with_shuffled_data": 63322311,
+    "chance": 0.23880597014925373,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 1.8510395446964825e-12
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 71,
+   "case": "offset or gain of an instrument: oxide growth",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 55.014977903176415,
+   "verdict": "instrument_effect",
+   "seconds": 0.2670294259999082,
+   "closeness": null,
+   "search": {
+    "corrections": 967,
+    "hypotheses": 243523,
+    "hypotheses_with_shuffled_data": 97652723,
+    "chance": 0.23880597014925373,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 3.078741474608102e-06
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 72,
+   "case": "offset or gain of an instrument: stiffening spring",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 61.195371757878,
+   "verdict": "instrument_effect",
+   "seconds": 0.32334980899997845,
+   "closeness": null,
+   "search": {
+    "corrections": 870,
+    "hypotheses": 222315,
+    "hypotheses_with_shuffled_data": 89148315,
+    "chance": 0.1691542288557214,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 3.9024517465754057e-07
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 73,
+   "case": "offset or gain of an instrument: leaky polarizer",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 164.49458465596547,
+   "verdict": "instrument_effect",
+   "seconds": 0.566371858000025,
+   "closeness": null,
+   "search": {
+    "corrections": 841,
+    "hypotheses": 163576,
+    "hypotheses_with_shuffled_data": 65593976,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.06467661691542288
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 1.231113833617121e-14
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 74,
+   "case": "offset or gain of an instrument: anomalous Hall signal",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 199.2763287342454,
+   "verdict": "instrument_effect",
+   "seconds": 0.461660482999946,
+   "closeness": null,
+   "search": {
+    "corrections": 929,
+    "hypotheses": 217740,
+    "hypotheses_with_shuffled_data": 87313740,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.4975124378109453
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 1.6813554977964514e-16
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 75,
+   "case": "offset or gain of an instrument: wire that heats up",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 169.24919221354315,
+   "verdict": "instrument_effect",
+   "seconds": 0.6585806289999709,
+   "closeness": null,
+   "search": {
+    "corrections": 956,
+    "hypotheses": 235911,
+    "hypotheses_with_shuffled_data": 94600311,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.25870646766169153
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 3.056507983565881e-19
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 76,
+   "case": "offset or gain of an instrument: interacting magnets",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 151.1895614349707,
+   "verdict": "instrument_effect",
+   "seconds": 0.31257868099999087,
+   "closeness": null,
+   "search": {
+    "corrections": 899,
+    "hypotheses": 221679,
+    "hypotheses_with_shuffled_data": 88893279,
+    "chance": 0.1691542288557214,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 4.0897193079065927e-13
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 77,
+   "case": "offset or gain of an instrument: fast Doppler shift",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 74.54226039166474,
+   "verdict": "instrument_effect",
+   "seconds": 0.348028637000084,
+   "closeness": null,
+   "search": {
+    "corrections": 922,
+    "hypotheses": 221038,
+    "hypotheses_with_shuffled_data": 88636238,
+    "chance": 0.04975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 3.2852184118092474e-08
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 78,
+   "case": "offset or gain of an instrument: vanishing neutrinos",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 59.77158275790093,
+   "verdict": "candidate",
+   "seconds": 3.4204327750001084,
+   "closeness": null,
+   "search": {
+    "corrections": 3750,
+    "hypotheses": 5447100,
+    "hypotheses_with_shuffled_data": 2184287100,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.15612633024472633
+   },
+   "form": {
+    "law": "theory +0.08992*step(E > 3.696)",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     99.61162110664364
+    ],
+    "leftover": 107.71776082319482
+   },
+   "forms_the_data_cannot_separate": 6,
+   "causes": {
+    "instrument_effect": {
+     "chance": 4.2249015594296254e-08
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.7339505147361858,
+    "chance_without_each_one": {
+     "lab 0": 1.0,
+     "lab 1": 0.006891107486319047,
+     "lab 2": 0.016037415411662478
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": false
+   }
+  },
+  {
+   "index": 79,
+   "case": "offset or gain of an instrument: stiffening spring",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 112.22990027872797,
+   "verdict": "instrument_effect",
+   "seconds": 0.33459670299998834,
+   "closeness": null,
+   "search": {
+    "corrections": 795,
+    "hypotheses": 208485,
+    "hypotheses_with_shuffled_data": 83602485,
+    "chance": 0.21890547263681592,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 3.088823919696178e-09
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 80,
+   "case": "offset or gain of an instrument: cold solid",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 97.29139728282213,
+   "verdict": "instrument_effect",
+   "seconds": 0.1928321990000086,
+   "closeness": null,
+   "search": {
+    "corrections": 587,
+    "hypotheses": 67017,
+    "hypotheses_with_shuffled_data": 26873817,
+    "chance": 0.5771144278606966,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 1.8334337839738437e-07
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 81,
+   "case": "offset or gain of an instrument: two decays",
+   "deviation": false,
+   "kind": "offset or gain of an instrument",
+   "strength": 151.04183199032502,
+   "verdict": "instrument_effect",
+   "seconds": 0.5539144120000401,
+   "closeness": null,
+   "search": {
+    "corrections": 785,
+    "hypotheses": 176313,
+    "hypotheses_with_shuffled_data": 70701513,
+    "chance": 0.004975124378109453,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.6567164179104478
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 2.4029007020479564e-09
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 82,
+   "case": "one bent instrument: anomalous Hall signal",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 103.23121104773415,
+   "verdict": "instrument_effect",
+   "seconds": 0.23313336900002923,
+   "closeness": null,
+   "search": {
+    "corrections": 836,
+    "hypotheses": 211761,
+    "hypotheses_with_shuffled_data": 84916161,
+    "chance": 0.6069651741293532,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 5.76514023652083e-10
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 83,
+   "case": "one bent instrument: pendulum with large swings",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 52.820633056170685,
+   "verdict": "theory_enough",
+   "seconds": 6.3178294749999395,
+   "closeness": null,
+   "search": {
+    "corrections": 4007,
+    "hypotheses": 6917628,
+    "hypotheses_with_shuffled_data": 2773968828,
+    "chance": 0.5373134328358209,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.31544649743460335
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 84,
+   "case": "one bent instrument: stiffening spring",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 194.22737733605635,
+   "verdict": "instrument_effect",
+   "seconds": 0.3263498510000318,
+   "closeness": null,
+   "search": {
+    "corrections": 924,
+    "hypotheses": 230427,
+    "hypotheses_with_shuffled_data": 92401227,
+    "chance": 0.21393034825870647,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 7.744194565726841e-08
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 85,
+   "case": "one bent instrument: slow clocks",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 118.54365258869812,
+   "verdict": "instrument_effect",
+   "seconds": 0.19860080499995547,
+   "closeness": null,
+   "search": {
+    "corrections": 505,
+    "hypotheses": 59158,
+    "hypotheses_with_shuffled_data": 23722358,
+    "chance": 0.21890547263681592,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 5.061563434808383e-06
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 86,
+   "case": "one bent instrument: quantum oscillation",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 50.77351985450361,
+   "verdict": "instrument_effect",
+   "seconds": 0.17993815099998756,
+   "closeness": null,
+   "search": {
+    "corrections": 444,
+    "hypotheses": 65064,
+    "hypotheses_with_shuffled_data": 26090664,
+    "chance": 0.8258706467661692,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.0031759543048039624
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 87,
+   "case": "one bent instrument: relaxing gas",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 61.55357949714548,
+   "verdict": "instrument_effect",
+   "seconds": 3.9554629479999903,
+   "closeness": null,
+   "search": {
+    "corrections": 3552,
+    "hypotheses": 5096388,
+    "hypotheses_with_shuffled_data": 2043651588,
+    "chance": 0.4577114427860697,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 6.26227695486898e-06
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 88,
+   "case": "one bent instrument: vanishing neutrinos",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 68.94821673913266,
+   "verdict": "instrument_effect",
+   "seconds": 7.50035371599995,
+   "closeness": null,
+   "search": {
+    "corrections": 3762,
+    "hypotheses": 5486778,
+    "hypotheses_with_shuffled_data": 2200197978,
+    "chance": 0.009950248756218905,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.09950248756218906
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 3.4710052299028017e-06
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 89,
+   "case": "one bent instrument: quantum defect",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 137.69497744031213,
+   "verdict": "candidate",
+   "seconds": 0.8465328319999799,
+   "closeness": null,
+   "search": {
+    "corrections": 797,
+    "hypotheses": 202092,
+    "hypotheses_with_shuffled_data": 81038892,
+    "chance": 0.009950248756218905,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "chance_after_the_instruments": 0.004975124378109453,
+    "unseen_gain": 0.5467285172462997
+   },
+   "form": {
+    "law": "theory +0.003831*exp(n/11.82)",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     13.59068599324009
+    ],
+    "leftover": 51.37020239272197
+   },
+   "forms_the_data_cannot_separate": 22,
+   "causes": {
+    "instrument_effect": {
+     "chance": 0.0001008966394068156
+    }
+   },
+   "groups": {
+    "chance_that_they_agree": 0.2419248284850119,
+    "chance_without_each_one": {
+     "lab 0": 0.85220986780288,
+     "lab 1": 0.293423244843521,
+     "lab 2": 0.9684113870369857
+    },
+    "carried_by": [],
+    "seen_by_more_than_one": false
+   }
+  },
+  {
+   "index": 90,
+   "case": "one bent instrument: two decays",
+   "deviation": false,
+   "kind": "one bent instrument",
+   "strength": 187.56336241901718,
+   "verdict": "instrument_effect",
+   "seconds": 0.24774074499998733,
+   "closeness": null,
+   "search": {
+    "corrections": 829,
+    "hypotheses": 192100,
+    "hypotheses_with_shuffled_data": 77032100,
+    "chance": 0.6119402985074627,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "instrument_effect": {
+     "chance": 2.608209779698243e-07
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 91,
+   "case": "drift: inhibited enzyme",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 44.101966448083104,
+   "verdict": "drift",
+   "seconds": 0.26426382400006787,
+   "closeness": null,
+   "search": {
+    "corrections": 896,
+    "hypotheses": 196521,
+    "hypotheses_with_shuffled_data": 78804921,
+    "chance": 0.8557213930348259,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "errors_shared_by_neighbours": 0.4012953394182562
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "drift": {
+     "chance": 0.000723327993833424
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 92,
+   "case": "drift: start of superconductivity",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 67.33411654129733,
+   "verdict": "drift",
+   "seconds": 0.3042321760000277,
+   "closeness": null,
+   "search": {
+    "corrections": 796,
+    "hypotheses": 172201,
+    "hypotheses_with_shuffled_data": 69052601,
+    "chance": 0.3880597014925373,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "errors_shared_by_neighbours": 0.4297406515900404
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "drift": {
+     "chance": 2.1231125529708074e-07
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 93,
+   "case": "drift: slipping wall",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 60.61919922388563,
+   "verdict": "unexplained_scatter",
+   "seconds": 3.0267616909999333,
+   "closeness": null,
+   "search": {
+    "corrections": 3507,
+    "hypotheses": 5371233,
+    "hypotheses_with_shuffled_data": 2153864433,
+    "chance": 0.06467661691542288,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "errors_shared_by_neighbours": 0.46617147658348707
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "drift": {
+     "chance": 0.5755086244579539
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 94,
+   "case": "drift: wide capillary",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 56.632493094076366,
+   "verdict": "drift",
+   "seconds": 0.255018328999995,
+   "closeness": null,
+   "search": {
+    "corrections": 950,
+    "hypotheses": 231810,
+    "hypotheses_with_shuffled_data": 92955810,
+    "chance": 0.7562189054726368,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "errors_shared_by_neighbours": 0.34898411411979974
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "drift": {
+     "chance": 4.247786148249423e-09
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 95,
+   "case": "drift: cold solid",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 147.17622796625278,
+   "verdict": "drift",
+   "seconds": 0.14658041899997443,
+   "closeness": null,
+   "search": {
+    "corrections": 638,
+    "hypotheses": 68166,
+    "hypotheses_with_shuffled_data": 27334566,
+    "chance": 0.1791044776119403,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "errors_shared_by_neighbours": 0.6199327989992853
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "drift": {
+     "chance": 2.488725317511363e-21
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 96,
+   "case": "drift: pendulum with large swings",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 198.8261332781787,
+   "verdict": "drift",
+   "seconds": 4.096810505999997,
+   "closeness": null,
+   "search": {
+    "corrections": 4351,
+    "hypotheses": 7264306,
+    "hypotheses_with_shuffled_data": 2912986706,
+    "chance": 0.5024875621890548,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "errors_shared_by_neighbours": 0.6101898206546662
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "drift": {
+     "chance": 2.4332643658198016e-15
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 97,
+   "case": "drift: wide capillary",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 65.06797222987676,
+   "verdict": "drift",
+   "seconds": 0.26071125100008885,
+   "closeness": null,
+   "search": {
+    "corrections": 945,
+    "hypotheses": 228420,
+    "hypotheses_with_shuffled_data": 91596420,
+    "chance": 0.8308457711442786,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "errors_shared_by_neighbours": 0.4059049514433932
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "drift": {
+     "chance": 1.6270196235083566e-11
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 98,
+   "case": "drift: screened charge",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 154.20035091433448,
+   "verdict": "drift",
+   "seconds": 0.2628950679999207,
+   "closeness": null,
+   "search": {
+    "corrections": 937,
+    "hypotheses": 223048,
+    "hypotheses_with_shuffled_data": 89442248,
+    "chance": 0.15920398009950248,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01,
+    "errors_shared_by_neighbours": 0.5240490859464235
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "drift": {
+     "chance": 2.562213716286431e-07
+    }
+   },
+   "groups": null
+  },
+  {
+   "index": 99,
+   "case": "drift: start of superconductivity",
+   "deviation": false,
+   "kind": "drift",
+   "strength": 55.52024181512509,
+   "verdict": "theory_enough",
+   "seconds": 0.20421110100005535,
+   "closeness": null,
+   "search": {
+    "corrections": 738,
+    "hypotheses": 166338,
+    "hypotheses_with_shuffled_data": 66701538,
+    "chance": 0.7810945273631841,
+    "chance_means": "how often the same search does as well on shuffled leftovers",
+    "alpha": 0.01
+   },
+   "form": null,
+   "forms_the_data_cannot_separate": null,
+   "causes": {
+    "drift": {
+     "chance": 0.02054285102230932
+    }
+   },
+   "groups": null
+  }
+ ]
+}
