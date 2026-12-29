@@ -1,0 +1,754 @@
+{
+ "polonium, no structure": [
+  -3.046688910896097,
+  1.6541765418779606
+ ],
+ "polonium, fitted": [
+  1.612777256544741,
+  1.6541765418779606
+ ],
+ "isotopes": {
+  "293": [
+   {
+    "log_life": -3.02,
+    "spin": 6.5,
+    "energy": 2.15,
+    "log_gamma": -2.6,
+    "log_alpha": -2.8,
+    "alpha_spin_energy": [
+     0,
+     11.61
+    ]
+   },
+   {
+    "log_life": -6.81,
+    "spin": 10.5,
+    "energy": 3.55,
+    "log_gamma": -6.8,
+    "log_alpha": -4.2,
+    "alpha_spin_energy": [
+     4,
+     13.01
+    ]
+   },
+   {
+    "log_life": -9.45,
+    "spin": 19.5,
+    "energy": 7.78,
+    "log_gamma": -9.4,
+    "log_alpha": -7.3,
+    "alpha_spin_energy": [
+     7,
+     15.83
+    ]
+   },
+   {
+    "log_life": -11.72,
+    "spin": 5.5,
+    "energy": 2.38,
+    "log_gamma": -11.7,
+    "log_alpha": -2.6,
+    "alpha_spin_energy": [
+     2,
+     11.84
+    ]
+   },
+   {
+    "log_life": -12.12,
+    "spin": 13.5,
+    "energy": 5.23,
+    "log_gamma": -12.1,
+    "log_alpha": -5.6,
+    "alpha_spin_energy": [
+     2,
+     13.28
+    ]
+   }
+  ],
+  "294": [
+   {
+    "log_life": -6.31,
+    "spin": 11.0,
+    "energy": 2.73,
+    "log_gamma": -6.3,
+    "log_alpha": -3.1,
+    "alpha_spin_energy": [
+     1,
+     12.05
+    ]
+   },
+   {
+    "log_life": -6.81,
+    "spin": 19.0,
+    "energy": 6.28,
+    "log_gamma": -6.8,
+    "log_alpha": -4.9,
+    "alpha_spin_energy": [
+     5,
+     13.88
+    ]
+   },
+   {
+    "log_life": -9.38,
+    "spin": 8.0,
+    "energy": 2.16,
+    "log_gamma": -9.4,
+    "log_alpha": -1.9,
+    "alpha_spin_energy": [
+     1,
+     11.51
+    ]
+   },
+   {
+    "log_life": -9.38,
+    "spin": 4.0,
+    "energy": 0.04,
+    "log_gamma": -9.4,
+    "log_alpha": 4.5,
+    "alpha_spin_energy": [
+     2,
+     9.31
+    ]
+   },
+   {
+    "log_life": -11.34,
+    "spin": 6.0,
+    "energy": 1.05,
+    "log_gamma": -11.3,
+    "log_alpha": 0.8,
+    "alpha_spin_energy": [
+     0,
+     10.32
+    ]
+   }
+  ],
+  "295": [
+   {
+    "log_life": -6.8,
+    "spin": 10.5,
+    "energy": 3.54,
+    "log_gamma": -6.8,
+    "log_alpha": -4.4,
+    "alpha_spin_energy": [
+     4,
+     13.13
+    ]
+   },
+   {
+    "log_life": -8.41,
+    "spin": 6.5,
+    "energy": 2.14,
+    "log_gamma": -8.4,
+    "log_alpha": -3.1,
+    "alpha_spin_energy": [
+     0,
+     11.74
+    ]
+   },
+   {
+    "log_life": -9.32,
+    "spin": 12.5,
+    "energy": 4.16,
+    "log_gamma": -9.3,
+    "log_alpha": -3.9,
+    "alpha_spin_energy": [
+     7,
+     13.75
+    ]
+   },
+   {
+    "log_life": -10.61,
+    "spin": 9.5,
+    "energy": 3.59,
+    "log_gamma": -10.6,
+    "log_alpha": -4.5,
+    "alpha_spin_energy": [
+     4,
+     13.18
+    ]
+   },
+   {
+    "log_life": -10.86,
+    "spin": 20.5,
+    "energy": 7.7,
+    "log_gamma": -10.9,
+    "log_alpha": -4.0,
+    "alpha_spin_energy": [
+     14,
+     17.29
+    ]
+   }
+  ],
+  "296": [
+   {
+    "log_life": -6.51,
+    "spin": 11.0,
+    "energy": 2.69,
+    "log_gamma": -6.5,
+    "log_alpha": -2.7,
+    "alpha_spin_energy": [
+     3,
+     12.23
+    ]
+   },
+   {
+    "log_life": -6.79,
+    "spin": 19.0,
+    "energy": 6.22,
+    "log_gamma": -6.8,
+    "log_alpha": -3.8,
+    "alpha_spin_energy": [
+     4,
+     13.01
+    ]
+   },
+   {
+    "log_life": -9.23,
+    "spin": 8.0,
+    "energy": 2.12,
+    "log_gamma": -9.2,
+    "log_alpha": -2.6,
+    "alpha_spin_energy": [
+     0,
+     11.66
+    ]
+   },
+   {
+    "log_life": -9.25,
+    "spin": 3.0,
+    "energy": 0.03,
+    "log_gamma": -9.2,
+    "log_alpha": 3.4,
+    "alpha_spin_energy": [
+     2,
+     9.66
+    ]
+   },
+   {
+    "log_life": -11.5,
+    "spin": 6.0,
+    "energy": 1.09,
+    "log_gamma": -11.5,
+    "log_alpha": 0.1,
+    "alpha_spin_energy": [
+     1,
+     10.67
+    ]
+   }
+  ],
+  "297": [
+   {
+    "log_life": -7.86,
+    "spin": 12.5,
+    "energy": 4.08,
+    "log_gamma": -7.9,
+    "log_alpha": -3.9,
+    "alpha_spin_energy": [
+     7,
+     13.77
+    ]
+   },
+   {
+    "log_life": -8.45,
+    "spin": 10.5,
+    "energy": 3.53,
+    "log_gamma": -8.5,
+    "log_alpha": -4.6,
+    "alpha_spin_energy": [
+     4,
+     13.22
+    ]
+   },
+   {
+    "log_life": -8.52,
+    "spin": 6.5,
+    "energy": 2.14,
+    "log_gamma": -8.5,
+    "log_alpha": -3.3,
+    "alpha_spin_energy": [
+     0,
+     11.83
+    ]
+   },
+   {
+    "log_life": -8.78,
+    "spin": 20.5,
+    "energy": 7.61,
+    "log_gamma": -8.8,
+    "log_alpha": -4.3,
+    "alpha_spin_energy": [
+     4,
+     13.06
+    ]
+   },
+   {
+    "log_life": -9.23,
+    "spin": 9.5,
+    "energy": 3.51,
+    "log_gamma": -9.2,
+    "log_alpha": -4.6,
+    "alpha_spin_energy": [
+     4,
+     13.21
+    ]
+   }
+  ],
+  "298": [
+   {
+    "log_life": -6.69,
+    "spin": 11.0,
+    "energy": 2.69,
+    "log_gamma": -6.7,
+    "log_alpha": -3.0,
+    "alpha_spin_energy": [
+     3,
+     12.35
+    ]
+   },
+   {
+    "log_life": -8.28,
+    "spin": 19.0,
+    "energy": 6.21,
+    "log_gamma": -8.3,
+    "log_alpha": -4.1,
+    "alpha_spin_energy": [
+     4,
+     13.12
+    ]
+   },
+   {
+    "log_life": -9.1,
+    "spin": 3.0,
+    "energy": 0.03,
+    "log_gamma": -9.1,
+    "log_alpha": 3.1,
+    "alpha_spin_energy": [
+     2,
+     9.74
+    ]
+   },
+   {
+    "log_life": -9.23,
+    "spin": 8.0,
+    "energy": 2.12,
+    "log_gamma": -9.2,
+    "log_alpha": -2.9,
+    "alpha_spin_energy": [
+     0,
+     11.78
+    ]
+   },
+   {
+    "log_life": -11.5,
+    "spin": 6.0,
+    "energy": 1.09,
+    "log_gamma": -11.5,
+    "log_alpha": 0.1,
+    "alpha_spin_energy": [
+     1,
+     10.7
+    ]
+   }
+  ],
+  "299": [
+   {
+    "log_life": -3.84,
+    "spin": 6.5,
+    "energy": 2.13,
+    "log_gamma": -2.6,
+    "log_alpha": -3.8,
+    "alpha_spin_energy": [
+     0,
+     12.06
+    ]
+   },
+   {
+    "log_life": -5.58,
+    "spin": 9.5,
+    "energy": 3.51,
+    "log_gamma": -5.4,
+    "log_alpha": -5.0,
+    "alpha_spin_energy": [
+     4,
+     13.43
+    ]
+   },
+   {
+    "log_life": -7.88,
+    "spin": 12.5,
+    "energy": 4.07,
+    "log_gamma": -7.9,
+    "log_alpha": -4.3,
+    "alpha_spin_energy": [
+     7,
+     14.0
+    ]
+   },
+   {
+    "log_life": -8.08,
+    "spin": 10.5,
+    "energy": 3.52,
+    "log_gamma": -8.1,
+    "log_alpha": -5.0,
+    "alpha_spin_energy": [
+     4,
+     13.45
+    ]
+   },
+   {
+    "log_life": -8.76,
+    "spin": 20.5,
+    "energy": 7.59,
+    "log_gamma": -8.8,
+    "log_alpha": -4.9,
+    "alpha_spin_energy": [
+     4,
+     13.37
+    ]
+   }
+  ],
+  "300": [
+   {
+    "log_life": -6.85,
+    "spin": 11.0,
+    "energy": 0.57,
+    "log_gamma": -6.8,
+    "log_alpha": -2.5,
+    "alpha_spin_energy": [
+     3,
+     12.1
+    ]
+   },
+   {
+    "log_life": -6.85,
+    "spin": 15.0,
+    "energy": 2.7,
+    "log_gamma": -6.8,
+    "log_alpha": -3.7,
+    "alpha_spin_energy": [
+     8,
+     14.23
+    ]
+   },
+   {
+    "log_life": -7.58,
+    "spin": 4.0,
+    "energy": 2.12,
+    "log_gamma": -7.5,
+    "log_alpha": -6.7,
+    "alpha_spin_energy": [
+     0,
+     13.67
+    ]
+   },
+   {
+    "log_life": -7.83,
+    "spin": 19.0,
+    "energy": 4.08,
+    "log_gamma": -7.8,
+    "log_alpha": -3.6,
+    "alpha_spin_energy": [
+     4,
+     12.86
+    ]
+   },
+   {
+    "log_life": -8.94,
+    "spin": 3.0,
+    "energy": 2.14,
+    "log_gamma": -8.9,
+    "log_alpha": -6.1,
+    "alpha_spin_energy": [
+     2,
+     13.73
+    ]
+   }
+  ],
+  "301": [
+   {
+    "log_life": -2.98,
+    "spin": 12.5,
+    "energy": 1.38,
+    "log_gamma": 26.8,
+    "log_alpha": -3.0,
+    "alpha_spin_energy": [
+     7,
+     13.28
+    ]
+   },
+   {
+    "log_life": -6.92,
+    "spin": 16.5,
+    "energy": 1.95,
+    "log_gamma": -6.9,
+    "log_alpha": -1.9,
+    "alpha_spin_energy": [
+     10,
+     13.85
+    ]
+   },
+   {
+    "log_life": -7.64,
+    "spin": 6.5,
+    "energy": 2.13,
+    "log_gamma": -2.6,
+    "log_alpha": -7.6,
+    "alpha_spin_energy": [
+     0,
+     14.02
+    ]
+   },
+   {
+    "log_life": -7.95,
+    "spin": 14.5,
+    "energy": 1.59,
+    "log_gamma": -7.9,
+    "log_alpha": -2.0,
+    "alpha_spin_energy": [
+     9,
+     13.49
+    ]
+   },
+   {
+    "log_life": -8.72,
+    "spin": 24.5,
+    "energy": 5.46,
+    "log_gamma": -8.7,
+    "log_alpha": -1.9,
+    "alpha_spin_energy": [
+     10,
+     13.85
+    ]
+   }
+  ],
+  "302": [
+   {
+    "log_life": -3.3,
+    "spin": 19.0,
+    "energy": 1.58,
+    "log_gamma": 0.4,
+    "log_alpha": -3.3,
+    "alpha_spin_energy": [
+     4,
+     12.73
+    ]
+   },
+   {
+    "log_life": -4.08,
+    "spin": 16.0,
+    "energy": 1.38,
+    "log_gamma": 4.2,
+    "log_alpha": -4.1,
+    "alpha_spin_energy": [
+     3,
+     12.89
+    ]
+   },
+   {
+    "log_life": -6.99,
+    "spin": 11.0,
+    "energy": 0.57,
+    "log_gamma": -7.0,
+    "log_alpha": -3.4,
+    "alpha_spin_energy": [
+     2,
+     12.33
+    ]
+   },
+   {
+    "log_life": -7.49,
+    "spin": 4.0,
+    "energy": 2.12,
+    "log_gamma": -7.5,
+    "log_alpha": -5.1,
+    "alpha_spin_energy": [
+     5,
+     13.95
+    ]
+   },
+   {
+    "log_life": -7.82,
+    "spin": 23.0,
+    "energy": 2.15,
+    "log_gamma": -7.8,
+    "log_alpha": -1.3,
+    "alpha_spin_energy": [
+     9,
+     13.3
+    ]
+   }
+  ],
+  "303": [
+   {
+    "log_life": -2.29,
+    "spin": 12.5,
+    "energy": 1.38,
+    "log_gamma": 26.9,
+    "log_alpha": -2.3,
+    "alpha_spin_energy": [
+     7,
+     12.93
+    ]
+   },
+   {
+    "log_life": -3.74,
+    "spin": 27.5,
+    "energy": 3.51,
+    "log_gamma": -3.7,
+    "log_alpha": -2.6,
+    "alpha_spin_energy": [
+     7,
+     13.06
+    ]
+   },
+   {
+    "log_life": -4.06,
+    "spin": 22.5,
+    "energy": 2.94,
+    "log_gamma": 1.5,
+    "log_alpha": -4.1,
+    "alpha_spin_energy": [
+     2,
+     12.5
+    ]
+   },
+   {
+    "log_life": -7.01,
+    "spin": 6.5,
+    "energy": 2.12,
+    "log_gamma": -2.6,
+    "log_alpha": -7.0,
+    "alpha_spin_energy": [
+     0,
+     13.67
+    ]
+   },
+   {
+    "log_life": -7.06,
+    "spin": 16.5,
+    "energy": 1.95,
+    "log_gamma": -7.1,
+    "log_alpha": -3.9,
+    "alpha_spin_energy": [
+     0,
+     12.11
+    ]
+   }
+  ],
+  "304": [
+   {
+    "log_life": -2.49,
+    "spin": 19.0,
+    "energy": 1.55,
+    "log_gamma": 0.8,
+    "log_alpha": -2.5,
+    "alpha_spin_energy": [
+     4,
+     12.34
+    ]
+   },
+   {
+    "log_life": -3.26,
+    "spin": 28.0,
+    "energy": 3.1,
+    "log_gamma": -1.8,
+    "log_alpha": -3.2,
+    "alpha_spin_energy": [
+     2,
+     12.27
+    ]
+   },
+   {
+    "log_life": -3.38,
+    "spin": 16.0,
+    "energy": 1.38,
+    "log_gamma": 4.2,
+    "log_alpha": -3.4,
+    "alpha_spin_energy": [
+     3,
+     12.54
+    ]
+   },
+   {
+    "log_life": -5.85,
+    "spin": 31.0,
+    "energy": 3.49,
+    "log_gamma": -5.8,
+    "log_alpha": -2.8,
+    "alpha_spin_energy": [
+     2,
+     12.05
+    ]
+   },
+   {
+    "log_life": -7.13,
+    "spin": 35.0,
+    "energy": 4.06,
+    "log_gamma": -7.1,
+    "log_alpha": -1.9,
+    "alpha_spin_energy": [
+     8,
+     13.23
+    ]
+   }
+  ],
+  "305": [
+   {
+    "log_life": -1.49,
+    "spin": 12.5,
+    "energy": 1.37,
+    "log_gamma": 26.9,
+    "log_alpha": -1.5,
+    "alpha_spin_energy": [
+     7,
+     12.54
+    ]
+   },
+   {
+    "log_life": -2.94,
+    "spin": 36.5,
+    "energy": 5.01,
+    "log_gamma": 1.0,
+    "log_alpha": -2.9,
+    "alpha_spin_energy": [
+     2,
+     11.97
+    ]
+   },
+   {
+    "log_life": -3.18,
+    "spin": 22.5,
+    "energy": 2.91,
+    "log_gamma": 1.7,
+    "log_alpha": -3.2,
+    "alpha_spin_energy": [
+     2,
+     12.08
+    ]
+   },
+   {
+    "log_life": -3.9,
+    "spin": 27.5,
+    "energy": 3.48,
+    "log_gamma": -3.9,
+    "log_alpha": -2.2,
+    "alpha_spin_energy": [
+     2,
+     11.65
+    ]
+   },
+   {
+    "log_life": -6.29,
+    "spin": 6.5,
+    "energy": 2.11,
+    "log_gamma": -2.6,
+    "log_alpha": -6.3,
+    "alpha_spin_energy": [
+     0,
+     13.28
+    ]
+   }
+  ]
+ },
+ "arrangements": 53555117
+}

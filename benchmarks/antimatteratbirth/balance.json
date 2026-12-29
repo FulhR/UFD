@@ -1,0 +1,83 @@
+{
+ "1 pair made by the ideal machine and burnt at once": {
+  "spent_MeV": 1.0219979,
+  "back_MeV": 1.0219979,
+  "ratio": 1.0
+ },
+ "2 positrons from 1 GeV electrons on tungsten": {
+  "spent_MeV": 1000,
+  "back_MeV": 2.75939433,
+  "ratio": 0.00275939433
+ },
+ "3 positrons with the Omega EP laser": {
+  "spent_J": 1450,
+  "back_J": 0.09824526932262412,
+  "ratio": 6.775535815353388e-05
+ },
+ "4 antiproton, least energy in a fixed target": {
+  "spent_MeV": 5629.6325400000005,
+  "back_MeV": 1876.54418,
+  "ratio": 0.3333333333333333
+ },
+ "5 antiproton, best published design": {
+  "spent_MeV": 31207545.372303814,
+  "back_MeV": 1876.54418,
+  "ratio": 6.0131104757293806e-05
+ },
+ "6 that antiproton inside uranium that multiplies neutrons 20 times": {
+  "spent_MeV": 31207545.372303814,
+  "back_MeV": 26396.54417999998,
+  "ratio": 0.0008458385260708931,
+  "antimatter_part": 0.07109052485066633
+ },
+ "7 sodium-22, which gives positrons by itself": {
+  "spent_MeV": 27638.1163333417,
+  "back_MeV": 2.843,
+  "ratio": 0.00010286518682064812,
+  "watts_per_gram": 93.12144841740559,
+  "antimatter_part": 0.3594786844882166
+ },
+ "8 muons used at birth for fusion": {
+  "spent_MeV": 5000,
+  "back_MeV": 3060.0,
+  "ratio": 0.612
+ },
+ "9 hydrogen fusion in a star, for scale": {
+  "part_of_mass": 0.007118514907294994
+ },
+ "10 matter that falls into a black hole": {
+  "part_of_mass": [
+   0.057190958417936644,
+   0.42264973081037416
+  ]
+ },
+ "11 a small black hole that evaporates": {
+  "radius_m": 9.995611722233724e-18,
+  "kT_MeV": 1570.9676005319475,
+  "energy_to_make_J": 6.0486223528987824e+26,
+  "mass_kg": 6730000000.0,
+  "power_W": 1110000000000000.0,
+  "matter_burnt_kg_per_s": 0.012350415622195165,
+  "world_years_to_make": 975584.2504675456
+ },
+ "12 pairs from empty space with a strong field": {
+  "field_V_per_m": 1.323285474968032e+18,
+  "energy_density_J_per_m3": 7.752215279282776e+24,
+  "ratio": 1.0
+ },
+ "13 element 115 as a source of positrons": {
+  "best_isotope": 288,
+  "positrons_per_decay": 0.02073440811082715,
+  "part_of_mass": 7.898945115695976e-08,
+  "alpha_part_of_mass": 3.727584098472156e-05
+ },
+ "forces": {
+  "proton_electron_electric_over_gravity": 2.268661447834614e+39,
+  "proton_antiproton_electric_over_gravity": 1.2355516429990966e+36,
+  "antihydrogen_fall_g": [
+   0.75,
+   0.20615528128088303
+  ],
+  "sigmas_from_minus_one": 8.488746876271653
+ }
+}
