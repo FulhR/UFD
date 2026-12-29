@@ -1,0 +1,23 @@
+55
+
+ends -5.6533966064453125 -5.702741924085115 -5.7381126002261515
+0 Pnma() 76 -5.6534 vs tie line Ba4Ca-Ca5 +0.0000  vs Ba5-Ca5 +0.0000
+0 R-3c() 114 -5.6409 vs tie line Ba4Ca-Ca5 +0.0125  vs Ba5-Ca5 +0.0125
+1 dp() 19 -5.7027 vs tie line Ba4Ca-Ca5 +0.0000  vs Ba5-Ca5 -0.0324
+1 Pnma(1,) 76 -5.6682 vs tie line Ba4Ca-Ca5 +0.0345  vs Ba5-Ca5 +0.0021
+1 R-3c(2, 3) 114 -5.6651 vs tie line Ba4Ca-Ca5 +0.0377  vs Ba5-Ca5 +0.0053
+1 Pnma(2,) 76 -5.6566 vs tie line Ba4Ca-Ca5 +0.0462  vs Ba5-Ca5 +0.0138
+2 dp(0,) 19 -5.6943 vs tie line Ba4Ca-Ca5 +0.0172  vs Ba5-Ca5 -0.0071
+2 dp(2,) 19 -5.6898 vs tie line Ba4Ca-Ca5 +0.0218  vs Ba5-Ca5 -0.0025
+2 dp(1,) 19 -5.6760 vs tie line Ba4Ca-Ca5 +0.0356  vs Ba5-Ca5 +0.0113
+2 dp(3,) 19 -5.6758 vs tie line Ba4Ca-Ca5 +0.0357  vs Ba5-Ca5 +0.0114
+3 dp(0, 3) 19 -5.7089 vs tie line Ba4Ca-Ca5 +0.0115  vs Ba5-Ca5 -0.0047
+3 dp(1, 2) 19 -5.7087 vs tie line Ba4Ca-Ca5 +0.0117  vs Ba5-Ca5 -0.0045
+3 dp(0, 2) 19 -5.6880 vs tie line Ba4Ca-Ca5 +0.0324  vs Ba5-Ca5 +0.0162
+3 R-3c(1, 2, 3) 114 -5.6841 vs tie line Ba4Ca-Ca5 +0.0364  vs Ba5-Ca5 +0.0202
+4 dp(0, 1, 2) 19 -5.6978 vs tie line Ba4Ca-Ca5 +0.0315  vs Ba5-Ca5 +0.0234
+4 dp(0, 2, 3) 19 -5.6926 vs tie line Ba4Ca-Ca5 +0.0366  vs Ba5-Ca5 +0.0285
+4 Pnma(0, 1, 2, 3) 76 -5.6908 vs tie line Ba4Ca-Ca5 +0.0385  vs Ba5-Ca5 +0.0304
+4 Pnma(0, 2, 3, 4) 76 -5.6887 vs tie line Ba4Ca-Ca5 +0.0406  vs Ba5-Ca5 +0.0325
+5 R-3c(0, 1, 2, 3) 114 -5.7381 vs tie line Ba4Ca-Ca5 +0.0000  vs Ba5-Ca5 +0.0000
+5 Pnma(0, 1, 2, 3, 4) 76 -5.7167 vs tie line Ba4Ca-Ca5 +0.0214  vs Ba5-Ca5 +0.0214

@@ -136,6 +136,8 @@ Use tools/ufd_rivals.py to find the kinds of rival that nobody proposed, and too
 
 Use tools/ufd_deviation.py to ask whether measurements hold behaviour that the accepted theory does not explain. A candidate still needs other data and a search of the literature. See references/DEVIATION.md.
 
+Use tools/ufd_matter.py to judge whether an invented compound is more stable than every mixture of the known phases listed, with an exact proof for the energies given. See references/MATTER.md.
+
 Use tools/ufd_simulate.py to calculate what a physical case does, in seven fields. Every value comes with an error bar, and a case outside the model is refused or marked. In 280 new cases an independent answer was inside the bar in 278. See references/SIMULATE.md.
 
 ## Start from the wanted result

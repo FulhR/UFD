@@ -1,0 +1,538 @@
+{
+ "schema": "ufd.matter.v1",
+ "about": "Energies in eV per atom. MACE: trained potentials, every phase relaxed. GPAW: density functional theory at the geometry of MACE.",
+ "candidate": {
+  "formula": "Ba4Mg(IO6)2",
+  "energies": {
+   "MACE PBE": -5.6123,
+   "MACE r2SCAN": -14.50535,
+   "GPAW PBE": -5.56379,
+   "GPAW PBEsol": 25.80971,
+   "GPAW r2SCAN": -11.35183
+  }
+ },
+ "rivals": [
+  {
+   "formula": "Ba",
+   "structure": "mp:mp-aaacifyr",
+   "energies": {
+    "MACE PBE": -1.90515,
+    "MACE r2SCAN": -27.7619
+   }
+  },
+  {
+   "formula": "Ba",
+   "structure": "mp:mp-aaackkoe",
+   "energies": {
+    "MACE PBE": -1.92358,
+    "MACE r2SCAN": -27.76287
+   }
+  },
+  {
+   "formula": "Ba",
+   "structure": "mp:mp-aaaaaace",
+   "energies": {
+    "MACE PBE": -1.90659,
+    "MACE r2SCAN": -27.76355
+   }
+  },
+  {
+   "formula": "I",
+   "structure": "mp:mp-aaaabign",
+   "energies": {
+    "MACE PBE": -1.51932,
+    "MACE r2SCAN": -24.50357
+   }
+  },
+  {
+   "formula": "Mg",
+   "structure": "mp:mp-aaacdjxc",
+   "energies": {
+    "MACE PBE": -1.59688,
+    "MACE r2SCAN": -4.16946
+   }
+  },
+  {
+   "formula": "Mg",
+   "structure": "mp:mp-aaacicqx",
+   "energies": {
+    "MACE PBE": -1.5757,
+    "MACE r2SCAN": -4.15232
+   }
+  },
+  {
+   "formula": "Mg",
+   "structure": "mp:mp-aaacidek",
+   "energies": {
+    "MACE PBE": -1.59267,
+    "MACE r2SCAN": -4.16714
+   }
+  },
+  {
+   "formula": "Mg",
+   "structure": "mp:mp-aaackgnq",
+   "energies": {
+    "MACE PBE": -1.59847,
+    "MACE r2SCAN": -4.17022
+   }
+  },
+  {
+   "formula": "Mg",
+   "structure": "mp:mp-aaaaaaeg",
+   "energies": {
+    "MACE PBE": -1.57692,
+    "MACE r2SCAN": -4.15259
+   }
+  },
+  {
+   "formula": "Mg",
+   "structure": "mp:mp-aaaaaafx",
+   "energies": {
+    "MACE PBE": -1.60162,
+    "MACE r2SCAN": -4.17198
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaaditde",
+   "energies": {
+    "MACE PBE": -4.89958,
+    "MACE r2SCAN": -5.90733
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaaevlpx",
+   "energies": {
+    "MACE PBE": -4.90404,
+    "MACE r2SCAN": -5.90774
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaaevorb",
+   "energies": {
+    "MACE PBE": -4.92256,
+    "MACE r2SCAN": -5.9169
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaafzwcl",
+   "energies": {
+    "MACE PBE": -4.91931,
+    "MACE r2SCAN": -5.92559
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaacflio",
+   "energies": {
+    "MACE PBE": -4.92809,
+    "MACE r2SCAN": -5.93231
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaacjwus",
+   "energies": {
+    "MACE PBE": -4.91903,
+    "MACE r2SCAN": -5.92528
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaacpdqa",
+   "energies": {
+    "MACE PBE": -4.92155,
+    "MACE r2SCAN": -5.91436
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaaaatej",
+   "energies": {
+    "MACE PBE": -4.99699,
+    "MACE r2SCAN": -5.79366,
+    "GPAW PBE": -5.13124,
+    "GPAW PBEsol": 1.56087,
+    "GPAW r2SCAN": -6.08988
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaabitsv",
+   "energies": {
+    "MACE PBE": -4.9266,
+    "MACE r2SCAN": -5.92027
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaabivce",
+   "energies": {
+    "MACE PBE": -4.92559,
+    "MACE r2SCAN": -5.92476
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaabpdyr",
+   "energies": {
+    "MACE PBE": -4.92462,
+    "MACE r2SCAN": -5.92815
+   }
+  },
+  {
+   "formula": "BaI2",
+   "structure": "mp:mp-aaaabikq",
+   "energies": {
+    "MACE PBE": -3.4524,
+    "MACE r2SCAN": -27.71425
+   }
+  },
+  {
+   "formula": "BaI2",
+   "structure": "mp:mp-aaabgjau",
+   "energies": {
+    "MACE PBE": -3.43953,
+    "MACE r2SCAN": -27.71309
+   }
+  },
+  {
+   "formula": "BaI7",
+   "structure": "gn:502d5ac85a",
+   "energies": {
+    "MACE PBE": -2.11205,
+    "MACE r2SCAN": -25.61195
+   }
+  },
+  {
+   "formula": "BaMg",
+   "structure": "mp:mp-aaacpilw",
+   "energies": {
+    "MACE PBE": -1.8135,
+    "MACE r2SCAN": -16.02913
+   }
+  },
+  {
+   "formula": "Ba2Mg17",
+   "structure": "mp:mp-aaaaacrt",
+   "energies": {
+    "MACE PBE": -1.69336,
+    "MACE r2SCAN": -6.7079
+   }
+  },
+  {
+   "formula": "BaMg2",
+   "structure": "mp:mp-aaaaacwl",
+   "energies": {
+    "MACE PBE": -1.79229,
+    "MACE r2SCAN": -12.12912
+   }
+  },
+  {
+   "formula": "Ba6Mg23",
+   "structure": "mp:mp-aaabgizw",
+   "energies": {
+    "MACE PBE": -1.73911,
+    "MACE r2SCAN": -9.12223
+   }
+  },
+  {
+   "formula": "BaO",
+   "structure": "mp:mp-aaaehacb",
+   "energies": {
+    "MACE PBE": -5.90529,
+    "MACE r2SCAN": -19.616
+   }
+  },
+  {
+   "formula": "BaO",
+   "structure": "mp:mp-aaabsexm",
+   "energies": {
+    "MACE PBE": -5.89729,
+    "MACE r2SCAN": -19.63658
+   }
+  },
+  {
+   "formula": "BaO",
+   "structure": "mp:mp-aaacfjwm",
+   "energies": {
+    "MACE PBE": -5.89214,
+    "MACE r2SCAN": -19.62375
+   }
+  },
+  {
+   "formula": "BaO",
+   "structure": "mp:mp-aaacpbjm",
+   "energies": {
+    "MACE PBE": -5.89699,
+    "MACE r2SCAN": -19.61603
+   }
+  },
+  {
+   "formula": "BaO",
+   "structure": "mp:mp-aaacpbkd",
+   "energies": {
+    "MACE PBE": -5.89548,
+    "MACE r2SCAN": -19.63555
+   }
+  },
+  {
+   "formula": "BaO6",
+   "structure": "mp:mp-aaacpgub",
+   "energies": {
+    "MACE PBE": -5.25877,
+    "MACE r2SCAN": -9.91473
+   }
+  },
+  {
+   "formula": "BaO10",
+   "structure": "mp:mp-aaacphdc",
+   "energies": {
+    "MACE PBE": -5.1031,
+    "MACE r2SCAN": -8.38845
+   }
+  },
+  {
+   "formula": "BaO10",
+   "structure": "mp:mp-aaacphjs",
+   "energies": {
+    "MACE PBE": -5.12114,
+    "MACE r2SCAN": -8.37759
+   }
+  },
+  {
+   "formula": "BaO6",
+   "structure": "mp:mp-aaacqfjf",
+   "energies": {
+    "MACE PBE": -5.26084,
+    "MACE r2SCAN": -9.90687
+   }
+  },
+  {
+   "formula": "BaO2",
+   "structure": "mp:mp-aaaaabqn",
+   "energies": {
+    "MACE PBE": -5.8047,
+    "MACE r2SCAN": -15.36525
+   }
+  },
+  {
+   "formula": "BaO",
+   "structure": "mp:mp-aaaaabzq",
+   "energies": {
+    "MACE PBE": -5.90131,
+    "MACE r2SCAN": -19.65047
+   }
+  },
+  {
+   "formula": "MgI2",
+   "structure": "mp:mp-aaaabiin",
+   "energies": {
+    "MACE PBE": -2.60866,
+    "MACE r2SCAN": -18.99587
+   }
+  },
+  {
+   "formula": "MgI5",
+   "structure": "gn:a40ea9659e",
+   "energies": {
+    "MACE PBE": -1.97267,
+    "MACE r2SCAN": -21.61309
+   }
+  },
+  {
+   "formula": "IO2",
+   "structure": "mp:mp-aaaabihe",
+   "energies": {
+    "MACE PBE": -4.0366,
+    "MACE r2SCAN": -12.36447
+   }
+  },
+  {
+   "formula": "I2O5",
+   "structure": "mp:mp-aaaabikr",
+   "energies": {
+    "MACE PBE": -4.22733,
+    "MACE r2SCAN": -11.55685
+   }
+  },
+  {
+   "formula": "MgO",
+   "structure": "mp:mp-aaacpvpl",
+   "energies": {
+    "MACE PBE": -5.94082,
+    "MACE r2SCAN": -7.99732
+   }
+  },
+  {
+   "formula": "MgO",
+   "structure": "mp:mp-aaaaabwr",
+   "energies": {
+    "MACE PBE": -5.98008,
+    "MACE r2SCAN": -8.03779,
+    "GPAW PBE": -6.06418,
+    "GPAW PBEsol": 3.08141,
+    "GPAW r2SCAN": -8.09321
+   }
+  },
+  {
+   "formula": "MgO2",
+   "structure": "mp:mp-aaaaadvp",
+   "energies": {
+    "MACE PBE": -5.50007,
+    "MACE r2SCAN": -7.27
+   }
+  },
+  {
+   "formula": "BaMgI18",
+   "structure": "gn:1c169fc5a4",
+   "energies": {
+    "MACE PBE": -1.93854,
+    "MACE r2SCAN": -24.11017
+   }
+  },
+  {
+   "formula": "Ba4I2O11",
+   "structure": "mp:mp-aaahduzn",
+   "energies": {
+    "MACE PBE": -5.52372,
+    "MACE r2SCAN": -15.1894
+   }
+  },
+  {
+   "formula": "Ba5(IO6)2",
+   "structure": "mp:mp-aaacpzfa",
+   "energies": {
+    "MACE PBE": -5.65319,
+    "MACE r2SCAN": -15.77355,
+    "GPAW PBE": -5.6129,
+    "GPAW PBEsol": 29.69894,
+    "GPAW r2SCAN": -12.06652
+   }
+  },
+  {
+   "formula": "Ba(IO3)2",
+   "structure": "mp:mp-aaaabtvz",
+   "energies": {
+    "MACE PBE": -4.93244,
+    "MACE r2SCAN": -13.70791,
+    "GPAW PBE": -4.84918,
+    "GPAW PBEsol": 26.97164,
+    "GPAW r2SCAN": -10.70195
+   }
+  },
+  {
+   "formula": "Ba2I2O",
+   "structure": "mp:mp-aaabfkil",
+   "energies": {
+    "MACE PBE": -4.56048,
+    "MACE r2SCAN": -24.6317
+   }
+  },
+  {
+   "formula": "Ba3(IO5)2",
+   "structure": "gn:16716fbc19",
+   "energies": {
+    "MACE PBE": -5.37141,
+    "MACE r2SCAN": -14.48247
+   }
+  },
+  {
+   "formula": "Ba2MgO3",
+   "structure": "mp:mp-aaabsjdf",
+   "energies": {
+    "MACE PBE": -5.90576,
+    "MACE r2SCAN": -15.73999
+   }
+  },
+  {
+   "formula": "BaMgO2",
+   "structure": "mp:mp-aaabrajq",
+   "energies": {
+    "MACE PBE": -5.91121,
+    "MACE r2SCAN": -13.77061
+   }
+  },
+  {
+   "formula": "Mg(IO3)2",
+   "structure": "mp:mp-aaabrwda",
+   "energies": {
+    "MACE PBE": -4.7021,
+    "MACE r2SCAN": -10.84849
+   }
+  },
+  {
+   "formula": "Mg(IO3)2",
+   "structure": "mp:mp-aaabrwpk",
+   "energies": {
+    "MACE PBE": -4.71003,
+    "MACE r2SCAN": -10.86613
+   }
+  },
+  {
+   "formula": "Mg(IO3)2",
+   "structure": "mp:mp-aaacrnzx",
+   "energies": {
+    "MACE PBE": -4.73042,
+    "MACE r2SCAN": -10.89391
+   }
+  },
+  {
+   "formula": "Mg(IO3)2",
+   "structure": "mp:mp-aaaacery",
+   "energies": {
+    "MACE PBE": -4.75689,
+    "MACE r2SCAN": -10.91468
+   }
+  },
+  {
+   "formula": "Mg3IO6",
+   "structure": "gn:3accb9f91f",
+   "energies": {
+    "MACE PBE": -5.36202,
+    "MACE r2SCAN": -9.22925
+   }
+  },
+  {
+   "formula": "BaMgIO6",
+   "structure": "gn:e73c213e98",
+   "energies": {
+    "MACE PBE": -5.32233,
+    "MACE r2SCAN": -11.90523
+   }
+  },
+  {
+   "formula": "Ba4Mg(IO6)2",
+   "structure": "hexagonal, layers of 12",
+   "energies": {
+    "MACE PBE": -5.59873,
+    "GPAW PBE": -5.54907,
+    "GPAW PBEsol": 25.81706,
+    "GPAW r2SCAN": -11.34501,
+    "MACE r2SCAN": -14.50122
+   }
+  }
+ ],
+ "margin": 0.005,
+ "tests": {
+  "other_structures": {
+   "passed": null,
+   "note": "Only two orders of the vacancies and the hexagonal form."
+  },
+  "vibrations": {
+   "passed": true,
+   "note": "No imaginary frequency with two potentials."
+  },
+  "heat": {
+   "passed": null,
+   "note": "At 300 K vibrations and oxygen of the air take 12.5 meV per atom: with PBE it then loses by 6, with the other two functionals it wins by 10 and 11."
+  },
+  "novelty": {
+   "passed": true,
+   "note": "2026-12-29: not in Materials Project (2026-09-28), GNoME, Alexandria PBE or COD, nor in a web search."
+  }
+ }
+}
