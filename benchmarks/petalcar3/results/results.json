@@ -1,0 +1,613 @@
+{
+ "air": {
+  "g1c": {
+   "steps": 107.0,
+   "drag_area_m2": 0.8052,
+   "down_front_m2": -0.5052,
+   "down_rear_m2": 0.7218,
+   "spread": [
+    0.016,
+    0.062
+   ]
+  },
+  "g2c": {
+   "steps": 126.0,
+   "drag_area_m2": 0.8167,
+   "down_front_m2": -0.1045,
+   "down_rear_m2": 0.5938,
+   "spread": [
+    0.032,
+    0.077
+   ]
+  },
+  "g3c": {
+   "steps": 169.0,
+   "drag_area_m2": 0.655,
+   "down_front_m2": -0.0926,
+   "down_rear_m2": 0.4495,
+   "spread": [
+    0.03,
+    0.05
+   ]
+  },
+  "g4c": {
+   "steps": 193.0,
+   "drag_area_m2": 0.6967,
+   "down_front_m2": -0.0375,
+   "down_rear_m2": 0.4408,
+   "spread": [
+    0.054,
+    0.079
+   ]
+  },
+  "g5c": {
+   "steps": 121.0,
+   "drag_area_m2": 0.8931,
+   "down_front_m2": -0.3382,
+   "down_rear_m2": 1.152,
+   "spread": [
+    0.006,
+    0.072
+   ]
+  },
+  "g6c": {
+   "steps": 137.0,
+   "drag_area_m2": 0.8776,
+   "down_front_m2": -0.3504,
+   "down_rear_m2": 1.0987,
+   "spread": [
+    0.03,
+    0.058
+   ]
+  },
+  "g7c": {
+   "steps": 215.0,
+   "drag_area_m2": 0.7746,
+   "down_front_m2": -0.2076,
+   "down_rear_m2": 1.093,
+   "spread": [
+    0.034,
+    0.057
+   ]
+  },
+  "g8c": {
+   "steps": 185.0,
+   "drag_area_m2": 0.6423,
+   "down_front_m2": -0.1488,
+   "down_rear_m2": 0.3958,
+   "spread": [
+    0.034,
+    0.038
+   ]
+  },
+  "g7o": {
+   "steps": 189.0,
+   "drag_area_m2": 1.2322,
+   "down_front_m2": -0.4181,
+   "down_rear_m2": 1.9158,
+   "spread": [
+    0.038,
+    0.042
+   ]
+  }
+ },
+ "final_closed": "g3c",
+ "final_open": "g7o",
+ "with_new_battery": {
+  "mass_kg": [
+   897.3,
+   977.3,
+   1057.3
+  ],
+  "launch_driver": {
+   "0-100": 2.48,
+   "0-200": 4.95,
+   "0-250": 6.4,
+   "all the power from km/h": 244.0
+  },
+  "launch_two": {
+   "0-100": 2.48,
+   "0-200": 5.02,
+   "0-250": 6.54,
+   "all the power from km/h": 234.0
+  },
+  "launch_wet": {
+   "0-100": 4.37,
+   "0-200": 9.22,
+   "400 m": 11.46,
+   "0-250": 12.04,
+   "all the power from km/h": null
+  },
+  "kWh_per_100km": {
+   "50": 5.9765,
+   "90": 10.7844,
+   "110": 14.3724,
+   "130": 18.72
+  },
+  "wltc_kWh_per_100km": 10.3517,
+  "range_km_110": 369.4575,
+  "side_g": {
+   "60": 1.2313,
+   "100": 1.2869,
+   "200": 1.5477
+  },
+  "uncertain_400": {
+   "mass_kg": {
+    "p5_p50_p95": [
+     1078.5393,
+     1113.0471,
+     1154.6371
+    ],
+    "share_meeting_goal": 1.0
+   },
+   "kWh_at_110": {
+    "p5_p50_p95": [
+     14.0787,
+     16.4206,
+     18.6634
+    ],
+    "share_meeting_goal": 0.0
+   },
+   "s_0_100": {
+    "p5_p50_p95": [
+     2.33,
+     2.6,
+     2.9605
+    ],
+    "share_meeting_goal": 0.99
+   },
+   "full_power_from_kmh": {
+    "p5_p50_p95": [
+     227.0,
+     236.0,
+     245.0
+    ],
+    "share_meeting_goal": 0.0
+   }
+  },
+  "all_goals_share": 0.0
+ },
+ "energy": {
+  "steady": {
+   "50": {
+    "watts": {
+     "air": 1080.2469,
+     "tyres": 1440.5712,
+     "copper": 22.6495,
+     "wind_of_the_rotors": 16.0027,
+     "strands": 9.3681,
+     "gears": 71.1539,
+     "inverter": 86.3407,
+     "lights_computers_cabin": 250.0,
+     "battery": 11.9053
+    },
+    "total_W": 2988.2383,
+    "battery_to_wheels": 0.9206,
+    "heat_W": 217.4202
+   },
+   "110": {
+    "watts": {
+     "air": 11502.4691,
+     "tyres": 3169.2568,
+     "copper": 158.5231,
+     "wind_of_the_rotors": 170.3968,
+     "strands": 45.3416,
+     "gears": 236.0496,
+     "inverter": 214.6434,
+     "lights_computers_cabin": 250.0,
+     "battery": 62.9867
+    },
+    "total_W": 15809.6672,
+    "battery_to_wheels": 0.9429,
+    "heat_W": 887.9413
+   },
+   "130": {
+    "watts": {
+     "air": 18986.4198,
+     "tyres": 3745.4852,
+     "copper": 272.4586,
+     "wind_of_the_rotors": 281.2636,
+     "strands": 63.3284,
+     "gears": 339.1334,
+     "inverter": 300.942,
+     "lights_computers_cabin": 250.0,
+     "battery": 96.9561
+    },
+    "total_W": 24335.987,
+    "battery_to_wheels": 0.9438,
+    "heat_W": 1354.082
+   }
+  },
+  "braking": {
+   "with_braking_kWh": 10.3517,
+   "without": 12.5715,
+   "saved": 0.1766
+  },
+  "heat_engine_110": {
+   "limit": 0.1312,
+   "limit_W": 116.4938,
+   "machine_W": 52.4222,
+   "weight_kg": 7.6211,
+   "weight_costs_W": 25.3825,
+   "net_W": 27.0397
+  },
+  "cold_77K": {
+   "leads_W": 56.2872,
+   "cold_W": 59.2872,
+   "electric_W": 1196.0101
+  },
+  "cold_30K": {
+   "leads_W": 57.8355,
+   "cold_W": 60.8355,
+   "electric_W": 7097.4772
+  },
+  "liquid": {
+   "heat_W": 887.9413,
+   "liquid_above_air_K": 3.8554
+  },
+  "burst": {
+   "heat_kW": 35.8,
+   "rise_K": 9.9444
+  },
+  "batteries": {
+   "P50B (NCA, tubular), 18 Wh and 71 g": {
+    "cells_for_energy_kg": 233.0,
+    "cells_for_power_kg": 348.0,
+    "pack_kg": 469.0
+   },
+   "LFP power cell 26650, 8.58 Wh and 76 g": {
+    "cells_for_energy_kg": 523.0,
+    "cells_for_power_kg": 238.0,
+    "pack_kg": 706.0
+   },
+   "BYD short blade 2 (LMFP), press figures": {
+    "cells_for_energy_kg": 369.0,
+    "cells_for_power_kg": 432.0,
+    "pack_kg": 583.0
+   }
+  }
+ },
+ "crash": {
+  "cases": {
+   "front, flat wall, 50 km/h (UN R137)": {
+    "crush_m": 0.46,
+    "peak_g": 23.7,
+    "mean_g": 22.3,
+    "stop_ms": 63.0,
+    "person_peak_g": 31.4,
+    "person_travel_m": 0.363
+   },
+   "front, flat wall, 56 km/h (FMVSS 208)": {
+    "crush_m": 0.565,
+    "peak_g": 24.0,
+    "mean_g": 22.7,
+    "stop_ms": 70.0,
+    "person_peak_g": 31.4,
+    "person_travel_m": 0.397
+   },
+   "front, flat wall, 64 km/h (beyond the rules)": {
+    "crush_m": 0.683,
+    "peak_g": 46.6,
+    "mean_g": 27.3,
+    "stop_ms": 66.0,
+    "person_peak_g": 31.4,
+    "person_travel_m": 0.476
+   },
+   "front, one side only, 40 % of the width against a block that yields, 56 km/h (UN R94)": {
+    "crush_m": 0.566,
+    "peak_g": 14.9,
+    "mean_g": 13.2,
+    "stop_ms": 121.0,
+    "person_peak_g": 30.6,
+    "person_travel_m": 0.238
+   },
+   "the same at 64 km/h (beyond the rules)": {
+    "crush_m": 0.725,
+    "peak_g": 35.9,
+    "mean_g": 16.9,
+    "stop_ms": 107.0,
+    "person_peak_g": 31.4,
+    "person_travel_m": 0.278
+   },
+   "side, pole 254 mm, 32 km/h, at the centre of mass (UN R135, FMVSS 214)": {
+    "crush_m": 0.182,
+    "peak_g": 23.6,
+    "mean_g": 22.8,
+    "stop_ms": 40.0,
+    "person_peak_g": 26.2,
+    "person_travel_m": 0.27
+   },
+   "side, pole, 40 km/h (beyond the rules)": {
+    "crush_m": 0.26,
+    "peak_g": 49.1,
+    "mean_g": 28.1,
+    "stop_ms": 40.0
+   },
+   "side, barrier 1368 kg, 53 km/h (FMVSS 214)": {
+    "crush_m": 0.008,
+    "peak_g": 28.4,
+    "mean_g": 27.3,
+    "stop_ms": 31.0,
+    "person_peak_g": 26.2,
+    "person_travel_m": 0.257
+   },
+   "side, barrier 950 kg, 50 km/h (UN R95)": {
+    "crush_m": 0.006,
+    "peak_g": 22.9,
+    "mean_g": 17.7,
+    "stop_ms": 38.0,
+    "person_peak_g": 26.2,
+    "person_travel_m": 0.208
+   },
+   "rear, barrier 1368 kg, 80 km/h (FMVSS 305a)": {
+    "crush_m": 0.518,
+    "peak_g": 28.0,
+    "mean_g": 26.2,
+    "stop_ms": 49.0
+   },
+   "rear, rigid 1100 kg, 50 km/h (UN R153)": {
+    "crush_m": 0.223,
+    "peak_g": 26.6,
+    "mean_g": 24.3,
+    "stop_ms": 30.0
+   },
+   "rear, rigid 1368 kg, 80 km/h (harder than the rules)": {
+    "crush_m": 0.556,
+    "peak_g": 33.8,
+    "mean_g": 27.1,
+    "stop_ms": 47.0
+   }
+  },
+  "cases_1204_kg": {
+   "front, flat wall, 50 km/h (UN R137)": {
+    "crush_m": 0.518,
+    "peak_g": 21.0,
+    "mean_g": 19.8,
+    "stop_ms": 71.0,
+    "person_peak_g": 31.4,
+    "person_travel_m": 0.34
+   },
+   "front, flat wall, 56 km/h (FMVSS 208)": {
+    "crush_m": 0.631,
+    "peak_g": 28.5,
+    "mean_g": 21.1,
+    "stop_ms": 75.0,
+    "person_peak_g": 31.4,
+    "person_travel_m": 0.369
+   },
+   "front, flat wall, 64 km/h (beyond the rules)": {
+    "crush_m": 0.726,
+    "peak_g": 51.1,
+    "mean_g": 27.0,
+    "stop_ms": 67.0,
+    "person_peak_g": 31.4,
+    "person_travel_m": 0.476
+   },
+   "front, one side only, 40 % of the width against a block that yields, 56 km/h (UN R94)": {
+    "crush_m": 0.659,
+    "peak_g": 21.8,
+    "mean_g": 12.8,
+    "stop_ms": 124.0,
+    "person_peak_g": 27.5,
+    "person_travel_m": 0.217
+   },
+   "the same at 64 km/h (beyond the rules)": {
+    "crush_m": 0.778,
+    "peak_g": 39.4,
+    "mean_g": 16.9,
+    "stop_ms": 107.0,
+    "person_peak_g": 31.4,
+    "person_travel_m": 0.291
+   },
+   "side, pole 254 mm, 32 km/h, at the centre of mass (UN R135, FMVSS 214)": {
+    "crush_m": 0.206,
+    "peak_g": 20.9,
+    "mean_g": 20.1,
+    "stop_ms": 45.0,
+    "person_peak_g": 26.2,
+    "person_travel_m": 0.266
+   },
+   "side, pole, 40 km/h (beyond the rules)": {
+    "crush_m": 0.276,
+    "peak_g": 53.7,
+    "mean_g": 27.8,
+    "stop_ms": 41.0
+   },
+   "side, barrier 1368 kg, 53 km/h (FMVSS 214)": {
+    "crush_m": 0.008,
+    "peak_g": 25.0,
+    "mean_g": 24.1,
+    "stop_ms": 33.0,
+    "person_peak_g": 26.2,
+    "person_travel_m": 0.242
+   },
+   "side, barrier 950 kg, 50 km/h (UN R95)": {
+    "crush_m": 0.006,
+    "peak_g": 20.5,
+    "mean_g": 15.9,
+    "stop_ms": 39.0,
+    "person_peak_g": 25.5,
+    "person_travel_m": 0.197
+   },
+   "rear, barrier 1368 kg, 80 km/h (FMVSS 305a)": {
+    "crush_m": 0.53,
+    "peak_g": 24.6,
+    "mean_g": 23.1,
+    "stop_ms": 52.0
+   },
+   "rear, rigid 1100 kg, 50 km/h (UN R153)": {
+    "crush_m": 0.235,
+    "peak_g": 23.4,
+    "mean_g": 21.4,
+    "stop_ms": 32.0
+   },
+   "rear, rigid 1368 kg, 80 km/h (harder than the rules)": {
+    "crush_m": 0.584,
+    "peak_g": 38.1,
+    "mean_g": 25.5,
+    "stop_ms": 47.0
+   }
+  },
+  "cores": {
+   "front_energy_kJ": 127.884,
+   "front_tubes_kg_at_40kJkg": 3.1971,
+   "side_core_kg_both": 35.1698,
+   "side_core_kJ_per_kg": 20.9455
+  },
+  "wall": {
+   "force_kN": 247.4976,
+   "bending_MPa": 283.6767,
+   "squash_MPa": 106.68,
+   "allowed_MPa": 350.0
+  },
+  "roof_3": {
+   "load_kN": 26.4,
+   "worst_MPa": 316.0,
+   "at": "a+m+",
+   "limit_MPa": 1100.0,
+   "margin": 3.49,
+   "travel_mm": 3.4,
+   "tubes_kg": 18.4
+  },
+  "roof_4": {
+   "load_kN": 35.2,
+   "worst_MPa": 421.0,
+   "at": "a+m+",
+   "limit_MPa": 1100.0,
+   "margin": 2.61,
+   "travel_mm": 4.5,
+   "tubes_kg": 18.4
+  },
+  "firewall": {
+   "minutes_to_limit": 11.0,
+   "side_of_people_C": 60.0,
+   "after_min": 11.0,
+   "kg_per_m2": 15.45
+  },
+  "vent_1": {
+   "flow_m3s": 0.059,
+   "speed_ms": 9.8,
+   "pressure_Pa": 36.0
+  },
+  "vent_20": {
+   "flow_m3s": 1.1809,
+   "speed_ms": 196.8,
+   "pressure_Pa": 14526.0
+  }
+ },
+ "with_battery_of_today": {
+  "mass_kg": [
+   1044.3,
+   1124.3,
+   1204.3
+  ],
+  "launch_driver": {
+   "0-100": 2.48,
+   "0-200": 5.15,
+   "0-250": 6.76,
+   "all the power from km/h": 233.0
+  },
+  "launch_two": {
+   "0-100": 2.5,
+   "0-200": 5.26,
+   "0-250": 6.94,
+   "all the power from km/h": 224.0
+  },
+  "launch_wet": {
+   "0-100": 4.36,
+   "0-200": 9.13,
+   "400 m": 11.42,
+   "0-250": 11.84,
+   "all the power from km/h": null
+  },
+  "kWh_per_100km": {
+   "50": 6.3954,
+   "90": 11.2039,
+   "110": 14.7927,
+   "130": 19.1413
+  },
+  "wltc_kWh_per_100km": 10.9707,
+  "range_km_110": 358.9605,
+  "side_g": {
+   "60": 1.2272,
+   "100": 1.2756,
+   "200": 1.5022
+  },
+  "uncertain_400": {
+   "mass_kg": {
+    "p5_p50_p95": [
+     1225.3629,
+     1258.3959,
+     1295.4435
+    ],
+    "share_meeting_goal": 0.0
+   },
+   "kWh_at_110": {
+    "p5_p50_p95": [
+     14.4725,
+     16.8401,
+     19.1496
+    ],
+    "share_meeting_goal": 0.0
+   },
+   "s_0_100": {
+    "p5_p50_p95": [
+     2.41,
+     2.6,
+     2.97
+    ],
+    "share_meeting_goal": 0.9925
+   },
+   "full_power_from_kmh": {
+    "p5_p50_p95": [
+     218.0,
+     226.0,
+     235.0
+    ],
+    "share_meeting_goal": 0.0
+   }
+  },
+  "all_goals_share": 0.0
+ },
+ "fit": {
+  "people through the skin, cm3": 0.0,
+  "person to person, m": 0.08,
+  "person to roof tubes, m": 0.028,
+  "person to battery box, m": 0.2028,
+  "person to side core, m": 0.0864,
+  "person to outer skin, m": 0.0262,
+  "battery box to side skin, m": 0.499,
+  "battery box to nose and tail, m": [
+   2.461,
+   1.817
+  ],
+  "front tyre into the body between both locks, cm3": 0.0,
+  "front tyre to body, least, m": 0.0121,
+  "rear tyre to body, least, m": 0.0179,
+  "front tyre to feet, least, m": 0.0602,
+  "outer lock, deg": 29.0335,
+  "circle of the outer tyre at the road, m": 11.4617,
+  "circle of the body, m": 11.9762,
+  "circle with mirrors and wing, m": 10.9912,
+  "main lamps, centre height and distance from the middle, m": [
+   [
+    0.612,
+    0.649
+   ],
+   [
+    0.715,
+    0.774
+   ]
+  ],
+  "rear lamps, from and to, m": [
+   0.565,
+   0.762
+  ],
+  "lowest point, m": 0.09,
+  "size, m": [
+   4.88,
+   2.0,
+   1.153
+  ]
+ }
+}
