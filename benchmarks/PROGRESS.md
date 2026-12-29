@@ -636,3 +636,13 @@ Without the shaken plate, its lead over SLSQP is not confirmed.
 **What went wrong.** The first winner was dry and held in only 54% of the doubtful cases, so the search was repeated with harder data. The first check with a second program was wrong because of its mesh and was rewritten. One family of crystals was built with a wrong geometry and was removed.
 
 **Next priority.** The crush of the pack, which the fire model does not cover, and a real test of three cells with one wall of water.
+
+## 2026-12-29 · A third body, side by side, around the crash rules
+
+**Question.** What does the car give, and what does it cost, with the two people side by side and with the safety rules of today as the start?
+
+**Result.** [Protocol](PETAL_CAR_3_PROTOCOL.md) · [Results](PETAL_CAR_3.md) · [Rule by rule](PETAL_CAR_3_RULES.md). With the new battery it weighs 1,057 kg with two people and turns in a circle of 11.5 m. In simple calculations, the crushing of a side pole at 32 km/h stops before the people and the battery. It uses 14.4 kWh per 100 km at 110 km/h against 11 asked, so the energy goal was not met. All the power reaches the ground from 244 km/h with only the driver, so that goal was not met either.
+
+**What went wrong.** The drag is about twice that of the second body. Three of the runs that tried to lower it had the flap of the wing raised by mistake, so they had to be left out, and the one repeated only tied.
+
+**Next priority.** Lower the drag of the nose, the front wheels and the tail one change at a time. Then calculate the crash with a real simulation, with the battery and its mounts inside.
