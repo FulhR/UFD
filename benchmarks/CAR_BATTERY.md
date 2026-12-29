@@ -96,11 +96,11 @@ The figure is the hottest point of the cells that do not burn, with usual and wi
 
 **Question.** What do a stone, a kerb or something lying on the road do to the battery?
 
-**The goal.** The [Chinese rule of 2025](https://www.avl.com/sites/default/files/2025-10/gl_pte_en_whitepaper_regulation_gb38031-2025_web_10.25.pdf) hits the pack from below three times with a ball of 30 mm and 150 J. The floor of the box may not press into the cells by more than 1 mm. As a margin, the same with 300 J.
+**The goal.** The [Chinese rule of 2025](https://www.avl.com/sites/default/files/2025-10/gl_pte_en_whitepaper_regulation_gb38031-2025_web_10.25.pdf) hits the pack from below three times with a ball of 30 mm and 150 J. The rule allows no leak, fire or explosion. Here the guard has to stay whole and the floor of the box has to stay off the cells. The case of 300 J was added as a margin. These limits were [not written down before the runs](CAR_BATTERY_PROTOCOL.md#hits-from-below).
 
 **The floor drawn first would not do.** Its skins are of carbon, and the ball pierces them. The bare floor of the box would then be pushed 9 mm into the cells.
 
-**What works in calculation.** A guard under the car: 1.2 mm of dual-phase steel (DP980) on 8.8 mm of aluminium honeycomb that crushes at 5 MPa. It takes 10 mm of the clearance and weighs about 7 kg with a short slope in front.
+**What works in calculation.** A guard under the car: 1.2 mm of dual-phase steel (DP980) on 8.8 mm of aluminium honeycomb that crushes at 5 MPa. It takes 10 mm of the clearance and weighs about 6 kg with a slope of 15 cm in front, without counting the glue and the bolts.
 
 | Ball of 30 mm | Guard | Floor of the box |
 |---|---|---|

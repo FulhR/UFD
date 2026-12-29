@@ -28,4 +28,4 @@ The goals did not say what "damaged" means. The program counted the cells squeez
 
 ## Hits from below
 
-Studied after the crash, on 2026-12-29. The goal is taken from the Chinese rule: a ball of 30 mm with 150 J. The limits of 1 mm at the floor of the box, 10 mm of clearance and about 10 kg were set by the author before the search of guards, and so was the margin of 300 J. They were not told to the person before the calculation.
+Studied after the crash, on 2026-12-29. The goal is taken from the Chinese rule: a ball of 30 mm with 150 J. The 10 mm of clearance came from the design of the car. **The other limits were not written down before the runs**, and the person was not told them first: the guard whole, the floor of the box off the cells, about 10 kg, and the case of 300 J as a margin. So this part has no goal fixed in advance, unlike the rest of the study.
