@@ -2,6 +2,7 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Calculated from protons and neutrons whether any isotope of element 115 could be stable. The longest-lived one, with 184 neutrons, has a middle half-life of about 23 seconds, and the chance of 20 years is about 1 in 10,000. One of the four tests fixed in advance was not met, and its errors favour a stable element.
 - Drew a second body for the two-seat car, because the first one could not turn its front wheels far. The new one turns in a circle of 11.3 m and has a wing that moves by itself. It puts the full power on the ground from 188 km/h with only the driver. It uses 9.1 kWh per 100 km at 110 km/h, so the goal of 8 was not met. Not built.
 - Designed a two-seat car around that motor: three slender hulls, with the people in tandem in the middle and the wheels and the battery at the sides. In calculation it weighs 1,064 kg with two people, reaches 100 km/h in 2.45 s and uses 7.1 kWh per 100 km at 110 km/h. The full power reaches the ground at 200 km/h only with two people. With uncertain data the energy goal holds in 46% of 400 cases and the power goal in 16%. Not built.
 - Designed a compact 1,200 hp electric motor from the wanted push, without an existing one as a start. It weighs 11.5 kg in calculation against about 15.2 kg for the best published motor scaled to the same power. The goal of 12.1 kg holds in only 30% of 400 combinations of uncertain data. Not built.

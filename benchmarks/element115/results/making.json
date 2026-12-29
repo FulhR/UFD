@@ -1,0 +1,57 @@
+{
+ "best_reactions": [
+  [
+   176,
+   20,
+   48,
+   95,
+   243
+  ],
+  [
+   176,
+   19,
+   41,
+   96,
+   250
+  ],
+  [
+   176,
+   18,
+   42,
+   97,
+   249
+  ],
+  [
+   175,
+   16,
+   36,
+   99,
+   254
+  ],
+  [
+   174,
+   23,
+   51,
+   92,
+   238
+  ]
+ ],
+ "neutrons_after_one_leaves": 175,
+ "atoms_per_ion": 2.1189013785185185e-17,
+ "joules_per_atom": 1821530.5112522808,
+ "atoms_per_day": 11.350530904448,
+ "joules_back_per_atom": 4.0054415849999995e-11,
+ "ratio": 4.547639686155306e+16,
+ "years_for_223g": 1.08337342203649e+20,
+ "energy_for_223g": 8.1812756844124e+29,
+ "annihilation_223g": 4.008448097166206e+16,
+ "watts_25_years": 50808022.120392,
+ "decay_223g": 17990158079847.934,
+ "part_of_mass": 0.0008976122243812549,
+ "antiproton_threshold_MeV": 1876.544,
+ "watts of 223 g, half-life 1 minute": 7481896410.52459,
+ "watts of 223 g, half-life 1 hour": 124698273.50874317,
+ "watts of 223 g, half-life 1 day": 5195761.396197632,
+ "watts of 223 g, half-life 1 year": 14225.219428330272,
+ "watts of 223 g, half-life 20 years": 711.2609714165136
+}
