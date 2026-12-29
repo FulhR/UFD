@@ -1,0 +1,16 @@
+Ba2NaIO6 step 1 gain per IO6 -0.0489 eV, fmax 0.376
+Ba2NaIO6 step 2 gain per IO6 -0.0693 eV, fmax 0.025
+Ca_dp0 step 1 gain per IO6 -0.0539 eV, fmax 0.498
+Ca_dp0 step 2 gain per IO6 -0.0775 eV, fmax 0.092
+Ca_dp0 step 3 gain per IO6 -0.0782 eV, fmax 0.077
+Ca_dp0 step 4 gain per IO6 -0.0789 eV, fmax 0.071
+Ca_dp0 step 5 gain per IO6 -0.0795 eV, fmax 0.050
+Ca_dp0 step 6 gain per IO6 -0.0799 eV, fmax 0.048
+Ca_dp0 step 7 gain per IO6 -0.0803 eV, fmax 0.045
+Ca_dp0 step 8 gain per IO6 -0.0807 eV, fmax 0.042
+Ca_dp0 step 9 gain per IO6 -0.0809 eV, fmax 0.025
+Ba5 step 1 gain per IO6 -0.0480 eV, fmax 0.412
+Ba5 step 2 gain per IO6 -0.0727 eV, fmax 0.091
+Ba5 step 3 gain per IO6 -0.0732 eV, fmax 0.060
+Ba5 step 4 gain per IO6 -0.0738 eV, fmax 0.066
+Ba5 step 5 gain per IO6 -0.0743 eV, fmax 0.074

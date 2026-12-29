@@ -9,7 +9,7 @@ For substantial research, load universal-form-discovery/SKILL.md (or the path co
 1. Define objective, system, metrics, constraints, baseline and stopping condition.
 2. Audit sources and negative results. Date the publication, event or data, and query.
 3. Generate rival hypotheses with different mechanisms and a null hypothesis.
-4. Formalize variables, equations, assumptions, units and domain before optimizing. Check every simulator against published results, including where the optimum lies, before searching with it (SKILL.md, step 3.0). For motion, magnets, light, frames, steady fields, slow flow and quantum states, start with `tools/ufd_simulate.py`. With measurements and an accepted theory, look for what it does not explain with `tools/ufd_deviation.py`.
+4. Formalize variables, equations, assumptions, units and domain before optimizing. Check every simulator against published results, including where the optimum lies, before searching with it (SKILL.md, step 3.0). For motion, magnets, light, frames, steady fields, slow flow and quantum states, start with `tools/ufd_simulate.py`. With measurements and an accepted theory, look for what it does not explain with `tools/ufd_deviation.py`. For new compounds, follow references/MATTER.md.
 5. Design discriminating tests and prior criteria. Do not change what counts as success after observing results.
 6. Execute only with real tools and adequate permissions. Distinguish proposed, written, executed, observed and verified.
 7. Try to refute the best hypothesis. Study sensitivity, bias, counterexamples and robustness.

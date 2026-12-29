@@ -1,0 +1,6 @@
+{
+ "about": "Ions that may replace each other because they carry the same charge. Known formulas are dropped.",
+ "ions": {"1": ["Li", "Na", "K"], "2": ["Mg", "Ca", "Sr", "Ba", "Zn"], "7": ["I", "Re"], "-2": ["O"]},
+ "known": ["Ba4Mg(ReO6)2", "Ba4Zn(ReO6)2", "Ba4Ca(ReO6)2"],
+ "templates": [{"formula": "Ba4Mg(ReO6)2", "charges": {"Ba": 2, "Mg": 2, "Re": 7, "O": -2}}]
+}
