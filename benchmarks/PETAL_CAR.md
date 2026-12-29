@@ -4,6 +4,8 @@
 
 **Answer.** Three slender hulls side by side: people in the middle, one behind the other, and wheels and battery at the sides. In the nominal calculation it uses 7.1 kWh per 100 km at 110 km/h, weighs 1,064 kg with two people, and reaches 100 km/h in 2.45 s. **Three of the four goals are met with nominal data and the fourth only in part:** all 1,200 hp reach the ground from 197 km/h with two people, but from 205 with only the driver, against the 200 asked. **Two are not firm:** with 400 random and mostly pessimistic combinations of the data, mass and acceleration always hold, the energy goal holds in 46%, and the full power goal in 16%. Everything is calculated. Nothing has been built or driven.
 
+**Later:** the front wheels of this body can hardly turn, and the feet of its driver overlap the front motors by an error found afterwards. A [second body](PETAL_CAR_2.md) corrects both and uses more energy.
+
 [Protocol](PETAL_CAR_PROTOCOL.md) · [Programs and results](petalcar) · [The motor](ELECTRIC_MOTOR.md)
 
 ## The architecture
