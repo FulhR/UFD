@@ -1,0 +1,228 @@
+[
+ {
+  "schema": "ufd.deviation.v1",
+  "name": "DES",
+  "rows": 1498,
+  "theory": {
+   "constants": {
+    "M": 43.14201798603169,
+    "matter": 0.30006840598166745
+   },
+   "typical_miss": 0.16978050090009894,
+   "scatter_over_stated_errors": 0.9717446977537961,
+   "chance_of_this_scatter": 0.9383068248758997
+  },
+  "not_checked": [
+   "whether the instrument is the cause: all the rows count as one instrument. Give `group`, or repeat it with another one",
+   "a drift with time: give `order`",
+   "errors in x",
+   "whether the theory was used outside its limits",
+   "whether the form is already published"
+  ],
+  "search": {
+   "corrections": 748,
+   "hypotheses": 114751,
+   "hypotheses_with_shuffled_data": 46015151,
+   "chance": 0.4925373134328358,
+   "chance_means": "how often the same search does as well on shuffled leftovers",
+   "alpha": 0.01
+  },
+  "would_have_seen": {
+   "smooth_correction": 0.008400181102849427,
+   "means": "typical size, as a share of the theory, of a smooth correction that would pass the bar"
+  },
+  "verdict": "theory_enough",
+  "meaning": "no correction does better than the best one found in shuffled data"
+ },
+ {
+  "schema": "ufd.deviation.v1",
+  "name": "DES, with the galaxy and the light curve",
+  "rows": 1498,
+  "theory": {
+   "constants": {
+    "M": 43.14201798603169,
+    "matter": 0.30006840598166745
+   },
+   "typical_miss": 0.16978050090009894,
+   "scatter_over_stated_errors": 0.9717446977537961,
+   "chance_of_this_scatter": 0.9383068248758997
+  },
+  "not_checked": [
+   "whether the instrument is the cause: all the rows count as one instrument. Give `group`, or repeat it with another one",
+   "errors in x",
+   "whether the theory was used outside its limits",
+   "whether the form is already published"
+  ],
+  "search": {
+   "corrections": 4720,
+   "hypotheses": 8002720,
+   "hypotheses_with_shuffled_data": 3209090720,
+   "chance": 0.004975124378109453,
+   "chance_means": "how often the same search does as well on shuffled leftovers",
+   "alpha": 0.01,
+   "chance_after_the_instruments": 0.004975124378109453,
+   "unseen_gain": 0.010026382442016035,
+   "chance_without_the_strongest_rows": 1.6721509776047381e-06
+  },
+  "would_have_seen": {
+   "smooth_correction": 0.00196471618236798,
+   "means": "typical size, as a share of the theory, of a smooth correction that would pass the bar"
+  },
+  "causes": {
+   "drift": {
+    "chance": 0.23700412668985285
+   }
+  },
+  "form": {
+   "law": "theory -0.001022*step(hostmass > 10.71)*theory",
+   "families": [
+    "threshold"
+   ],
+   "constants_refitted": [
+    43.14807666352642,
+    0.28882207904170015
+   ],
+   "leftover": 1383.3988141158786
+  },
+  "also_possible": [
+   {
+    "law": "theory -0.04261*step(hostmass > 10.71)",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     43.14931250119817,
+     0.2907243056841623
+    ],
+    "leftover": 1383.842980195587
+   },
+   {
+    "law": "theory -0.001817*max(0, hostmass-10.46)*theory",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     43.14702450157932,
+     0.28694553150952273
+    ],
+    "leftover": 1384.3329966268325
+   },
+   {
+    "law": "theory -0.001989*max(0, hostmass-10.52)*theory",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     43.14614734293855,
+     0.28713405645245876
+    ],
+    "leftover": 1384.3790429321161
+   },
+   {
+    "law": "theory -0.07584*max(0, hostmass-10.46)",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     43.14829520619841,
+     0.28889271715229925
+    ],
+    "leftover": 1384.866946222948
+   },
+   {
+    "law": "theory -0.08306*max(0, hostmass-10.52)",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     43.14735124270569,
+     0.28896904645070887
+    ],
+    "leftover": 1384.9122092472705
+   },
+   {
+    "law": "theory -0.006686*exp(hostmass/0.4074)*theory",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     43.14679879190127,
+     0.28712953799268903
+    ],
+    "leftover": 1385.5687602242876
+   },
+   {
+    "law": "theory -0.281*exp(hostmass/0.4074)",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     43.148059833394974,
+     0.2889241091111494
+    ],
+    "leftover": 1386.0105018801112
+   },
+   {
+    "law": "theory -0.001595*max(0, hostmass-10.38)*theory",
+    "families": [
+     "threshold"
+    ],
+    "constants_refitted": [
+     43.148156846557455,
+     0.2871719944642301
+    ],
+    "leftover": 1385.361133196368
+   }
+  ],
+  "forms_the_data_cannot_separate": 24,
+  "largest_effect": 0.0010218868765334047,
+  "next_measurement": {
+   "to_refute": {
+    "at": {
+     "z": 1.06076331368505,
+     "hostmass": 7.47458032686122,
+     "colour": 0.7797829675542689,
+     "stretch": 7.598248329607175
+    },
+    "theory": 44.24195949216304,
+    "candidate": 44.26323177253283,
+    "all_forms": [
+     44.2618721826602,
+     44.264749002626054
+    ],
+    "errors_apart": 0.48594717308711066
+   },
+   "to_tell_the_forms_apart": {
+    "at": {
+     "z": 0.21423482283358958,
+     "hostmass": 11.879718583716482,
+     "colour": 0.32185745940447064,
+     "stretch": 6.748788991661442
+    },
+    "theory": 40.10684124792241,
+    "candidate": 40.07577083457069,
+    "all_forms": [
+     39.84800921883668,
+     40.07577083457069
+    ],
+    "errors_apart": 2.228914285923131
+   }
+  },
+  "verdict": "candidate",
+  "meaning": "a deviation that shuffled data, the instruments given and the unseen rows do not explain away"
+ },
+ {
+  "name": "DES, where it was found",
+  "rows": 1498,
+  "at": 10.71,
+  "step": -0.04166782200881069,
+  "error": 0.00853200561764056
+ },
+ {
+  "name": "Pantheon+ without DES",
+  "rows": 1377,
+  "at": 10.71,
+  "step": -0.0044560818059160906,
+  "error": 0.009473224648045142
+ }
+]

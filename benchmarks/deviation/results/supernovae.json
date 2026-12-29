@@ -1,0 +1,309 @@
+[
+ {
+  "schema": "ufd.deviation.v1",
+  "name": "only matter",
+  "rows": 1580,
+  "theory": {
+   "constants": {
+    "M": 23.981552017523605
+   },
+   "typical_miss": 0.21216902286875822,
+   "scatter_over_stated_errors": 1.1487631529524973,
+   "chance_of_this_scatter": 1.3871474927467139e-16
+  },
+  "not_checked": [
+   "a drift with time: give `order`",
+   "errors in x",
+   "whether the theory was used outside its limits",
+   "whether the form is already published"
+  ],
+  "search": {
+   "corrections": 826,
+   "hypotheses": 155116,
+   "hypotheses_with_shuffled_data": 62201516,
+   "chance": 0.004975124378109453,
+   "chance_means": "how often the same search does as well on shuffled leftovers",
+   "alpha": 0.01,
+   "chance_after_the_instruments": 0.004975124378109453,
+   "unseen_gain": 0.049286767636213646,
+   "chance_without_the_strongest_rows": 2.0176121261705385e-16
+  },
+  "would_have_seen": {
+   "smooth_correction": 0.001588155233166836,
+   "means": "typical size, as a share of the theory, of a smooth correction that would pass the bar"
+  },
+  "causes": {
+   "instrument_effect": {
+    "chance": 3.892202427085461e-102
+   }
+  },
+  "form": {
+   "law": "theory -0.02955*exp(-z/0.2743)*theory",
+   "families": [
+    "exponential"
+   ],
+   "constants_refitted": [
+    24.30609863087098
+   ],
+   "leftover": 1346.2185038255657
+  },
+  "also_possible": [
+   {
+    "law": "theory -0.04835*1/(1+z/0.2705)*theory",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     24.59861626146517
+    ],
+    "leftover": 1346.3631694298936
+   },
+   {
+    "law": "theory -0.03125*exp(-z/0.3351)*theory",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     24.366840827521944
+    ],
+    "leftover": 1346.3738939936632
+   },
+   {
+    "law": "theory +0.02363*exp(-0.2705/z)*theory",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     23.862012919419488
+    ],
+    "leftover": 1346.6176172180328
+   },
+   {
+    "law": "theory -0.4305*1/(1+(z/0.2705)^2)",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     24.25996651867047
+    ],
+    "leftover": 1346.9832294149596
+   },
+   {
+    "law": "theory +0.5588*exp(-0.2705/z)",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     23.847251189017555
+    ],
+    "leftover": 1347.001413583634
+   },
+   {
+    "law": "theory -0.05522*1/(1+z/0.3869)*theory",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     24.789502194101427
+    ],
+    "leftover": 1347.3068010491565
+   },
+   {
+    "law": "theory +0.6137*exp(-0.3869/z)",
+    "families": [
+     "saturation"
+    ],
+    "constants_refitted": [
+     23.884567084010516
+    ],
+    "leftover": 1347.126343327364
+   },
+   {
+    "law": "theory -0.5029*exp(-z/0.4094)",
+    "families": [
+     "exponential"
+    ],
+    "constants_refitted": [
+     24.293603496201516
+    ],
+    "leftover": 1347.5929780978013
+   }
+  ],
+  "forms_the_data_cannot_separate": 25,
+  "largest_effect": 0.029552740765767936,
+  "groups": {
+   "chance_that_they_agree": 0.4748270007312875,
+   "chance_without_each_one": {
+    "1.0": 8.2827630321908e-05,
+    "10.0": 5.579411965174729e-06,
+    "100.0": 0.0017326784264432935,
+    "101.0": 0.0005680728672515438,
+    "106.0": 0.0016832087013888086,
+    "15.0": 1.2156216083015845e-07,
+    "150.0": 1.1592375319241123e-10,
+    "18.0": 0.006333916285660328,
+    "4.0": 0.005011436033224283,
+    "5.0": 4.804922851206738e-14,
+    "50.0": 2.281154018759885e-13,
+    "51.0": 3.1052211511873743e-15,
+    "56.0": 4.981073772417149e-15,
+    "57.0": 2.012023116088856e-11,
+    "61.0": 2.237140562584901e-17,
+    "62.0": 5.716829167304215e-13,
+    "63.0": 1.604220563454803e-06,
+    "64.0": 4.7565480643217864e-14,
+    "65.0": 2.7034422805073944e-13,
+    "66.0": 9.172359554517062e-15
+   },
+   "carried_by": [],
+   "seen_by_more_than_one": true
+  },
+  "next_measurement": {
+   "to_refute": {
+    "at": {
+     "z": 0.49538320802005015
+    },
+    "theory": 22.663730443331705,
+    "candidate": 22.87243368629123,
+    "all_forms": [
+     22.843285860892543,
+     22.90331744971508
+    ],
+    "errors_apart": 2.099338365614037
+   },
+   "to_tell_the_forms_apart": {
+    "at": {
+     "z": 1.5786722305764411
+    },
+    "theory": 25.42692641197433,
+    "candidate": 25.748972438166646,
+    "all_forms": [
+     25.69306494354481,
+     25.949721981209045
+    ],
+    "errors_apart": 1.5365087691208916
+   }
+  },
+  "verdict": "candidate",
+  "meaning": "a deviation that shuffled data, the instruments given and the unseen rows do not explain away"
+ },
+ {
+  "schema": "ufd.deviation.v1",
+  "name": "matter and dark energy",
+  "rows": 1580,
+  "theory": {
+   "constants": {
+    "M": 23.807204950841697,
+    "matter": 0.33162903126917487
+   },
+   "typical_miss": 0.15340330745639955,
+   "scatter_over_stated_errors": 0.9375625018254086,
+   "chance_of_this_scatter": 0.9997951332392886
+  },
+  "not_checked": [
+   "a drift with time: give `order`",
+   "errors in x",
+   "whether the theory was used outside its limits",
+   "whether the form is already published"
+  ],
+  "search": {
+   "corrections": 815,
+   "hypotheses": 149055,
+   "hypotheses_with_shuffled_data": 59771055,
+   "chance": 0.04975124378109453,
+   "chance_means": "how often the same search does as well on shuffled leftovers",
+   "alpha": 0.01
+  },
+  "would_have_seen": {
+   "smooth_correction": 0.0019554536753143554,
+   "means": "typical size, as a share of the theory, of a smooth correction that would pass the bar"
+  },
+  "causes": {
+   "instrument_effect": {
+    "chance": 0.22205546131069714
+   }
+  },
+  "verdict": "theory_enough",
+  "meaning": "no correction does better than the best one found in shuffled data"
+ },
+ {
+  "schema": "ufd.deviation.v1",
+  "name": "dark energy, with the galaxy and the light curve",
+  "rows": 1578,
+  "theory": {
+   "constants": {
+    "M": 23.807208199896934,
+    "matter": 0.33197552791668133
+   },
+   "typical_miss": 0.15340833473868462,
+   "scatter_over_stated_errors": 0.9377958963693462,
+   "chance_of_this_scatter": 0.9997826637023527
+  },
+  "not_checked": [
+   "a drift with time: give `order`",
+   "errors in x",
+   "whether the theory was used outside its limits",
+   "whether the form is already published"
+  ],
+  "search": {
+   "corrections": 4720,
+   "hypotheses": 8002720,
+   "hypotheses_with_shuffled_data": 3209090720,
+   "chance": 0.004975124378109453,
+   "chance_means": "how often the same search does as well on shuffled leftovers",
+   "alpha": 0.01,
+   "chance_after_the_instruments": 0.029850746268656716
+  },
+  "would_have_seen": {
+   "smooth_correction": 0.0037271517545898612,
+   "means": "typical size, as a share of the theory, of a smooth correction that would pass the bar"
+  },
+  "causes": {
+   "instrument_effect": {
+    "chance": 0.21560235988531068
+   }
+  },
+  "verdict": "undecided",
+  "meaning": "something is there, but these rows cannot say whether the cause is the instruments or the law"
+ },
+ {
+  "schema": "ufd.deviation.v1",
+  "name": "dark energy, with the direction in the sky",
+  "rows": 1580,
+  "theory": {
+   "constants": {
+    "M": 23.807204950841697,
+    "matter": 0.33162903126917487
+   },
+   "typical_miss": 0.15340330745639955,
+   "scatter_over_stated_errors": 0.9375625018254086,
+   "chance_of_this_scatter": 0.9997951332392886
+  },
+  "not_checked": [
+   "a drift with time: give `order`",
+   "errors in x",
+   "whether the theory was used outside its limits",
+   "whether the form is already published"
+  ],
+  "search": {
+   "corrections": 4810,
+   "hypotheses": 8002810,
+   "hypotheses_with_shuffled_data": 3209126810,
+   "chance": 0.009950248756218905,
+   "chance_means": "how often the same search does as well on shuffled leftovers",
+   "alpha": 0.01,
+   "chance_after_the_instruments": 0.024875621890547265
+  },
+  "would_have_seen": {
+   "smooth_correction": 0.0015423881027246062,
+   "means": "typical size, as a share of the theory, of a smooth correction that would pass the bar"
+  },
+  "causes": {
+   "instrument_effect": {
+    "chance": 0.22205546131069714
+   }
+  },
+  "verdict": "undecided",
+  "meaning": "something is there, but these rows cannot say whether the cause is the instruments or the law"
+ }
+]

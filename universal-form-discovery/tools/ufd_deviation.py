@@ -44,8 +44,10 @@ SIMULATIONS = 400
 BLOCK = 256  # rows of the table of pairs that fit in the cache of the processor
 PARALLEL = 0.98  # two corrections more alike than this are not added together
 SAME = 0.9999  # and more alike than this are the same one
+FEW = 5.0  # a correction that lives in fewer rows than this describes those rows, not a law
 CLOSE = 4.0  # difference in twice the log-likelihood below which the data do not separate two forms
 VERDICTS = {
+    "few_rows": "the difference disappears without a few rows. Measure those rows again",
     "theory_enough": "no correction does better than the best one found in shuffled data",
     "candidate": "a deviation that shuffled data, the instruments given and the unseen rows do not explain away",
     "instrument_effect": "the instruments, or groups of rows, disagree with each other, and that explains the difference",
@@ -86,7 +88,7 @@ class Case:
         if np is None:
             raise core.Refused("this tool needs NumPy and SciPy")
         core.keys(raw, "case", ("x", "y", "theory"), ("schema", "name", "parameters", "error", "covariance", "group", "order", "reach",
-                                                      "alpha", "simulations", "seed", "about"))
+                                                      "alpha", "simulations", "seed", "rounds", "about"))
         if not isinstance(raw["x"], dict) or not 1 <= len(raw["x"]) <= MAX_VARIABLES:
             raise core.Refused(f"x must hold 1 to {MAX_VARIABLES} variables")
         self.names = list(raw["x"])
@@ -341,7 +343,10 @@ class Library:
                 (waves if len(t.values) == 2 else single).extend(v * theory if times else v for v in t.values)
                 (wave_meta if len(t.values) == 2 else meta).append((t, times))
         table, kept = self._clean(case, np.array(single).T)
-        meta = [meta[i] for i in kept]
+        weight = table * table
+        spread = 1 / np.sum(weight * weight, axis=0)  # how many rows carry it: 1 when a single row does
+        wide = spread >= min(FEW, self.n / 6)
+        table, meta = table[:, wide], [meta[i] for i, w in zip(kept, wide) if w]
         # Drop the columns that only repeat a simpler one.
         keep, table = self._distinct(table)
         self.columns, self.meta = table[:, :MAX_TERMS], [meta[i] for i in keep][:MAX_TERMS]
@@ -558,6 +563,35 @@ def _rss(case, r, nuisance):
 
 
 def search(raw: dict[str, Any]) -> dict[str, Any]:
+    """Look for a deviation. With `rounds`, accept it, add it to the theory with a free size and look for the next one."""
+    if not isinstance(raw, dict):
+        raise core.Refused("a case must be an object")
+    rounds = int(core.number(raw.get("rounds", 1), "rounds", 1, 12))
+    first, best = _once(raw)
+    out, now = first, raw
+    while rounds > 1 and out["verdict"] == "candidate":
+        rounds -= 1
+        now = _extended(now, best)
+        out, best = _once(now)
+        first.setdefault("next_rounds", []).append({k: out[k] for k in ("verdict", "search", "form", "also_possible", "theory", "groups") if k in out})
+    return first
+
+
+def _extended(raw, best):
+    """The theory together with an accepted correction, whose size is one more free constant."""
+    before, number = Case(raw), sum(k.startswith("size_") for k in raw.get("parameters", {}))
+    sizes = [f"size_{number + i + 1}" for i in range(best["count"])]
+    free = {k: [float(v), float(low), float(high)] for k, v, low, high in zip(before.constants, best["p"], before.low, before.high)}
+    free |= {k: [float(v), -100 * abs(float(v)) - 1e-300, 100 * abs(float(v)) + 1e-300] for k, v in zip(sizes, best["size"])}
+
+    def theory(x, p):
+        f = before.theory(x, {k: p[k] for k in before.constants})
+        f = np.asarray(f, float) * np.ones_like(next(iter(x.values())))
+        return f + _columns(best["parts"], x, f) @ np.array([p[k] for k in sizes])
+    return {**raw, "theory": theory, "parameters": free}
+
+
+def _once(raw: dict[str, Any]) -> tuple[dict[str, Any], Any]:
     case = Case(raw)
     p, (r, _) = case.best
     f = case.predict(p)
@@ -579,7 +613,7 @@ def search(raw: dict[str, Any]) -> dict[str, Any]:
     not_checked += ["errors in x", "whether the theory was used outside its limits", "whether the form is already published"]
     out["not_checked"] = not_checked
     if scale <= 1e-24 * float(np.sum(case.whiten(case.y) ** 2)):
-        return {**out, "verdict": "theory_enough", "meaning": VERDICTS["theory_enough"], "hypotheses": 0}
+        return _end(out, "theory_enough"), None
     terms = grammar(case)
     slopes = case.slopes(p)
     plain = Library(case, terms, f, slopes)
@@ -608,10 +642,10 @@ def search(raw: dict[str, Any]) -> dict[str, Any]:
     found = chance_plain <= case.alpha
     if not found:
         if blame:
-            return _end(out, blame)
+            return _end(out, blame), None
         if case.stated and out["theory"]["chance_of_this_scatter"] < 1e-3:
-            return _end(out, "unexplained_scatter")
-        return _end(out, "theory_enough")
+            return _end(out, "unexplained_scatter"), None
+        return _end(out, "theory_enough"), None
     library, chance_strict = plain, chance_plain
     if nuisance.shape[1] > slopes.shape[1]:
         library = Library(case, terms, f, nuisance)
@@ -619,7 +653,7 @@ def search(raw: dict[str, Any]) -> dict[str, Any]:
         chance_strict = chance(library, rest, case.simulations, case.seed + 1, case.order, case.alpha)[0]
         out["search"]["chance_after_the_instruments"] = chance_strict
         if chance_strict > case.alpha:
-            return _end(out, blame or "undecided")
+            return _end(out, blame or "undecided"), None
     out["search"]["unseen_gain"] = _unseen(case, library, library._free(r), nuisance)
     forms = _forms(case, plain, r, f, nuisance if library is not plain else None)
     best = forms[0]
@@ -629,11 +663,14 @@ def search(raw: dict[str, Any]) -> dict[str, Any]:
     if case.groups:
         out["groups"] = _agreement(case, forms, f, slopes)
         if out["groups"]["carried_by"]:
-            return _end(out, "instrument_effect")
+            return _end(out, "instrument_effect"), None
+    out["search"]["chance_without_the_strongest_rows"] = _without_strongest(case, best, r, nuisance)
+    if out["search"]["chance_without_the_strongest_rows"] > 0.05:
+        return _end(out, "few_rows"), None
     if out["search"]["unseen_gain"] <= 0:
-        return _end(out, "undecided")
+        return _end(out, "undecided"), None
     out["next_measurement"] = _next(case, forms)
-    return _end(out, "candidate")
+    return _end(out, "candidate"), best
 
 
 def _end(out, verdict):
@@ -692,6 +729,20 @@ def _unseen(case, library, r, nuisance, folds: int = 4):
         before += float(np.sum((r[away] - a[away] @ plain) ** 2))
         after += float(np.sum((r[away] - full[away] @ better) ** 2))
     return float(1 - after / before)
+
+
+def _without_strongest(case, g, r, nuisance):
+    """Probability of the correction, already chosen, when the three rows that support it most are taken away."""
+    shape = case.whiten(_columns(g["parts"], case.x, g["f"]) @ g["size"])
+    a = case.whiten(nuisance)
+    a = a[:, np.linalg.norm(a, axis=0) > 0]
+    a = a / np.linalg.norm(a, axis=0) if a.shape[1] else a
+    free = shape - a @ np.linalg.lstsq(a, shape, rcond=1e-9)[0] if a.shape[1] else shape
+    rest = r - a @ np.linalg.lstsq(a, r, rcond=1e-9)[0] if a.shape[1] else r
+    rows = np.argsort(-free * rest)[3:]
+    small, big = a[rows], np.column_stack([a[rows], shape[rows] / (np.linalg.norm(shape) or 1)])
+    fit = lambda m: float(np.sum((r[rows] - (m @ np.linalg.lstsq(m, r[rows], rcond=1e-9)[0] if m.shape[1] else 0)) ** 2))
+    return _tail(fit(big), fit(small), 1, len(rows) - np.linalg.matrix_rank(big, 1e-9))
 
 
 def _forms(case, library, r, f, nuisance):
@@ -824,7 +875,7 @@ def verify(artifact: dict[str, Any]) -> list[str]:
     if artifact.get("case_sha256") != _digest(artifact["case"]):
         return ["the case was changed after the run"]
     again = json.loads(json.dumps(search(artifact["case"])))
-    return [f"{k} differs" for k in ("verdict", "theory", "search", "form") if not _alike(artifact["result"].get(k), again.get(k))]
+    return [f"{k} differs" for k in ("verdict", "theory", "search", "form", "next_rounds") if not _alike(artifact["result"].get(k), again.get(k))]
 
 
 def main(argv: list[str] | None = None) -> int:

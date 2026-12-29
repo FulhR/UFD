@@ -1,0 +1,598 @@
+[
+ {
+  "schema": "ufd.deviation.v1",
+  "name": "liquid drop",
+  "rows": 2403,
+  "theory": {
+   "constants": {
+    "volume": 15.57902175754182,
+    "surface": 17.38614704510767,
+    "charge": 0.7061416120287601,
+    "asymmetry": 22.884424057630213,
+    "pairs": 12.140207164143554
+   },
+   "typical_miss": 3.0597224552932136,
+   "scatter_over_stated_errors": 3.062910663363844,
+   "chance_of_this_scatter": 0.0
+  },
+  "not_checked": [
+   "whether the instrument is the cause: all the rows count as one instrument. Give `group`, or repeat it with another one",
+   "a drift with time: give `order`",
+   "errors in x",
+   "whether the theory was used outside its limits",
+   "whether the form is already published"
+  ],
+  "search": {
+   "corrections": 4505,
+   "hypotheses": 7863135,
+   "hypotheses_with_shuffled_data": 3153117135,
+   "chance": 0.004975124378109453,
+   "chance_means": "how often the same search does as well on shuffled leftovers",
+   "alpha": 0.01,
+   "unseen_gain": 0.3350497247230625,
+   "chance_without_the_strongest_rows": 0.0
+  },
+  "would_have_seen": {
+   "smooth_correction": 0.0027885679847531267,
+   "means": "typical size, as a share of the theory, of a smooth correction that would pass the bar"
+  },
+  "form": {
+   "law": "theory +0.02664*exp(-((N*Z)/8815)^2)*theory +9.932*peak(N at 123.5, width 6.08)",
+   "families": [
+    "peak",
+    "saturation"
+   ],
+   "constants_refitted": [
+    14.584005941997189,
+    15.796028865050094,
+    0.6119447038054678,
+    19.628815588019208,
+    11.419223693906313
+   ],
+   "leftover": 10652.155129036744
+  },
+  "also_possible": [],
+  "forms_the_data_cannot_separate": 1,
+  "largest_effect": 0.02663904559998901,
+  "next_measurement": {
+   "to_refute": {
+    "at": {
+     "N": 159.1994343056856,
+     "Z": 8.838146782176018
+    },
+    "theory": -1000.340262523359,
+    "candidate": -697.5133119954936,
+    "all_forms": [
+     -697.5133119954936,
+     -697.5133119954936
+    ],
+    "errors_apart": 302.8269505278654
+   }
+  },
+  "verdict": "candidate",
+  "meaning": "a deviation that shuffled data, the instruments given and the unseen rows do not explain away",
+  "next_rounds": [
+   {
+    "verdict": "candidate",
+    "search": {
+     "corrections": 4519,
+     "hypotheses": 7918750,
+     "hypotheses_with_shuffled_data": 3175418750,
+     "chance": 0.004975124378109453,
+     "chance_means": "how often the same search does as well on shuffled leftovers",
+     "alpha": 0.01,
+     "unseen_gain": 0.25662443060552476,
+     "chance_without_the_strongest_rows": 1.3436715525548187e-191
+    },
+    "form": {
+     "law": "theory -0.005409*peak(log(N) at 4.176, width 0.0599)*theory +4.277*peak(log(Z) at 3.914, width 0.0524)",
+     "families": [
+      "peak"
+     ],
+     "constants_refitted": [
+      14.644334423732177,
+      15.886944262580316,
+      0.61776153435681,
+      19.8529377525001,
+      11.29578036069978,
+      0.025003650154661574,
+      9.78668916822687
+     ],
+     "leftover": 7302.154081855564
+    },
+    "also_possible": [
+     {
+      "law": "theory -5.147*peak(log(N) at 4.176, width 0.0599) +4.192*peak(log(Z) at 3.914, width 0.0524)",
+      "families": [
+       "peak"
+      ],
+      "constants_refitted": [
+       14.638794278693373,
+       15.875122480626299,
+       0.6173352347008323,
+       19.830092176579594,
+       11.282706928009771,
+       0.025118523618609456,
+       9.805669583460086
+      ],
+      "leftover": 7304.394545133019
+     },
+     {
+      "law": "theory -0.005343*peak(log(N) at 4.176, width 0.0599)*theory +0.004281*peak(log(Z) at 3.914, width 0.0524)*theory",
+      "families": [
+       "peak"
+      ],
+      "constants_refitted": [
+       14.646261425597348,
+       15.882415083485416,
+       0.6180097903089458,
+       19.877266494903036,
+       11.303289479735493,
+       0.024811030742380447,
+       9.777835570874823
+      ],
+      "leftover": 7303.162227647993
+     },
+     {
+      "law": "theory -5.078*peak(log(N) at 4.176, width 0.0599) +0.00419*peak(log(Z) at 3.914, width 0.0524)*theory",
+      "families": [
+       "peak"
+      ],
+      "constants_refitted": [
+       14.640645953577522,
+       15.870697935920237,
+       0.6175733428504706,
+       19.85379283868987,
+       11.290396246427937,
+       0.02493197373208681,
+       9.797023304421556
+      ],
+      "leftover": 7310.434786860123
+     }
+    ],
+    "theory": {
+     "constants": {
+      "volume": 14.584005915441178,
+      "surface": 15.796028813539428,
+      "charge": 0.6119447014269407,
+      "asymmetry": 19.628815504624377,
+      "pairs": 11.4192241041186,
+      "size_1": 0.026640450527864554,
+      "size_2": 9.931671847843987
+     },
+     "typical_miss": 2.1054350855126893,
+     "scatter_over_stated_errors": 2.1085083945406464,
+     "chance_of_this_scatter": 0.0
+    }
+   },
+   {
+    "verdict": "candidate",
+    "search": {
+     "corrections": 4515,
+     "hypotheses": 7902840,
+     "hypotheses_with_shuffled_data": 3169038840,
+     "chance": 0.004975124378109453,
+     "chance_means": "how often the same search does as well on shuffled leftovers",
+     "alpha": 0.01,
+     "unseen_gain": 0.1867888598009585,
+     "chance_without_the_strongest_rows": 6.1570834971876125e-127
+    },
+    "form": {
+     "law": "theory +3.352*peak(N at 50.56, width 3.04) -1.271e-07*N^2*step(Z > 83)*theory",
+     "families": [
+      "peak",
+      "threshold"
+     ],
+     "constants_refitted": [
+      14.624097919530348,
+      15.692456091303344,
+      0.6164261686417014,
+      19.76298851288004,
+      11.353987872489382,
+      0.01965296501274352,
+      8.580961531346976,
+      -0.003972117381497433,
+      4.842001593480074
+     ],
+     "leftover": 5698.245230966957
+    },
+    "also_possible": [],
+    "theory": {
+     "constants": {
+      "volume": 14.644334423719597,
+      "surface": 15.886944262424674,
+      "charge": 0.6177615343602026,
+      "asymmetry": 19.8529377524215,
+      "pairs": 11.295780360984853,
+      "size_1": 0.02500365015253898,
+      "size_2": 9.786689170680066,
+      "size_3": -0.005409347714052032,
+      "size_4": 4.276755052475451
+     },
+     "typical_miss": 1.743205594183787,
+     "scatter_over_stated_errors": 1.7464792225962904,
+     "chance_of_this_scatter": 0.0
+    }
+   },
+   {
+    "verdict": "candidate",
+    "search": {
+     "corrections": 4518,
+     "hypotheses": 7914771,
+     "hypotheses_with_shuffled_data": 3173823171,
+     "chance": 0.004975124378109453,
+     "chance_means": "how often the same search does as well on shuffled leftovers",
+     "alpha": 0.01,
+     "unseen_gain": 0.22513897448250664,
+     "chance_without_the_strongest_rows": 4.439436466666351e-229
+    },
+    "form": {
+     "law": "theory +4.272*peak(N at 80.96, width 3.04) +3.611*peak(log(N) at 3.398, width 0.12)",
+     "families": [
+      "peak"
+     ],
+     "constants_refitted": [
+      14.667855975681809,
+      15.807116509133678,
+      0.6187223135814938,
+      19.828282140105593,
+      11.465086367921792,
+      0.0167719916837524,
+      8.411371160409635,
+      -0.0018315729972161342,
+      4.5259176523014535,
+      5.219140834771072,
+      -1.653605423112334e-07
+     ],
+     "leftover": 3646.024055179135
+    },
+    "also_possible": [
+     {
+      "law": "theory +0.008277*peak(N at 29.28, width 3.04)*theory +4.22*peak(N at 80.96, width 3.04)",
+      "families": [
+       "peak"
+      ],
+      "constants_refitted": [
+       14.663862494236394,
+       15.780953176855874,
+       0.6188125442639626,
+       19.827770276126795,
+       11.440092858730482,
+       0.016719371778976012,
+       8.421526608505523,
+       -0.0019272625719217293,
+       4.494749931532814,
+       5.089161235665239,
+       -1.6338427329041172e-07
+      ],
+      "leftover": 3646.264376969445
+     }
+    ],
+    "theory": {
+     "constants": {
+      "volume": 14.624097904148478,
+      "surface": 15.692456066954469,
+      "charge": 0.6164261670878588,
+      "asymmetry": 19.76298845777709,
+      "pairs": 11.353988136990957,
+      "size_1": 0.0196529653032471,
+      "size_2": 8.580961488911187,
+      "size_3": -0.003972117279823987,
+      "size_4": 4.842001494570686,
+      "size_5": 3.3520128330274437,
+      "size_6": -1.2707531967513953e-07
+     },
+     "typical_miss": 1.5399041253734085,
+     "scatter_over_stated_errors": 1.5434408134809106,
+     "chance_of_this_scatter": 7.030581689313623e-270
+    }
+   },
+   {
+    "verdict": "candidate",
+    "search": {
+     "corrections": 4518,
+     "hypotheses": 7914771,
+     "hypotheses_with_shuffled_data": 3173823171,
+     "chance": 0.004975124378109453,
+     "chance_means": "how often the same search does as well on shuffled leftovers",
+     "alpha": 0.01,
+     "unseen_gain": 0.16028336660997533,
+     "chance_without_the_strongest_rows": 1.221200249007955e-97
+    },
+    "form": {
+     "law": "theory +26.72*exp(-(Z/N)/0.07054) -7.918*exp(-((Z/N)/0.2122)^2)*theory",
+     "families": [
+      "exponential",
+      "saturation"
+     ],
+     "constants_refitted": [
+      14.847695994940628,
+      16.31031626753731,
+      0.6317612008640523,
+      20.35158218719586,
+      11.520390149694327,
+      0.015238064001691282,
+      7.945191580497311,
+      -0.002048491772008492,
+      4.767716374434669,
+      5.251201573123963,
+      -1.4838859440448452e-07,
+      4.224528502978443,
+      3.8317904362793396
+     ],
+     "leftover": 2826.021137624861
+    },
+    "also_possible": [],
+    "theory": {
+     "constants": {
+      "volume": 14.667856004663081,
+      "surface": 15.80711658989463,
+      "charge": 0.6187223156112706,
+      "asymmetry": 19.82828221554162,
+      "pairs": 11.465086828979825,
+      "size_1": 0.01677199120636914,
+      "size_2": 8.411371381945683,
+      "size_3": -0.0018315730708662176,
+      "size_4": 4.52591829001157,
+      "size_5": 5.219141116046956,
+      "size_6": -1.6536054483556543e-07,
+      "size_7": 4.27169063684485,
+      "size_8": 3.6114272775085206
+     },
+     "typical_miss": 1.2317792373416698,
+     "scatter_over_stated_errors": 1.2351247214272716,
+     "chance_of_this_scatter": 6.113587206535535e-56
+    }
+   },
+   {
+    "verdict": "candidate",
+    "search": {
+     "corrections": 4518,
+     "hypotheses": 7914771,
+     "hypotheses_with_shuffled_data": 3173823171,
+     "chance": 0.004975124378109453,
+     "chance_means": "how often the same search does as well on shuffled leftovers",
+     "alpha": 0.01,
+     "unseen_gain": 0.1273444554981198,
+     "chance_without_the_strongest_rows": 3.768081086843155e-110
+    },
+    "form": {
+     "law": "theory -1.973*Z^(-1)*exp(N/91.9)*theory -2.605*peak(Z at 89.6, width 2.04)",
+     "families": [
+      "exponential",
+      "peak"
+     ],
+     "constants_refitted": [
+      14.96220681140516,
+      15.605146441799723,
+      0.6489265262074916,
+      20.084929496759283,
+      11.689691978841521,
+      0.005264210230906536,
+      7.416929068111333,
+      -0.0017711059783344306,
+      4.922225055666565,
+      5.162045192190382,
+      -8.848707712604499e-08,
+      4.729326166144492,
+      3.632687022529181,
+      33.62199537425519,
+      -10.362536319561304
+     ],
+     "leftover": 2275.332110997412
+    },
+    "also_possible": [],
+    "theory": {
+     "constants": {
+      "volume": 14.847698050156927,
+      "surface": 16.31032865248551,
+      "charge": 0.6317613106857777,
+      "asymmetry": 20.35158844202632,
+      "pairs": 11.520386846977614,
+      "size_1": 0.01523826427895408,
+      "size_2": 7.945232975273294,
+      "size_3": -0.0020485397251681784,
+      "size_4": 4.767697261291,
+      "size_5": 5.251162189247774,
+      "size_6": -1.4838377484096148e-07,
+      "size_7": 4.224497783224242,
+      "size_8": 3.831784102099284,
+      "size_9": 26.72139975790797,
+      "size_10": -7.918190091702092
+     },
+     "typical_miss": 1.0844532070615476,
+     "scatter_over_stated_errors": 1.0878538212628288,
+     "chance_of_this_scatter": 1.0052562972810732e-09
+    }
+   },
+   {
+    "verdict": "candidate",
+    "search": {
+     "corrections": 4510,
+     "hypotheses": 7882975,
+     "hypotheses_with_shuffled_data": 3161072975,
+     "chance": 0.004975124378109453,
+     "chance_means": "how often the same search does as well on shuffled leftovers",
+     "alpha": 0.01,
+     "unseen_gain": 0.09504504486762544,
+     "chance_without_the_strongest_rows": 9.10527629156304e-81
+    },
+    "form": {
+     "law": "theory +424.8*peak(N at 80.96, width 3.04) +2.513*peak(log(N) at 2.679, width 0.12)",
+     "families": [
+      "peak"
+     ],
+     "constants_refitted": [
+      15.024599198640889,
+      15.747787128539109,
+      0.6528113684208695,
+      20.179992459839365,
+      11.6825256929795,
+      0.0051229608099824615,
+      7.354507595750917,
+      -0.0015178895914006983,
+      4.368075848456322,
+      5.401391980677136,
+      -7.35942848574808e-08,
+      -427.16906001638836,
+      4.1778407717401285,
+      35.37850930188442,
+      -10.702130621914492,
+      -2.1781399319720536,
+      -2.7744832152986953
+     ],
+     "leftover": 1927.482247488694
+    },
+    "also_possible": [
+     {
+      "law": "theory +425*peak(N at 80.96, width 3.04) +0.01099*peak(log(N) at 2.679, width 0.12)*theory",
+      "families": [
+       "peak"
+      ],
+      "constants_refitted": [
+       15.022767036979058,
+       15.76859262990773,
+       0.6524239029711456,
+       20.185396827023055,
+       11.67026303961467,
+       0.005365760651455546,
+       7.366440266196356,
+       -0.0015270947789107266,
+       4.3740727524902185,
+       5.4083465991574755,
+       -7.454755226403824e-08,
+       -427.16906001638836,
+       4.189134301928931,
+       35.98182205243611,
+       -10.911941434252155,
+       -2.134824708648244,
+       -2.741025178742839
+      ],
+      "leftover": 1930.1252449835301
+     }
+    ],
+    "theory": {
+     "constants": {
+      "volume": 14.962207024448988,
+      "surface": 15.605146058208211,
+      "charge": 0.6489265516419715,
+      "asymmetry": 20.08492961087154,
+      "pairs": 11.689689747088742,
+      "size_1": 0.005264203248812089,
+      "size_2": 7.416929825374257,
+      "size_3": -0.0017711070159435328,
+      "size_4": 4.922224984574051,
+      "size_5": 5.162043724586125,
+      "size_6": -8.848690212263124e-08,
+      "size_7": 4.729326091053157,
+      "size_8": 3.632686346303169,
+      "size_9": 33.62200075252189,
+      "size_10": -10.362536203246547,
+      "size_11": -1.972890520319826,
+      "size_12": -2.6052244689585167
+     },
+     "typical_miss": 0.9730732022450352,
+     "scatter_over_stated_errors": 0.9765335717971193,
+     "chance_of_this_scatter": 0.9471477095946971
+    }
+   },
+   {
+    "verdict": "candidate",
+    "search": {
+     "corrections": 4518,
+     "hypotheses": 7914771,
+     "hypotheses_with_shuffled_data": 3173823171,
+     "chance": 0.004975124378109453,
+     "chance_means": "how often the same search does as well on shuffled leftovers",
+     "alpha": 0.01,
+     "unseen_gain": 0.08607826756767845,
+     "chance_without_the_strongest_rows": 2.0407702965787897e-74
+    },
+    "form": {
+     "law": "theory +3.073*peak(Z at 28.4, width 2.04) -1.886*peak(log(Z) at 3.338, width 0.21)",
+     "families": [
+      "peak"
+     ],
+     "constants_refitted": [
+      15.020433967213963,
+      15.630821538025206,
+      0.654340793657557,
+      20.176096399899652,
+      11.694525280240262,
+      0.0043189499286264196,
+      7.341258767443674,
+      -0.0014769714897584537,
+      4.1222112770367945,
+      5.6256105267926895,
+      -6.553366248203851e-08,
+      -427.1690600151458,
+      4.0392294089772465,
+      35.073660462726714,
+      -10.736977374463766,
+      -2.266146281121454,
+      -2.8967102354738956,
+      424.52571153048586,
+      2.1356385232709894
+     ],
+     "leftover": 1666.5636900846152
+    },
+    "also_possible": [
+     {
+      "law": "theory +3.737*peak(log(Z) at 3.338, width 0.105) -3.04*peak(log(Z) at 3.338, width 0.21)",
+      "families": [
+       "peak"
+      ],
+      "constants_refitted": [
+       15.017252565043863,
+       15.577017181923344,
+       0.6548200776518031,
+       20.163399535679847,
+       11.69579716193818,
+       0.004024984894566424,
+       7.3414161819679755,
+       -0.0014272902699437049,
+       4.018934472364959,
+       5.698587027689696,
+       -6.168778498084218e-08,
+       -427.16906001638836,
+       4.0447064885029675,
+       34.90872159222594,
+       -10.726241174368722,
+       -2.3158193248446306,
+       -2.9526189508924774,
+       424.34993453891127,
+       2.020880743821352
+      ],
+      "leftover": 1669.0813316335555
+     }
+    ],
+    "theory": {
+     "constants": {
+      "volume": 15.02459909867156,
+      "surface": 15.7477874965221,
+      "charge": 0.6528113547649269,
+      "asymmetry": 20.179992461557934,
+      "pairs": 11.682524702768479,
+      "size_1": 0.005122967590928067,
+      "size_2": 7.354507678369832,
+      "size_3": -0.0015178895953932546,
+      "size_4": 4.368075229206125,
+      "size_5": 5.401392111370464,
+      "size_6": -7.35943266339411e-08,
+      "size_7": -427.16906001638836,
+      "size_8": 4.177841300269371,
+      "size_9": 35.37850304885682,
+      "size_10": -10.702128513218693,
+      "size_11": -2.178138840301034,
+      "size_12": -2.774481245065284,
+      "size_13": 424.8448129634835,
+      "size_14": 2.5132616476088487
+     },
+     "typical_miss": 0.8956087088795911,
+     "scatter_over_stated_errors": 0.8991705367436685,
+     "chance_of_this_scatter": 0.9999999999992689
+    }
+   }
+  ]
+ }
+]

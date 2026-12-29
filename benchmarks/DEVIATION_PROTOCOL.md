@@ -27,3 +27,11 @@ Any other answer of UFD (`undecided`, `instrument_effect`...) counts as a miss i
 that the grammar contains. The noise is relative to the size of the signal in all the cases.
 
 One run. If the code is corrected afterwards, a new seed is used and both results are reported. The laws would then be seen.
+
+## Second round
+
+Written after the first round of UFD and splines, and before running this one. The first use on real supernovae showed that a
+correction could rest on very few rows. Two safeguards were added: a correction must live in at least five rows, and it must
+survive without the three rows that support it most. Seed 20261230 draws new rows, noise, instruments and traps. The 40 laws are
+the same, so this round only checks that the correction did no harm: targets 1 and 2 again, with splines beside it. PySR and
+Operon are not repeated.
