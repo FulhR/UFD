@@ -1,4 +1,4 @@
-# UFD Computational Search and Benchmark Protocol
+# Arjé Computational Search and Benchmark Protocol
 
 ## Purpose and boundary
 

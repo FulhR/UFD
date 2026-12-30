@@ -2,14 +2,14 @@
 
 ## Why this exists
 
-The scalar and Pareto tools optimize declared objectives. That is useful but can collapse a broad search to one best point or a Pareto front. Quality-diversity (QD) search adds an explicit behavior/descriptor space and retains the best candidate found in each descriptor cell. This lets UFD preserve multiple high-quality families without rewarding unfamiliarity by itself.
+The scalar and Pareto tools optimize declared objectives. That is useful but can collapse a broad search to one best point or a Pareto front. Quality-diversity (QD) search adds an explicit behavior/descriptor space and retains the best candidate found in each descriptor cell. This lets Arjé preserve multiple high-quality families without rewarding unfamiliarity by itself.
 
-UFD implements a bounded, deterministic MAP-Elites-style search in tools/ufd_qd.py. It is a candidate generator and archive, not a scientific simulator, proof engine, or novelty detector.
+Arjé implements a bounded, deterministic MAP-Elites-style search in tools/ufd_qd.py. It is a candidate generator and archive, not a scientific simulator, proof engine, or novelty detector.
 
 ## Two modes, two standards
 
 - **Explore:** use inexpensive formal checks, bounded candidate evaluation and a QD archive. Do not reject a candidate merely because it is asymmetric, discontinuous or unfamiliar. Reject malformed expressions, undefined values, out-of-bounds vectors and candidates outside the declared descriptor map.
-- **Validate:** promote selected elites to the normal UFD protocol: fixed baseline, units, model-domain analysis, sensitivity, counterexamples, independent implementation/data and evidence appraisal. Exploration does not waive G0/G3/G6 safety or coherence requirements for consequential execution.
+- **Validate:** promote selected elites to the normal Arjé protocol: fixed baseline, units, model-domain analysis, sensitivity, counterexamples, independent implementation/data and evidence appraisal. Exploration does not waive G0/G3/G6 safety or coherence requirements for consequential execution.
 
 The archive does not certify that a candidate is novel relative to all literature. Descriptor diversity is not scientific novelty.
 

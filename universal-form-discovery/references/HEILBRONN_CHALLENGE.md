@@ -11,7 +11,7 @@ Place $n$ points in a unit square so that the smallest triangle formed by any th
 
 An earlier version of this page wrongly said that the problem is open from 9 points on.
 
-The challenge asks two questions. Does UFD's search reach the published records? Do irregular arrangements beat regular ones?
+The challenge asks two questions. Does Arjé's search reach the published records? Do irregular arrangements beat regular ones?
 
 ## Protocol, fixed before the measured run
 

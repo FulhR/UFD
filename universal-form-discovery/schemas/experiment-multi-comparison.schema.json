@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Multi-Metric Experiment Comparison",
+  "title": "Arjé Multi-Metric Experiment Comparison",
   "description": "A hash-bound collection of independent, reproducible metric comparisons built from the same verified run records and frozen protocol.",
   "type": "object",
   "additionalProperties": false,

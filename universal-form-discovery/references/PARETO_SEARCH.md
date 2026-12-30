@@ -1,4 +1,4 @@
-# UFD Pareto search and NSGA-II
+# Arjé Pareto search and NSGA-II
 
 ## Purpose
 
@@ -71,7 +71,7 @@ The bundle includes `templates/pareto-zdt1.example.json`, a ten-variable ZDT1 pr
 - (g(x)=1+9\sum_{i=2}^{10}x_i/9)
 - (f_2(x)=g(x)(1-\sqrt{f_1(x)/g(x)}))
 
-The Pareto-optimal set has (x_2=\cdots=x_{10}=0), producing the analytic front (f_2=1-\sqrt{f_1}) for (0\le f_1\le1). With reference point (1.1, 1.1), its continuous-front hypervolume is approximately 0.876667. UFD tests the theoretical front metric and checks that NSGA-II reaches a preregistered minimum hypervolume on a finite budget. The finite approximation is not expected to reproduce the continuous front exactly.
+The Pareto-optimal set has (x_2=\cdots=x_{10}=0), producing the analytic front (f_2=1-\sqrt{f_1}) for (0\le f_1\le1). With reference point (1.1, 1.1), its continuous-front hypervolume is approximately 0.876667. Arjé tests the theoretical front metric and checks that NSGA-II reaches a preregistered minimum hypervolume on a finite budget. The finite approximation is not expected to reproduce the continuous front exactly.
 
 Run the reference case:
 

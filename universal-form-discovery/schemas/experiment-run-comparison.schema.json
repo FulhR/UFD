@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Experiment Comparison",
+  "title": "Arjé Experiment Comparison",
   "description": "A reproducible summary of individual run records verified against one frozen protocol revision and the referenced run-record files.",
   "type": "object",
   "additionalProperties": false,

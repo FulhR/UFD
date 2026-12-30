@@ -1,4 +1,4 @@
-# UFD operating model
+# Arjé operating model
 
 ## Research states
 

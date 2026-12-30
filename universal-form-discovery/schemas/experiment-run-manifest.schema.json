@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Experiment Run Manifest (input)",
+  "title": "Arjé Experiment Run Manifest (input)",
   "description": "Operator-declared run metadata supplied to ufd_protocol.py record. It is not an independently verified observation.",
   "type": "object",
   "additionalProperties": false,

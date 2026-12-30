@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
-  <title id="title">UFD · Universal Form Discovery</title>
+  <title id="title">Arjé</title>
   <desc id="desc">An exact feasible polygon in the positive quadrant. The active lines x+y=4 and 2x+y=6 meet at (2,2).</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="0.15">
@@ -19,8 +19,8 @@
     <g font-family="Arial, Helvetica, sans-serif">
       <rect x="65" y="49" height="5" width="46" rx="2" fill="#68f0cc"/>
       <text x="125" y="57" font-size="16" font-weight="bold" letter-spacing="3" fill="#9eb7dd">RESEARCH TOOLKIT</text>
-      <text x="58" y="190" fill="#f4f8ff" font-size="144" font-weight="bold" letter-spacing="-7">UFD</text>
-      <text x="65" y="244" fill="#c7dbff" font-size="40" letter-spacing="-.8">Universal Form Discovery</text>
+      <text x="58" y="180" fill="#f4f8ff" font-size="144" font-weight="bold" letter-spacing="-7">Arjé</text>
+      <text x="65" y="250" fill="#c7dbff" font-size="36" letter-spacing="-.8">Universal form discovery</text>
       <text x="66" y="290" fill="#6ceece" font-size="19" letter-spacing="1">Formulate   ·   Search   ·   Verify</text>
     </g>
     <g fill="none" stroke-width="1.6">

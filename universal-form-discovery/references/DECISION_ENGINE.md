@@ -47,7 +47,7 @@ The tree lists its nodes in preorder. A number is the axis that is halved, in al
 
 `verify` recomputes the status and bounds from the certificate and never repeats the search. It shares the parser and the interval arithmetic with the solver, so a mistake there would confirm itself.
 
-`ufd_audit.py` is a second checker that imports nothing from UFD. It has its own parser, unrounded interval arithmetic and certificate rules, and checks that the reported status and bounds follow from the certificate. With `--spec` it also checks that the artifact answers the problem you asked. It can divide a leaf into up to 256 smaller boxes if its own bounds need it. `ufd.py verify` runs both checkers.
+`ufd_audit.py` is a second checker that imports nothing from Arjé. It has its own parser, unrounded interval arithmetic and certificate rules, and checks that the reported status and bounds follow from the certificate. With `--spec` it also checks that the artifact answers the problem you asked. It can divide a leaf into up to 256 smaller boxes if its own bounds need it. `ufd.py verify` runs both checkers.
 
 - On the 400 generated problems of seeds 1 and 2, both checkers accepted every artifact, including the undecided ones.
 - With a deliberate mistake in the solver's intervals, derivatives or point evaluation, the solver's own `verify` accepted the false decision and the audit rejected it. The tests repeat this.

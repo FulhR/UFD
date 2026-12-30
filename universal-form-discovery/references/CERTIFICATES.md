@@ -1,6 +1,6 @@
 # Exact solution and verification of constraints
 
-From the UFD root, with Python 3.10 or later, run
+From the Arjé root, with Python 3.10 or later, run
 
 ~~~sh
 python tools/ufd_certify.py --out results.json

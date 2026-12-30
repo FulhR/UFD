@@ -1,4 +1,4 @@
-"""Render a small UFD evidence graph as a self-contained, read-only canvas."""
+"""Render a small Arje evidence graph as a self-contained, read-only canvas."""
 from __future__ import annotations
 
 import argparse, html, json, sys
@@ -29,7 +29,7 @@ def render_canvas(graph):
     if len(nodes) > MAX_NODES or len(relations) > MAX_RELATIONS:
         raise ValueError("canvas limit exceeded; use a smaller graph")
     out = ['<!doctype html><html lang="en"><meta charset="utf-8">']
-    out.append('<title>UFD evidence canvas</title>')
+    out.append('<title>Arj&eacute; evidence canvas</title>')
     out.append('<style>body{font:16px sans-serif;max-width:1200px;margin:auto;padding:1em}table{border-collapse:collapse}th,td{border:1px solid #aaa;padding:.4em}section{border:1px solid #aaa;padding:1em;margin:1em 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>')
     out.append('<h1>Evidence canvas</h1><p>Structure is not scientific truth.</p>')
     out.append('<p>Rows are from_id; columns are to_id. Empty means no link recorded, not disproof. See relation records for notes.</p>')
@@ -70,7 +70,7 @@ def unique_pairs(pairs):
     return result
 
 def main():
-    parser = argparse.ArgumentParser(description="Render a bounded UFD graph locally.")
+    parser = argparse.ArgumentParser(description="Render a bounded Arje graph locally.")
     parser.add_argument("graph", type=Path, help="v2 claims.json file")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()

@@ -1,4 +1,4 @@
-name: UFD CI
+name: Arjé CI
 on:
   push:
     branches: [main]

@@ -1,7 +1,8 @@
-# Changelog — UFD
+# Changelog — Arjé
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- UFD is now called Arjé. `tools/arje.py` is the main command and reaches every tool by a short name. The skill is called `arje`. The `ufd_*.py` files, the `ufd.*` formats and the package folder keep their names, so old commands work and saved results still verify.
 - Added tools/ufd_uses.py, which goes from a known phenomenon to its uses and compares each one with its best rival under uncertain data. None of the first five uses passed. In a second round, chosen after seeing the first, setting two clocks through a closed wall of ordinary steel with the photon pairs of positron annihilation beat every rival considered in 97% of the draws. It is a calculation, not a test.
 - Added tools/ufd_matter.py, which writes hypotheses of new compounds by exchanging ions and proves whether one has less energy than every mixture of the phases listed. In its first use Ba4Ca(IO6)2, absent from the databases that could be read, passed every test: it wins by 21 to 27 meV per atom in quantum calculations. It is a candidate, not a discovery, until a laboratory makes it. Two others were refuted or left undecided, and only 197 of 307,013 new formulas were calculated.
 - Second round of new matter: 1,249 more structures calculated. Cs2Li2TiS4, RbGeON and KSiON, absent from the databases that could be read, passed every step and are unconfirmed candidates. The search also found, without knowing it, five compounds that laboratories had already made. Two borates fell once the simpler members of their family were calculated, and the guide now asks for that.

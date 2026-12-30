@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Quality-Diversity Search Specification",
+  "title": "Arjé Quality-Diversity Search Specification",
   "type": "object",
   "additionalProperties": false,
   "required": [

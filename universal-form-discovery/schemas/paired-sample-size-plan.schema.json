@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Paired Sample Size Planning Record",
+  "title": "Arjé Paired Sample Size Planning Record",
   "description": "A hash-bound planning approximation for paired-mean sample size. It is not an exact power analysis or a guarantee.",
   "type": "object",
   "additionalProperties": false,

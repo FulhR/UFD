@@ -7,7 +7,7 @@ python tools/ufd_begin.py templates/begin.example.py --about templates/begin.exa
 python tools/ufd_investigate.py begun/field.py --out study      # when nothing is missing
 ~~~
 
-The simulator is one function that receives the parts of a design as several lists, as one list of tuples, dictionaries or objects, or as plain numbers, and returns a number or named results. It does not have to know about UFD.
+The simulator is one function that receives the parts of a design as several lists, as one list of tuples, dictionaries or objects, or as plain numbers, and returns a number or named results. It does not have to know about Arjé.
 
 ## Who does what
 

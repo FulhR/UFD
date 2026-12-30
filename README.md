@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/ufd.svg" alt="UFD · Universal Form Discovery. A feasible region with two active constraints meeting at (2, 2)." width="100%">
+  <img src="docs/arje.svg" alt="Arjé. A feasible region with two active constraints meeting at (2, 2)." width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/FulhR/UFD/actions/workflows/ci.yml"><img alt="UFD CI" src="https://github.com/FulhR/UFD/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/FulhR/UFD/actions/workflows/ci.yml"><img alt="Arjé CI" src="https://github.com/FulhR/UFD/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-315998?style=flat">
   <img alt="Core dependencies: standard library" src="https://img.shields.io/badge/core-standard_library-157a68?style=flat">
 </p>
@@ -16,9 +16,12 @@
   <a href="universal-form-discovery/references/DECISION_ENGINE.md">Decision engine</a>
 </p>
 
-**Universal Form Discovery** turns mathematical questions into reproducible experiments. Write constraints as equations, search for candidates, and check the evidence behind a result. For supported linear models, UFD returns a point you can substitute or a weighted sum of constraints that proves a contradiction.
+**Arjé** (formerly UFD, Universal Form Discovery) turns mathematical questions into reproducible experiments. Write constraints as equations, search for candidates, and check the evidence behind a result. For supported linear models, Arjé returns a point you can substitute or a weighted sum of constraints that proves a contradiction.
 
 **Development line:** 4.24.0-dev · [What changed](CHANGELOG.md)
+
+> [!NOTE]
+> *Arjé*, from the Greek *archē*, is the first principle from which everything else comes. The name is written with its accent in text, `arje` in commands and Arje in what the tools print, because some terminals cannot show the accent. The repository, the package folder, the `ufd_*.py` files and the `ufd.*` formats keep their old names, because saved results store them together with the hash of the tool. The [benchmark reports](benchmarks/README.md) and older changelog entries still say UFD: it is the same project.
 
 ## Quick start
 
@@ -60,7 +63,7 @@ Save this as `model.json` and run `python tools/ufd_certify.py model.json`.
 
 ## Explore the toolkit
 
-From that folder, agents can start with `python tools/ufd.py list`, which describes sixteen tools in JSON and runs or verifies any of them. With `--memory DIR`, it also reuses earlier results. Decisions are checked twice, the second time by a [program that shares no code with the solver](universal-form-discovery/references/DECISION_ENGINE.md#results-and-evidence).
+From that folder, agents can start with `python tools/arje.py list`, which describes the tools in JSON and runs or verifies any of them. `python tools/arje.py certify` is the same as `python tools/ufd_certify.py`, and so on for every tool. With `--memory DIR`, it also reuses earlier results. Decisions are checked twice, the second time by a [program that shares no code with the solver](universal-form-discovery/references/DECISION_ENGINE.md#results-and-evidence).
 
 | Goal | Start here | Evidence produced |
 |---|---|---|
@@ -88,7 +91,7 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 
 | Experiment | Outcome | Interpretation |
 |---|---|---|
-| [Simulators](benchmarks/SIMULATE.md) | In 278 of 280 new cases of seven fields, the answer of an independent program or an exact formula is inside the error bar of UFD. All 77 published results agree | The bar covers the arithmetic. Against nine measurements the models are off by up to 14%. One model wrote the simulators and the test |
+| [Simulators](benchmarks/SIMULATE.md) | In 278 of 280 new cases of seven fields, the answer of an independent program or an exact formula is inside the error bar of Arjé. All 77 published results agree | The bar covers the arithmetic. Against nine measurements the models are off by up to 14%. One model wrote the simulators and the test |
 | [Red team](benchmarks/REDTEAM.md) | Flagged 302 of 304 planted mistakes of seven kinds in its second and third rounds, after 148 of 152 in the first. No false alarm in the 96 clean cases of those kinds, but the third round also had 19 clean cases of an eighth kind, and 4 got a false alarm. That check was then changed. It also finds the six real mistakes of this repository | Designs adjusted to their own data: 67 of 67 when the tool can ask for new data, and 57 of 67 with a fixed list of 24 scenarios. The mistakes were planted by the author of the tool, so real ones may be harder |
 | [Missing rivals and whole investigations](benchmarks/AUTONOMY.md) | Finds 148 of 157 better kinds of rival known in the literature, in three rounds with no false alarm in 81 controls; a genetic algorithm finds 132. Whole investigations without help are correct in 27, 26 and 32 of 36 cases, so the target of 90% was not met | Corrected on 2026-12-28 with a stricter referee: 153, and 31, 28 and 33, were published before. In the last round, always answering "no advantage" would be right in 20 of 36. It rediscovers known kinds and discovers nothing new. One model wrote the tools, the cases and the referee |
 | [Problems that cancel errors](benchmarks/CANCELLATION.md) | Whole investigations are right in 18 of 18 reserved cases of six new fields, and the version before in 6. A stronger rival found later leaves 17 | It needs the signed error of each point. With only a score it is right in 8. The fields were chosen because they cancel errors, and one model wrote everything |
@@ -108,7 +111,7 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 | [More fusions for each muon](benchmarks/MUON_RECYCLING.md) | Frozen wires in a rotating field give 143 fusions in calculation against 126 for a block. Keeping the fuel frozen costs at least twice what each fusion gives | Closed: goal of 245 not reached in any of 60 draws. One check of the model not met |
 | [Compact engine for Starship](benchmarks/COMPACT_ENGINE.md) | A disc of 19 small nozzles gives the thrust of Raptor 3 with 37% less length, or 57% if its pumps fit lying down | Goal not met: it weighs about 13% more and costs 1 to 3 tonnes of payload. An ordinary bell with its pumps beside the chamber already comes down to 2.5 m, against 1.9 m for the disc. Calculated, not built, and not a new idea |
 | [Reheated search](benchmarks/MAXMIN.md) | Best mean score on 72 unseen field problems, confirmed over six standard methods with equal time | Ties in more than half of the problems. Without one of the nine fields, the lead over SLSQP is not confirmed |
-| [Free-form magnetic cage](benchmarks/FREEFORM.md) | 8% to 10% deeper than the best classical pair of opposite coils, for the same peak field at the magnet | The target was 25% and was not met. Calculated, not built. The search ties with SLSQP and beats the previous UFD |
+| [Free-form magnetic cage](benchmarks/FREEFORM.md) | 8% to 10% deeper than the best classical pair of opposite coils, for the same peak field at the magnet | The target was 25% and was not met. Calculated, not built. The search ties with SLSQP and beats the previous Arjé |
 | [Magnetic cage without a hole](benchmarks/HOLE_FREE_CAGE.md) | A free form whose field is never zero is 11.8% to 15.1% deeper than the strongest known kind of trap we could optimize, for the same peak field, in four cases | The target of 10% was met. Calculated, not built, and not proved optimal. Against rivals with the same openings the gain is 31% to 56%, but most of that comes from orientation. [With real wire and forces](benchmarks/HOLE_FREE_FORCES.md) the lead is 11.5% to 13.8% for a smooth current, but 366 of its 950 loops bend too tightly, and without them it loses. [Searched again with a limit on the bends](benchmarks/HOLE_FREE_WINDING.md), for both, it can be wound with no bend below 5 mm and is 15.9% to 21.8% deeper. There is a [plan to test it with copper wire](benchmarks/HOLE_FREE_MODEL.md) |
 | [Nozzle for an antimatter engine](benchmarks/ANTIMATTER_NOZZLE.md) | A free coil shape gives 1.5% to 2.9% more thrust than the best classical nozzle with the same magnet energy, in four cases | The target, 20% less lost thrust, was met in only one case. The published 85% uses a field cut at the ends of the coil. With the true field that coil gives 55% in our program |
 | [Pushing through the vacuum](benchmarks/VACUUM_FORCE.md) | With real gold, the best free shape repels a small needle 1.5% more than the best plate with a hole | The target was 50% and was not met. A shape 48% better in the ideal model attracts when it has a real thickness |
@@ -118,19 +121,19 @@ From that folder, agents can start with `python tools/ufd.py list`, which descri
 | [Bits in a qubit](benchmarks/QUBIT_BITS.md) | Proved that the best known codes for reading any of 4, 5 or 6 bits from one qubit are optimal. They are right 74.148%, 71.358% and 69.405% of the time | The question for 4 bits was left open in 2008. The codes are not new, the proofs are. Not reviewed by a person |
 | [L2 discrepancy](benchmarks/L2_DISCREPANCY.md) | Proved minimum for up to 10 points in the square. Two programs agree up to 9 points, and only one has done 10 | Settles a case of a public table that had records and no proofs. The point sets were already known numerically. Not reviewed by a person |
 | [Spherical dynamo](benchmarks/SPHERICAL_DYNAMO.md) | Proved that no flow stopped at the wall of a sphere can sustain a magnetic field below a magnetic Reynolds number of 12.240. The best published value found was 8.079 | Computer-assisted, for one idealized type of wall. The low-frequency part is Petkov's method and code. The best known working flow is at about 62, so the gap stays large. Not reviewed by a person |
-| [Wind-farm layouts](benchmarks/WIND_FARM.md) | 0.32% and 1.06% more energy than the best published layouts found for 36 and 64 turbines, and a tie for 16 | Same official rules and a simplified wake model. These layouts lose 11% to 15% when wind blows from any direction, so a second set is optimized for that. With [more realistic models](benchmarks/WIND_FARM_TRANSFER.md), one of the six layouts keeps its lead in every model. A third set, [optimized for two models at once](benchmarks/WIND_FARM_ROBUST.md), leads in three reserved models by 0.07% to 0.47% with varying speeds and all directions, a wind the published layouts were not tuned for [Against TopFarm](benchmarks/WIND_FARM_TOPFARM.md), an established tool, on the same wind and computing time, UFD wins with 36 and 64 turbines and ties with 16 |
+| [Wind-farm layouts](benchmarks/WIND_FARM.md) | 0.32% and 1.06% more energy than the best published layouts found for 36 and 64 turbines, and a tie for 16 | Same official rules and a simplified wake model. These layouts lose 11% to 15% when wind blows from any direction, so a second set is optimized for that. With [more realistic models](benchmarks/WIND_FARM_TRANSFER.md), one of the six layouts keeps its lead in every model. A third set, [optimized for two models at once](benchmarks/WIND_FARM_ROBUST.md), leads in three reserved models by 0.07% to 0.47% with varying speeds and all directions, a wind the published layouts were not tuned for [Against TopFarm](benchmarks/WIND_FARM_TOPFARM.md), an established tool, on the same wind and computing time, Arjé wins with 36 and 64 turbines and ties with 16 |
 | [Engineering optima](benchmarks/ENGINEERING.md) | Exact bounds for 5 classical design problems in 11 versions | Shows that small changes in the formulas move the optimum and that some published values are impossible. No better design is claimed |
 | [Exact balance, sensors and gentle control](benchmarks/EXACT_CONTROL.md) | No disagreement with HiGHS in 599 decided problems of 600, all with an exact certificate | Small generated problems. The ideas are known. HiGHS is faster and handles larger ones, without an exact certificate |
 | [Case 955](universal-form-discovery/references/REFORMULATION.md) | 13 rows reduced to 5 · 16 pairs after preprocessing | [Full and reduced checks](benchmarks/case955.json) agree on feasibility |
 | [Fresh feasibility panel](benchmarks/projection-42679.json) | 460 feasible · 540 infeasible | All 1,000 decisions agreed with SciPy HiGHS on these small systems |
 | [Search continuity](benchmarks/README.md) | 44 wins in 50 held-out instances against restarts | SciPy differential evolution still beat the continuous scheduler in 48 |
 | [Transformation selector](universal-form-discovery/references/TRANSFORM_DISCOVERY.md) | 34 of 40 structured problems improved · 0 of 30 controls changed | Generated families with structure the selector can recognize |
-| [External problems](universal-form-discovery/references/TRANSFORM_DISCOVERY.md#external-problems) | 0.833 mean success on 132 held-out SciPy benchmark cases, against 0.784 for the best external tool | Confirmed against differential evolution and CMA-ES, not against dual annealing or L-BFGS-B. UFD reads the formula and they do not |
+| [External problems](universal-form-discovery/references/TRANSFORM_DISCOVERY.md#external-problems) | 0.833 mean success on 132 held-out SciPy benchmark cases, against 0.784 for the best external tool | Confirmed against differential evolution and CMA-ES, not against dual annealing or L-BFGS-B. Arjé reads the formula and they do not |
 | [Search without a formula](universal-form-discovery/references/TRANSFORM_DISCOVERY.md#search-without-a-formula) | 46.4% of 720 new BBOB runs solved, against 36.0% for the best external tool | Confirmed against SciPy differential evolution and dual annealing, not against L-BFGS-B or CMA-ES |
 | [Same search on CUTEst](benchmarks/CUTEST_PROTOCOL.md) | 69.7% of 134 problems solved, against 70.7% for restarted L-BFGS-B | The lead on BBOB does not hold over L-BFGS-B. It does over SciPy differential evolution and dual annealing |
 | [Against tools that read the formula](benchmarks/FORMULA_PROTOCOL.md) | 83.8% of 158 unseen CUTEst problems solved in 5 seconds, against 90.7% for Ipopt | Ipopt is better. Tie with L-BFGS-B using exact gradients, confirmed lead over SCIP and MAiNGO, which also work on a proof |
-| [Reformulating before Ipopt](benchmarks/REFORMULATED_PROTOCOL.md) | 94.4% of runs solved on 341 fits to real data, against 98.2% with the original formula, and slower | The reformulation helps UFD's own search, not Ipopt. Both ideas were already known |
-| [Explainable evolution, laws](universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md) | 11 of 30 known laws recovered exactly from data, against 0 for the earlier UFD search and 1 for gplearn | Known laws |
+| [Reformulating before Ipopt](benchmarks/REFORMULATED_PROTOCOL.md) | 94.4% of runs solved on 341 fits to real data, against 98.2% with the original formula, and slower | The reformulation helps Arjé's own search, not Ipopt. Both ideas were already known |
+| [Explainable evolution, laws](universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md) | 11 of 30 known laws recovered exactly from data, against 0 for the earlier Arjé search and 1 for gplearn | Known laws |
 | [Explainable evolution, nested laws](universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md#results) | 8 of 40 harder unseen laws, against 5 for the earlier version with equal time | Not confirmed (p = 0.125). Most laws with five or six variables are missed |
 | [Explainable evolution, loading](universal-form-discovery/references/EXPLAINABLE_EVOLUTION.md#loading) | 93.77% mean fill on 700 public container loads | The best published mean in a 2014 review is 94.74% |
 | [NIST Misra1a](benchmarks/results/misra1a.csv) | 62 profile evaluations · 87 least-squares residual calls | Both reached the RSS target. The calls have different costs |
@@ -147,6 +150,6 @@ python tools/ufd_check.py
 
 The `universal-form-discovery` folder is both the source and the installable package, so there is one copy to edit. The last command checks its resources. Run the [benchmarks](benchmarks/README.md) from the repository root instead.
 
-**Agent packages** · [Universal Form Discovery](universal-form-discovery/SKILL.md) · [Noncanonical optimization](universal-form-discovery/skills/noncanonical-optimization/SKILL.md)
+**Agent packages** · [Arjé](universal-form-discovery/SKILL.md) · [Noncanonical optimization](universal-form-discovery/skills/noncanonical-optimization/SKILL.md)
 
 Copy the entire package directory when installing it. For the full set of commands, output conventions and statistical limitations, see the [command reference](GUIDE.md).

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Paired Sample Size Sensitivity Grid",
+  "title": "Arjé Paired Sample Size Sensitivity Grid",
   "description": "A hash-bound grid of independent paired-mean sample-size planning approximations; scenarios have no assigned probabilities.",
   "type": "object",
   "additionalProperties": false,

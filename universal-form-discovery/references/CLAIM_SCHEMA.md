@@ -1,4 +1,4 @@
-# UFD claim and evidence graph v2
+# Arjé claim and evidence graph v2
 
 The machine-readable field schema is `schemas/evidence-graph.schema.json`. The executable validator is `tools/ufd_evidence.py`. JSON Schema checks record shape; the executable validator checks references, dependency cycles, appraisal state and claim-state constraints.
 
@@ -26,7 +26,7 @@ Every evidence record begins as `review_status=recorded`. Literature imports and
 python tools/ufd_evidence.py review-evidence ./research/demo --id E-000001 --note "Inspected study design, sample, comparator, outcome measures and limitations."
 ```
 
-The note should explain what was actually inspected, not merely say "reviewed". UFD stores the note and timestamp; it does not verify reviewer identity, independently grade the appraisal or prove source authenticity. Metadata-only records should not be promoted to reviewed without inspecting an adequate source record.
+The note should explain what was actually inspected, not merely say "reviewed". Arjé stores the note and timestamp; it does not verify reviewer identity, independently grade the appraisal or prove source authenticity. Metadata-only records should not be promoted to reviewed without inspecting an adequate source record.
 
 ## Relations and statuses
 

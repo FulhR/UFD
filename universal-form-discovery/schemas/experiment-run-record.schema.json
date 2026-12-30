@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Experiment Run Record (output)",
+  "title": "Arjé Experiment Run Record (output)",
   "description": "Generated immutable-by-convention record bound to a frozen protocol revision and local artifact fingerprints.",
   "type": "object",
   "additionalProperties": false,

@@ -1,6 +1,6 @@
 # From equations to exact certificates
 
-From the UFD root, run
+From the Arjé root, run
 
 ~~~sh
 python tools/ufd_certify.py templates/reformulate.example.json --out solutions.json
