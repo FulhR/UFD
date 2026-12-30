@@ -39,6 +39,8 @@ except ImportError:  # only the search needs it
     np = None
 
 SCHEMA = "ufd.maxmin.v1"
+LIMITS = ("Best shape found, not a proven optimum. It is only as good as the supplied responses, and it says "
+          "nothing between the supplied points. Other processors can follow a different path.")
 COLD = 1e-7  # final temperature, relative to the mean of |A_j x|^2 at the start
 # Paths from a random shape: temperature, cooling factor and landscape. The logarithm reaches other summits.
 STARTS = ((10.0, 0.8, False), (10.0, 0.7, True), (3.0, 0.6, False), (30.0, 0.7, True))
@@ -278,9 +280,7 @@ def run(raw: Any) -> dict[str, Any]:
     problem = Problem(points(goal.strong), [points(part) for part in goal.limits], goal._zero)
     design = search(problem, spec["seed"], spec["solves"])
     design["score"] = goal.score(design["coefficients"])
-    artifact = {"schema": SCHEMA, "spec": spec, "design": design,
-                "limits": "Best shape found, not a proven optimum. It is only as good as the supplied responses, and it says "
-                          "nothing between the supplied points. Other processors can follow a different path."}
+    artifact = {"schema": SCHEMA, "spec": spec, "design": design, "limits": LIMITS}
     artifact = json.loads(json.dumps(artifact, allow_nan=False))
     artifact["sha256"] = freeform._digest(artifact)
     return artifact
@@ -300,6 +300,8 @@ def verify(artifact: Any) -> list[str]:
         score = _goal(spec).score(design["coefficients"])
         if not abs(score - design["score"]) <= 1e-9 * max(1.0, abs(score)):
             issues.append(f"the score is {score:.6g}, not {design['score']:.6g}")
+        if artifact.get("limits") != LIMITS:
+            issues.append("the stated limits were changed")
         return issues
     except (KeyError, TypeError, ValueError, IndexError) as error:
         return [f"unreadable artifact: {error}"]

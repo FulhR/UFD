@@ -823,6 +823,8 @@ def verify(artifact: Any) -> list[str]:
         spec, design = artifact["spec"], artifact["design"]
         if normalize_spec({k: v for k, v in spec.items() if v is not None}) != spec:
             issues.append("the specification is not in its normal form")
+        if artifact.get("limits") != LIMITS[spec["law"]]:
+            issues.append("the stated limits were changed")
         if spec["law"] == "table":
             goal = table_goal(spec).only([spec["sources"].index(name) for name in design["sources"]])
             same(goal.score(design["coefficients"]), design["score"], "score")

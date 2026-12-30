@@ -267,10 +267,13 @@ def main(argv: list[str] | None = None) -> int:
             issues = verify(raw)
             print("VERIFIED: the prices prove each mixture for the energies given" if not issues else "FAILED: " + "; ".join(issues))
             return 1 if issues else 0
+        if args.out and args.out.exists():
+            raise ValueError(f"output already exists: {args.out}")
         result = swaps(raw) if args.command == "swaps" else run(raw)
         if args.out:
             whole = result if args.command == "swaps" else {"schema": SCHEMA, "case": raw, "case_sha256": _digest(raw), "result": result}
-            args.out.write_text(json.dumps(whole, indent=1, allow_nan=False), encoding="utf-8")
+            with args.out.open("x", encoding="utf-8") as stream:
+                json.dump(whole, stream, indent=1, allow_nan=False)
         print(json.dumps(result, indent=1))
         return 0
     except (OSError, ValueError, TypeError, KeyError, AttributeError, ArithmeticError) as error:

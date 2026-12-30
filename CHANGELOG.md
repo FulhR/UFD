@@ -2,6 +2,11 @@
 
 ## 4.24.0-dev — 2026-12-20 (unreleased)
 
+- Reviewed the code with the Python checks of ECC and by altering saved results on purpose, and corrected what could be reproduced:
+  - ufd_deviation verify said that the whole search had been repeated, but it compared only five parts of the answer. The causes, the chances between instruments, the largest effect and the next measurement could be changed without notice. Now it compares everything.
+  - ufd_deviation, ufd_uses, ufd_matter and ufd_sources replaced an existing `--out` file, and with it an earlier result. Now they refuse, as the other tools do. `arje.py search` and `arje.py pareto` also refuse. Called directly, ufd_search.py and ufd_pareto.py still replace the file, because a change in them would stop earlier results from verifying.
+  - One provider that closed the connection or gave an unexpected answer made ufd_sources lose the papers found by the others. Now it keeps them and names the provider that failed.
+  - The verifiers of ufd_freeform and ufd_maxmin accepted a result whose statement of limits had been changed.
 - UFD is now called Arjé. `tools/arje.py` is the main command and reaches every tool by a short name. The skill is called `arje`. The `ufd_*.py` files, the `ufd.*` formats and the package folder keep their names, so old commands work and saved results still verify.
 - Added tools/ufd_uses.py, which goes from a known phenomenon to its uses and compares each one with its best rival under uncertain data. None of the first five uses passed. In a second round, chosen after seeing the first, setting two clocks through a closed wall of ordinary steel with the photon pairs of positron annihilation beat every rival considered in 97% of the draws. It is a calculation, not a test.
 - Added tools/ufd_matter.py, which writes hypotheses of new compounds by exchanging ions and proves whether one has less energy than every mixture of the phases listed. In its first use Ba4Ca(IO6)2, absent from the databases that could be read, passed every test: it wins by 21 to 27 meV per atom in quantum calculations. It is a candidate, not a discovery, until a laboratory makes it. Two others were refuted or left undecided, and only 197 of 307,013 new formulas were calculated.

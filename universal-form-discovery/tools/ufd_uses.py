@@ -160,10 +160,13 @@ def main(argv: list[str] | None = None) -> int:
                 print(" > ".join(c["path"]) + "  =>  " + c["gives"])
             return 0
         if args.command == "run":
+            if args.out and args.out.exists():
+                raise core.Refused(f"output already exists: {args.out}")
             result = run(json.loads(args.spec.read_text(encoding="utf-8")))
             result["sha256"] = _digest(result)
             if args.out:
-                args.out.write_text(json.dumps(result, indent=1), encoding="utf-8")
+                with args.out.open("x", encoding="utf-8") as stream:
+                    json.dump(result, stream, indent=1)
             for u in result["uses"]:
                 print(f"{u['verdict']}: {u['name']}. {u['value']:.3g} against {u['rival_value']:.3g} ({u['best_rival']}), gain {u['gain']:.3g}, "
                       f"{100 * u['draws_that_reach_the_factor']:.0f}% of the draws reach {result['factor']:g}")
