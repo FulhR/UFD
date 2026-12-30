@@ -4,6 +4,8 @@
 that we could list. It is not in the databases that we could read, nor in a web search. The working name is *ufdite*. It is a
 **candidate**: nobody has made it, and only a laboratory can say that it exists.
 
+A [second round](NEW_MATTER_ROUND2.md) gave three more candidates.
+
 The [protocol](NEW_MATTER_PROTOCOL.md) was written before any candidate was calculated. The data and programs are in `new_matter/`.
 
 ## How it was found

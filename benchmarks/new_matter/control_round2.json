@@ -1,0 +1,1274 @@
+[
+{
+"formula": "Sr4Li(BN2)3",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.041,
+"r2scan": -0.0477,
+"from_": "LiEu4(BN2)3"
+},
+{
+"formula": "SrTa2Bi2O9",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.016,
+"r2scan": 0.0141,
+"from_": "BaTa2Bi2O9"
+},
+{
+"formula": "NaNb(CuS2)2",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0105,
+"r2scan": 0.0058,
+"from_": "KNb(CuS2)2"
+},
+{
+"formula": "NaSrAlF6",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0032,
+"r2scan": 0.0027,
+"from_": "SrLiAlF6"
+},
+{
+"formula": "CsMgBO3",
+"kind": "made",
+"published": 0.0024,
+"pbe": 0.0169,
+"r2scan": 0.0539,
+"from_": "RbMgBO3"
+},
+{
+"formula": "NaNb(OF)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0243,
+"r2scan": 0.0165,
+"from_": "NaV(OF)2"
+},
+{
+"formula": "Rb2AgPS4",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0198,
+"r2scan": -0.0148,
+"from_": "Rb2VAgS4"
+},
+{
+"formula": "RbLiSO4",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0241,
+"r2scan": -0.0174,
+"from_": "KLiSO4"
+},
+{
+"formula": "BaLiAlF6",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0121,
+"r2scan": 0.0059,
+"from_": "SrLiAlF6"
+},
+{
+"formula": "RbInP2O7",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0101,
+"r2scan": -0.0179,
+"from_": "LiInP2O7"
+},
+{
+"formula": "CsNa2BO3",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.011,
+"r2scan": -0.0079,
+"from_": "RbNa2BO3"
+},
+{
+"formula": "BaLaCuSe3",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.039,
+"r2scan": -0.0549,
+"from_": "BaLaCuS3"
+},
+{
+"formula": "CsP(OF)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.032,
+"r2scan": -0.0297,
+"from_": "RbP(OF)2"
+},
+{
+"formula": "Sr2NbInO6",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0247,
+"r2scan": -0.0,
+"from_": "Ba2NbInO6"
+},
+{
+"formula": "Cs2Al2Sb2O7",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0592,
+"r2scan": -0.0348,
+"from_": "Rb2Al2Sb2O7"
+},
+{
+"formula": "KTiPSe5",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0208,
+"r2scan": -0.0257,
+"from_": "KTiPS5"
+},
+{
+"formula": "SrZrSi2O7",
+"kind": "made",
+"published": 0.0011,
+"pbe": 0.0217,
+"r2scan": 0.0115,
+"from_": "CaZrSi2O7"
+},
+{
+"formula": "Ba2ZnGe2O7",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0427,
+"r2scan": -0.0359,
+"from_": "Sr2ZnGe2O7"
+},
+{
+"formula": "Cs2NaAlF6",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0172,
+"r2scan": -0.0136,
+"from_": "Rb2NaAlF6"
+},
+{
+"formula": "Na2GeTeO6",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0681,
+"r2scan": 0.0587,
+"from_": "Na2SnTeO6"
+},
+{
+"formula": "BaAg2SnSe4",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0286,
+"r2scan": -0.0372,
+"from_": "BaAg2SnS4"
+},
+{
+"formula": "Ba2LaNbO6",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0033,
+"r2scan": -0.0133,
+"from_": "Ba2LaTaO6"
+},
+{
+"formula": "Ba4Na(SbO4)3",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0168,
+"r2scan": -0.0574,
+"from_": "Ba4Li(SbO4)3"
+},
+{
+"formula": "Ba2YInSe5",
+"kind": "made",
+"published": 0.0066,
+"pbe": 0.022,
+"r2scan": 0.0134,
+"from_": "Ba2YGaSe5"
+},
+{
+"formula": "Sr2GaSbO6",
+"kind": "made",
+"published": 0.0265,
+"pbe": 0.022,
+"r2scan": -0.0212,
+"from_": "Sr2InSbO6"
+},
+{
+"formula": "NaLiCO3",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0179,
+"r2scan": 0.0209,
+"from_": "KLiCO3"
+},
+{
+"formula": "NaSr4(SbO4)3",
+"kind": "made",
+"published": 0.0219,
+"pbe": 0.0644,
+"r2scan": 0.0387,
+"from_": "Ba4Na(SbO4)3"
+},
+{
+"formula": "Y3CuSnS7",
+"kind": "made",
+"published": 0.0134,
+"pbe": 0.017,
+"r2scan": 0.0034,
+"from_": "Tb3CuSnS7"
+},
+{
+"formula": "Ba2Sc2B4O11",
+"kind": "made",
+"published": 0.0083,
+"pbe": 0.0095,
+"r2scan": -0.0078,
+"from_": "Sr2Sc2B4O11"
+},
+{
+"formula": "K3Na(SO4)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0123,
+"r2scan": -0.005,
+"from_": "K3Na(SeO4)2"
+},
+{
+"formula": "LaBi2IO4",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0568,
+"r2scan": -0.0794,
+"from_": "NdBi2IO4"
+},
+{
+"formula": "SrYSi4N7",
+"kind": "made",
+"published": 0.0012,
+"pbe": 0.0051,
+"r2scan": -0.0138,
+"from_": "EuYSi4N7"
+},
+{
+"formula": "RbSnIO6",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0194,
+"r2scan": 0.0137,
+"from_": "RbPbIO6"
+},
+{
+"formula": "KRb2YF6",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0184,
+"r2scan": 0.0373,
+"from_": "Cs2KYF6"
+},
+{
+"formula": "CsTa(PO4)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0353,
+"r2scan": -0.0362,
+"from_": "RbTa(PO4)2"
+},
+{
+"formula": "NaIn(SiO3)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0103,
+"r2scan": -0.0229,
+"from_": "NaIn(GeO3)2"
+},
+{
+"formula": "NaSiBO4",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0097,
+"r2scan": -0.0242,
+"from_": "LiSiBO4"
+},
+{
+"formula": "Rb2Ti(CuS2)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.045,
+"r2scan": -0.0575,
+"from_": "Rb2Cu2SnS4"
+},
+{
+"formula": "Ba2Ca(BO3)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0331,
+"r2scan": -0.0397,
+"from_": "Ba2Cd(BO3)2"
+},
+{
+"formula": "KNa2BO3",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0805,
+"r2scan": -0.0847,
+"from_": "RbNa2BO3"
+},
+{
+"formula": "K2ZnP2O7",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0208,
+"r2scan": -0.0123,
+"from_": "K2CuP2O7"
+},
+{
+"formula": "Sr3Li4(SiN3)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0643,
+"r2scan": -0.0995,
+"from_": "Sr3Li4(GeN3)2"
+},
+{
+"formula": "K2Y4Cu4Se9",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0008,
+"r2scan": 0.0057,
+"from_": "K2Dy4Cu4Se9"
+},
+{
+"formula": "Na2SrMg(PO4)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0162,
+"r2scan": -0.0353,
+"from_": "BaNa2Mg(PO4)2"
+},
+{
+"formula": "BaGe(PO4)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0381,
+"r2scan": -0.0491,
+"from_": "SrGe(PO4)2"
+},
+{
+"formula": "La3AgSnSe7",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0158,
+"r2scan": -0.0399,
+"from_": "La3AgSnS7"
+},
+{
+"formula": "RbMgBO3",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0122,
+"r2scan": 0.0331,
+"from_": "KMgBO3"
+},
+{
+"formula": "BaGa2B2O7",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0138,
+"r2scan": -0.0188,
+"from_": "SrGa2B2O7"
+},
+{
+"formula": "SrAl2(SiO4)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0534,
+"r2scan": -0.0424,
+"from_": "BaAl2(SiO4)2"
+},
+{
+"formula": "BaY2ZnO5",
+"kind": "made",
+"published": 0.0216,
+"pbe": 0.0496,
+"r2scan": 0.0228,
+"from_": "BaY2NiO5"
+},
+{
+"formula": "Na2LiAlF6",
+"kind": "made",
+"published": 0.0101,
+"pbe": 0.0068,
+"r2scan": 0.0177,
+"from_": "K2LiAlF6"
+},
+{
+"formula": "KAlSiO4",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.2124,
+"r2scan": 0.2072,
+"from_": "LiAlSiO4"
+},
+{
+"formula": "BaBiBO4",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0117,
+"r2scan": 0.0218,
+"from_": "BaBiBS4"
+},
+{
+"formula": "Ba2LaTaO6",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0204,
+"r2scan": -0.0284,
+"from_": "Ba2LaNbO6"
+},
+{
+"formula": "KRb2BiF6",
+"kind": "made",
+"published": 0.0064,
+"pbe": 0.0103,
+"r2scan": 0.0161,
+"from_": "Cs2KBiF6"
+},
+{
+"formula": "AgBiSCl2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0292,
+"r2scan": -0.0283,
+"from_": "CuBiSCl2"
+},
+{
+"formula": "K2Ag2GeSe4",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0166,
+"r2scan": -0.0055,
+"from_": "K2Ag2GeS4"
+},
+{
+"formula": "KP(OF)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0067,
+"r2scan": -0.0124,
+"from_": "RbP(OF)2"
+},
+{
+"formula": "Ba3Nb2ZnO9",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0091,
+"r2scan": -0.035,
+"from_": "Ba3Nb2CoO9"
+},
+{
+"formula": "BaAl2B2O7",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0119,
+"r2scan": -0.0088,
+"from_": "SrAl2B2O7"
+},
+{
+"formula": "Mg2BiPO6",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0182,
+"r2scan": -0.0219,
+"from_": "Mg2BiAsO6"
+},
+{
+"formula": "Na2In2GeS6",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0322,
+"r2scan": -0.0142,
+"from_": "Na2In2GeSe6"
+},
+{
+"formula": "K2CaP2O7",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0553,
+"r2scan": -0.0464,
+"from_": "Na2CaP2O7"
+},
+{
+"formula": "SrBiBrO2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0634,
+"r2scan": -0.0866,
+"from_": "SrBiIO2"
+},
+{
+"formula": "NaZnPO4",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0235,
+"r2scan": -0.0043,
+"from_": "NaHgPO4"
+},
+{
+"formula": "CsYZnSe3",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0407,
+"r2scan": -0.0294,
+"from_": "CsYCdSe3"
+},
+{
+"formula": "LiSc(SiO3)2",
+"kind": "made",
+"published": 0.0028,
+"pbe": -0.0005,
+"r2scan": -0.0062,
+"from_": "LiFe(SiO3)2"
+},
+{
+"formula": "KLaSiS4",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0842,
+"r2scan": -0.081,
+"from_": "KLaSiSe4"
+},
+{
+"formula": "Na3B6BrO10",
+"kind": "made",
+"published": 0.0274,
+"pbe": -0.0042,
+"r2scan": -0.005,
+"from_": "K3B6BrO10"
+},
+{
+"formula": "BaC2(SN)2",
+"kind": "made",
+"published": 0.0235,
+"pbe": 0.1269,
+"r2scan": 0.1017,
+"from_": "SrC2(SN)2"
+},
+{
+"formula": "BaLa2ZnS5",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0173,
+"r2scan": -0.0238,
+"from_": "BaNd2ZnS5"
+},
+{
+"formula": "Li2CaSiO4",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0112,
+"r2scan": -0.0183,
+"from_": "Li2CaGeO4"
+},
+{
+"formula": "La2CuBiS5",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0558,
+"r2scan": 0.0248,
+"from_": "La2CuSbS5"
+},
+{
+"formula": "CaSn(BO3)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0163,
+"r2scan": -0.0219,
+"from_": "SrSn(BO3)2"
+},
+{
+"formula": "Na2Zn(GeS3)2",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0059,
+"r2scan": 0.0158,
+"from_": "Na2Zn(GeSe3)2"
+},
+{
+"formula": "BaZnSiO4",
+"kind": "made",
+"published": 0.0106,
+"pbe": 0.0809,
+"r2scan": 0.0836,
+"from_": "BaBeSiO4"
+},
+{
+"formula": "Ba2GaSbSe5",
+"kind": "made",
+"published": 0.0,
+"pbe": 0.0157,
+"r2scan": 0.0047,
+"from_": "Ba2InSbSe5"
+},
+{
+"formula": "K3ScSi2O7",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0424,
+"r2scan": -0.0529,
+"from_": "K3LuSi2O7"
+},
+{
+"formula": "Na2LiInF6",
+"kind": "theoretical",
+"published": 0.0983,
+"pbe": -0.0004,
+"r2scan": 0.0036,
+"from_": "Na2LiAlF6"
+},
+{
+"formula": "LaGeBO5",
+"kind": "made",
+"published": 0.0056,
+"pbe": -0.0189,
+"r2scan": -0.0046,
+"from_": "LaSiBO5"
+},
+{
+"formula": "BaNa2Mg(PO4)2",
+"kind": "made",
+"published": 0.0,
+"pbe": -0.0281,
+"r2scan": -0.0417,
+"from_": "BaLi2Mg(PO4)2"
+},
+{
+"formula": "K2AgBiBr6",
+"kind": "theoretical",
+"published": 0.0401,
+"pbe": 0.0373,
+"r2scan": 0.0489,
+"from_": "Cs2AgBiBr6"
+},
+{
+"formula": "Rb2AgBiBr6",
+"kind": "theoretical",
+"published": 0.0301,
+"pbe": 0.0155,
+"r2scan": 0.0136,
+"from_": "Cs2AgBiBr6"
+},
+{
+"formula": "CsRb2ScF6",
+"kind": "theoretical",
+"published": 0.0648,
+"pbe": 0.0124,
+"r2scan": 0.0223,
+"from_": "KRb2ScF6"
+},
+{
+"formula": "Ca3Ga2(Ge2O7)2",
+"kind": "theoretical",
+"published": 0.0207,
+"pbe": 0.0158,
+"r2scan": 0.0231,
+"from_": "Ga2Ge4Pb3O14"
+},
+{
+"formula": "Mg2BiSbO6",
+"kind": "theoretical",
+"published": 0.1508,
+"pbe": 0.1381,
+"r2scan": 0.1275,
+"from_": "Mg2BiAsO6"
+},
+{
+"formula": "NaCa2Ta3O10",
+"kind": "theoretical",
+"published": 0.0464,
+"pbe": 0.0982,
+"r2scan": 0.1125,
+"from_": "RbCa2Ta3O10"
+},
+{
+"formula": "Sr2BiSbO6",
+"kind": "theoretical",
+"published": 0.0272,
+"pbe": 0.0028,
+"r2scan": 0.0154,
+"from_": "Ba2BiSbO6"
+},
+{
+"formula": "Cs2NaBiI6",
+"kind": "theoretical",
+"published": 0.0255,
+"pbe": 0.0241,
+"r2scan": 0.0218,
+"from_": "Cs2NaBiCl6"
+},
+{
+"formula": "Sr2LaTaO6",
+"kind": "theoretical",
+"published": 0.1366,
+"pbe": 0.0074,
+"r2scan": 0.001,
+"from_": "Ba2LaTaO6"
+},
+{
+"formula": "Cs2RbAlF6",
+"kind": "theoretical",
+"published": 0.1539,
+"pbe": 0.0222,
+"r2scan": 0.0297,
+"from_": "Cs2NaAlF6"
+},
+{
+"formula": "K2NaAlCl6",
+"kind": "theoretical",
+"published": 0.0529,
+"pbe": 0.0449,
+"r2scan": 0.015,
+"from_": "K2NaAlF6"
+},
+{
+"formula": "Cs2RbLaCl6",
+"kind": "theoretical",
+"published": 0.0328,
+"pbe": 0.029,
+"r2scan": 0.0467,
+"from_": "Cs2NaLaCl6"
+},
+{
+"formula": "Ba4Li(BN2)3",
+"kind": "theoretical",
+"published": 0.0225,
+"pbe": 0.0151,
+"r2scan": -0.0102,
+"from_": "Sr4Li(BN2)3"
+},
+{
+"formula": "Li6PS5Cl",
+"kind": "theoretical",
+"published": 0.0829,
+"pbe": 0.03,
+"r2scan": 0.007,
+"from_": "Li6PS5I"
+},
+{
+"formula": "K2RbYF6",
+"kind": "theoretical",
+"published": 0.106,
+"pbe": 0.0918,
+"r2scan": 0.1445,
+"from_": "Cs2RbYF6"
+},
+{
+"formula": "RbB2SbO6",
+"kind": "theoretical",
+"published": 0.04,
+"pbe": -0.0013,
+"r2scan": -0.0094,
+"from_": "KB2SbO6"
+},
+{
+"formula": "CsRb2BiF6",
+"kind": "theoretical",
+"published": 0.0663,
+"pbe": 0.0549,
+"r2scan": 0.0917,
+"from_": "KRb2BiF6"
+},
+{
+"formula": "Li5CuSO2",
+"kind": "theoretical",
+"published": 0.0455,
+"pbe": 0.047,
+"r2scan": 0.0447,
+"from_": "Na5CuSO2"
+},
+{
+"formula": "Cs2KAlCl6",
+"kind": "theoretical",
+"published": 0.0347,
+"pbe": 0.0256,
+"r2scan": -0.0085,
+"from_": "Cs2KScCl6"
+},
+{
+"formula": "Cs2NaAlCl6",
+"kind": "theoretical",
+"published": 0.0378,
+"pbe": 0.0235,
+"r2scan": -0.0104,
+"from_": "Cs2NaAlF6"
+},
+{
+"formula": "Li2TiS2O",
+"kind": "theoretical",
+"published": 0.0276,
+"pbe": 0.0284,
+"r2scan": 0.0567,
+"from_": "Na2TiS2O"
+},
+{
+"formula": "LiLaTi2O6",
+"kind": "theoretical",
+"published": 0.0623,
+"pbe": 0.0151,
+"r2scan": 0.0184,
+"from_": "LiNdTi2O6"
+},
+{
+"formula": "K2LiYCl6",
+"kind": "theoretical",
+"published": 0.0269,
+"pbe": 0.0249,
+"r2scan": 0.0319,
+"from_": "Cs2LiYCl6"
+},
+{
+"formula": "Li3MgPCO7",
+"kind": "theoretical",
+"published": 0.0453,
+"pbe": 0.0358,
+"r2scan": 0.0524,
+"from_": "Na3MgPCO7"
+},
+{
+"formula": "K2RbScF6",
+"kind": "theoretical",
+"published": 0.0655,
+"pbe": 0.0548,
+"r2scan": 0.0819,
+"from_": "K2NaScF6"
+},
+{
+"formula": "LiZnBO3",
+"kind": "theoretical",
+"published": 0.0203,
+"pbe": -0.0134,
+"r2scan": 0.0048,
+"from_": "LiCdBO3"
+},
+{
+"formula": "Ca2ZrTiO6",
+"kind": "theoretical",
+"published": 0.1337,
+"pbe": 0.0504,
+"r2scan": 0.0485,
+"from_": "Sr2ZrTiO6"
+},
+{
+"formula": "Cs2CuBiBr6",
+"kind": "theoretical",
+"published": 0.0313,
+"pbe": 0.0286,
+"r2scan": 0.0214,
+"from_": "Cs2AgBiBr6"
+},
+{
+"formula": "BaNa3PCO7",
+"kind": "theoretical",
+"published": 0.0307,
+"pbe": 0.023,
+"r2scan": 0.0341,
+"from_": "Na3SrPCO7"
+},
+{
+"formula": "KLaTa2O7",
+"kind": "theoretical",
+"published": 0.0382,
+"pbe": 0.0452,
+"r2scan": 0.0612,
+"from_": "RbLaTa2O7"
+},
+{
+"formula": "KCNO",
+"kind": "theoretical",
+"published": 0.101,
+"pbe": 0.0153,
+"r2scan": 0.0143,
+"from_": "KCSN"
+},
+{
+"formula": "K2NaBiF6",
+"kind": "theoretical",
+"published": 0.0412,
+"pbe": 0.0187,
+"r2scan": 0.058,
+"from_": "Rb2NaBiF6"
+},
+{
+"formula": "SrLa2Al2O7",
+"kind": "theoretical",
+"published": 0.0201,
+"pbe": 0.0201,
+"r2scan": 0.0012,
+"from_": "SrGd2Al2O7"
+},
+{
+"formula": "RbNa2AlF6",
+"kind": "theoretical",
+"published": 0.2197,
+"pbe": 0.0572,
+"r2scan": 0.0566,
+"from_": "Na2LiAlF6"
+},
+{
+"formula": "CsRb2InF6",
+"kind": "theoretical",
+"published": 0.0548,
+"pbe": 0.049,
+"r2scan": 0.0715,
+"from_": "KRb2InF6"
+},
+{
+"formula": "RbTiCu3Se4",
+"kind": "theoretical",
+"published": 0.0451,
+"pbe": -0.0342,
+"r2scan": -0.0071,
+"from_": "CsTiCu3Se4"
+},
+{
+"formula": "Ca2BiSbO6",
+"kind": "theoretical",
+"published": 0.0668,
+"pbe": 0.0585,
+"r2scan": 0.0849,
+"from_": "Ca2BiAsO6"
+},
+{
+"formula": "KCa2Ta3O10",
+"kind": "theoretical",
+"published": 0.0395,
+"pbe": 0.041,
+"r2scan": 0.066,
+"from_": "RbCa2Ta3O10"
+},
+{
+"formula": "CsCNO",
+"kind": "theoretical",
+"published": 0.0221,
+"pbe": -0.0128,
+"r2scan": -0.031,
+"from_": "CsCSN"
+},
+{
+"formula": "KRb2GaCl6",
+"kind": "theoretical",
+"published": 0.071,
+"pbe": 0.0626,
+"r2scan": 0.0386,
+"from_": "KRb2GaF6"
+},
+{
+"formula": "Ca2LuNbO6",
+"kind": "theoretical",
+"published": 0.182,
+"pbe": -0.0085,
+"r2scan": -0.0114,
+"from_": "Sr2LuNbO6"
+},
+{
+"formula": "LiAlSi3O8",
+"kind": "theoretical",
+"published": 0.0277,
+"pbe": 0.0263,
+"r2scan": 0.0175,
+"from_": "NaAlSi3O8"
+},
+{
+"formula": "Mg2TaBiO6",
+"kind": "theoretical",
+"published": 0.1723,
+"pbe": 0.0522,
+"r2scan": 0.0794,
+"from_": "Mg2VBiO6"
+},
+{
+"formula": "Cs2NaGaCl6",
+"kind": "theoretical",
+"published": 0.0549,
+"pbe": 0.0392,
+"r2scan": 0.0045,
+"from_": "Cs2NaGaF6"
+},
+{
+"formula": "Sr2LaNbO6",
+"kind": "theoretical",
+"published": 0.0673,
+"pbe": 0.0367,
+"r2scan": 0.0172,
+"from_": "Ba2LaNbO6"
+},
+{
+"formula": "Ca2TaBiO6",
+"kind": "theoretical",
+"published": 0.0887,
+"pbe": 0.0214,
+"r2scan": 0.0737,
+"from_": "Ca2VBiO6"
+},
+{
+"formula": "CsRb2YF6",
+"kind": "theoretical",
+"published": 0.0575,
+"pbe": 0.0025,
+"r2scan": 0.0155,
+"from_": "KRb2YF6"
+},
+{
+"formula": "Rb2NaAlCl6",
+"kind": "theoretical",
+"published": 0.0358,
+"pbe": 0.0231,
+"r2scan": -0.0107,
+"from_": "Rb2NaAlF6"
+},
+{
+"formula": "Rb2NaLaCl6",
+"kind": "theoretical",
+"published": 0.0389,
+"pbe": 0.0325,
+"r2scan": 0.0564,
+"from_": "Cs2NaLaCl6"
+},
+{
+"formula": "K2LiYF6",
+"kind": "theoretical",
+"published": 0.0466,
+"pbe": 0.0378,
+"r2scan": 0.0572,
+"from_": "K2NaYF6"
+},
+{
+"formula": "K2RbAlF6",
+"kind": "theoretical",
+"published": 0.054,
+"pbe": 0.0509,
+"r2scan": 0.0622,
+"from_": "K2LiAlF6"
+},
+{
+"formula": "KNa2AlF6",
+"kind": "theoretical",
+"published": 0.1715,
+"pbe": 0.0442,
+"r2scan": 0.0423,
+"from_": "Na2LiAlF6"
+},
+{
+"formula": "Sr2ZrSnO6",
+"kind": "theoretical",
+"published": 0.025,
+"pbe": 0.0256,
+"r2scan": 0.0156,
+"from_": "Sr2ZrMnO6"
+},
+{
+"formula": "CsRb2GaF6",
+"kind": "theoretical",
+"published": 0.0499,
+"pbe": 0.0462,
+"r2scan": 0.0625,
+"from_": "KRb2GaF6"
+},
+{
+"formula": "NaLaTa2O7",
+"kind": "theoretical",
+"published": 0.0485,
+"pbe": 0.1241,
+"r2scan": 0.1267,
+"from_": "RbLaTa2O7"
+},
+{
+"formula": "Cs2LiScF6",
+"kind": "theoretical",
+"published": 0.0227,
+"pbe": 0.0009,
+"r2scan": -0.0053,
+"from_": "Cs2LiScCl6"
+},
+{
+"formula": "K2RbInF6",
+"kind": "theoretical",
+"published": 0.0808,
+"pbe": 0.0777,
+"r2scan": 0.0862,
+"from_": "K2NaInF6"
+},
+{
+"formula": "K2NaYBr6",
+"kind": "theoretical",
+"published": 0.0265,
+"pbe": 0.0295,
+"r2scan": 0.0164,
+"from_": "Cs2NaYBr6"
+},
+{
+"formula": "La2C(NO)2",
+"kind": "theoretical",
+"published": 0.5567,
+"pbe": -0.0736,
+"r2scan": -0.0766,
+"from_": "Nd2C(NO)2"
+},
+{
+"formula": "Y3CuSnSe7",
+"kind": "theoretical",
+"published": 0.037,
+"pbe": 0.0416,
+"r2scan": 0.0463,
+"from_": "Y3CuSnS7"
+},
+{
+"formula": "La2ZnSnO6",
+"kind": "theoretical",
+"published": 0.0789,
+"pbe": 0.0448,
+"r2scan": 0.0094,
+"from_": "La2ZnRhO6"
+},
+{
+"formula": "Cs2CuBiCl6",
+"kind": "theoretical",
+"published": 0.0242,
+"pbe": 0.0195,
+"r2scan": 0.001,
+"from_": "Cs2AgBiCl6"
+},
+{
+"formula": "Cs2AgBiI6",
+"kind": "theoretical",
+"published": 0.0297,
+"pbe": 0.0276,
+"r2scan": 0.0164,
+"from_": "Cs2AgBiBr6"
+},
+{
+"formula": "Na2Sr(SiO3)2",
+"kind": "theoretical",
+"published": 0.0372,
+"pbe": 0.0155,
+"r2scan": 0.0202,
+"from_": "BaNa2(SiO3)2"
+},
+{
+"formula": "NaLaNb2O7",
+"kind": "theoretical",
+"published": 0.0597,
+"pbe": 0.1005,
+"r2scan": 0.1014,
+"from_": "RbLaNb2O7"
+},
+{
+"formula": "K2NaLaCl6",
+"kind": "theoretical",
+"published": 0.0746,
+"pbe": 0.0658,
+"r2scan": 0.0996,
+"from_": "Cs2NaLaCl6"
+},
+{
+"formula": "KNa2GaF6",
+"kind": "theoretical",
+"published": 0.164,
+"pbe": 0.1588,
+"r2scan": 0.1935,
+"from_": "KRb2GaF6"
+},
+{
+"formula": "Na2LiScF6",
+"kind": "theoretical",
+"published": 0.0788,
+"pbe": 0.0034,
+"r2scan": 0.0016,
+"from_": "Na2LiAlF6"
+},
+{
+"formula": "K2NaYCl6",
+"kind": "theoretical",
+"published": 0.0279,
+"pbe": 0.0241,
+"r2scan": 0.0461,
+"from_": "Cs2NaYCl6"
+},
+{
+"formula": "Ca2InSbO6",
+"kind": "theoretical",
+"published": 0.1768,
+"pbe": -0.0166,
+"r2scan": -0.0309,
+"from_": "Sr2InSbO6"
+},
+{
+"formula": "La2MgZrO6",
+"kind": "theoretical",
+"published": 0.2138,
+"pbe": 0.0219,
+"r2scan": -0.0021,
+"from_": "La2MgRhO6"
+},
+{
+"formula": "Sr3Nb2ZnO9",
+"kind": "theoretical",
+"published": 0.0228,
+"pbe": 0.0204,
+"r2scan": -0.0133,
+"from_": "Ba3Nb2ZnO9"
+},
+{
+"formula": "K2RbBiF6",
+"kind": "theoretical",
+"published": 0.0979,
+"pbe": 0.1043,
+"r2scan": 0.1317,
+"from_": "Cs2RbBiF6"
+},
+{
+"formula": "K2NaInCl6",
+"kind": "theoretical",
+"published": 0.03,
+"pbe": 0.0229,
+"r2scan": 0.0256,
+"from_": "K2NaInF6"
+},
+{
+"formula": "Li6PS5Br",
+"kind": "theoretical",
+"published": 0.0505,
+"pbe": 0.0156,
+"r2scan": -0.0036,
+"from_": "Li6PS5I"
+},
+{
+"formula": "KNa2ScF6",
+"kind": "theoretical",
+"published": 0.2007,
+"pbe": 0.0171,
+"r2scan": 0.0274,
+"from_": "KRb2ScF6"
+},
+{
+"formula": "TaZn2BiO6",
+"kind": "theoretical",
+"published": 0.1797,
+"pbe": 0.09,
+"r2scan": 0.107,
+"from_": "VZn2BiO6"
+},
+{
+"formula": "KLaNb2O7",
+"kind": "theoretical",
+"published": 0.0465,
+"pbe": 0.0361,
+"r2scan": 0.0542,
+"from_": "RbLaNb2O7"
+}
+]

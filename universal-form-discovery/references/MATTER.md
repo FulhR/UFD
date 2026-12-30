@@ -17,6 +17,8 @@ It needs no packages. It does not calculate energies: they come from a program o
 2. **Write hypotheses** with `swaps`: known structures with ions exchanged for others of the same charge.
 3. **Gather all the rivals**: every phase of every subset of the elements, from the open databases. A missing rival gives a false
    discovery. Add rivals of your own too: the same formula in the structures of similar compounds, and other proportions.
+   Calculate the simpler members of the family that the databases lack (for KRb2BO3, also K3BO3 and Rb3BO3). Two false
+   discoveries fell that way.
 4. **Judge** with at least two methods that do not share their approximations. One method that refutes is enough to drop it.
 5. **Try to refute** what is left: other structures, vibrations, heat and a direct quantum calculation.
 6. **Search for it** in the databases by formula and by set of elements, and in the literature. Say where you looked.
@@ -48,4 +50,4 @@ For each method the answer has prices of the elements. No rival costs less than 
 exactly that, so no other mixture is lower. `verify` checks this with fractions and does not search again. The proof does not cover
 errors of the energies, phases that nobody listed, or temperature, except through `heat`.
 
-The first use is in benchmarks/NEW_MATTER.md of the repository.
+The first uses are in benchmarks/NEW_MATTER.md and benchmarks/NEW_MATTER_ROUND2.md of the repository.
