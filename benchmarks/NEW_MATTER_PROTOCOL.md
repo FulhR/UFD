@@ -43,3 +43,12 @@ formula and six formulas per template), minus the ones calculated in round 1. Th
   imaginary frequency beyond -0.1 THz at commensurate points), direct DFT with PBE and r2SCAN at 600 eV: negative beyond 5 meV/atom in both.
 - Metals and copper or silver compounds with a small gap are reported with that warning.
 - Everything calculated is reported, also what fails.
+
+## Round 3 (written 2026-12-30 05:30 UTC, before any of its energies was computed)
+
+- Calculate the 349 structures of round 2 that the time limit left out, with the same shortlist, novelty search and steps.
+- Study in depth the six compounds left: Cs2Ag2GeS4, K2Ag2SiS4, CsAgCO3, Cs4Na2TeO6, RbLu2Cu3S5 and RbSc2Cu3S5.
+- New step, from what the borates taught: before the quantum calculation, build from prototypes the simpler members of the family that
+  the databases lack, and add them as rivals. A compound at or above -5 meV/atom with either potential after that is dropped.
+- To pass: below -5 meV/atom with both potentials and with density functional theory in PBE and r2SCAN, no imaginary frequency beyond
+  -0.1 THz with both potentials, and still below zero at 300 K with vibrations.
