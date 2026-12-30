@@ -1,0 +1,765 @@
+{
+ "schema": "ufd.matter.v1",
+ "about": "Energies in eV per atom. MACE: trained potentials, relaxed every phase that comes within 0.03 of the best mixture, the rest at the geometry of the database. GPAW: density functional theory at the geometry of MACE.",
+ "candidate": {
+  "formula": "RbGeNO",
+  "energies": {
+   "MACE PBE": -5.67575,
+   "MACE r2SCAN": -11.86401,
+   "GPAW PBE": -5.63942,
+   "GPAW PBEsol": 20.23629,
+   "GPAW r2SCAN": -10.91578
+  }
+ },
+ "rivals": [
+  {
+   "formula": "Ge",
+   "structure": "mp:mp-aaacfiua",
+   "energies": {
+    "MACE PBE": -4.61504,
+    "MACE r2SCAN": -13.84876
+   }
+  },
+  {
+   "formula": "Ge",
+   "structure": "mp:mp-aaackcnn",
+   "energies": {
+    "MACE PBE": -4.60697,
+    "MACE r2SCAN": -13.85192
+   }
+  },
+  {
+   "formula": "Ge",
+   "structure": "mp:mp-aaacqefu",
+   "energies": {
+    "MACE PBE": -4.58527,
+    "MACE r2SCAN": -13.74952
+   }
+  },
+  {
+   "formula": "Ge",
+   "structure": "mp:mp-aaaaaabg",
+   "energies": {
+    "MACE PBE": -4.60726,
+    "MACE r2SCAN": -13.85687
+   }
+  },
+  {
+   "formula": "N2",
+   "structure": "mp:mp-aaaaaaaz",
+   "energies": {
+    "MACE PBE": -8.3181,
+    "MACE r2SCAN": -9.01482
+   }
+  },
+  {
+   "formula": "N2",
+   "structure": "mp:mp-aaaaaafy",
+   "energies": {
+    "MACE PBE": -8.32736,
+    "MACE r2SCAN": -9.03617
+   }
+  },
+  {
+   "formula": "N2",
+   "structure": "mp:mp-aaabgjcq",
+   "energies": {
+    "MACE PBE": -8.3182,
+    "MACE r2SCAN": -9.02993
+   }
+  },
+  {
+   "formula": "N2",
+   "structure": "mp:mp-aaabgmhv",
+   "energies": {
+    "MACE PBE": -8.32534,
+    "MACE r2SCAN": -9.03065
+   }
+  },
+  {
+   "formula": "N2",
+   "structure": "mp:mp-aaabmgld",
+   "energies": {
+    "MACE PBE": -8.32067,
+    "MACE r2SCAN": -9.02781
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaaditde",
+   "energies": {
+    "MACE PBE": -4.89958,
+    "MACE r2SCAN": -5.90733
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaaevlpx",
+   "energies": {
+    "MACE PBE": -4.90404,
+    "MACE r2SCAN": -5.90774
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaaevorb",
+   "energies": {
+    "MACE PBE": -4.92256,
+    "MACE r2SCAN": -5.9169
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaafzwcl",
+   "energies": {
+    "MACE PBE": -4.91931,
+    "MACE r2SCAN": -5.92559
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaacflio",
+   "energies": {
+    "MACE PBE": -4.92809,
+    "MACE r2SCAN": -5.93231
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaacjwus",
+   "energies": {
+    "MACE PBE": -4.91903,
+    "MACE r2SCAN": -5.92528
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaacpdqa",
+   "energies": {
+    "MACE PBE": -4.92155,
+    "MACE r2SCAN": -5.91436
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaaaatej",
+   "energies": {
+    "MACE PBE": -4.99699,
+    "MACE r2SCAN": -5.79366
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaabitsv",
+   "energies": {
+    "MACE PBE": -4.9266,
+    "MACE r2SCAN": -5.92027
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaabivce",
+   "energies": {
+    "MACE PBE": -4.92559,
+    "MACE r2SCAN": -5.92476
+   }
+  },
+  {
+   "formula": "O2",
+   "structure": "mp:mp-aaabpdyr",
+   "energies": {
+    "MACE PBE": -4.92462,
+    "MACE r2SCAN": -5.92815
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaadiumx",
+   "energies": {
+    "MACE PBE": -0.94421,
+    "MACE r2SCAN": -13.883
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaadjvxz",
+   "energies": {
+    "MACE PBE": -0.95118,
+    "MACE r2SCAN": -13.89198
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaaegybg",
+   "energies": {
+    "MACE PBE": -0.96798,
+    "MACE r2SCAN": -13.90062
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaaegyhl",
+   "energies": {
+    "MACE PBE": -0.96002,
+    "MACE r2SCAN": -13.89548
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaaevlqj",
+   "energies": {
+    "MACE PBE": -0.94548,
+    "MACE r2SCAN": -13.88828
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaabxita",
+   "energies": {
+    "MACE PBE": -0.96977,
+    "MACE r2SCAN": -13.90225
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaacdltk",
+   "energies": {
+    "MACE PBE": -0.94494,
+    "MACE r2SCAN": -13.8601
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaacdmmz",
+   "energies": {
+    "MACE PBE": -0.96879,
+    "MACE r2SCAN": -13.90103
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaacdmpw",
+   "energies": {
+    "MACE PBE": -0.96868,
+    "MACE r2SCAN": -13.90028
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaacdnbz",
+   "energies": {
+    "MACE PBE": -0.97148,
+    "MACE r2SCAN": -13.90308
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaacpdbk",
+   "energies": {
+    "MACE PBE": -0.95014,
+    "MACE r2SCAN": -13.88869
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaacpnsf",
+   "energies": {
+    "MACE PBE": -0.95677,
+    "MACE r2SCAN": -13.87829
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaacpntz",
+   "energies": {
+    "MACE PBE": -0.94479,
+    "MACE r2SCAN": -13.86939
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaaaaacs",
+   "energies": {
+    "MACE PBE": -0.95053,
+    "MACE r2SCAN": -13.89258
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaaaasrs",
+   "energies": {
+    "MACE PBE": -0.97153,
+    "MACE r2SCAN": -13.90258
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaabijzd",
+   "energies": {
+    "MACE PBE": -0.97028,
+    "MACE r2SCAN": -13.90264
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaabkkjz",
+   "energies": {
+    "MACE PBE": -0.94949,
+    "MACE r2SCAN": -13.89134
+   }
+  },
+  {
+   "formula": "Rb",
+   "structure": "mp:mp-aaabljil",
+   "energies": {
+    "MACE PBE": -0.95555,
+    "MACE r2SCAN": -13.88842
+   }
+  },
+  {
+   "formula": "Ge3N4",
+   "structure": "mp:mp-aaaaaumu",
+   "energies": {
+    "MACE PBE": -6.78313,
+    "MACE r2SCAN": -11.31898
+   }
+  },
+  {
+   "formula": "Ge3N4",
+   "structure": "mp:mp-aaabmgnh",
+   "energies": {
+    "MACE PBE": -6.78367,
+    "MACE r2SCAN": -11.31145
+   }
+  },
+  {
+   "formula": "GeO2",
+   "structure": "mp:mp-aaaaaasc",
+   "energies": {
+    "MACE PBE": -6.43666,
+    "MACE r2SCAN": -10.40355
+   }
+  },
+  {
+   "formula": "GeO2",
+   "structure": "mp:mp-aaaaaqdt",
+   "energies": {
+    "MACE PBE": -6.40059,
+    "MACE r2SCAN": -10.3621
+   }
+  },
+  {
+   "formula": "RbGe",
+   "structure": "mp:mp-aaacqfto",
+   "energies": {
+    "MACE PBE": -2.9785,
+    "MACE r2SCAN": -14.08928
+   }
+  },
+  {
+   "formula": "Rb4Ge23",
+   "structure": "mp:mp-aaacqvhf",
+   "energies": {
+    "MACE PBE": -4.15852,
+    "MACE r2SCAN": -13.94872
+   }
+  },
+  {
+   "formula": "RbGe",
+   "structure": "mp:mp-aaaaacuq",
+   "energies": {
+    "MACE PBE": -3.00128,
+    "MACE r2SCAN": -14.0922
+   }
+  },
+  {
+   "formula": "NO3",
+   "structure": "mp:mp-aaacqnxz",
+   "energies": {
+    "MACE PBE": -5.84819,
+    "MACE r2SCAN": -6.66696
+   }
+  },
+  {
+   "formula": "NO2",
+   "structure": "mp:mp-aaaaacqd",
+   "energies": {
+    "MACE PBE": -6.25413,
+    "MACE r2SCAN": -7.10423
+   }
+  },
+  {
+   "formula": "NO2",
+   "structure": "mp:mp-aaaaaedh",
+   "energies": {
+    "MACE PBE": -6.26697,
+    "MACE r2SCAN": -7.09543
+   }
+  },
+  {
+   "formula": "N2O5",
+   "structure": "mp:mp-aaabcssf",
+   "energies": {
+    "MACE PBE": -6.01962,
+    "MACE r2SCAN": -6.86255
+   }
+  },
+  {
+   "formula": "NO2",
+   "structure": "mp:mp-aaabftgj",
+   "energies": {
+    "MACE PBE": -6.23736,
+    "MACE r2SCAN": -7.07468
+   }
+  },
+  {
+   "formula": "RbN3",
+   "structure": "mp:mp-aaaaabcp",
+   "energies": {
+    "MACE PBE": -6.64306,
+    "MACE r2SCAN": -10.53018
+   }
+  },
+  {
+   "formula": "RbN3",
+   "structure": "mp:mp-aaabhcsf",
+   "energies": {
+    "MACE PBE": -6.61993,
+    "MACE r2SCAN": -10.51225
+   }
+  },
+  {
+   "formula": "Rb2O",
+   "structure": "mp:mp-aaaeldig",
+   "energies": {
+    "MACE PBE": -3.17583,
+    "MACE r2SCAN": -12.33091
+   }
+  },
+  {
+   "formula": "Rb2O",
+   "structure": "mp:mp-aaabsfgk",
+   "energies": {
+    "MACE PBE": -3.1804,
+    "MACE r2SCAN": -12.34201
+   }
+  },
+  {
+   "formula": "Rb2O",
+   "structure": "mp:mp-aaabsfhq",
+   "energies": {
+    "MACE PBE": -3.17732,
+    "MACE r2SCAN": -12.32421
+   }
+  },
+  {
+   "formula": "Rb19O3",
+   "structure": "mp:mp-aaabsjfy",
+   "energies": {
+    "MACE PBE": -1.88328,
+    "MACE r2SCAN": -13.26539
+   }
+  },
+  {
+   "formula": "Rb2O",
+   "structure": "mp:mp-aaackrht",
+   "energies": {
+    "MACE PBE": -3.19086,
+    "MACE r2SCAN": -12.31166
+   }
+  },
+  {
+   "formula": "Rb2O",
+   "structure": "mp:mp-aaaaacbq",
+   "energies": {
+    "MACE PBE": -3.19781,
+    "MACE r2SCAN": -12.36977
+   }
+  },
+  {
+   "formula": "Rb2O2",
+   "structure": "mp:mp-aaaaalrr",
+   "energies": {
+    "MACE PBE": -3.94938,
+    "MACE r2SCAN": -11.09192
+   }
+  },
+  {
+   "formula": "RbO2",
+   "structure": "mp:mp-aaaaarxp",
+   "energies": {
+    "MACE PBE": -4.4669,
+    "MACE r2SCAN": -9.61133
+   }
+  },
+  {
+   "formula": "Rb9O2",
+   "structure": "mp:mp-aaaaboub",
+   "energies": {
+    "MACE PBE": -2.23437,
+    "MACE r2SCAN": -13.09918
+   }
+  },
+  {
+   "formula": "Rb6O",
+   "structure": "mp:mp-aaabeucd",
+   "energies": {
+    "MACE PBE": -1.96522,
+    "MACE r2SCAN": -13.27102
+   }
+  },
+  {
+   "formula": "Rb2O",
+   "structure": "mp:mp-aaabqxag",
+   "energies": {
+    "MACE PBE": -3.19948,
+    "MACE r2SCAN": -12.3419
+   }
+  },
+  {
+   "formula": "Rb2O",
+   "structure": "mp:mp-aaabqzod",
+   "energies": {
+    "MACE PBE": -3.18881,
+    "MACE r2SCAN": -12.31137
+   }
+  },
+  {
+   "formula": "Rb2O",
+   "structure": "mp:mp-aaabqzyw",
+   "energies": {
+    "MACE PBE": -3.15237,
+    "MACE r2SCAN": -12.34937
+   }
+  },
+  {
+   "formula": "Rb11O3",
+   "structure": "gn:ddc42081d0",
+   "energies": {
+    "MACE PBE": -2.44851,
+    "MACE r2SCAN": -12.94911
+   }
+  },
+  {
+   "formula": "Rb2Ge2O5",
+   "structure": "mp:mp-aaagaacc",
+   "energies": {
+    "MACE PBE": -5.73234,
+    "MACE r2SCAN": -11.37883
+   }
+  },
+  {
+   "formula": "Rb2Ge2O5",
+   "structure": "mp:mp-aaabrzho",
+   "energies": {
+    "MACE PBE": -5.70698,
+    "MACE r2SCAN": -11.34451
+   }
+  },
+  {
+   "formula": "Rb6Ge2O7",
+   "structure": "mp:mp-aaaabayy",
+   "energies": {
+    "MACE PBE": -4.98042,
+    "MACE r2SCAN": -12.03898
+   }
+  },
+  {
+   "formula": "Rb4GeO4",
+   "structure": "mp:mp-aaaabbie",
+   "energies": {
+    "MACE PBE": -4.73802,
+    "MACE r2SCAN": -12.14277
+   }
+  },
+  {
+   "formula": "Rb2GeO3",
+   "structure": "mp:mp-aaabfqop",
+   "energies": {
+    "MACE PBE": -5.30437,
+    "MACE r2SCAN": -11.83084
+   }
+  },
+  {
+   "formula": "Rb2Ge4O9",
+   "structure": "mp:mp-aaabfsnk",
+   "energies": {
+    "MACE PBE": -6.06845,
+    "MACE r2SCAN": -11.03845
+   }
+  },
+  {
+   "formula": "Rb2Ge4O7",
+   "structure": "gn:9f49b434fd",
+   "energies": {
+    "MACE PBE": -5.88046,
+    "MACE r2SCAN": -11.353
+   }
+  },
+  {
+   "formula": "RbNO3",
+   "structure": "mp:mp-aaaembch",
+   "energies": {
+    "MACE PBE": -5.81125,
+    "MACE r2SCAN": -9.1885
+   }
+  },
+  {
+   "formula": "RbNO3",
+   "structure": "mp:mp-aaagawwl",
+   "energies": {
+    "MACE PBE": -5.81699,
+    "MACE r2SCAN": -9.2281
+   }
+  },
+  {
+   "formula": "RbNO3",
+   "structure": "mp:mp-aaacrkdc",
+   "energies": {
+    "MACE PBE": -5.81834,
+    "MACE r2SCAN": -9.22721
+   }
+  },
+  {
+   "formula": "RbNO3",
+   "structure": "mp:mp-aaaaahnd",
+   "energies": {
+    "MACE PBE": -5.81125,
+    "MACE r2SCAN": -9.25084
+   }
+  },
+  {
+   "formula": "RbNO3",
+   "structure": "mp:mp-aaaaaufi",
+   "energies": {
+    "MACE PBE": -5.79737,
+    "MACE r2SCAN": -9.25626
+   }
+  },
+  {
+   "formula": "RbNO3",
+   "structure": "mp:mp-aaaaceoa",
+   "energies": {
+    "MACE PBE": -5.79518,
+    "MACE r2SCAN": -9.19084
+   }
+  },
+  {
+   "formula": "RbNO3",
+   "structure": "mp:mp-aaabizrz",
+   "energies": {
+    "MACE PBE": -5.80118,
+    "MACE r2SCAN": -9.16667
+   }
+  },
+  {
+   "formula": "RbNO3",
+   "structure": "mp:mp-aaabqvcg",
+   "energies": {
+    "MACE PBE": -5.80332,
+    "MACE r2SCAN": -9.16899
+   }
+  },
+  {
+   "formula": "RbNO2",
+   "structure": "mp:mp-aaabqvhk",
+   "energies": {
+    "MACE PBE": -5.69325,
+    "MACE r2SCAN": -9.7137
+   }
+  },
+  {
+   "formula": "Rb4N2O5",
+   "structure": "gn:683a3c7f22",
+   "energies": {
+    "MACE PBE": -5.06422,
+    "MACE r2SCAN": -10.47614
+   }
+  },
+  {
+   "formula": "Rb6Ge2O7",
+   "structure": "round 2: mp:mp-aaaabayy",
+   "energies": {
+    "MACE PBE": -4.98043,
+    "MACE r2SCAN": -12.03908,
+    "GPAW PBE": -5.00243,
+    "GPAW PBEsol": 23.68563,
+    "GPAW r2SCAN": -10.97718
+   }
+  },
+  {
+   "formula": "RbGe2N3",
+   "structure": "round 2: best of the prototypes",
+   "energies": {
+    "MACE PBE": -5.8985,
+    "MACE r2SCAN": -11.70844,
+    "GPAW PBE": -5.79555,
+    "GPAW PBEsol": 19.00859,
+    "GPAW r2SCAN": -10.78329
+   }
+  },
+  {
+   "formula": "Ge3N4",
+   "structure": "round 2: mp:mp-aaabmgnh",
+   "energies": {
+    "MACE PBE": -6.78371,
+    "MACE r2SCAN": -11.31151,
+    "GPAW PBE": -6.65884,
+    "GPAW PBEsol": 14.12476,
+    "GPAW r2SCAN": -10.66316
+   }
+  },
+  {
+   "formula": "Rb2GeO3",
+   "structure": "round 2: best of the prototypes",
+   "energies": {
+    "MACE PBE": -5.29934,
+    "MACE r2SCAN": -11.82597,
+    "GPAW PBE": -5.32405,
+    "GPAW PBEsol": 21.6283,
+    "GPAW r2SCAN": -10.86699
+   }
+  },
+  {
+   "formula": "RbN3",
+   "structure": "round 2: mp:mp-aaaaabcp",
+   "energies": {
+    "MACE PBE": -6.64323,
+    "MACE r2SCAN": -10.53027,
+    "GPAW PBE": -6.55764,
+    "GPAW PBEsol": 10.08694,
+    "GPAW r2SCAN": -9.88046
+   }
+  },
+  {
+   "formula": "Rb4Ge23",
+   "structure": "round 2: mp:mp-aaacqvhf",
+   "energies": {
+    "MACE PBE": -4.15858,
+    "MACE r2SCAN": -13.94912,
+    "GPAW PBE": -4.06229,
+    "GPAW PBEsol": 38.65426,
+    "GPAW r2SCAN": -12.42976
+   }
+  }
+ ],
+ "margin": 0.005,
+ "tests": {
+  "other_structures": {
+   "passed": true,
+   "note": "43 prototypes with the same formula pattern and charges. The best one is the structure proposed."
+  },
+  "vibrations": {
+   "passed": true,
+   "note": "No imaginary frequency on the whole 6x6x6 mesh, with two potentials."
+  },
+  "heat": {
+   "passed": true,
+   "note": "Harmonic vibrations change the difference by +0.9 meV per atom at 300 K against the mixture of the quantum calculation. No molecular dynamics."
+  },
+  "novelty": {
+   "passed": true,
+   "note": "2026-12-29: not in Materials Project (2026-09-28), GNoME, Alexandria PBE or COD, nor in a web search. ICSD, SciFinder and OQMD could not be read."
+  }
+ }
+}

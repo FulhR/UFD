@@ -28,3 +28,18 @@ Databases named one by one, plus a literature search by formula, chemical system
 ## Success
 At least one candidate through every stage, with a synthesis route and a measurable fingerprint (powder X-ray pattern).
 "New" = not found in the places listed. "Candidate" until a laboratory makes it.
+
+## Round 2 (written 2026-12-29 18:25 UTC, before any of its energies was computed)
+
+Scope: every swap of the ranked list with probability of at least 0.03 (1,672 structures, 1,547 formulas; at most two structures per
+formula and six formulas per template), minus the ones calculated in round 1. The first round showed that low probabilities rarely win.
+
+- Control: 160 swaps made in the same way whose formula IS in Materials Project, half already made and half theoretical and at least
+  20 meV/atom above the hull. The known entry is removed and the swapped structure is relaxed, as for a hypothesis. Goal: at most 5 % of
+  the theoretical ones come out at or below -20 meV/atom with both potentials.
+- Shortlist: at or below -20 meV/atom with both potentials (not 0, because the mean error in round 1 was 31).
+- Novelty before the expensive steps: Alexandria, COD and web search by formula, element system and family. Anything found is dropped.
+- In depth, as many as time allows, in order of the worse of the two margins: rival prototypes, vibrations with both potentials (no
+  imaginary frequency beyond -0.1 THz at commensurate points), direct DFT with PBE and r2SCAN at 600 eV: negative beyond 5 meV/atom in both.
+- Metals and copper or silver compounds with a small gap are reported with that warning.
+- Everything calculated is reported, also what fails.
