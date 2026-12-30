@@ -1,0 +1,337 @@
+[
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "silicon panels beside organic cycle, lamps + concentrator cells beside thermoelectric modules, heat pump",
+   "concentrator cells beside organic cycle, lamps + trough and Stirling beside thermoelectric modules, heat pump",
+   "concentrator cells beside organic cycle, lamps + dish and Stirling beside thermoelectric modules, heat pump",
+   "silicon panels beside organic cycle, lamps + concentrator cells beside Stirling engine, heat pump"
+  ],
+  "hand": {
+   "name": "cpv led store hp orc teg battery",
+   "median_gain": -0.004843182958960246,
+   "ahead_in": 0.016666666666666666,
+   "low": -0.02148393326089315,
+   "wins": false
+  },
+  "best": {
+   "name": "best",
+   "median_gain": -0.0020083153593375425,
+   "ahead_in": 0.09666666666666666,
+   "low": -0.02056835655738054,
+   "wins": false
+  },
+  "best_over_hand": {
+   "median_gain": 0.0,
+   "ahead_in": 0.4666666666666667
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "organic cycle, sorbent",
+   "thermoelectric modules, sorbent",
+   "organic cycle, compressor and cold plate",
+   "thermoelectric modules, compressor and cold plate"
+  ],
+  "hand": {
+   "name": "sorbent1 orc hp store",
+   "median_gain": 0.7711270913522728,
+   "ahead_in": 1.0,
+   "low": 0.6491336917557071,
+   "wins": true
+  },
+  "best": {
+   "name": "best",
+   "median_gain": 0.7711270913522728,
+   "ahead_in": 1.0,
+   "low": 0.6491336917557071,
+   "wins": true
+  },
+  "best_over_hand": {
+   "median_gain": 0.0,
+   "ahead_in": 0.0
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "organic cycle, compressor and cold plate + Stirling engine, heat pump",
+   "plate that faces the sky + organic cycle, heat pump",
+   "plate that faces the sky + Stirling engine, heat pump",
+   "organic cycle, sorbent + Stirling engine, heat pump"
+  ],
+  "hand": {
+   "name": "stirling hp cold orc absorption2",
+   "median_gain": 0.07579004308660564,
+   "ahead_in": 0.9633333333333334,
+   "low": 0.006653742458108569,
+   "wins": false
+  },
+  "best": {
+   "name": "best",
+   "median_gain": 0.07579004308660564,
+   "ahead_in": 0.9633333333333334,
+   "low": 0.006653742458108569,
+   "wins": false
+  },
+  "best_over_hand": {
+   "median_gain": 0.0,
+   "ahead_in": 0.0
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "silicon panels beside organic cycle, compressor with cooling tower + dish and Stirling beside thermoelectric modules, distillation",
+   "silicon panels beside organic cycle, compressor with cooling tower + trough and Stirling beside thermoelectric modules, distillation",
+   "trough and organic cycle beside Stirling engine, compressor with cooling tower + vacuum collector, distillation, panels",
+   "silicon panels beside organic cycle, compressor with cooling tower + concentrator cells beside Stirling engine, distillation"
+  ],
+  "hand": {
+   "name": "pvt orc stirling ro teg med",
+   "median_gain": 0.04016294900144102,
+   "ahead_in": 1.0,
+   "low": 0.02926668828518819,
+   "wins": false
+  },
+  "best": {
+   "name": "best",
+   "median_gain": 0.033703267557385175,
+   "ahead_in": 1.0,
+   "low": 0.015604595585675174,
+   "wins": false
+  },
+  "best_over_hand": {
+   "median_gain": -0.007076545508357124,
+   "ahead_in": 0.07666666666666666
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "silicon panels beside organic cycle, alkaline electrolyser",
+   "silicon panels beside organic cycle, PEM electrolyser",
+   "silicon panels beside thermoelectric modules, alkaline electrolyser",
+   "concentrator cells beside organic cycle, alkaline electrolyser"
+  ],
+  "hand": {
+   "name": "pvt orc hp soec teg",
+   "median_gain": 0.236552808374209,
+   "ahead_in": 1.0,
+   "low": 0.1503971607716137,
+   "wins": true
+  },
+  "best": {
+   "name": "best",
+   "median_gain": 0.236552808374209,
+   "ahead_in": 1.0,
+   "low": 0.1503971607716137,
+   "wins": true
+  },
+  "best_over_hand": {
+   "median_gain": 0.0,
+   "ahead_in": 0.0
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "silicon panels, lamps + trough and organic cycle, alkaline electrolyser",
+   "silicon panels, lamps + concentrator cells, alkaline electrolyser",
+   "silicon panels, lamps + trough and Stirling, alkaline electrolyser",
+   "silicon panels, lamps + dish and Stirling, alkaline electrolyser"
+  ],
+  "hand": {
+   "name": "pvt cpv led soec hp",
+   "median_gain": 0.05615528880741194,
+   "ahead_in": 0.9766666666666667,
+   "low": 0.012349162462616636,
+   "wins": false
+  },
+  "best": {
+   "name": "best",
+   "median_gain": 0.059327269215371015,
+   "ahead_in": 0.99,
+   "low": 0.015908922651129975,
+   "wins": false
+  },
+  "best_over_hand": {
+   "median_gain": 0.0038135908890526427,
+   "ahead_in": 0.7433333333333333
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "organic cycle, lamps",
+   "thermoelectric modules, lamps",
+   "Stirling engine, lamps"
+  ],
+  "hand": {
+   "name": "orc teg led store battery sky_cover",
+   "median_gain": -0.009125045967292578,
+   "ahead_in": 0.16,
+   "low": -0.04165949344370434,
+   "wins": false
+  },
+  "best": {
+   "name": "best",
+   "median_gain": -0.009288713437978546,
+   "ahead_in": 0.14666666666666667,
+   "low": -0.03551492285709967,
+   "wins": false
+  },
+  "best_over_hand": {
+   "median_gain": 0.0,
+   "ahead_in": 0.4666666666666667
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "silicon panels",
+   "concentrator cells",
+   "dish and Stirling",
+   "trough and Stirling"
+  ],
+  "hand": {
+   "name": "pvt battery",
+   "median_gain": 0.044148656306693956,
+   "ahead_in": 1.0,
+   "low": 0.032769455625899724,
+   "wins": false
+  },
+  "best": {
+   "name": "best",
+   "median_gain": 0.044148656306693956,
+   "ahead_in": 1.0,
+   "low": 0.032769455625899724,
+   "wins": false
+  },
+  "best_over_hand": {
+   "median_gain": 0.0,
+   "ahead_in": 0.0
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "silicon panels, reverse osmosis + trough and organic cycle, alkaline electrolyser",
+   "silicon panels, reverse osmosis + concentrator cells, alkaline electrolyser",
+   "silicon panels, reverse osmosis + trough and Stirling, alkaline electrolyser",
+   "silicon panels, reverse osmosis + dish and Stirling, alkaline electrolyser"
+  ],
+  "hand": {
+   "name": "pvt glass med ro soec hp",
+   "median_gain": 0.10501283792213978,
+   "ahead_in": 1.0,
+   "low": 0.05564063182381429,
+   "wins": true
+  },
+  "best": {
+   "name": "best",
+   "median_gain": 0.10501283792213978,
+   "ahead_in": 1.0,
+   "low": 0.05564063182381429,
+   "wins": true
+  },
+  "best_over_hand": {
+   "median_gain": 0.0,
+   "ahead_in": 0.0
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "organic cycle + thermoelectric modules, compressor with cooling tower",
+   "organic cycle + Stirling engine, compressor with cooling tower",
+   "thermoelectric modules + Stirling engine, compressor with cooling tower",
+   "organic cycle + thermoelectric modules, absorption"
+  ],
+  "hand": {
+   "name": "sky_cover teg hp orc store battery",
+   "median_gain": 0.21727504994053137,
+   "ahead_in": 1.0,
+   "low": 0.1582123992377784,
+   "wins": true
+  },
+  "best": {
+   "name": "best",
+   "median_gain": 0.2255033676579743,
+   "ahead_in": 1.0,
+   "low": 0.16099645502594662,
+   "wins": true
+  },
+  "best_over_hand": {
+   "median_gain": 0.004283503705715397,
+   "ahead_in": 0.72
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "silicon panels + trough and organic cycle, alkaline electrolyser",
+   "silicon panels + concentrator cells, alkaline electrolyser",
+   "silicon panels + trough and Stirling, alkaline electrolyser",
+   "silicon panels + dish and Stirling, alkaline electrolyser"
+  ],
+  "hand": {
+   "name": "pvt battery soec hp",
+   "median_gain": 0.09005206874257321,
+   "ahead_in": 1.0,
+   "low": 0.050788949313416376,
+   "wins": false
+  },
+  "best": {
+   "name": "best",
+   "median_gain": 0.0828105927655245,
+   "ahead_in": 1.0,
+   "low": 0.03764297097398073,
+   "wins": false
+  },
+  "best_over_hand": {
+   "median_gain": -0.0034125967796112544,
+   "ahead_in": 0.04666666666666667
+  }
+ },
+ {
+  "draws": 300,
+  "seed": 0,
+  "rivals": [
+   "silicon panels, lamps + concentrator cells",
+   "silicon panels, lamps + trough and organic cycle",
+   "silicon panels, lamps + trough and Stirling",
+   "silicon panels, lamps + dish and Stirling"
+  ],
+  "hand": {
+   "name": "pv led battery",
+   "median_gain": 0.0,
+   "ahead_in": 0.0,
+   "low": -0.029450531154069814,
+   "wins": false
+  },
+  "best": {
+   "name": "best",
+   "median_gain": -0.002498083421029529,
+   "ahead_in": 0.33,
+   "low": -0.030117419665478318,
+   "wins": false
+  },
+  "best_over_hand": {
+   "median_gain": -0.0016395563223958742,
+   "ahead_in": 0.38
+  }
+ }
+]

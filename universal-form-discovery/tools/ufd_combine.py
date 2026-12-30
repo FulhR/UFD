@@ -8,7 +8,7 @@
 
 Every part is a small set of balances: what it takes, what it gives, at which temperature. A device is any mixture of parts that
 closes all the balances in the day and in the night, so the best one is a linear program and not a list to try one by one.
-Needs NumPy and SciPy. See references/COMBINE.md.
+Needs NumPy and SciPy. Results: benchmarks/COMBINE.md in the repository.
 """
 from __future__ import annotations
 
