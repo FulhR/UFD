@@ -1,0 +1,3200 @@
+{
+ "seed": "ce970ca533b1a6cf1aa3336c5a931b7e32af1594",
+ "problems": [
+  {
+   "name": "light and heat from sun and waste",
+   "case": {
+    "area": 1.0,
+    "sun": 630,
+    "direct": 0.6,
+    "air_day": 299,
+    "air_night": 286,
+    "humidity_day": 0.54,
+    "humidity_night": 0.64,
+    "sky_window": 0.42,
+    "waste": 175,
+    "waste_from": 523,
+    "salt_water": true,
+    "sea": 297
+   },
+   "want": {
+    "products": {
+     "light": 4100.0,
+     "heat": 32.0
+    },
+    "cold": 280,
+    "hot": 365,
+    "light_when": "day"
+   },
+   "parts": 7,
+   "rivals": {
+    "trough and organic cycle, lamps + dish and Stirling beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "dish",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "silicon panels beside organic cycle, lamps + concentrator cells beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "cpv",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pv",
+     "thermoelectric"
+    ],
+    "silicon panels beside organic cycle, lamps + concentrator cells beside Stirling engine, heat pump": [
+     "battery",
+     "compressor",
+     "cpv",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pv",
+     "stirling"
+    ],
+    "silicon panels beside organic cycle, lamps + trough and Stirling beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "silicon panels beside organic cycle, lamps + dish and Stirling beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "dish",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "silicon panels beside organic cycle, lamps + flat collector and store": [
+     "battery",
+     "flat",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pv"
+    ],
+    "silicon panels beside organic cycle, lamps + vacuum collector and store": [
+     "battery",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pv",
+     "vacuum"
+    ],
+    "silicon panels beside thermoelectric modules, lamps + concentrator cells beside Stirling engine, heat pump": [
+     "battery",
+     "compressor",
+     "cpv",
+     "heat_store",
+     "led",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "silicon panels beside thermoelectric modules, lamps + flat collector and store": [
+     "battery",
+     "flat",
+     "heat_store",
+     "led",
+     "pv",
+     "thermoelectric"
+    ],
+    "silicon panels beside thermoelectric modules, lamps + vacuum collector and store": [
+     "battery",
+     "heat_store",
+     "led",
+     "pv",
+     "thermoelectric",
+     "vacuum"
+    ],
+    "silicon panels beside Stirling engine, lamps + flat collector and store": [
+     "battery",
+     "flat",
+     "heat_store",
+     "led",
+     "pv",
+     "stirling"
+    ],
+    "silicon panels beside Stirling engine, lamps + vacuum collector and store": [
+     "battery",
+     "heat_store",
+     "led",
+     "pv",
+     "stirling",
+     "vacuum"
+    ],
+    "concentrator cells beside organic cycle, lamps + trough and Stirling beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "cpv",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "concentrator cells beside organic cycle, lamps + dish and Stirling beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "cpv",
+     "dish",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "stirling",
+     "thermoelectric"
+    ],
+    "concentrator cells beside organic cycle, lamps + flat collector and store": [
+     "battery",
+     "cpv",
+     "flat",
+     "heat_store",
+     "led",
+     "organic_cycle"
+    ],
+    "concentrator cells beside organic cycle, lamps + vacuum collector and store": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "vacuum"
+    ],
+    "concentrator cells beside thermoelectric modules, lamps + flat collector and store": [
+     "battery",
+     "cpv",
+     "flat",
+     "heat_store",
+     "led",
+     "thermoelectric"
+    ],
+    "concentrator cells beside thermoelectric modules, lamps + vacuum collector and store": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "thermoelectric",
+     "vacuum"
+    ],
+    "concentrator cells beside Stirling engine, lamps + flat collector and store": [
+     "battery",
+     "cpv",
+     "flat",
+     "heat_store",
+     "led",
+     "stirling"
+    ],
+    "concentrator cells beside Stirling engine, lamps + vacuum collector and store": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "stirling",
+     "vacuum"
+    ],
+    "trough and organic cycle beside thermoelectric modules, lamps + flat collector and store": [
+     "battery",
+     "flat",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough and organic cycle beside thermoelectric modules, lamps + vacuum collector and store": [
+     "battery",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "thermoelectric",
+     "trough",
+     "vacuum"
+    ],
+    "trough and organic cycle beside Stirling engine, lamps + flat collector and store": [
+     "battery",
+     "flat",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "stirling",
+     "trough"
+    ],
+    "trough and organic cycle beside Stirling engine, lamps + vacuum collector and store": [
+     "battery",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "stirling",
+     "trough",
+     "vacuum"
+    ],
+    "trough and Stirling beside thermoelectric modules, lamps + flat collector and store": [
+     "battery",
+     "flat",
+     "heat_store",
+     "led",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough and Stirling beside thermoelectric modules, lamps + vacuum collector and store": [
+     "battery",
+     "heat_store",
+     "led",
+     "stirling",
+     "thermoelectric",
+     "trough",
+     "vacuum"
+    ],
+    "dish and Stirling beside organic cycle, lamps + flat collector and store": [
+     "battery",
+     "dish",
+     "flat",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "stirling"
+    ],
+    "dish and Stirling beside organic cycle, lamps + vacuum collector and store": [
+     "battery",
+     "dish",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "stirling",
+     "vacuum"
+    ],
+    "dish and Stirling beside thermoelectric modules, lamps + flat collector and store": [
+     "battery",
+     "dish",
+     "flat",
+     "heat_store",
+     "led",
+     "stirling",
+     "thermoelectric"
+    ],
+    "dish and Stirling beside thermoelectric modules, lamps + vacuum collector and store": [
+     "battery",
+     "dish",
+     "heat_store",
+     "led",
+     "stirling",
+     "thermoelectric",
+     "vacuum"
+    ],
+    "light guide + silicon panels beside organic cycle, heat pump": [
+     "battery",
+     "compressor",
+     "fibre",
+     "heat_store",
+     "organic_cycle",
+     "pv"
+    ],
+    "light guide + silicon panels beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "fibre",
+     "heat_store",
+     "pv",
+     "thermoelectric"
+    ],
+    "light guide + silicon panels beside Stirling engine, heat pump": [
+     "battery",
+     "compressor",
+     "fibre",
+     "heat_store",
+     "pv",
+     "stirling"
+    ],
+    "light guide + concentrator cells beside organic cycle, heat pump": [
+     "battery",
+     "compressor",
+     "cpv",
+     "fibre",
+     "heat_store",
+     "organic_cycle"
+    ],
+    "light guide + concentrator cells beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "cpv",
+     "fibre",
+     "heat_store",
+     "thermoelectric"
+    ],
+    "light guide + concentrator cells beside Stirling engine, heat pump": [
+     "battery",
+     "compressor",
+     "cpv",
+     "fibre",
+     "heat_store",
+     "stirling"
+    ],
+    "light guide + trough and organic cycle beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "fibre",
+     "heat_store",
+     "organic_cycle",
+     "thermoelectric",
+     "trough"
+    ],
+    "light guide + trough and organic cycle beside Stirling engine, heat pump": [
+     "battery",
+     "compressor",
+     "fibre",
+     "heat_store",
+     "organic_cycle",
+     "stirling",
+     "trough"
+    ],
+    "light guide + trough and Stirling beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "fibre",
+     "heat_store",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "light guide + dish and Stirling beside organic cycle, heat pump": [
+     "battery",
+     "compressor",
+     "dish",
+     "fibre",
+     "heat_store",
+     "organic_cycle",
+     "stirling"
+    ],
+    "light guide + dish and Stirling beside thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "dish",
+     "fibre",
+     "heat_store",
+     "stirling",
+     "thermoelectric"
+    ],
+    "light guide + flat collector and store": [
+     "battery",
+     "fibre",
+     "flat",
+     "heat_store"
+    ],
+    "light guide + vacuum collector and store": [
+     "battery",
+     "fibre",
+     "heat_store",
+     "vacuum"
+    ]
+   }
+  },
+  {
+   "name": "water from waste",
+   "case": {
+    "area": 1.0,
+    "sun": 0,
+    "direct": 0.47,
+    "air_day": 281,
+    "air_night": 265,
+    "humidity_day": 0.33,
+    "humidity_night": 0.43,
+    "sky_window": 0.3,
+    "waste": 869,
+    "waste_from": 391,
+    "salt_water": false,
+    "sea": 0
+   },
+   "want": {
+    "products": {
+     "water": 0.7
+    },
+    "cold": 280,
+    "hot": 520,
+    "light_when": "day"
+   },
+   "parts": 4,
+   "rivals": {
+    "organic cycle, compressor and cold plate": [
+     "battery",
+     "compressor",
+     "condenser",
+     "heat_store",
+     "organic_cycle"
+    ],
+    "thermoelectric modules, compressor and cold plate": [
+     "battery",
+     "compressor",
+     "condenser",
+     "heat_store",
+     "thermoelectric"
+    ],
+    "Stirling engine, compressor and cold plate": [
+     "battery",
+     "compressor",
+     "condenser",
+     "heat_store",
+     "stirling"
+    ],
+    "organic cycle, sorbent": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "sorbent1"
+    ],
+    "thermoelectric modules, sorbent": [
+     "battery",
+     "heat_store",
+     "sorbent1",
+     "thermoelectric"
+    ],
+    "Stirling engine, sorbent": [
+     "battery",
+     "heat_store",
+     "sorbent1",
+     "stirling"
+    ],
+    "plate that faces the sky": [
+     "battery",
+     "condenser",
+     "heat_store",
+     "sky_cover",
+     "thermoelectric"
+    ]
+   }
+  },
+  {
+   "name": "water and heat from waste",
+   "case": {
+    "area": 1.0,
+    "sun": 0,
+    "direct": 0.39,
+    "air_day": 311,
+    "air_night": 302,
+    "humidity_day": 0.69,
+    "humidity_night": 0.79,
+    "sky_window": 0.51,
+    "waste": 866,
+    "waste_from": 693,
+    "salt_water": false,
+    "sea": 0
+   },
+   "want": {
+    "products": {
+     "water": 0.69,
+     "heat": 38.0
+    },
+    "cold": 288,
+    "hot": 340,
+    "light_when": "night"
+   },
+   "parts": 5,
+   "rivals": {
+    "organic cycle, compressor and cold plate + Stirling engine, heat pump": [
+     "battery",
+     "compressor",
+     "condenser",
+     "heat_store",
+     "organic_cycle",
+     "stirling"
+    ],
+    "organic cycle, sorbent + thermoelectric modules, heat pump": [
+     "battery",
+     "compressor",
+     "heat_store",
+     "organic_cycle",
+     "sorbent1",
+     "thermoelectric"
+    ],
+    "organic cycle, sorbent + Stirling engine, heat pump": [
+     "battery",
+     "compressor",
+     "heat_store",
+     "organic_cycle",
+     "sorbent1",
+     "stirling"
+    ],
+    "thermoelectric modules, sorbent + Stirling engine, heat pump": [
+     "battery",
+     "compressor",
+     "heat_store",
+     "sorbent1",
+     "stirling",
+     "thermoelectric"
+    ],
+    "plate that faces the sky + organic cycle, heat pump": [
+     "battery",
+     "compressor",
+     "condenser",
+     "heat_store",
+     "organic_cycle",
+     "sky_cover",
+     "thermoelectric"
+    ],
+    "plate that faces the sky + Stirling engine, heat pump": [
+     "battery",
+     "compressor",
+     "condenser",
+     "heat_store",
+     "sky_cover",
+     "stirling",
+     "thermoelectric"
+    ]
+   }
+  },
+  {
+   "name": "cooling and water from sun and waste",
+   "case": {
+    "area": 1.0,
+    "sun": 587,
+    "direct": 0.36,
+    "air_day": 313,
+    "air_night": 308,
+    "humidity_day": 0.56,
+    "humidity_night": 0.66,
+    "sky_window": 0.44,
+    "waste": 280,
+    "waste_from": 713,
+    "salt_water": true,
+    "sea": 281
+   },
+   "want": {
+    "products": {
+     "cooling": 76.0,
+     "water": 26.0
+    },
+    "cold": 288,
+    "hot": 520,
+    "light_when": "day"
+   },
+   "parts": 7,
+   "rivals": {
+    "trough and organic cycle, absorption + dish and Stirling beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough and organic cycle, absorption + dish and Stirling beside thermoelectric modules, distillation": [
+     "absorption",
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "silicon panels beside organic cycle, absorption + concentrator cells beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "thermoelectric"
+    ],
+    "silicon panels beside organic cycle, absorption + concentrator cells beside Stirling engine, reverse osmosis": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling"
+    ],
+    "silicon panels beside organic cycle, absorption + trough and Stirling beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "silicon panels beside organic cycle, absorption + dish and Stirling beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "silicon panels beside organic cycle, absorption + concentrator cells beside thermoelectric modules, distillation": [
+     "absorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "thermoelectric"
+    ],
+    "silicon panels beside organic cycle, absorption + concentrator cells beside Stirling engine, distillation": [
+     "absorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "stirling"
+    ],
+    "silicon panels beside organic cycle, absorption + trough and Stirling beside thermoelectric modules, distillation": [
+     "absorption",
+     "battery",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "silicon panels beside organic cycle, absorption + dish and Stirling beside thermoelectric modules, distillation": [
+     "absorption",
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "silicon panels beside organic cycle, absorption + still": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "still"
+    ],
+    "silicon panels beside thermoelectric modules, absorption + concentrator cells beside Stirling engine, reverse osmosis": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "silicon panels beside thermoelectric modules, absorption + concentrator cells beside Stirling engine, distillation": [
+     "absorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "silicon panels beside thermoelectric modules, absorption + still": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "pv",
+     "still",
+     "thermoelectric"
+    ],
+    "silicon panels beside Stirling engine, absorption + still": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "pv",
+     "still",
+     "stirling"
+    ],
+    "concentrator cells beside organic cycle, absorption + trough and Stirling beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "concentrator cells beside organic cycle, absorption + dish and Stirling beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "cpv",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "stirling",
+     "thermoelectric"
+    ],
+    "concentrator cells beside organic cycle, absorption + trough and Stirling beside thermoelectric modules, distillation": [
+     "absorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "concentrator cells beside organic cycle, absorption + dish and Stirling beside thermoelectric modules, distillation": [
+     "absorption",
+     "battery",
+     "cpv",
+     "dish",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "stirling",
+     "thermoelectric"
+    ],
+    "concentrator cells beside organic cycle, absorption + still": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "still"
+    ],
+    "concentrator cells beside organic cycle, absorption + vacuum collector, distillation, panels": [
+     "absorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "vacuum"
+    ],
+    "concentrator cells beside thermoelectric modules, absorption + still": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "still",
+     "thermoelectric"
+    ],
+    "concentrator cells beside thermoelectric modules, absorption + vacuum collector, distillation, panels": [
+     "absorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "pv",
+     "thermoelectric",
+     "vacuum"
+    ],
+    "concentrator cells beside Stirling engine, absorption + still": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "still",
+     "stirling"
+    ],
+    "concentrator cells beside Stirling engine, absorption + vacuum collector, distillation, panels": [
+     "absorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "pv",
+     "stirling",
+     "vacuum"
+    ],
+    "trough and organic cycle beside thermoelectric modules, absorption + still": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "still",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough and organic cycle beside thermoelectric modules, absorption + vacuum collector, distillation, panels": [
+     "absorption",
+     "battery",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "thermoelectric",
+     "trough",
+     "vacuum"
+    ],
+    "trough and organic cycle beside Stirling engine, absorption + still": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "still",
+     "stirling",
+     "trough"
+    ],
+    "trough and organic cycle beside Stirling engine, absorption + vacuum collector, distillation, panels": [
+     "absorption",
+     "battery",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "stirling",
+     "trough",
+     "vacuum"
+    ],
+    "trough and Stirling beside thermoelectric modules, absorption + still": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "still",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough and Stirling beside thermoelectric modules, absorption + vacuum collector, distillation, panels": [
+     "absorption",
+     "battery",
+     "distillation",
+     "heat_store",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough",
+     "vacuum"
+    ],
+    "dish and Stirling beside organic cycle, absorption + still": [
+     "absorption",
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "still",
+     "stirling"
+    ],
+    "dish and Stirling beside organic cycle, absorption + vacuum collector, distillation, panels": [
+     "absorption",
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "stirling",
+     "vacuum"
+    ],
+    "dish and Stirling beside thermoelectric modules, absorption + still": [
+     "absorption",
+     "battery",
+     "dish",
+     "heat_store",
+     "still",
+     "stirling",
+     "thermoelectric"
+    ],
+    "dish and Stirling beside thermoelectric modules, absorption + vacuum collector, distillation, panels": [
+     "absorption",
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "vacuum"
+    ],
+    "trough and organic cycle, compressor with cooling tower + dish and Stirling beside thermoelectric modules, distillation": [
+     "battery",
+     "compressor",
+     "dish",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "silicon panels beside organic cycle, compressor with cooling tower + concentrator cells beside thermoelectric modules, distillation": [
+     "battery",
+     "compressor",
+     "cpv",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "thermoelectric"
+    ],
+    "silicon panels beside organic cycle, compressor with cooling tower + concentrator cells beside Stirling engine, distillation": [
+     "battery",
+     "compressor",
+     "cpv",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling"
+    ],
+    "silicon panels beside organic cycle, compressor with cooling tower + trough and Stirling beside thermoelectric modules, distillation": [
+     "battery",
+     "compressor",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "silicon panels beside organic cycle, compressor with cooling tower + dish and Stirling beside thermoelectric modules, distillation": [
+     "battery",
+     "compressor",
+     "dish",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "silicon panels beside organic cycle, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "still"
+    ],
+    "silicon panels beside thermoelectric modules, compressor with cooling tower + concentrator cells beside Stirling engine, distillation": [
+     "battery",
+     "compressor",
+     "cpv",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "silicon panels beside thermoelectric modules, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "still",
+     "thermoelectric"
+    ],
+    "silicon panels beside Stirling engine, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "still",
+     "stirling"
+    ],
+    "concentrator cells beside organic cycle, compressor with cooling tower + trough and Stirling beside thermoelectric modules, distillation": [
+     "battery",
+     "compressor",
+     "cpv",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "concentrator cells beside organic cycle, compressor with cooling tower + dish and Stirling beside thermoelectric modules, distillation": [
+     "battery",
+     "compressor",
+     "cpv",
+     "dish",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "stirling",
+     "thermoelectric"
+    ],
+    "concentrator cells beside organic cycle, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "cpv",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "still"
+    ],
+    "concentrator cells beside organic cycle, compressor with cooling tower + vacuum collector, distillation, panels": [
+     "battery",
+     "compressor",
+     "cpv",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "vacuum"
+    ],
+    "concentrator cells beside thermoelectric modules, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "cpv",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "still",
+     "thermoelectric"
+    ],
+    "concentrator cells beside thermoelectric modules, compressor with cooling tower + vacuum collector, distillation, panels": [
+     "battery",
+     "compressor",
+     "cpv",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "thermoelectric",
+     "vacuum"
+    ],
+    "concentrator cells beside Stirling engine, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "cpv",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "still",
+     "stirling"
+    ],
+    "concentrator cells beside Stirling engine, compressor with cooling tower + vacuum collector, distillation, panels": [
+     "battery",
+     "compressor",
+     "cpv",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "vacuum"
+    ],
+    "trough and organic cycle beside thermoelectric modules, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "still",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough and organic cycle beside thermoelectric modules, compressor with cooling tower + vacuum collector, distillation, panels": [
+     "battery",
+     "compressor",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "thermoelectric",
+     "trough",
+     "vacuum"
+    ],
+    "trough and organic cycle beside Stirling engine, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "still",
+     "stirling",
+     "trough"
+    ],
+    "trough and organic cycle beside Stirling engine, compressor with cooling tower + vacuum collector, distillation, panels": [
+     "battery",
+     "compressor",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "trough",
+     "vacuum"
+    ],
+    "trough and Stirling beside thermoelectric modules, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "still",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough and Stirling beside thermoelectric modules, compressor with cooling tower + vacuum collector, distillation, panels": [
+     "battery",
+     "compressor",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough",
+     "vacuum"
+    ],
+    "dish and Stirling beside organic cycle, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "dish",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "still",
+     "stirling"
+    ],
+    "dish and Stirling beside organic cycle, compressor with cooling tower + vacuum collector, distillation, panels": [
+     "battery",
+     "compressor",
+     "dish",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "vacuum"
+    ],
+    "dish and Stirling beside thermoelectric modules, compressor with cooling tower + still": [
+     "battery",
+     "compressor",
+     "dish",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "still",
+     "stirling",
+     "thermoelectric"
+    ],
+    "dish and Stirling beside thermoelectric modules, compressor with cooling tower + vacuum collector, distillation, panels": [
+     "battery",
+     "compressor",
+     "dish",
+     "distillation",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "vacuum"
+    ],
+    "vacuum collector, absorption, panels + concentrator cells beside organic cycle, reverse osmosis": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "vacuum"
+    ],
+    "vacuum collector, absorption, panels + concentrator cells beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "thermoelectric",
+     "vacuum"
+    ],
+    "vacuum collector, absorption, panels + concentrator cells beside Stirling engine, reverse osmosis": [
+     "absorption",
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "vacuum"
+    ],
+    "vacuum collector, absorption, panels + trough and organic cycle beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "thermoelectric",
+     "trough",
+     "vacuum"
+    ],
+    "vacuum collector, absorption, panels + trough and organic cycle beside Stirling engine, reverse osmosis": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "trough",
+     "vacuum"
+    ],
+    "vacuum collector, absorption, panels + trough and Stirling beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough",
+     "vacuum"
+    ],
+    "vacuum collector, absorption, panels + dish and Stirling beside organic cycle, reverse osmosis": [
+     "absorption",
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "vacuum"
+    ],
+    "vacuum collector, absorption, panels + dish and Stirling beside thermoelectric modules, reverse osmosis": [
+     "absorption",
+     "battery",
+     "dish",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "vacuum"
+    ],
+    "vacuum collector, absorption, panels + still": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "pv",
+     "still",
+     "vacuum"
+    ],
+    "flat collector, adsorption, panels + concentrator cells beside organic cycle, reverse osmosis": [
+     "adsorption",
+     "battery",
+     "cpv",
+     "flat",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv"
+    ],
+    "flat collector, adsorption, panels + concentrator cells beside thermoelectric modules, reverse osmosis": [
+     "adsorption",
+     "battery",
+     "cpv",
+     "flat",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "thermoelectric"
+    ],
+    "flat collector, adsorption, panels + concentrator cells beside Stirling engine, reverse osmosis": [
+     "adsorption",
+     "battery",
+     "cpv",
+     "flat",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling"
+    ],
+    "flat collector, adsorption, panels + trough and organic cycle beside thermoelectric modules, reverse osmosis": [
+     "adsorption",
+     "battery",
+     "flat",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "thermoelectric",
+     "trough"
+    ],
+    "flat collector, adsorption, panels + trough and organic cycle beside Stirling engine, reverse osmosis": [
+     "adsorption",
+     "battery",
+     "flat",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "flat collector, adsorption, panels + trough and Stirling beside thermoelectric modules, reverse osmosis": [
+     "adsorption",
+     "battery",
+     "flat",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "flat collector, adsorption, panels + dish and Stirling beside organic cycle, reverse osmosis": [
+     "adsorption",
+     "battery",
+     "dish",
+     "flat",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling"
+    ],
+    "flat collector, adsorption, panels + dish and Stirling beside thermoelectric modules, reverse osmosis": [
+     "adsorption",
+     "battery",
+     "dish",
+     "flat",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "flat collector, adsorption, panels + concentrator cells beside organic cycle, distillation": [
+     "adsorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "flat",
+     "heat_store",
+     "organic_cycle",
+     "pv"
+    ],
+    "flat collector, adsorption, panels + concentrator cells beside thermoelectric modules, distillation": [
+     "adsorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "flat",
+     "heat_store",
+     "pv",
+     "thermoelectric"
+    ],
+    "flat collector, adsorption, panels + concentrator cells beside Stirling engine, distillation": [
+     "adsorption",
+     "battery",
+     "cpv",
+     "distillation",
+     "flat",
+     "heat_store",
+     "pv",
+     "stirling"
+    ],
+    "flat collector, adsorption, panels + trough and organic cycle beside thermoelectric modules, distillation": [
+     "adsorption",
+     "battery",
+     "distillation",
+     "flat",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "thermoelectric",
+     "trough"
+    ],
+    "flat collector, adsorption, panels + trough and organic cycle beside Stirling engine, distillation": [
+     "adsorption",
+     "battery",
+     "distillation",
+     "flat",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "flat collector, adsorption, panels + trough and Stirling beside thermoelectric modules, distillation": [
+     "adsorption",
+     "battery",
+     "distillation",
+     "flat",
+     "heat_store",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "flat collector, adsorption, panels + dish and Stirling beside organic cycle, distillation": [
+     "adsorption",
+     "battery",
+     "dish",
+     "distillation",
+     "flat",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "stirling"
+    ],
+    "flat collector, adsorption, panels + dish and Stirling beside thermoelectric modules, distillation": [
+     "adsorption",
+     "battery",
+     "dish",
+     "distillation",
+     "flat",
+     "heat_store",
+     "pv",
+     "stirling",
+     "thermoelectric"
+    ],
+    "flat collector, adsorption, panels + still": [
+     "adsorption",
+     "battery",
+     "flat",
+     "heat_store",
+     "pv",
+     "still"
+    ],
+    "flat collector, adsorption, panels + vacuum collector, distillation, panels": [
+     "adsorption",
+     "battery",
+     "distillation",
+     "flat",
+     "heat_store",
+     "pv",
+     "vacuum"
+    ],
+    "trough, two effects, panels + concentrator cells beside organic cycle, reverse osmosis": [
+     "absorption2",
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "trough"
+    ],
+    "trough, two effects, panels + concentrator cells beside thermoelectric modules, reverse osmosis": [
+     "absorption2",
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough, two effects, panels + concentrator cells beside Stirling engine, reverse osmosis": [
+     "absorption2",
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "trough, two effects, panels + trough and organic cycle beside thermoelectric modules, reverse osmosis": [
+     "absorption2",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough, two effects, panels + dish and Stirling beside organic cycle, reverse osmosis": [
+     "absorption2",
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "trough, two effects, panels + dish and Stirling beside thermoelectric modules, reverse osmosis": [
+     "absorption2",
+     "battery",
+     "dish",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough, two effects, panels + concentrator cells beside organic cycle, distillation": [
+     "absorption2",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "trough"
+    ],
+    "trough, two effects, panels + concentrator cells beside thermoelectric modules, distillation": [
+     "absorption2",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "pv",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough, two effects, panels + concentrator cells beside Stirling engine, distillation": [
+     "absorption2",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "trough, two effects, panels + trough and organic cycle beside thermoelectric modules, distillation": [
+     "absorption2",
+     "battery",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough, two effects, panels + dish and Stirling beside organic cycle, distillation": [
+     "absorption2",
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "trough, two effects, panels + dish and Stirling beside thermoelectric modules, distillation": [
+     "absorption2",
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "pv",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough, two effects, panels + still": [
+     "absorption2",
+     "battery",
+     "heat_store",
+     "pv",
+     "still",
+     "trough"
+    ],
+    "trough, two effects, panels + vacuum collector, distillation, panels": [
+     "absorption2",
+     "battery",
+     "distillation",
+     "heat_store",
+     "pv",
+     "trough",
+     "vacuum"
+    ],
+    "white roof + silicon panels beside organic cycle, reverse osmosis": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "sky_white"
+    ],
+    "white roof + silicon panels beside thermoelectric modules, reverse osmosis": [
+     "battery",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "sky_white",
+     "thermoelectric"
+    ],
+    "white roof + silicon panels beside Stirling engine, reverse osmosis": [
+     "battery",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "sky_white",
+     "stirling"
+    ],
+    "white roof + concentrator cells beside organic cycle, reverse osmosis": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "sky_white"
+    ],
+    "white roof + concentrator cells beside thermoelectric modules, reverse osmosis": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "sky_white",
+     "thermoelectric"
+    ],
+    "white roof + concentrator cells beside Stirling engine, reverse osmosis": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "sky_white",
+     "stirling"
+    ],
+    "white roof + trough and organic cycle beside thermoelectric modules, reverse osmosis": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "sky_white",
+     "thermoelectric",
+     "trough"
+    ],
+    "white roof + trough and organic cycle beside Stirling engine, reverse osmosis": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "sky_white",
+     "stirling",
+     "trough"
+    ],
+    "white roof + trough and Stirling beside thermoelectric modules, reverse osmosis": [
+     "battery",
+     "heat_store",
+     "osmosis",
+     "sky_white",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "white roof + dish and Stirling beside organic cycle, reverse osmosis": [
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "sky_white",
+     "stirling"
+    ],
+    "white roof + dish and Stirling beside thermoelectric modules, reverse osmosis": [
+     "battery",
+     "dish",
+     "heat_store",
+     "osmosis",
+     "sky_white",
+     "stirling",
+     "thermoelectric"
+    ],
+    "white roof + silicon panels beside organic cycle, distillation": [
+     "battery",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "sky_white"
+    ],
+    "white roof + silicon panels beside thermoelectric modules, distillation": [
+     "battery",
+     "distillation",
+     "heat_store",
+     "pv",
+     "sky_white",
+     "thermoelectric"
+    ],
+    "white roof + silicon panels beside Stirling engine, distillation": [
+     "battery",
+     "distillation",
+     "heat_store",
+     "pv",
+     "sky_white",
+     "stirling"
+    ],
+    "white roof + concentrator cells beside organic cycle, distillation": [
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "sky_white"
+    ],
+    "white roof + concentrator cells beside thermoelectric modules, distillation": [
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "sky_white",
+     "thermoelectric"
+    ],
+    "white roof + concentrator cells beside Stirling engine, distillation": [
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "sky_white",
+     "stirling"
+    ],
+    "white roof + trough and organic cycle beside thermoelectric modules, distillation": [
+     "battery",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "sky_white",
+     "thermoelectric",
+     "trough"
+    ],
+    "white roof + trough and organic cycle beside Stirling engine, distillation": [
+     "battery",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "sky_white",
+     "stirling",
+     "trough"
+    ],
+    "white roof + trough and Stirling beside thermoelectric modules, distillation": [
+     "battery",
+     "distillation",
+     "heat_store",
+     "sky_white",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "white roof + dish and Stirling beside organic cycle, distillation": [
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "sky_white",
+     "stirling"
+    ],
+    "white roof + dish and Stirling beside thermoelectric modules, distillation": [
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "sky_white",
+     "stirling",
+     "thermoelectric"
+    ],
+    "white roof + still": [
+     "battery",
+     "heat_store",
+     "sky_white",
+     "still"
+    ],
+    "white roof + vacuum collector, distillation, panels": [
+     "battery",
+     "distillation",
+     "heat_store",
+     "pv",
+     "sky_white",
+     "vacuum"
+    ]
+   }
+  },
+  {
+   "name": "hydrogen from sun and waste",
+   "case": {
+    "area": 1.0,
+    "sun": 536,
+    "direct": 0.39,
+    "air_day": 282,
+    "air_night": 279,
+    "humidity_day": 0.68,
+    "humidity_night": 0.78,
+    "sky_window": 0.51,
+    "waste": 743,
+    "waste_from": 409,
+    "salt_water": false,
+    "sea": 0
+   },
+   "want": {
+    "products": {
+     "hydrogen": 5.5
+    },
+    "cold": 280,
+    "hot": 400,
+    "light_when": "day"
+   },
+   "parts": 5,
+   "rivals": {
+    "silicon panels beside organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "pv"
+    ],
+    "silicon panels beside thermoelectric modules, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "pv",
+     "thermoelectric"
+    ],
+    "silicon panels beside Stirling engine, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "pv",
+     "stirling"
+    ],
+    "concentrator cells beside organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle"
+    ],
+    "concentrator cells beside thermoelectric modules, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "thermoelectric"
+    ],
+    "concentrator cells beside Stirling engine, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "stirling"
+    ],
+    "trough and organic cycle beside thermoelectric modules, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough and organic cycle beside Stirling engine, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "stirling",
+     "trough"
+    ],
+    "trough and Stirling beside thermoelectric modules, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "dish and Stirling beside organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "stirling"
+    ],
+    "dish and Stirling beside thermoelectric modules, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "heat_store",
+     "stirling",
+     "thermoelectric"
+    ],
+    "silicon panels beside organic cycle, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "pv"
+    ],
+    "silicon panels beside thermoelectric modules, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "pem",
+     "pv",
+     "thermoelectric"
+    ],
+    "silicon panels beside Stirling engine, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "pem",
+     "pv",
+     "stirling"
+    ],
+    "concentrator cells beside organic cycle, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "pem"
+    ],
+    "concentrator cells beside thermoelectric modules, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "pem",
+     "thermoelectric"
+    ],
+    "concentrator cells beside Stirling engine, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "pem",
+     "stirling"
+    ],
+    "trough and organic cycle beside thermoelectric modules, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "thermoelectric",
+     "trough"
+    ],
+    "trough and organic cycle beside Stirling engine, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "stirling",
+     "trough"
+    ],
+    "trough and Stirling beside thermoelectric modules, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "pem",
+     "stirling",
+     "thermoelectric",
+     "trough"
+    ],
+    "dish and Stirling beside organic cycle, PEM electrolyser": [
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "stirling"
+    ],
+    "dish and Stirling beside thermoelectric modules, PEM electrolyser": [
+     "battery",
+     "dish",
+     "heat_store",
+     "pem",
+     "stirling",
+     "thermoelectric"
+    ]
+   }
+  },
+  {
+   "name": "light and hydrogen from sun",
+   "case": {
+    "area": 1.0,
+    "sun": 493,
+    "direct": 0.58,
+    "air_day": 292,
+    "air_night": 274,
+    "humidity_day": 0.42,
+    "humidity_night": 0.52,
+    "sky_window": 0.35,
+    "waste": 0,
+    "waste_from": 493,
+    "salt_water": false,
+    "sea": 0
+   },
+   "want": {
+    "products": {
+     "light": 2100.0,
+     "hydrogen": 1.9
+    },
+    "cold": 275,
+    "hot": 450,
+    "light_when": "day"
+   },
+   "parts": 5,
+   "rivals": {
+    "silicon panels, lamps + concentrator cells, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "pv"
+    ],
+    "silicon panels, lamps + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pv",
+     "trough"
+    ],
+    "silicon panels, lamps + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "led",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "silicon panels, lamps + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "heat_store",
+     "led",
+     "pv",
+     "stirling"
+    ],
+    "silicon panels, lamps + concentrator cells, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "pem",
+     "pv"
+    ],
+    "silicon panels, lamps + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pem",
+     "pv",
+     "trough"
+    ],
+    "silicon panels, lamps + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "led",
+     "pem",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "silicon panels, lamps + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "heat_store",
+     "led",
+     "pem",
+     "pv",
+     "stirling"
+    ],
+    "concentrator cells, lamps + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "trough"
+    ],
+    "concentrator cells, lamps + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells, lamps + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "dish",
+     "heat_store",
+     "led",
+     "stirling"
+    ],
+    "concentrator cells, lamps + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pem",
+     "trough"
+    ],
+    "concentrator cells, lamps + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "pem",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells, lamps + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "dish",
+     "heat_store",
+     "led",
+     "pem",
+     "stirling"
+    ],
+    "trough and organic cycle, lamps + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "stirling",
+     "trough"
+    ],
+    "trough and organic cycle, lamps + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pem",
+     "stirling",
+     "trough"
+    ],
+    "light guide + silicon panels, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "fibre",
+     "heat_store",
+     "pv"
+    ],
+    "light guide + concentrator cells, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "fibre",
+     "heat_store"
+    ],
+    "light guide + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "fibre",
+     "heat_store",
+     "organic_cycle",
+     "trough"
+    ],
+    "light guide + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "fibre",
+     "heat_store",
+     "stirling",
+     "trough"
+    ],
+    "light guide + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "fibre",
+     "heat_store",
+     "stirling"
+    ],
+    "light guide + silicon panels, PEM electrolyser": [
+     "battery",
+     "fibre",
+     "heat_store",
+     "pem",
+     "pv"
+    ],
+    "light guide + concentrator cells, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "fibre",
+     "heat_store",
+     "pem"
+    ],
+    "light guide + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "fibre",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "trough"
+    ],
+    "light guide + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "fibre",
+     "heat_store",
+     "pem",
+     "stirling",
+     "trough"
+    ],
+    "light guide + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "fibre",
+     "heat_store",
+     "pem",
+     "stirling"
+    ]
+   }
+  },
+  {
+   "name": "light from waste",
+   "case": {
+    "area": 1.0,
+    "sun": 0,
+    "direct": 0.34,
+    "air_day": 311,
+    "air_night": 308,
+    "humidity_day": 0.78,
+    "humidity_night": 0.88,
+    "sky_window": 0.57,
+    "waste": 660,
+    "waste_from": 502,
+    "salt_water": true,
+    "sea": 295
+   },
+   "want": {
+    "products": {
+     "light": 2000.0
+    },
+    "cold": 280,
+    "hot": 340,
+    "light_when": "night"
+   },
+   "parts": 6,
+   "rivals": {
+    "organic cycle, lamps": [
+     "battery",
+     "heat_store",
+     "led",
+     "organic_cycle"
+    ],
+    "thermoelectric modules, lamps": [
+     "battery",
+     "heat_store",
+     "led",
+     "thermoelectric"
+    ],
+    "Stirling engine, lamps": [
+     "battery",
+     "heat_store",
+     "led",
+     "stirling"
+    ]
+   }
+  },
+  {
+   "name": "electricity from sun",
+   "case": {
+    "area": 1.0,
+    "sun": 487,
+    "direct": 0.35,
+    "air_day": 315,
+    "air_night": 308,
+    "humidity_day": 0.75,
+    "humidity_night": 0.85,
+    "sky_window": 0.55,
+    "waste": 0,
+    "waste_from": 691,
+    "salt_water": true,
+    "sea": 292
+   },
+   "want": {
+    "products": {
+     "electricity": 6.3
+    },
+    "cold": 280,
+    "hot": 340,
+    "light_when": "night"
+   },
+   "parts": 5,
+   "rivals": {
+    "silicon panels": [
+     "battery",
+     "heat_store",
+     "pv"
+    ],
+    "concentrator cells": [
+     "battery",
+     "cpv",
+     "heat_store"
+    ],
+    "trough and organic cycle": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "trough"
+    ],
+    "trough and Stirling": [
+     "battery",
+     "heat_store",
+     "stirling",
+     "trough"
+    ],
+    "dish and Stirling": [
+     "battery",
+     "dish",
+     "heat_store",
+     "stirling"
+    ]
+   }
+  },
+  {
+   "name": "water and hydrogen from sun",
+   "case": {
+    "area": 1.0,
+    "sun": 484,
+    "direct": 0.55,
+    "air_day": 311,
+    "air_night": 298,
+    "humidity_day": 0.8,
+    "humidity_night": 0.9,
+    "sky_window": 0.58,
+    "waste": 0,
+    "waste_from": 789,
+    "salt_water": true,
+    "sea": 297
+   },
+   "want": {
+    "products": {
+     "water": 54.0,
+     "hydrogen": 3.1
+    },
+    "cold": 275,
+    "hot": 400,
+    "light_when": "night"
+   },
+   "parts": 6,
+   "rivals": {
+    "silicon panels, reverse osmosis + concentrator cells, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "pv"
+    ],
+    "silicon panels, reverse osmosis + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pv",
+     "trough"
+    ],
+    "silicon panels, reverse osmosis + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "silicon panels, reverse osmosis + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "heat_store",
+     "osmosis",
+     "pv",
+     "stirling"
+    ],
+    "silicon panels, reverse osmosis + concentrator cells, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "pem",
+     "pv"
+    ],
+    "silicon panels, reverse osmosis + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pem",
+     "pv",
+     "trough"
+    ],
+    "silicon panels, reverse osmosis + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "osmosis",
+     "pem",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "silicon panels, reverse osmosis + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "heat_store",
+     "osmosis",
+     "pem",
+     "pv",
+     "stirling"
+    ],
+    "concentrator cells, reverse osmosis + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "trough"
+    ],
+    "concentrator cells, reverse osmosis + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells, reverse osmosis + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "dish",
+     "heat_store",
+     "osmosis",
+     "stirling"
+    ],
+    "concentrator cells, reverse osmosis + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pem",
+     "trough"
+    ],
+    "concentrator cells, reverse osmosis + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "osmosis",
+     "pem",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells, reverse osmosis + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "dish",
+     "heat_store",
+     "osmosis",
+     "pem",
+     "stirling"
+    ],
+    "trough and organic cycle, reverse osmosis + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "stirling",
+     "trough"
+    ],
+    "trough and organic cycle, reverse osmosis + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "pem",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells, distillation + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "trough"
+    ],
+    "concentrator cells, distillation + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells, distillation + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "dish",
+     "distillation",
+     "heat_store",
+     "stirling"
+    ],
+    "concentrator cells, distillation + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "trough"
+    ],
+    "concentrator cells, distillation + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "pem",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells, distillation + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "dish",
+     "distillation",
+     "heat_store",
+     "pem",
+     "stirling"
+    ],
+    "trough and organic cycle, distillation + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "stirling",
+     "trough"
+    ],
+    "trough and organic cycle, distillation + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "stirling",
+     "trough"
+    ],
+    "still + silicon panels, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "pv",
+     "still"
+    ],
+    "still + concentrator cells, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "still"
+    ],
+    "still + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "still",
+     "trough"
+    ],
+    "still + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "still",
+     "stirling",
+     "trough"
+    ],
+    "still + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "heat_store",
+     "still",
+     "stirling"
+    ],
+    "still + silicon panels, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "pem",
+     "pv",
+     "still"
+    ],
+    "still + concentrator cells, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "pem",
+     "still"
+    ],
+    "still + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "still",
+     "trough"
+    ],
+    "still + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "pem",
+     "still",
+     "stirling",
+     "trough"
+    ],
+    "still + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "heat_store",
+     "pem",
+     "still",
+     "stirling"
+    ],
+    "vacuum collector, distillation, panels + concentrator cells, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "pv",
+     "vacuum"
+    ],
+    "vacuum collector, distillation, panels + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "trough",
+     "vacuum"
+    ],
+    "vacuum collector, distillation, panels + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "distillation",
+     "heat_store",
+     "pv",
+     "stirling",
+     "trough",
+     "vacuum"
+    ],
+    "vacuum collector, distillation, panels + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "pv",
+     "stirling",
+     "vacuum"
+    ],
+    "vacuum collector, distillation, panels + concentrator cells, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "distillation",
+     "heat_store",
+     "pem",
+     "pv",
+     "vacuum"
+    ],
+    "vacuum collector, distillation, panels + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "distillation",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "pv",
+     "trough",
+     "vacuum"
+    ],
+    "vacuum collector, distillation, panels + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "distillation",
+     "heat_store",
+     "pem",
+     "pv",
+     "stirling",
+     "trough",
+     "vacuum"
+    ],
+    "vacuum collector, distillation, panels + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "distillation",
+     "heat_store",
+     "pem",
+     "pv",
+     "stirling",
+     "vacuum"
+    ]
+   }
+  },
+  {
+   "name": "electricity and cooling from waste",
+   "case": {
+    "area": 1.0,
+    "sun": 0,
+    "direct": 0.7,
+    "air_day": 281,
+    "air_night": 278,
+    "humidity_day": 0.59,
+    "humidity_night": 0.69,
+    "sky_window": 0.45,
+    "waste": 183,
+    "waste_from": 384,
+    "salt_water": true,
+    "sea": 288
+   },
+   "want": {
+    "products": {
+     "electricity": 9.7,
+     "cooling": 30.0
+    },
+    "cold": 263,
+    "hot": 365,
+    "light_when": "night"
+   },
+   "parts": 6,
+   "rivals": {
+    "organic cycle + thermoelectric modules, absorption": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "thermoelectric"
+    ],
+    "organic cycle + Stirling engine, absorption": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "stirling"
+    ],
+    "organic cycle + thermoelectric modules, compressor with cooling tower": [
+     "battery",
+     "compressor",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "thermoelectric"
+    ],
+    "organic cycle + Stirling engine, compressor with cooling tower": [
+     "battery",
+     "compressor",
+     "evaporation",
+     "heat_store",
+     "organic_cycle",
+     "osmosis",
+     "stirling"
+    ],
+    "organic cycle + white roof": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "sky_white"
+    ],
+    "thermoelectric modules + Stirling engine, absorption": [
+     "absorption",
+     "battery",
+     "heat_store",
+     "stirling",
+     "thermoelectric"
+    ],
+    "thermoelectric modules + Stirling engine, compressor with cooling tower": [
+     "battery",
+     "compressor",
+     "evaporation",
+     "heat_store",
+     "osmosis",
+     "stirling",
+     "thermoelectric"
+    ],
+    "thermoelectric modules + white roof": [
+     "battery",
+     "heat_store",
+     "sky_white",
+     "thermoelectric"
+    ],
+    "Stirling engine + white roof": [
+     "battery",
+     "heat_store",
+     "sky_white",
+     "stirling"
+    ]
+   }
+  },
+  {
+   "name": "electricity and hydrogen from sun",
+   "case": {
+    "area": 1.0,
+    "sun": 402,
+    "direct": 0.52,
+    "air_day": 291,
+    "air_night": 279,
+    "humidity_day": 0.15,
+    "humidity_night": 0.25,
+    "sky_window": 0.19,
+    "waste": 0,
+    "waste_from": 547,
+    "salt_water": true,
+    "sea": 286
+   },
+   "want": {
+    "products": {
+     "electricity": 6.3,
+     "hydrogen": 3.0
+    },
+    "cold": 280,
+    "hot": 400,
+    "light_when": "night"
+   },
+   "parts": 6,
+   "rivals": {
+    "silicon panels + concentrator cells, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "pv"
+    ],
+    "silicon panels + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "pv",
+     "trough"
+    ],
+    "silicon panels + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "heat_store",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "silicon panels + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "heat_store",
+     "pv",
+     "stirling"
+    ],
+    "silicon panels + concentrator cells, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "pem",
+     "pv"
+    ],
+    "silicon panels + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "pv",
+     "trough"
+    ],
+    "silicon panels + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "heat_store",
+     "pem",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "silicon panels + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "heat_store",
+     "pem",
+     "pv",
+     "stirling"
+    ],
+    "concentrator cells + trough and organic cycle, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "trough"
+    ],
+    "concentrator cells + trough and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "heat_store",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "cpv",
+     "dish",
+     "heat_store",
+     "stirling"
+    ],
+    "concentrator cells + trough and organic cycle, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "trough"
+    ],
+    "concentrator cells + trough and Stirling, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "pem",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "cpv",
+     "dish",
+     "heat_store",
+     "pem",
+     "stirling"
+    ],
+    "trough and organic cycle + dish and Stirling, alkaline electrolyser": [
+     "alkaline",
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "stirling",
+     "trough"
+    ],
+    "trough and organic cycle + dish and Stirling, PEM electrolyser": [
+     "battery",
+     "dish",
+     "heat_store",
+     "organic_cycle",
+     "pem",
+     "stirling",
+     "trough"
+    ]
+   }
+  },
+  {
+   "name": "light and electricity from sun",
+   "case": {
+    "area": 1.0,
+    "sun": 466,
+    "direct": 0.63,
+    "air_day": 292,
+    "air_night": 275,
+    "humidity_day": 0.58,
+    "humidity_night": 0.68,
+    "sky_window": 0.45,
+    "waste": 0,
+    "waste_from": 430,
+    "salt_water": true,
+    "sea": 294
+   },
+   "want": {
+    "products": {
+     "light": 1600.0,
+     "electricity": 15.0
+    },
+    "cold": 280,
+    "hot": 520,
+    "light_when": "day"
+   },
+   "parts": 3,
+   "rivals": {
+    "silicon panels, lamps + concentrator cells": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "pv"
+    ],
+    "silicon panels, lamps + trough and organic cycle": [
+     "battery",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "pv",
+     "trough"
+    ],
+    "silicon panels, lamps + trough and Stirling": [
+     "battery",
+     "heat_store",
+     "led",
+     "pv",
+     "stirling",
+     "trough"
+    ],
+    "silicon panels, lamps + dish and Stirling": [
+     "battery",
+     "dish",
+     "heat_store",
+     "led",
+     "pv",
+     "stirling"
+    ],
+    "concentrator cells, lamps + trough and organic cycle": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "trough"
+    ],
+    "concentrator cells, lamps + trough and Stirling": [
+     "battery",
+     "cpv",
+     "heat_store",
+     "led",
+     "stirling",
+     "trough"
+    ],
+    "concentrator cells, lamps + dish and Stirling": [
+     "battery",
+     "cpv",
+     "dish",
+     "heat_store",
+     "led",
+     "stirling"
+    ],
+    "trough and organic cycle, lamps + dish and Stirling": [
+     "battery",
+     "dish",
+     "heat_store",
+     "led",
+     "organic_cycle",
+     "stirling",
+     "trough"
+    ],
+    "light guide + silicon panels": [
+     "battery",
+     "fibre",
+     "heat_store",
+     "pv"
+    ],
+    "light guide + concentrator cells": [
+     "battery",
+     "cpv",
+     "fibre",
+     "heat_store"
+    ],
+    "light guide + trough and organic cycle": [
+     "battery",
+     "fibre",
+     "heat_store",
+     "organic_cycle",
+     "trough"
+    ],
+    "light guide + trough and Stirling": [
+     "battery",
+     "fibre",
+     "heat_store",
+     "stirling",
+     "trough"
+    ],
+    "light guide + dish and Stirling": [
+     "battery",
+     "dish",
+     "fibre",
+     "heat_store",
+     "stirling"
+    ]
+   }
+  }
+ ]
+}
