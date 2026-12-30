@@ -21,7 +21,7 @@
 **Development line:** 4.24.0-dev · [What changed](CHANGELOG.md)
 
 > [!NOTE]
-> *Arjé*, from the Greek *archē*, is the first principle from which everything else comes. The name is written with its accent in text and `arje` in commands. The repository, the package folder, the `ufd_*.py` files and the `ufd.*` formats keep their old names, because saved results store them together with the hash of the tool. The [benchmark reports](benchmarks/README.md) and older changelog entries still say UFD: it is the same project.
+> *Arjé*, from the Greek *archē*, is the first principle from which everything else comes. The name is written with its accent in text, `arje` in commands and Arje in what the tools print, because some terminals cannot show the accent. The repository, the package folder, the `ufd_*.py` files and the `ufd.*` formats keep their old names, because saved results store them together with the hash of the tool. The [benchmark reports](benchmarks/README.md) and older changelog entries still say UFD: it is the same project.
 
 ## Quick start
 

@@ -521,7 +521,7 @@ def report(graph: dict[str, Any]) -> str:
     errors = validate_graph(graph)
     evidence_map = {e.get("id"): e for e in graph.get("evidence", []) if isinstance(e, dict)}
     claim_map = {c.get("id"): c for c in graph.get("claims", []) if isinstance(c, dict)}
-    lines = ["# Arjé evidence graph", "", f"Claims: {len(graph.get('claims', []))}",
+    lines = ["# Arje evidence graph", "", f"Claims: {len(graph.get('claims', []))}",
              f"Evidence records: {len(graph.get('evidence', []))}",
              f"Relations: {len(graph.get('relations', []))}",
              "Validation: " + ("PASS" if not errors else "FAIL")]

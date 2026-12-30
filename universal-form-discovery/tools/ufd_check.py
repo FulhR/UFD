@@ -67,11 +67,11 @@ def check(root=ROOT):
 def main():
     issues = check()
     if issues:
-        print("Arjé package check: FAIL")
+        print("Arje package check: FAIL")
         for issue in issues:
             print("- " + issue)
         return 1
-    print("Arjé package check: PASS")
+    print("Arje package check: PASS")
     return 0
 
 

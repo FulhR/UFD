@@ -1,5 +1,6 @@
 """The new name works, the old commands still work, and results sealed under the old name still verify."""
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -39,6 +40,12 @@ class NameTests(unittest.TestCase):
         for path in (ROOT / "tools").glob("ufd_*.py"):
             self.assertIsNotNone(arje.script(path.stem[4:]), path.name)
         self.assertEqual(arje.script("diversity").name, "ufd_qd.py")
+
+    def test_a_terminal_without_accents_is_enough(self):
+        for args in (["arje.py", "--help"], ["arje.py", "list"], ["ufd.py", "--help"], ["ufd_check.py"]):
+            done = subprocess.run([sys.executable, str(ROOT / "tools" / args[0]), *args[1:]], capture_output=True,
+                                  env={**os.environ, "PYTHONIOENCODING": "ascii"}, check=False)
+            self.assertEqual(done.returncode, 0, done.stderr)
 
     def test_the_exit_code_of_the_tool_is_kept(self):
         self.assertEqual(command("arje.py", "check").returncode, 0)

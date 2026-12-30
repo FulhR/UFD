@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and initialize evidence-first Arjé research plans. Standard library only."""
+"""Validate and initialize evidence-first Arje research plans. Standard library only."""
 import argparse
 import hashlib
 import json
@@ -81,7 +81,7 @@ def init(plan_path, out):
         encoding="utf-8",
     )
     (root / "README.md").write_text(
-        "# " + plan["title"] + "\n\nCreated by Arjé engine. Initial state: PROPOSED. No hypothesis has been validated.\n",
+        "# " + plan["title"] + "\n\nCreated by Arje engine. Initial state: PROPOSED. No hypothesis has been validated.\n",
         encoding="utf-8",
     )
     return root

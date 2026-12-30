@@ -4,7 +4,7 @@
   ufd_begin.py SIMULATOR.py [--function NAME] [--about DESCRIPTION.txt] --out FOLDER [--budget 40000] [--seed 0]
   ufd_begin.py --about DESCRIPTION.txt --out FOLDER        without a simulator: what the text says, and an empty simulator to fill in
 
-SIMULATOR.py is your own Python file, and it is run. It does not need to know anything about Arjé. It needs one function that receives
+SIMULATOR.py is your own Python file, and it is run. It does not need to know anything about Arje. It needs one function that receives
 the parts of a design and returns a number or a dictionary of named results. The parts can come as
   several lists of numbers, one for each property      beam(lengths, heights, load=1.0)
   one list of tuples or dictionaries                   for length, height in segments
@@ -921,7 +921,7 @@ class Beginning:
         plan.add("parts", f"{sim.name} receives {shape}: " + "; ".join(f"{k} ({', '.join(v)})" for k, v in sim.kinds.items()), "measured")
         plan.add("results", "It returns " + ", ".join(n + (f" ({self.names[n]['unit']})" if self.names[n]["unit"] else "") + (f", {len(base[0][1][n])} values" if len(base[0][1][n]) > 1 else "") for n in self.outputs), "measured")
         if sim.shape["shape"] == "numbers":
-            plan.add("parts", "The simulator takes one whole design, so Arjé can tune it but not add or remove parts", "measured")
+            plan.add("parts", "The simulator takes one whole design, so Arje can tune it but not add or remove parts", "measured")
         return True
 
     def units(self) -> None:
@@ -1993,7 +1993,7 @@ def explain(r: dict[str, Any]) -> str:
         for m in r["missing"]:
             lines.append(f"- {m['text']}." + (f"\n  Add: `{m['add']}`" if m["add"] else ""))
         lines.append("")
-    titles = {"proposed": "Proposed by Arjé: confirm it", "said": "Said in the description or in the simulator", "measured": "Measured by running the simulator"}
+    titles = {"proposed": "Proposed by Arje: confirm it", "said": "Said in the description or in the simulator", "measured": "Measured by running the simulator"}
     for label, title in titles.items():
         rows = [f for f in r["facts"] if f["label"] == label]
         if rows:
@@ -2005,7 +2005,7 @@ def explain(r: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-FIELD = '''"""Written by ufd_begin.py from plan.json. Run it from the folder of Arjé: python tools/{tool}.py {file} --out ..."""
+FIELD = '''"""Written by ufd_begin.py from plan.json. Run it from the folder of Arje: python tools/{tool}.py {file} --out ..."""
 from pathlib import Path
 
 try:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arjé, formerly UFD: one command for every tool.
+"""Arje, formerly UFD: one command for every tool.
 
   arje.py list                               what exists, when to use it and an example
   arje.py run TOOL SPEC --out ARTIFACT       run a tool and save its artifact

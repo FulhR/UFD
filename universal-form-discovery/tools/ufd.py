@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One entry point for every reproducible Arjé tool, with JSON answers for any agent.
+"""One entry point for every reproducible Arje tool, with JSON answers for any agent.
 
   ufd.py list                               what exists, when to use it and an example
   ufd.py run TOOL SPEC --out ARTIFACT       run a tool and save its artifact
@@ -127,7 +127,7 @@ def _schema(path: Path) -> str:
     data = json.loads(path.read_text(encoding="utf-8"))
     found = data.get("schema", data.get("schema_version")) if isinstance(data, dict) else None
     if not isinstance(found, str):
-        raise ValueError("the file has no Arjé schema")
+        raise ValueError("the file has no Arje schema")
     return found
 
 
