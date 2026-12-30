@@ -80,6 +80,9 @@ class EngineTests(unittest.TestCase):
         changed["design"]["certificate"]["at_least"] += 0.01
         changed["sha256"] = free._digest({k: v for k, v in changed.items() if k != "sha256"})
         self.assertTrue(any("certificate" in issue for issue in free.verify(changed)))
+        changed = {**artifact, "limits": "Proven optimum."}
+        changed["sha256"] = free._digest({k: v for k, v in changed.items() if k != "sha256"})
+        self.assertEqual(free.verify(changed), ["the stated limits were changed"])
 
     def test_refinement_removes_peaks_hidden_between_mesh_points(self):
         build = free.normalize_spec(json.loads(TEMPLATE.read_text(encoding="utf-8")))["build"]

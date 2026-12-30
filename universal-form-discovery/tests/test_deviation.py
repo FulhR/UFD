@@ -1,10 +1,12 @@
 import contextlib
+import copy
 import io
 import json
 import math
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 try:
     import numpy as np
@@ -91,6 +93,22 @@ class DeviationTests(unittest.TestCase):
             self.assertEqual(artifact["result"]["verdict"], "candidate")
             artifact["result"]["verdict"] = "theory_enough"
             self.assertTrue(tool.verify(artifact))
+
+    def test_every_part_of_the_answer_is_checked(self):
+        raw = json.loads((ROOT / "templates" / "deviation.example.json").read_text(encoding="utf-8"))
+        result = json.loads(json.dumps(tool.search(raw)))
+        artifact = {"schema": tool.SCHEMA, "case": raw, "case_sha256": tool._digest(raw), "result": result}
+        # One repetition is enough: the changes are compared with the same answer.
+        with mock.patch.object(tool, "search", return_value=copy.deepcopy(result)):
+            self.assertEqual(tool.verify(artifact), [])
+            for name in result:
+                with self.subTest(removed=name):
+                    self.assertEqual(tool.verify({**artifact, "result": {k: v for k, v in result.items() if k != name}}), [f"{name} differs"])
+            changed = copy.deepcopy(artifact)
+            changed["result"]["groups"]["chance_that_they_agree"] /= 2
+            self.assertEqual(tool.verify(changed), ["groups differs"])
+            self.assertEqual(tool.verify({**artifact, "result": {**result, "note": "confirmed"}}), ["note differs"])
+        self.assertEqual(tool.verify({k: v for k, v in artifact.items() if k != "result"}), ["the artifact has no result"])
 
     def test_bad_input_gives_a_message(self):
         y = 2 * self.x

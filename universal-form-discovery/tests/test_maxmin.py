@@ -66,6 +66,9 @@ class MaxMinTests(unittest.TestCase):
             changed["design"]["score"] *= 1.01
             changed["sha256"] = freeform._digest({k: v for k, v in changed.items() if k != "sha256"})
             self.assertTrue(maxmin.verify(changed))
+            changed = {**artifact, "limits": "Proven optimum."}
+            changed["sha256"] = freeform._digest({k: v for k, v in changed.items() if k != "sha256"})
+            self.assertEqual(maxmin.verify(changed), ["the stated limits were changed"])
 
 
 class SpecificationTests(unittest.TestCase):

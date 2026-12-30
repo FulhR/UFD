@@ -870,12 +870,16 @@ def _alike(a: Any, b: Any) -> bool:
 
 
 def verify(artifact: dict[str, Any]) -> list[str]:
+    """Repeat the search and compare everything that it says, also the chances, the causes and the next measurement."""
     if artifact.get("schema") != SCHEMA or not isinstance(artifact.get("case"), dict):
         return ["not an artifact with its case inside; a Python case must be run again by hand"]
     if artifact.get("case_sha256") != _digest(artifact["case"]):
         return ["the case was changed after the run"]
+    result = artifact.get("result")
+    if not isinstance(result, dict):
+        return ["the artifact has no result"]
     again = json.loads(json.dumps(search(artifact["case"])))
-    return [f"{k} differs" for k in ("verdict", "theory", "search", "form", "next_rounds") if not _alike(artifact["result"].get(k), again.get(k))]
+    return [f"{k} differs" for k in sorted(result.keys() | again.keys()) if k not in result or k not in again or not _alike(result[k], again[k])]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -889,12 +893,15 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
+            if args.out and args.out.exists():
+                raise core.Refused(f"output already exists: {args.out}")
             raw = load(args.case)
             result = search(raw)
             plain = args.case.suffix != ".py"
             artifact = {"schema": SCHEMA, "case": raw if plain else None, "case_sha256": _digest(raw) if plain else None, "result": result}
             if args.out:
-                args.out.write_text(json.dumps(artifact, indent=1, allow_nan=False), encoding="utf-8")
+                with args.out.open("x", encoding="utf-8") as stream:
+                    json.dump(artifact, stream, indent=1, allow_nan=False)
             print(json.dumps(result, indent=1))
             return 0
         issues = verify(json.loads(args.artifact.read_text(encoding="utf-8")))
