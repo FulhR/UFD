@@ -211,9 +211,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ion", default="Li")
     parser.add_argument("--only", nargs="*")
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--images", type=int, default=5)
-    parser.add_argument("--force", type=float, default=0.05, help="largest force left, eV per angstrom")
-    parser.add_argument("--far", type=float, default=9.5, help="least distance between copies of the empty site, angstrom")
+    parser.add_argument("--images", type=int, default=3)
+    parser.add_argument("--force", type=float, default=0.1, help="largest force left, eV per angstrom")
+    parser.add_argument("--far", type=float, default=8.0, help="least distance between copies of the empty site, angstrom")
     parser.add_argument("--most", type=int, default=8, help="most jumps calculated for each crystal, the shortest first")
     args = parser.parse_args(argv)
     from multiprocessing import get_context

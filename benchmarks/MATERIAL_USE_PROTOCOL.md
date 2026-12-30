@@ -24,6 +24,12 @@ While timing the programs, one energy gap of Cs2Li2TiS4 (about 3.0 eV) was seen 
   at most 0.15 eV above the measured value in 85% or more.
 - **G5**: rank correlation with the measured energies of 0.5 or more.
 
+### Change of 2026-12-30, 07:35 UTC, before any barrier was seen
+
+The settings above would take days on the machines available. Now: 3 images instead of 5, forces under 0.1 eV per angstrom instead of 0.05, and copies of the empty site at
+8 angstrom or more instead of 9.5. For G4 and G5 only the crystals that cross in three directions with at most 700 atoms added over their jumps (`"kept": true` in
+`ions_measured.json`): 23 instead of 37. The goals stay.
+
 ## Then, and only if the tests allow it
 
 The four candidates of NEW_MATTER get a gap, and the ones with lithium or another small ion a barrier. A use is written down only with its rival, the best material used today,
