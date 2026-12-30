@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Which light a crystal absorbs: its energy gap with three descriptions of the electrons (needs GPAW).
 
-  mpiexec -n 4 gpaw python ufd_material_light.py CASES.json --out LIGHT.jsonl [--only TAG ...]
+  GPAW_MPI_BACKEND=cgpaw mpiexec -n 4 python ufd_material_light.py CASES.json --out LIGHT.jsonl [--only TAG ...]
 
 CASES holds one crystal for each tag: {"symbols": [...], "cell": [[..]*3]*3, "fractions": [[..]*3 ...]}. For closed shells only: magnetic
 crystals and heavy atoms whose levels split by spin-orbit are outside. The gap is given as [lowest, lowest without change of
@@ -30,7 +30,7 @@ def gap(a: Any, name: str, cutoff: float, spacing: float) -> dict[str, Any]:
         raise ValueError("an odd number of electrons: not a closed shell")
     full = electrons // 2
     c = GPAW(mode=PW(cutoff), xc=name, kpts={"size": mesh, "gamma": True}, nbands=int(full * 1.2) + 6, occupations=FermiDirac(0.01),
-             convergence={"energy": 1e-4, "density": 1e-4, "eigenstates": 1e-6, "bands": full + 1}, maxiter=250, txt=None)
+             convergence={"energy": 1e-3, "density": 1e-3, "eigenstates": 1e-5, "bands": full + 1}, maxiter=250, txt=None)
     b = a.copy()
     b.calc = c
     b.get_potential_energy()
@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", nargs="*")
     parser.add_argument("--with", dest="names", nargs="*", default=["PBE", "TB09", "GLLBSC"])
     parser.add_argument("--cutoff", type=float, default=450.0, help="plane waves, eV")
-    parser.add_argument("--spacing", type=float, default=0.05, help="distance between points of momentum, 1/angstrom without 2 pi")
+    parser.add_argument("--spacing", type=float, default=0.06, help="distance between points of momentum, 1/angstrom without 2 pi")
     args = parser.parse_args(argv)
     from ase import Atoms
     from gpaw.mpi import world
