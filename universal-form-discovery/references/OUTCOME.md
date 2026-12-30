@@ -1,6 +1,6 @@
 # From a wanted result, without starting from any existing design
 
-Use this before you choose a technology. The other UFD tools find the best form of a mechanism that somebody has already chosen. This step looks for the mechanism, the materials and the order of the steps, starting from the result and from what nature allows. Today's best design does not enter until the end, as the rival.
+Use this before you choose a technology. The other Arjé tools find the best form of a mechanism that somebody has already chosen. This step looks for the mechanism, the materials and the order of the steps, starting from the result and from what nature allows. Today's best design does not enter until the end, as the rival.
 
 ~~~sh
 python tools/ufd_outcome.py words                                             # the words that the file accepts

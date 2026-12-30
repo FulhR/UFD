@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Two-Objective Pareto Search Specification",
+  "title": "Arjé Two-Objective Pareto Search Specification",
   "type": "object",
   "additionalProperties": false,
   "required": [

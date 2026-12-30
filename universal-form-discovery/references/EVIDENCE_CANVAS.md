@@ -1,6 +1,6 @@
 # Evidence canvas (prototype)
 
-`tools/ufd_canvas.py` renders a bounded UFD v2 evidence graph as a self-contained, read-only HTML snapshot. It is a navigation aid, not a model of the universe or proof of any claim.
+`tools/ufd_canvas.py` renders a bounded Arjé v2 evidence graph as a self-contained, read-only HTML snapshot. It is a navigation aid, not a model of the universe or proof of any claim.
 
 ## Generate
 

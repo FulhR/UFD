@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Grammar-Guided Symbolic Discovery Specification",
+  "title": "Arjé Grammar-Guided Symbolic Discovery Specification",
   "type": "object",
   "additionalProperties": false,
   "required": [

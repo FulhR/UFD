@@ -1,4 +1,4 @@
-"""Rings of current that make a field. The simulator of UFD does the physics, and the search of UFD can use it:
+"""Rings of current that make a field. The simulator of Arjé does the physics, and the search of Arjé can use it:
 
 python tools/ufd_begin.py templates/simulate-design.example.py --about templates/simulate-design.example.txt --out begun
 """

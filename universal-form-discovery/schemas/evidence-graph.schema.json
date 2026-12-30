@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "UFD Evidence Graph v2",
+  "title": "Arjé Evidence Graph v2",
   "description": "Record shape. Referential integrity, cycles, conservative v1 migration and evidence appraisal rules are enforced by tools/ufd_evidence.py.",
   "type": "object",
   "additionalProperties": false,

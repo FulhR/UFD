@@ -1,4 +1,4 @@
-# UFD — Universal Form Discovery (Agent Skill)
+# Arjé (Agent Skill)
 
 **Package version:** 4.24.0-dev (unreleased)
 **Runtime:** Python 3.10+; standard library only.
@@ -46,18 +46,18 @@ loss is unimodal. The input includes the NIST source URL.
 
 ## Install for Claude Code
 
-Project scope: .claude/skills/universal-form-discovery/. User scope: ~/.claude/skills/universal-form-discovery/.
+Project scope: .claude/skills/arje/. User scope: ~/.claude/skills/arje/. Remove an older copy called universal-form-discovery, so that the skill is not listed twice.
 
-PowerShell from the UFD repository root:
+PowerShell from the Arjé repository root:
 
 ~~~powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force ".\universal-form-discovery" "$HOME\.claude\skills\"
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\arje" | Out-Null
+Copy-Item -Recurse -Force ".\universal-form-discovery\*" "$HOME\.claude\skills\arje\"
 ~~~
 
 ## Install the standalone noncanonical-optimization skill
 
-This cross-domain skill can be used independently of UFD. From inside this package directory:
+This cross-domain skill can be used independently of Arjé. From inside this package directory:
 
 ~~~powershell
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
@@ -166,7 +166,7 @@ Comparisons require matching non-group environment fields; only the declared gro
 
 Metric uncertainty requires an explicit uncertainty_type; confidence-interval half-width also requires a confidence level. Comparisons preserve the per-run uncertainty metadata and do not average unlike definitions.
 
-Multi-metric comparisons can analyze several outcomes from the same verified run set using repeated --metric arguments. Each outcome keeps its own units and uncertainty metadata; UFD does not combine them into a weighted score or apply multiple-testing correction.
+Multi-metric comparisons can analyze several outcomes from the same verified run set using repeated --metric arguments. Each outcome keeps its own units and uncertainty metadata; Arjé does not combine them into a weighted score or apply multiple-testing correction.
 
 Paired protocol comparisons also report sample standard deviation and deterministic percentile-bootstrap 95% intervals for mean and median deltas. These remain descriptive, not confirmatory; fewer than ten paired seeds are labelled exploratory.
 

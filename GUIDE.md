@@ -1,4 +1,4 @@
-# UFD · Command reference
+# Arjé · Command reference
 
 Run the examples from the `universal-form-discovery` folder. Paths such as `tools/` and `templates/` are inside it. Create an output directory with `mkdir research` before writing reports. Use fresh filenames for each run.
 
@@ -67,8 +67,8 @@ and [raw results](benchmarks/results/) for evaluation costs and limitations.
 
 ## Agent Skill packages
 
-- universal-form-discovery/ is the self-contained UFD research skill bundle. Copy the entire directory when installing it.
-- skills/noncanonical-optimization/ is a standalone cross-domain skill. It challenges conventional representations, explores irregular and idealized candidates, and chooses mathematics/simulators proportionally. It can be installed alongside UFD or used independently.
+- universal-form-discovery/ is the self-contained Arjé research skill bundle. Copy the entire directory when installing it.
+- skills/noncanonical-optimization/ is a standalone cross-domain skill. It challenges conventional representations, explores irregular and idealized candidates, and chooses mathematics/simulators proportionally. It can be installed alongside Arjé or used independently.
 
 ## Quick start (Python 3.10+)
 
@@ -176,7 +176,7 @@ python tools/ufd_orchestrator.py run templates/autonomous-integration.example.js
 python tools/ufd_orchestrator.py verify research/portfolio.json
 ```
 
-The current scheduler supports UFD random search and Differential Evolution. It does not yet jointly schedule MAP-Elites, symbolic search and representation transformations. The local simulator JSON adapter, numerical validation checks and append-only-by-convention discovery memory are documented in `references/AUTONOMOUS_INTEGRATION.md`. Numerical checks are not formal proofs; simulator subprocesses are not sandboxed; memory records are not tamper-proof.
+The current scheduler supports Arjé random search and Differential Evolution. It does not yet jointly schedule MAP-Elites, symbolic search and representation transformations. The local simulator JSON adapter, numerical validation checks and append-only-by-convention discovery memory are documented in `references/AUTONOMOUS_INTEGRATION.md`. Numerical checks are not formal proofs; simulator subprocesses are not sandboxed; memory records are not tamper-proof.
 
 ## Discovery memory
 

@@ -1,6 +1,6 @@
-# Analyzing mathematical problems with UFD
+# Analyzing mathematical problems with Arjé
 
-The command runs models declared in JSON with Python 3.10 or later. It needs no external services. The checks are independent of each other. UFD does not interpret a PDF automatically or certify general theorems.
+The command runs models declared in JSON with Python 3.10 or later. It needs no external services. The checks are independent of each other. Arjé does not interpret a PDF automatically or certify general theorems.
 
 ~~~sh
 python tools/ufd_inquiry.py
@@ -56,7 +56,7 @@ The analyzer returns bounds of the optimal capacity through a feasible allocatio
 
 With outgoing radiation as the only support and zero mean derivative of the stored momentum, the vertical reaction is $F_z=-\int\cos(\theta)\,dP/c$. A downward beam produces a positive reaction. From $|\cos(\theta)|\le1$ it follows that $P\ge Mgc$ for steady support. A mass of 1,000 kg with $g=9.80665$ m/s² requires at least 2.9399597082457 TW in that regime. Equality would be perfect collimation, with no guarantee of realizability or stability.
 
-In SI, $GM^2g/c^3$ has units kg·m/s, whereas a power has kg·m²/s³. A correction of that form requires clarifying the dimensional scales. In general geometry it remains to be shown which fluxes enter the balance. UFD returns inconclusive.
+In SI, $GM^2g/c^3$ has units kg·m/s, whereas a power has kg·m²/s³. A correction of that form requires clarifying the dimensional scales. In general geometry it remains to be shown which fluxes enter the balance. Arjé returns inconclusive.
 
 ## 4. Stability and flat directions
 

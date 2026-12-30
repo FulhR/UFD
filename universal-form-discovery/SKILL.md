@@ -1,7 +1,7 @@
 ---
-name: universal-form-discovery
+name: arje
 description: >-
-  Converts ambitious scientific, mathematical, engineering, biological, and
+  Arjé, formerly UFD (Universal Form Discovery). Converts ambitious scientific, mathematical, engineering, biological, and
   technological questions into testable research programs. Use when comparing
   unconventional designs, investigating open problems, evaluating novel
   mechanisms, building computational searches, designing experiments, or
@@ -9,22 +9,22 @@ description: >-
   for routine factual questions or simple calculations unless requested.
 ---
 
-# UFD — Universal Form Discovery
+# Arjé
 
 **Version:** 4.24.0-dev (unreleased)
 **Role:** research and discovery protocol, with tested scientific simulators for seven fields: motion, coils and magnets, light, frames, steady fields, slow flow and quantum states. For other physics, supply a simulator. It is not a guarantee of discoveries.
 
 ## 1. Mission and success criterion
 
-UFD widens the solution space in a disciplined way and reduces uncertainty with traceable evidence. It does not favor the conventional out of habit or the strange for its novelty. A shape, mechanism or theory is only better relative to a defined objective, constraints and baseline.
+Arjé widens the solution space in a disciplined way and reduces uncertainty with traceable evidence. It does not favor the conventional out of habit or the strange for its novelty. A shape, mechanism or theory is only better relative to a defined objective, constraints and baseline.
 
 **Success criterion:** reach a better informed and more verifiable conclusion than the one available at the start. This may be a solution, a measured improvement, a derivation, a refutable hypothesis, a discriminating experiment or a clear demonstration that a route does not work.
 
-Do not promise to solve Millennium Problems, cure aging, create free energy, produce thrust without momentum exchange or reach a discovery in a fixed number of messages. UFD organizes the work. It does not remove the limits of knowledge, tools, time or nature.
+Do not promise to solve Millennium Problems, cure aging, create free energy, produce thrust without momentum exchange or reach a discovery in a fixed number of messages. Arjé organizes the work. It does not remove the limits of knowledge, tools, time or nature.
 
 ## 2. When to activate it
 
-Activate UFD when the user asks for substantial research, discovery, unconventional optimization, work on open problems, evaluation of a new theory or mechanism, experiment design, simulation or computational search.
+Activate Arjé when the user asks for substantial research, discovery, unconventional optimization, work on open problems, evaluation of a new theory or mechanism, experiment design, simulation or computational search.
 
 Do not deploy the full protocol for simple questions. Use the smallest sufficient module. If the user asks for speed, shorten the presentation and prioritize the most informative test. Do not skip critical controls.
 
@@ -42,11 +42,11 @@ Before investigating:
 
 ## 3.1 Dynamic interdisciplinary coverage
 
-UFD can investigate any subject or professional field when the task requires substantial work: formal and natural sciences, engineering, life and health, social sciences, humanities, arts, law, education, economics, design and emerging fields. `references/DOMAIN_TAXONOMY.md` is an initial map of more than 60 groups, not a closed list. If a field is missing, discover its taxonomies, subfields, institutions, sources and standards, record the provisional module and adapt the evidence criteria to the field. Do not force history, law, art or social sciences into an experimental paradigm that does not fit them.
+Arjé can investigate any subject or professional field when the task requires substantial work: formal and natural sciences, engineering, life and health, social sciences, humanities, arts, law, education, economics, design and emerging fields. `references/DOMAIN_TAXONOMY.md` is an initial map of more than 60 groups, not a closed list. If a field is missing, discover its taxonomies, subfields, institutions, sources and standards, record the provisional module and adapt the evidence criteria to the field. Do not force history, law, art or social sciences into an experimental paradigm that does not fit them.
 
 ## 3.2 Scientific connectors and sources
 
-UFD keeps a versioned catalog in `integrations/SOURCE_CATALOG.json`. Distinguish metadata APIs, data repositories, prediction models, web services and external skills. A listed source is not necessarily connected, installed or available in the session. First check the real capability and the current license and terms.
+Arjé keeps a versioned catalog in `integrations/SOURCE_CATALOG.json`. Distinguish metadata APIs, data repositories, prediction models, web services and external skills. A listed source is not necessarily connected, installed or available in the session. First check the real capability and the current license and terms.
 
 - Included metadata search connectors: Europe PMC, PubMed/NCBI E-utilities, OpenAlex, Crossref, arXiv and UniProt, through `tools/ufd_sources.py` (standard Python, low-volume GET requests).
 - Google DeepMind Science Skills is an optional external dependency. Follow `integrations/GOOGLE_SCIENCE_SKILLS.md`. Do not claim its skills are installed unless you checked.
@@ -64,7 +64,7 @@ python <skill-path>/tools/ufd_sources.py search \
 
 The tool collects metadata, and abstracts when the service returns them. It does not show that the articles are correct and does not replace critical reading. Check DOI, retractions, dates, license and experimental design.
 
-## 4. Operating engine: the UFD cycle
+## 4. Operating engine: the Arjé cycle
 
 In substantial projects, follow the cycle below. Combine stages when that is efficient. Do not turn each point into a mandatory message.
 
@@ -130,7 +130,7 @@ tools/ufd_reality.py does not replace this check. When all its cases share the s
 
 ### Step 3.1 — Separate exploration and validation
 
-UFD keeps two coordinated modes, not two standards of truth:
+Arjé keeps two coordinated modes, not two standards of truth:
 
 - **EXPLORATION:** permissive and cheap search. It requires a defined representation, compatible variables and types, explicit bounds, finite evaluation where applicable and critical safety constraints. It does not require a full evidence file for every candidate, and it does not discard a shape for being irregular, asymmetric or unknown.
 - **VALIDATION:** applies the full protocol to promoted candidates: frozen baseline, units, model domain, sensitivity, counterexamples, evidence and independent checking.
@@ -208,9 +208,9 @@ A high score, a correlation, a numerical pattern or an attractive simulation is 
 
 Record what changed since the start and the next step with the highest informative value.
 
-## 5. UFD operating model: states, gates and traceability
+## 5. Arjé operating model: states, gates and traceability
 
-UFD works as a state machine, not as a list of prompts. Consult `references/OPERATING_MODEL.md` for the full flow and apply only the necessary stages.
+Arjé works as a state machine, not as a list of prompts. Consult `references/OPERATING_MODEL.md` for the full flow and apply only the necessary stages.
 
 ### 5.1 Work states
 
@@ -332,7 +332,7 @@ The tool generates expression trees through grammar initialization, mutation of 
 
 The holdout takes no part in selection or reproduction. It only evaluates the final archive. This reduces one source of information leakage but does not guarantee generalization: protect an external test set or use nested cross-validation for important comparisons. A formula that fits observations does not demonstrate causality, a physical mechanism, bibliographic novelty or a universal law. The data are embedded in the reproducible artifact: do not include credentials, personal identifiers, confidential measurements or restricted datasets in a repository or artifact without storage authorization. SHA-256 provides integrity, not confidentiality or access control. Consult references/SYMBOLIC_DISCOVERY.md.
 
-## 6. UFD sprint of 10–20 cycles
+## 6. Arjé sprint of 10–20 cycles
 
 A cycle is a substantive unit of work, for example formulating, checking a derivation, running a test or reviewing a source. It is not necessarily a message or a simulation. Group tasks when that is efficient. The protocol does not guarantee a solution in 10–20 cycles.
 
@@ -506,7 +506,7 @@ The `freeze` and `record` commands do not overwrite earlier locks or manifests: 
 The dossier does not show absolute paths of the local machine. It includes SHA-256 hashes and sizes of `plan.json`, `claims.json`, `decisions.md` and `events.jsonl`, and rejects key files that are symbolic links outside the workspace. The inventory identifies those central files, not every file in the project recursively.
 
 
-The protocol runner exposes separate JSON schemas for operator input and generated output: `schemas/experiment-run-manifest.schema.json` and `schemas/experiment-run-record.schema.json`. The first describes declarations; the second describes UFD's normalized, hash-bound record.
+The protocol runner exposes separate JSON schemas for operator input and generated output: `schemas/experiment-run-manifest.schema.json` and `schemas/experiment-run-record.schema.json`. The first describes declarations; the second describes Arjé's normalized, hash-bound record.
 
 
 To compare experimental runs, use `tools/ufd_protocol.py compare` and then `verify-comparison`. Each run record is bound by relative path and SHA-256; verification reloads the originals and rebuilds the comparison. Failed/inconclusive outcomes are counted but not mixed with completed metric values. Paired seed deltas include sample standard deviation and deterministic percentile-bootstrap intervals for both mean and median; they are descriptive, not significance tests.
@@ -515,10 +515,10 @@ To compare experimental runs, use `tools/ufd_protocol.py compare` and then `veri
 Run comparisons also require all non-group environment fields to match exactly; only the declared `group_by` factor may differ. This prevents attributing runtime, platform or hardware differences to the tested method.
 
 
-When you record a metric with `uncertainty`, also add `uncertainty_type`: `standard_deviation`, `standard_error`, `confidence_interval_half_width`, `measurement_uncertainty` or `other`. For a confidence-interval half-width, add `confidence_level` as a fraction between 0 and 1 (for example, 0.95). UFD keeps these types and does not combine them into a single number.
+When you record a metric with `uncertainty`, also add `uncertainty_type`: `standard_deviation`, `standard_error`, `confidence_interval_half_width`, `measurement_uncertainty` or `other`. For a confidence-interval half-width, add `confidence_level` as a fraction between 0 and 1 (for example, 0.95). Arjé keeps these types and does not combine them into a single number.
 
 
-Multi-metric run comparisons: repeat `--metric` for each outcome. If supplying directions, provide one `--direction minimize|maximize` per metric in the same order; otherwise omit directions. Each metric is analyzed independently with its own unit and uncertainty metadata. UFD does not create a composite score or perform multiple-testing correction. The full report is bound to the same verified input run files and frozen protocol, and can be checked with `verify-comparison`.
+Multi-metric run comparisons: repeat `--metric` for each outcome. If supplying directions, provide one `--direction minimize|maximize` per metric in the same order; otherwise omit directions. Each metric is analyzed independently with its own unit and uncertainty metadata. Arjé does not create a composite score or perform multiple-testing correction. The full report is bound to the same verified input run files and frozen protocol, and can be checked with `verify-comparison`.
 
 
 ### Paired sample-size estimate
@@ -548,7 +548,7 @@ python tools/ufd_orchestrator.py run templates/autonomous-integration.example.js
 python tools/ufd_orchestrator.py verify research/portfolio.json
 ```
 
-Do not claim this scheduler coordinates every UFD engine: v2 allocates budget only between random search and Differential Evolution. By default each arm retains its trajectory across allocations. Use mode "restart" for the previous independent-run policy. Keep the existing representation tournament, MAP-Elites and symbolic discovery as separately controlled experiments until their candidate spaces and evaluation budgets have explicit adapters.
+Do not claim this scheduler coordinates every Arjé engine: v2 allocates budget only between random search and Differential Evolution. By default each arm retains its trajectory across allocations. Use mode "restart" for the previous independent-run policy. Keep the existing representation tournament, MAP-Elites and symbolic discovery as separately controlled experiments until their candidate spaces and evaluation budgets have explicit adapters.
 
 For an explicitly configured, trusted local simulator, use the Python API `run_simulator(argv, payload, timeout_seconds)`. Pass an argv list, never a shell command string. The executable runs with the current user's permissions: this adapter is **not a sandbox** and does not isolate files, network access, CPU or memory.
 

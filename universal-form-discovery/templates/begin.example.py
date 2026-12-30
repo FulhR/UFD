@@ -1,4 +1,4 @@
-"""A cantilever in steps, written without thinking of UFD. Run: python tools/ufd_begin.py templates/begin.example.py --about templates/begin.example.txt --out begun"""
+"""A cantilever in steps, written without thinking of Arjé. Run: python tools/ufd_begin.py templates/begin.example.py --about templates/begin.example.txt --out begun"""
 
 
 def cantilever(lengths, heights, load, width=0.02, steps=40):

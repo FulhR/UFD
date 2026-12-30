@@ -1,4 +1,4 @@
-# UFD 4.24.0-dev — Instructions for project agents
+# Arjé 4.24.0-dev — Instructions for project agents
 
 Paths such as `tools/`, `references/`, `templates/`, `integrations/` and `skills/` are inside `universal-form-discovery/`. Run its commands from that folder.
 
@@ -40,7 +40,7 @@ Use the methodology proportionally: a simple question deserves a simple answer.
 - When a design space is multimodal, consider tools/ufd_qd.py (MAP-Elites) to preserve high-quality candidates across declared behavior descriptors rather than selecting only one optimum.
 - Keep problem_id, objective, bounds, descriptor definitions, grid resolution, budget and seeds fixed when comparing coverage or archive quality.
 - A QD archive records descriptor diversity, not literature novelty, scientific validity or global optimality.
-- Promote promising elites to the normal UFD validation process: fixed baseline, domain checks, sensitivity, counterexamples and independent verification.
+- Promote promising elites to the normal Arjé validation process: fixed baseline, domain checks, sensitivity, counterexamples and independent verification.
 
 ## Noncanonical optimization across tasks
 

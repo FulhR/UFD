@@ -1,5 +1,7 @@
 # Continuous search evaluation
 
+These reports were written when Arjé was called UFD. They keep that name, because some are sealed with hashes.
+
 The continuous scheduler beat the old restart policy on **44 of 50** held-out
 instances. SciPy differential evolution (DE) beat the continuous scheduler on
 48. For these tasks, consider a single DE run before using a portfolio.

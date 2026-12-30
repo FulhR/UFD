@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ufd.example/schemas/representation-tournament.schema.json",
-  "title": "UFD representation tournament",
+  "title": "Arjé representation tournament",
   "type": "object",
   "additionalProperties": false,
   "required": ["objective", "dimension", "budget_per_representation", "seed"],

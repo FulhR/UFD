@@ -95,7 +95,7 @@ transformations outside the table and it is not a proof of global optimality. Th
 by others. Exact replay needs the same Python
 version.
 
-A rerun with the current engine reproduced every decision and UFD audit value of this panel. SciPy was not rerun.
+A rerun with the current engine reproduced every decision and Arjé audit value of this panel. SciPy was not rerun.
 
 ## External problems
 
@@ -110,7 +110,7 @@ of SciPy's own benchmark suite, 500 evaluations per dimension and ten seeds. Lib
 | SciPy L-BFGS-B, random restarts | 0.767 | 20 / 64 / 16 | 0.31 |
 | Hybrid without reformulation | 0.766 | 18 / 77 / 5 | 0.005 |
 | CMA-ES, BIPOP restarts | 0.710 | 34 / 58 / 8 | 0.00003 |
-| Earlier UFD differential evolution | 0.561 | 55 / 35 / 10 | < 0.00001 |
+| Earlier Arjé differential evolution | 0.561 | 55 / 35 / 10 | < 0.00001 |
 | SciPy differential evolution | 0.537 | 51 / 39 / 10 | < 0.00001 |
 
 **Verdict.** With the correction fixed beforehand, **solve** beats SciPy differential evolution and CMA-ES. Its lead over
@@ -168,7 +168,7 @@ L-BFGS-B is an equally good choice.
 ## Against tools that read the formula
 
 [Protocol and result](https://github.com/FulhR/UFD/blob/main/benchmarks/FORMULA_PROTOCOL.md) · [Data](https://github.com/FulhR/UFD/blob/main/benchmarks/formula-5.json). In the external
-problems above only UFD read the formula. Here every tool received it, with five seconds per run, on 158 CUTEst problems never run before,
+problems above only Arjé read the formula. Here every tool received it, with five seconds per run, on 158 CUTEst problems never run before,
 with up to 100 variables. Ipopt with random restarts solved 90.7%, L-BFGS-B with exact gradients 84.0%, **solve** 83.8%, SCIP 73.4% and MAiNGO
 46.8%.
 
@@ -179,5 +179,5 @@ smooth formula, prefer Ipopt if it is available.
 ## Does the reformulation help another solver?
 
 [Protocol and result](https://github.com/FulhR/UFD/blob/main/benchmarks/REFORMULATED_PROTOCOL.md) · [Data](https://github.com/FulhR/UFD/blob/main/benchmarks/curves.json). No. On 341 fits to 159 real datasets, Ipopt was slower
-with split and project in 147 datasets and solved 94.4% of runs instead of 98.2%. Both ideas were known before UFD: variable projection dates
-from 1973 and SCIP separates independent parts. They help UFD's own search, not a solver with exact second derivatives.
+with split and project in 147 datasets and solved 94.4% of runs instead of 98.2%. Both ideas were known before Arjé: variable projection dates
+from 1973 and SCIP separates independent parts. They help Arjé's own search, not a solver with exact second derivatives.
