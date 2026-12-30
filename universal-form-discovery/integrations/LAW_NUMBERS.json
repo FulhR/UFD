@@ -1,0 +1,541 @@
+{
+ "about": "Numbers of the laws of tools/ufd_combine.py: [value, lowest, highest, unit, where it comes from, how]. 'read' was looked up in the source on 2026-12-30; 'recalled' is general knowledge without a source checked, with a wider range; 'assumed' is a choice.",
+ "numbers": {
+  "contact": [
+   3,
+   1.5,
+   6,
+   "K",
+   "temperature lost where a machine touches the heat it uses, on each side",
+   "recalled"
+  ],
+  "fan": [
+   0.015,
+   0.005,
+   0.03,
+   "1",
+   "electricity of the fans of a dry cooler per unit of heat, with 8 K of difference",
+   "recalled"
+  ],
+  "extra_block": [
+   0,
+   0,
+   0.03,
+   "1",
+   "loss of the whole for each kind of machine beyond two; zero in the search, drawn in the judgement",
+   "assumed"
+  ],
+  "pv_eff": [
+   0.249,
+   0.225,
+   0.252,
+   "1",
+   "best silicon module 24.9 +- 0.3%, Solar cell efficiency tables (64), NREL 90199; the low end is an ordinary module",
+   "read"
+  ],
+  "pv_temp": [
+   0.003,
+   0.0026,
+   0.0035,
+   "1/K",
+   "loss of a silicon module per kelvin above 25 C",
+   "recalled"
+  ],
+  "pv_noct": [
+   0.028,
+   0.022,
+   0.034,
+   "K m2/W",
+   "warming of an open module over the air per W/m2",
+   "recalled"
+  ],
+  "cpv_eff": [
+   0.36,
+   0.33,
+   0.389,
+   "1",
+   "concentrator module of four junctions: 38.9 +- 2.5% of the direct light at 25 C, tables (64), lowered for hot cells",
+   "read"
+  ],
+  "cpv_heat": [
+   0.42,
+   0.32,
+   0.46,
+   "1",
+   "share of the direct light that the cooling of the concentrator cells can deliver as heat",
+   "recalled"
+  ],
+  "flat_a0": [
+   0.805,
+   0.75,
+   0.82,
+   "1",
+   "flat plate RSV 15, aperture, report 21COL1632OEM25 of IGTE Stuttgart",
+   "read"
+  ],
+  "flat_a1": [
+   4.023,
+   3.3,
+   4.5,
+   "W/m2/K",
+   "the same report",
+   "read"
+  ],
+  "flat_a2": [
+   0.007,
+   0.005,
+   0.012,
+   "W/m2/K2",
+   "the same report",
+   "read"
+  ],
+  "vac_a0": [
+   0.75,
+   0.68,
+   0.79,
+   "1",
+   "flat collector with vacuum inside",
+   "recalled"
+  ],
+  "vac_a1": [
+   0.6,
+   0.5,
+   1.2,
+   "W/m2/K",
+   "flat collector with vacuum inside",
+   "recalled"
+  ],
+  "vac_a2": [
+   0.006,
+   0.004,
+   0.007,
+   "W/m2/K2",
+   "flat collector with vacuum inside",
+   "recalled"
+  ],
+  "pvt_abs": [
+   0.9,
+   0.86,
+   0.93,
+   "1",
+   "light absorbed by a bare solar panel that is cooled from behind",
+   "recalled"
+  ],
+  "pvt_h": [
+   9,
+   6,
+   14,
+   "W/m2/K",
+   "air loss of a bare panel, front and back, without the radiation",
+   "recalled"
+  ],
+  "pvtg_opt": [
+   0.92,
+   0.88,
+   0.94,
+   "1",
+   "light through the extra glass of a covered panel",
+   "recalled"
+  ],
+  "pvtg_h": [
+   4.5,
+   3.5,
+   6,
+   "W/m2/K",
+   "loss of a covered panel with a coating of low emission",
+   "recalled"
+  ],
+  "trough_opt": [
+   0.773,
+   0.72,
+   0.78,
+   "1",
+   "SkyTrough, NREL 49304",
+   "read"
+  ],
+  "trough_loss": [
+   1.0,
+   0.9,
+   1.3,
+   "1",
+   "factor on the losses of the PTR80 receiver, NREL 49304, 6 m of aperture",
+   "read"
+  ],
+  "split_filter": [
+   0.94,
+   0.88,
+   0.97,
+   "1",
+   "light kept by the mirror that splits the colours",
+   "recalled"
+  ],
+  "dish_opt": [
+   0.86,
+   0.78,
+   0.9,
+   "1",
+   "light of a dish that enters the cavity; its mirrors give 94%, Sandia 2008",
+   "read"
+  ],
+  "dish_conc": [
+   1000,
+   700,
+   2000,
+   "1",
+   "concentration of a dish",
+   "recalled"
+  ],
+  "cool_refl": [
+   0.96,
+   0.92,
+   0.976,
+   "1",
+   "reflection of sunlight of a BaSO4 film, 97.6% new, arXiv 2011.01161",
+   "read"
+  ],
+  "cool_emis": [
+   0.95,
+   0.9,
+   0.96,
+   "1",
+   "emission of the same film in the window",
+   "read"
+  ],
+  "cool_h": [
+   7,
+   4,
+   10,
+   "W/m2/K",
+   "air on a plate that faces the sky without a cover",
+   "recalled"
+  ],
+  "sel_emis": [
+   0.8,
+   0.65,
+   0.88,
+   "1",
+   "emission in the window of a selective plate behind a cover",
+   "recalled"
+  ],
+  "sel_h": [
+   1.5,
+   0.6,
+   3,
+   "W/m2/K",
+   "leak of a covered plate that faces the sky",
+   "recalled"
+  ],
+  "sel_refl": [
+   0.95,
+   0.92,
+   0.97,
+   "1",
+   "reflection of sunlight of the covered plate",
+   "recalled"
+  ],
+  "fibre": [
+   0.45,
+   0.3,
+   0.6,
+   "1",
+   "visible light that reaches the room through a collector and a guide",
+   "recalled"
+  ],
+  "teg_zt": [
+   0.7,
+   0.6,
+   0.85,
+   "1",
+   "effective ZT of a whole module: fits Kryotherm 5.4% at 200/30 C and 3.4% at 150/50 C, and 12% over 541 K, doi 10.1039/c7ee00447h",
+   "read"
+  ],
+  "orc_carnot": [
+   0.44,
+   0.35,
+   0.55,
+   "1",
+   "mean of the tested organic cycles, Aston review",
+   "read"
+  ],
+  "stir_carnot": [
+   0.53,
+   0.45,
+   0.58,
+   "1",
+   "Stirling with generator; must give the 31.25% of Sandia 2008 with a dish",
+   "read"
+  ],
+  "tac_carnot": [
+   0.29,
+   0.2,
+   0.36,
+   "1",
+   "sound engine: 36% of Carnot measured by ECN (m08090), times 0.8 for the alternator",
+   "read"
+  ],
+  "tpv_cold": [
+   0.25,
+   0.15,
+   0.3,
+   "1",
+   "light cells in front of a source at 1000 C, doi 10.1039/d4ee04604h",
+   "read"
+  ],
+  "tpv_hot": [
+   0.4,
+   0.35,
+   0.44,
+   "1",
+   "the same at 2100 C or more, arXiv 2108.09613",
+   "read"
+  ],
+  "galv_carnot": [
+   0.05,
+   0.02,
+   0.11,
+   "1",
+   "cells that turn a difference of temperature into voltage with a liquid",
+   "recalled"
+  ],
+  "red_eff": [
+   0.01,
+   0.004,
+   0.03,
+   "1",
+   "salt gradient renewed with heat at 60 C or more",
+   "recalled"
+  ],
+  "vcc_carnot": [
+   0.5,
+   0.4,
+   0.6,
+   "1",
+   "compression machines, 40 to 60% of Carnot, Arpagaus 2017 and IEA HPT report 323",
+   "read"
+  ],
+  "mag_carnot": [
+   0.2,
+   0.12,
+   0.25,
+   "1",
+   "magnetic, elastic and electric cooling prototypes, IEA HPT report 323",
+   "read"
+  ],
+  "abs1_cop": [
+   0.7,
+   0.65,
+   0.78,
+   "1",
+   "absorption, one effect, 90 C, CIBSE datasheet 7",
+   "read"
+  ],
+  "abs2_cop": [
+   1.2,
+   1.05,
+   1.35,
+   "1",
+   "absorption, two effects, CIBSE datasheet 7",
+   "read"
+  ],
+  "abs_ideal": [
+   0.45,
+   0.4,
+   0.5,
+   "1",
+   "highest share of the ideal of a heat driven chiller; fits 0.7 at 88/30/7 C",
+   "recalled"
+  ],
+  "ads_cop": [
+   0.55,
+   0.45,
+   0.62,
+   "1",
+   "adsorption on silica gel or zeolite",
+   "recalled"
+  ],
+  "nh3_cop": [
+   0.5,
+   0.4,
+   0.6,
+   "1",
+   "ammonia and water, below 0 C too",
+   "recalled"
+  ],
+  "eject_cop": [
+   0.3,
+   0.2,
+   0.4,
+   "1",
+   "ejector",
+   "recalled"
+  ],
+  "aht_cop": [
+   0.48,
+   0.42,
+   0.5,
+   "1",
+   "absorption transformer, gives about half of the heat hotter",
+   "read"
+  ],
+  "evap_water": [
+   1.8,
+   1.6,
+   2.2,
+   "kg/kWh",
+   "water spent by evaporative cooling with the purge",
+   "recalled"
+  ],
+  "evap_appr": [
+   4,
+   3,
+   6,
+   "K",
+   "distance of evaporative cooling to the wet bulb",
+   "recalled"
+  ],
+  "alk_kwh": [
+   52,
+   49,
+   56,
+   "kWh/kg",
+   "alkaline electrolyser, system, doi 10.1039/d3ee01208e",
+   "read"
+  ],
+  "pem_kwh": [
+   55,
+   50,
+   58,
+   "kWh/kg",
+   "PEM electrolyser, system: 57 in 2020, the same paper",
+   "read"
+  ],
+  "soec_kwh": [
+   39,
+   37.5,
+   42,
+   "kWh/kg",
+   "solid oxide with steam: 37.5 Bloom Energy, 42 in 2020 in the same paper",
+   "read"
+  ],
+  "soec_heat": [
+   9,
+   7,
+   12,
+   "kWh/kg",
+   "heat above 150 C that makes its steam",
+   "recalled"
+  ],
+  "ceria": [
+   0.09,
+   0.05,
+   0.12,
+   "1",
+   "hydrogen (LHV) per unit of heat at 1700 K in a ceria reactor",
+   "recalled"
+  ],
+  "pemfc": [
+   0.52,
+   0.45,
+   0.6,
+   "1",
+   "PEM fuel cell on hydrogen, LHV; 60% is the peak of the DOE fact sheet",
+   "read"
+  ],
+  "sofc": [
+   0.55,
+   0.48,
+   0.6,
+   "1",
+   "solid oxide fuel cell on hydrogen, LHV; 60% in the DOE fact sheet",
+   "read"
+  ],
+  "battery": [
+   0.92,
+   0.86,
+   0.95,
+   "1",
+   "there and back",
+   "recalled"
+  ],
+  "heat_store": [
+   0.95,
+   0.9,
+   0.98,
+   "1",
+   "heat or cold kept from one half of the day to the other",
+   "recalled"
+  ],
+  "ro_kwh": [
+   0.003,
+   0.002,
+   0.004,
+   "kWh/kg",
+   "reverse osmosis of sea water, whole plant",
+   "recalled"
+  ],
+  "med_gor": [
+   0.24,
+   0.18,
+   0.28,
+   "1/K",
+   "kg of distillate per kg of steam and per kelvin of difference",
+   "recalled"
+  ],
+  "med_el": [
+   0.0018,
+   0.001,
+   0.0025,
+   "kWh/kg",
+   "pumps of the distillation",
+   "recalled"
+  ],
+  "still_gor": [
+   3.85,
+   3.0,
+   4.17,
+   "1",
+   "ten stage still, 385% from sun to vapour, doi 10.1039/c9ee04122b",
+   "read"
+  ],
+  "awg_fan": [
+   0.05,
+   0.03,
+   0.1,
+   "kWh/kg",
+   "fans that move the humid air",
+   "recalled"
+  ],
+  "sorb3": [
+   1.0,
+   0.9,
+   1.3,
+   "1",
+   "factor on 1.13, 1.29 and 1.81 kWh/kg at 80, 60 and 40% humidity, PMC12700975",
+   "read"
+  ],
+  "sorb1": [
+   1.35,
+   1.25,
+   1.7,
+   "1",
+   "the same with one stage: 1.66 against 1.23 kWh/kg",
+   "read"
+  ],
+  "led": [
+   180,
+   140,
+   210,
+   "lm/W",
+   "LED lamp with its driver",
+   "recalled"
+  ],
+  "sun_lm": [
+   105,
+   95,
+   115,
+   "lm/W",
+   "light per watt of the sun",
+   "recalled"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "name": "Fresh water and cold on a dry coast",
+ "question": "Which mixture of effects gives the most fresh water and cold together from one square metre?",
+ "case": {"area": 1, "sun": 550, "direct": 0.7, "air_day": 306, "air_night": 297, "humidity_day": 0.45, "humidity_night": 0.6, "sky_window": 0.35, "salt_water": true, "sea": 295},
+ "want": {"products": {"water": 30, "cooling": 40}, "cold": 280},
+ "parts": 4,
+ "rivals": {"panels, osmosis and compressor": ["pv", "battery", "osmosis", "compressor"], "concentrator cells, osmosis and compressor": ["cpv", "battery", "osmosis", "compressor"]},
+ "hands": {"hot panels that distil": ["pvt_glass", "distillation", "compressor", "battery"]}
+}
